@@ -106,6 +106,7 @@ pub fn is_own_copy(name: &str, n: &str) -> bool {
 /// `keep`, or older than `days` – only files that match the copy pattern.
 /// Returns how many went.
 pub fn clean(cfg: &Config, file: &Path, now: SystemTime) -> usize {
+    // write-check(caller: make): old backups of the file a save just backed up
     if cfg.mode != 2 {
         return 0;
     }

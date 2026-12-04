@@ -104,7 +104,7 @@ fn file_of(me: &str, id: u32) -> PathBuf {
 
 /// Starts it for this run (normal runs only).
 pub fn start(ed: &Rc<Editor>) {
-    // write-check: the emergency copies of this process's own unsaved tabs (own lock file per process; never the files of another Kladde++)
+    // write-check(own-process): the emergency copies of this process's own unsaved tabs
     let d = dir();
     {
         use std::os::unix::fs::DirBuilderExt;
@@ -258,6 +258,7 @@ fn tick(ed: &Rc<Editor>) {
 /// A clean end (the session holds everything now): this run's copies and
 /// its lock go.
 pub fn finish() {
+    // write-check(own-process): this process's copies and lock at a clean end
     let (me, lock) = STATE.with(|s| {
         let mut s = s.borrow_mut();
         s.jobs = None;
@@ -293,6 +294,7 @@ fn lock_free(p: &Path) -> bool {
 }
 
 pub fn orphans_in(d: &Path) -> Vec<(SessionTab, PathBuf)> {
+    // write-check(leftovers): copies of a Kladde++ that is gone (its lock is free)
     let Ok(rd) = std::fs::read_dir(d) else { return Vec::new() };
     let mut out: Vec<(SessionTab, PathBuf, std::time::SystemTime)> = Vec::new();
     let mut free: HashMap<String, bool> = HashMap::new();
@@ -362,6 +364,7 @@ pub fn merge(session: &mut crate::settings::Session, rescued: &[(SessionTab, Pat
 
 /// The files of gone runs whose copies are in the session now (and their locks).
 pub fn drop_orphans(rescued: &[(SessionTab, PathBuf)]) {
+    // write-check(leftovers): copies taken over from a Kladde++ that is gone
     let mut runs = std::collections::HashSet::new();
     for (_, p) in rescued {
         let _ = std::fs::remove_file(p);

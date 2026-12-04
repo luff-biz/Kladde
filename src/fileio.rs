@@ -1062,7 +1062,7 @@ impl Editor {
     /// The core of every save: encoding check, lossy-read check, check for
     /// changes by other programs, then an atomic asynchronous write.
     fn write_inner(self: &Rc<Self>, doc: Rc<Document>, target: gio::File, check_stamp: bool, guard: Option<Guard>, then: Box<dyn FnOnce(bool)>) {
-        // write-check: save() and save_as() ask fs_writes_blocked() before they come here
+        // write-check(caller: write_to): saving a document
         if doc.placeholder.get() {
             self.show_error(
                 crate::i18n::t("Nicht gespeichert"),

@@ -137,6 +137,7 @@ pub fn with_checked_name(ed: &Rc<Editor>, raw: &str, then: impl FnOnce(&Rc<Edito
 /// RENAME_NOREPLACE; where the system has no such call: a hard link plus
 /// removing the old name for files, a check right before for folders).
 pub fn rename_noreplace(from: &Path, to: &Path) -> std::io::Result<()> {
+    // write-check(routine): renaming without replacing
     use std::os::unix::ffi::OsStrExt;
     let (Ok(a), Ok(b)) = (std::ffi::CString::new(from.as_os_str().as_bytes()), std::ffi::CString::new(to.as_os_str().as_bytes())) else {
         return Err(std::io::Error::other(crate::i18n::t("Nullzeichen im Pfad")));

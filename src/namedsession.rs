@@ -475,7 +475,7 @@ pub fn save_dialog(ed: &Rc<Editor>) {
 
 /// Writes the session file; the message for the person.
 pub fn save_to(ed: &Editor, path: &Path) -> Result<String, String> {
-    // write-check: save_dialog() asks fs_writes_blocked() before it comes here
+    // write-check(caller: save_dialog): „Sitzung speichern …“
     let (s, changed, untitled) = collect(ed);
     crate::textio::atomic_write_config(path, to_json(&s).as_bytes(), false).map_err(|e| e.to_string())?;
     let mut msg = crate::trn!(s.tabs.len(), "Sitzung gespeichert: {} Datei", "Sitzung gespeichert: {} Dateien", s.tabs.len());

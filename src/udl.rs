@@ -976,7 +976,7 @@ pub fn list_in(dir: &Path) -> Vec<Stored> {
 
 /// Writes the language files of `u` into `dir`. Ok(id).
 pub fn store_in(dir: &Path, u: &Udl, source: &str) -> Result<String, String> {
-    // write-check: own_dir_writable() asks config_writes_blocked() first
+    // write-check(guard: own_dir_writable): the own language folder
     own_dir_writable(dir)?;
     let id = id_for(&u.name);
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
@@ -1014,6 +1014,7 @@ fn own_dir_writable(dir: &Path) -> Result<(), String> {
 }
 
 pub fn remove_in(dir: &Path, id: &str) -> Result<(), String> {
+    // write-check(guard: own_dir_writable): the own language folder
     own_dir_writable(dir)?;
     if !id.starts_with("udl-") || id.contains(['/', '\\', '.']) {
         return Err(crate::i18n::t("Keine importierte Sprache").into());

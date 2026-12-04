@@ -190,7 +190,7 @@ pub fn user_dir() -> PathBuf {
 
 /// Adds the user folder to the scheme search path (once, at start).
 pub fn install_user_dir() {
-    // write-check: only the (empty) folder of the own schemes; their files are written by store() and the others, which ask config_writes_blocked()
+    // write-check(empty-dir): the folder of the own schemes; store() and the others write into it
     let d = user_dir();
     let _ = std::fs::create_dir_all(&d);
     let sm = sourceview5::StyleSchemeManager::default();

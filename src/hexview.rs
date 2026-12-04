@@ -1522,7 +1522,7 @@ fn commit_file(ed: &Rc<Editor>, h: &Rc<Hex>, allow: Allow, done: Box<dyn FnOnce(
 type Facts = Option<((i64, u64), (u64, u64))>;
 
 async fn write_file(p: PathBuf, known: PathBuf, known_id: Option<(u64, u64)>, known_stamp: Option<(i64, u64)>, allow: Allow, cfg: crate::backup::Config, bytes: Vec<u8>) -> Result<(PathBuf, Facts), Problem> {
-    // write-check: commit_file() asks fs_writes_blocked() before it starts this
+    // write-check(caller: commit_file): saving a hex file
     use crate::fileio::blocking;
     let timeout = || Problem::Fail(crate::i18n::t("Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht").to_string());
     // where the file is now: the same file as read? (links resolved like saving)

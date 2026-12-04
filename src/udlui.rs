@@ -30,7 +30,7 @@ fn hex(c: &str) -> Option<String> {
 /// colours – a generated scheme with `id` as parent and those colours (only
 /// the readable ones on its background).
 pub fn scheme_with_udl(id: &str) -> String {
-    // write-check: a cache scheme made from the stored languages (the same bytes for the same languages)
+    // write-check(cache): a scheme made from the stored languages
     let sm = sourceview5::StyleSchemeManager::default();
     let Some(scheme) = sm.scheme(id) else { return id.to_string() };
     let dark = adw::StyleManager::default().is_dark();

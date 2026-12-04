@@ -220,7 +220,7 @@ fn early_ui_language() -> Option<String> {
 pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 
 fn main() -> glib::ExitCode {
-    // write-check: the folder given with -settingsDir on the command line (made before anything else)
+    // write-check(cli): the folder given with -settingsDir on the command line
     // a library looping on a warning must not fill the disk with log output
     loglimit::install();
     // round 21: the language of the texts (German or English)
@@ -608,7 +608,7 @@ fn show(ed: &Rc<Editor>) {
 }
 
 fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>, screenshot: Option<PathBuf>, nosession: bool) -> Rc<Editor> {
-    // write-check: picture mode of debug builds only (demo files in the isolated check folder)
+    // write-check(debug): demo files of the picture mode in the isolated check folder
     if let Some(ed) = state.borrow().as_ref() {
         return ed.clone();
     }
@@ -1982,7 +1982,7 @@ fn is_blank(texture: &gdk::Texture) -> bool {
 /// Saves the window picture and quits. Returns false (and keeps running) when
 /// nothing was drawn yet, unless `force` is set.
 fn capture(ed: &Rc<Editor>, path: &std::path::Path, force: bool) -> bool {
-    // write-check: the picture asked for with --screenshot on the command line
+    // write-check(cli): the picture asked for with --screenshot
     let texture = render_window(&ed.window);
     let usable = texture.as_ref().is_some_and(|t| !is_blank(t));
     if !usable && !force {

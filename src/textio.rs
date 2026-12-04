@@ -753,7 +753,7 @@ fn walk_config_link(path: &Path) -> std::io::Result<PathBuf> {
 /// atomically at the path – or at the target of the person's own link (the
 /// link stays). `private`: 0600 (settings: the run history may hold secrets).
 pub fn atomic_write_config(path: &Path, bytes: &[u8], private: bool) -> std::io::Result<()> {
-    // write-check: the shared write routine itself; its callers ask the central check
+    // write-check(routine): the shared write routine for Kladde++'s own files
     let target = config_target(path).map_err(|e| std::io::Error::new(e.kind(), crate::tr!("„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}", path.display())))?;
     if private {
         atomic_write_private(&target, bytes)
@@ -769,6 +769,7 @@ pub fn atomic_write_config(path: &Path, bytes: &[u8], private: bool) -> std::io:
 /// can't redirect them). Saving a document goes to a link's target (fileio),
 /// and so do the person's configuration files (round 28: `atomic_write_config`).
 pub fn atomic_write(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    // write-check(routine): the shared atomic write routine
     atomic_write_if(path, bytes, &|| true, None).map(|_| ())
 }
 
@@ -778,11 +779,13 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 /// Dateien ersetzen" and its undo never write through a link).
 #[cfg_attr(not(test), allow(dead_code))]
 pub fn atomic_write_nofollow(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    // write-check(routine): the shared atomic write routine that never follows a link
     atomic_write_if_nofollow(path, bytes, &|| true).map(|_| ())
 }
 
 /// `atomic_write_if` that refuses a symbolic link at `path`.
 pub fn atomic_write_if_nofollow(path: &Path, bytes: &[u8], still_wanted: &dyn Fn() -> bool) -> std::io::Result<bool> {
+    // write-check(routine): the shared atomic write routine that never follows a link
     if std::fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink()) {
         return Err(std::io::Error::other(crate::i18n::t("ist eine symbolische Verknüpfung – nicht geschrieben")));
     }
@@ -796,6 +799,7 @@ pub fn atomic_write_if_nofollow(path: &Path, bytes: &[u8], still_wanted: &dyn Fn
 /// several hard links, whose other names must see the new content). Refuses
 /// links; the caller keeps a backup.
 pub fn write_in_place(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    // write-check(routine): the shared routine for files with several hard links
     use std::io::Write;
     use std::os::unix::fs::OpenOptionsExt;
     let mut f = std::fs::OpenOptions::new().write(true).custom_flags(libc::O_NOFOLLOW).open(path)?;
@@ -903,6 +907,7 @@ fn copy_owner_and_xattrs(from: &Path, to: &std::fs::File) {
 /// missing folders are made (mkdirat, `mode`). A link to a folder anywhere
 /// below `base` is an error – nothing is written through it.
 pub fn open_dirs_nofollow(base: &Path, rel: &Path, create: bool, mode: u32) -> std::io::Result<std::os::fd::OwnedFd> {
+    // write-check(routine): opens (and makes) the folders of a path without following links
     use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
     use std::os::unix::ffi::OsStrExt;
     if create {
@@ -1017,6 +1022,8 @@ pub fn dir_writable(p: &Path) -> bool {
 }
 
 pub fn atomic_write_private(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+
+    // write-check(routine): the shared atomic write routine for private files (0600)
     PRIVATE.with(|p| p.set(true));
     let r = atomic_write_if(path, bytes, &|| true, None).map(|_| ());
     PRIVATE.with(|p| p.set(false));
@@ -1051,6 +1058,7 @@ pub fn atomic_write_if(
     still_wanted: &dyn Fn() -> bool,
     lock: Option<&std::sync::Mutex<()>>,
 ) -> std::io::Result<bool> {
+    // write-check(routine): the shared write routine that checks under a lock
     use std::io::Write;
     atomic_write_stream(path, &mut |f| f.write_all(bytes), still_wanted, lock, false)
 }
@@ -1070,6 +1078,7 @@ pub fn atomic_write_stream(
     lock: Option<&std::sync::Mutex<()>>,
     anonymous: bool,
 ) -> std::io::Result<bool> {
+    // write-check(routine): the shared routine for big files
     use std::os::unix::fs::OpenOptionsExt;
 
     // round 26: never through a link – a link at `path` is replaced, not followed

@@ -39,7 +39,7 @@ pub fn count() -> usize {
 
 /// Writes the bundled schemes to the cache folder (if changed) and returns it.
 pub fn install_bundled() -> Option<PathBuf> {
-    // write-check: a cache of the bundled themes (the same bytes for every Kladde++; written only when they differ)
+    // write-check(cache): the bundled themes (the same bytes for every Kladde++)
     let dir = gtk::glib::user_cache_dir().join("kladde").join("styles-npp-bundled");
     std::fs::create_dir_all(&dir).ok()?;
     for (name, xml) in BUNDLED {

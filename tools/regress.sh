@@ -179,6 +179,10 @@ for part in reload filerace race quit eol mcpclose longline; do
 done
 timeout --foreground -k5 900 sh tools/check-interrupt36.sh > .tmp/r_INTERRUPT36.log 2>&1
 python3 tools/check-writes33.py > .tmp/r_WRITES36.log 2>&1
+# (issue #10) the write check finds OpenOptions, rename, remove_file, a check that is only a
+# comment and free-text exceptions (five functions of the fixture)
+n=$(cd tools/testdata/writes36 && python3 ../../check-writes33.py 2>&1 | grep -c "src/demo.rs:[0-9]* fn")
+if [ "$n" = 5 ]; then echo "kladde-check: 10-write-check-fixture PASS" >> .tmp/r_WRITES36.log; else echo "kladde-check: 10-write-check-fixture FAIL ($n of 5 found)" >> .tmp/r_WRITES36.log; fi
 echo "ROUND36 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1

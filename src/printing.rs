@@ -51,7 +51,7 @@ pub fn print(ed: &Rc<Editor>) {
 
 /// A copy of `scheme` without any background (colour mode "ohne Hintergrund").
 fn scheme_without_backgrounds(scheme: &sourceview5::StyleScheme) -> Option<sourceview5::StyleScheme> {
-    // write-check: a temporary scheme for printing in the cache, made from the scheme in use
+    // write-check(cache): a temporary scheme for printing
     let id = format!("{}-kladde-print", scheme.id());
     let mut xml = format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<style-scheme id=\"{id}\" name=\"{id}\" version=\"1.0\">\n");
     for sid in crate::stylecfg::scheme_style_ids(scheme) {

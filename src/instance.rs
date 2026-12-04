@@ -52,6 +52,7 @@ pub enum Lock {
 
 /// Opens (or makes) the lock file of `dir` and takes its lock without waiting.
 pub fn lock_file(dir: &std::path::Path) -> (Lock, Option<std::fs::File>) {
+    // write-check(own-process): the lock of the settings folder that tells which Kladde++ is the main one
     use std::os::fd::AsRawFd;
     use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
     let _ = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(dir);
@@ -113,6 +114,7 @@ pub fn pid_alive(pid: i32) -> bool {
 /// temporary files a crashed Kladde++ left in `dir` – only Kladde++'s own
 /// names, only regular files, only when that process is gone. The names removed.
 pub fn clean_temp_leftovers(dir: &std::path::Path) -> Vec<String> {
+    // write-check(leftovers): temporary files of a Kladde++ that is gone (its PID no longer runs)
     let mut gone = Vec::new();
     let Ok(rd) = std::fs::read_dir(dir) else { return gone };
     for e in rd.flatten() {

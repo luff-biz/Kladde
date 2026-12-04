@@ -478,6 +478,7 @@ fn now_secs() -> u64 {
 
 /// Appends a line to manifest.jsonl (written through before it returns).
 fn append(dir: &Path, line: &Line) -> std::io::Result<()> {
+    // write-check(caller: apply, undo_last): the manifest of the backup of a replacement
     use std::io::Write;
     use std::os::unix::fs::OpenOptionsExt;
     let mut f = std::fs::OpenOptions::new().create(true).append(true).mode(0o600).custom_flags(libc::O_NOFOLLOW).open(dir.join("manifest.jsonl"))?;
@@ -537,6 +538,7 @@ fn alive(pid: i32) -> bool {
 /// Removes OUR left-over temporary files (".<name>.kladde-<pid>-<n>.tmp" of a
 /// process that no longer runs) in `dir` – never other files.
 pub fn clean_orphans(dir: &Path) -> usize {
+    // write-check(caller: apply): our left-over temporary files in the folders of a replacement
     let Ok(rd) = std::fs::read_dir(dir) else { return 0 };
     let mut n = 0;
     for e in rd.flatten() {
@@ -558,7 +560,7 @@ pub fn clean_orphans(dir: &Path) -> usize {
 
 /// A new backup folder: sortable UTC time and a counter ("20261203T031500Z-0001").
 fn new_backup_dir(root: &Path) -> std::io::Result<PathBuf> {
-    // write-check: apply() asks fs_writes_blocked() before it comes here
+    // write-check(caller: apply): the backup folder of a replacement
     use std::os::unix::fs::DirBuilderExt;
     let stamp = glib::DateTime::now_utc().ok().and_then(|d| d.format("%Y%m%dT%H%M%SZ").ok()).map(|s| s.to_string()).unwrap_or_else(|| "00000000T000000Z".into());
     std::fs::create_dir_all(root)?;
@@ -576,6 +578,7 @@ fn new_backup_dir(root: &Path) -> std::io::Result<PathBuf> {
 /// Writes `new` over `path`: in place for a file with several hard links (all
 /// names see it), else atomically – never through a symbolic link.
 fn write_file(path: &Path, new: &[u8], still: &dyn Fn() -> bool) -> std::io::Result<bool> {
+    // write-check(caller: apply, undo_last): one file of a replacement or of its undo
     use std::os::unix::fs::MetadataExt;
     let m = std::fs::symlink_metadata(path)?;
     if m.file_type().is_symlink() {
@@ -802,6 +805,7 @@ fn cut_off_write(cur: &[u8], old: &[u8], new: &[u8]) -> bool {
 /// Deletes backups older than `age` – only Kladde++'s own backup folders (with a
 /// manifest), never links or other folders.
 pub fn clean_old(backup_root: &Path, age: Duration) -> usize {
+    // write-check(caller: apply): backups older than KEEP_BACKUPS
     let Ok(rd) = std::fs::read_dir(backup_root) else { return 0 };
     let limit = now_secs().saturating_sub(age.as_secs());
     let mut n = 0;

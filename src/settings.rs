@@ -542,7 +542,7 @@ pub fn load_settings_from(dir: &Path) -> LoadedSettings {
 }
 
 fn load_unchecked(dir: &Path) -> LoadedSettings {
-    // write-check: only the copies of a damaged settings.json, never by a further instance (is_further())
+    // write-check(settings): copies of a damaged settings.json – never by a further instance
     let main = dir.join("settings.json");
     let parse = |p: &Path| -> Result<Option<Settings>, String> {
         match std::fs::read_to_string(p) {
@@ -712,7 +712,7 @@ impl Settings {
     /// person's answer; before the first save of a run the good file becomes
     /// .1 (and .1 becomes .2), like the session's generations.
     pub fn save_to(&self, dir: &Path) {
-        // write-check: settings_writes_blocked_in() below and is_further() in save()
+        // write-check(settings): settings.json of the main instance
         if settings_writes_blocked_in(dir) {
             // round 22: the session's changes are not dropped silently – they
             // go to a file of their own next to the damaged one
@@ -795,6 +795,11 @@ fn parse_session(path: &Path) -> Result<Option<Session>, String> {
 
 /// Moves a damaged file aside as `<name>.bad` (or `.bad.1`, …), never over an older one.
 fn keep_bad(path: &Path) -> Option<PathBuf> {
+    // write-check(settings): a damaged file moved aside – never by a further instance
+    // (issue #10) a further instance leaves the main one's files where they are
+    if crate::instance::is_further() {
+        return None;
+    }
     let name = path.file_name()?.to_string_lossy().to_string();
     for n in 0..100 {
         let bad = path.with_file_name(if n == 0 { format!("{name}.bad") } else { format!("{name}.bad.{n}") });
@@ -857,7 +862,11 @@ pub fn save_session_to(dir: &Path, session: &Session) -> std::io::Result<()> {
 /// `save_session_to`, asking `still_wanted()` before rotating and before the
 /// final rename (a newer save may have started meanwhile).
 fn save_session_if(dir: &Path, session: &Session, still_wanted: &dyn Fn() -> bool) -> std::io::Result<bool> {
-    // write-check: save_session() / save_session_now() decide (never in a further instance, never with -nosession)
+    // write-check(settings): the session of the main instance – never by a further instance
+    // (issue #10) the session belongs to the main instance (its callers decide too)
+    if crate::instance::is_further() {
+        return Ok(false);
+    }
     std::fs::create_dir_all(dir)?;
     let json = serde_json::to_string_pretty(session)
         .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;

@@ -35,6 +35,7 @@ pub fn my_uid() -> u32 {
 
 /// Creates the socket folder with mode 0700 and makes sure only we can use it.
 pub fn ensure_private_dir(dir: &Path) -> std::io::Result<()> {
+    // write-check(runtime): the bridge's private folder in the runtime folder
     std::fs::DirBuilder::new().recursive(true).mode(0o700).create(dir)?;
     let meta = std::fs::symlink_metadata(dir)?;
     if meta.file_type().is_symlink() || !meta.is_dir() {

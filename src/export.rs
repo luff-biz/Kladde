@@ -773,6 +773,7 @@ static EXPORTS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new
 
 /// The export itself: reading on the main loop, writing in a worker thread.
 fn start_export(ed: &Rc<Editor>, d: &Rc<Document>, f: &gio::File, rtf_format: bool, colours: bool, then: Box<dyn FnOnce(bool)>) {
+    // write-check(caller: export_to): reached only through export_to
     let (a, b, first, lines) = range(d, true);
     let o = opts(ed, d, first);
     let uri = f.uri().to_string();
@@ -828,7 +829,7 @@ fn start_export(ed: &Rc<Editor>, d: &Rc<Document>, f: &gio::File, rtf_format: bo
 /// kept), a remote one through GIO's replace: head, body, foot. Nothing is
 /// written to the target when cancelled.
 fn write_export(rx: std::sync::mpsc::Receiver<Chunk>, uri: &str, rtf: bool, o: Opts, lines: usize, cancel: &AtomicBool) -> Result<(), String> {
-    // write-check: the export commands ask fs_writes_blocked() before they start this
+    // write-check(caller: start_export): the export of a file the person chose
     use std::io::{Read, Seek};
     let dir = glib::user_cache_dir().join("kladde");
     let _ = std::fs::create_dir_all(&dir);

@@ -209,6 +209,7 @@ fn error(id: Value, code: i64, message: impl Into<String>) -> Value {
 impl Server {
     /// Starts listening. Fails when MCP isn't possible here or another editor owns the socket.
     pub fn start(tx: async_channel::Sender<Event>, mode: u32) -> std::io::Result<Server> {
+        // write-check(runtime): the MCP socket in the private runtime folder
         let path = socket_path().ok_or_else(|| {
             std::io::Error::new(std::io::ErrorKind::NotFound, crate::i18n::t("XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"))
         })?;
@@ -298,6 +299,7 @@ impl Server {
 
     /// Stops listening, closes all connections and removes the socket.
     pub fn stop(&self) {
+        // write-check(runtime): removes the MCP socket of this process
         self.stop.store(true, Ordering::SeqCst);
         self.disconnect_all();
         // wake the accept loop so it sees the stop flag and drops the listener
