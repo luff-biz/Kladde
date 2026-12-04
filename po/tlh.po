@@ -48,7 +48,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "naDev ghom lupmeH tagha'be'"
 
 #: src/actions.rs:505
-#: src/fileio.rs:771
+#: src/fileio.rs:836
 msgid "Neu laden nicht möglich"
 msgstr "lI'qa'laH'be'"
 
@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "latlh Daq tu'lu'be'"
 
 #: src/actions.rs:740
-#: src/document.rs:484
+#: src/document.rs:491
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -457,7 +457,7 @@ msgid "API-Liste wird importiert …"
 msgstr "API tetlh qemlu'taH …"
 
 #: src/acui.rs:565
-#: src/udl.rs:1380
+#: src/udl.rs:1394
 msgid "Import abgebrochen"
 msgstr "qemlu'ghach qIllu'"
 
@@ -470,7 +470,7 @@ msgid "Vorschläge"
 msgstr "chupmey"
 
 #: src/acui.rs:597
-#: src/tabs.rs:568
+#: src/tabs.rs:569
 msgid "Wörter im Dokument"
 msgstr "ghItlhDaq mu'mey"
 
@@ -520,7 +520,7 @@ msgid "Die Liste enthält keine Wörter (<KeyWord>)."
 msgstr "tetlh mu' ghajbe' (<KeyWord>)."
 
 #: src/autocomplete.rs:160
-#: src/udl.rs:257
+#: src/udl.rs:262
 #: src/xmlmini.rs:129
 #, rust-format
 msgid "Die Datei ist zu groß (höchstens {} MB)."
@@ -1217,7 +1217,7 @@ msgid "Allgemein"
 msgstr "Hoch"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1567
+#: src/fileio.rs:1632
 msgid "Sitzung"
 msgstr "poH"
 
@@ -1607,66 +1607,66 @@ msgstr "ghItlh laD neH."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "ghItlh Damlu'taH."
 
-#: src/document.rs:302
+#: src/document.rs:307
 msgid "Texteditor"
 msgstr "ghItlh choHwI'"
 
-#: src/document.rs:328
-#: src/document.rs:847
+#: src/document.rs:333
+#: src/document.rs:854
 msgid "Ausblenden"
 msgstr "yISo'"
 
-#: src/document.rs:781
+#: src/document.rs:788
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Hoch ghItlh Hevbe'lu' – pagh luj'eghmeH laD neH ghItlh."
 
-#: src/document.rs:783
+#: src/document.rs:790
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "De'wI' teywI' ghItlh Hoch choHwI' lI'laHbe'."
 
-#: src/document.rs:844
+#: src/document.rs:851
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "yIlI'qa'"
 
-#: src/document.rs:845
+#: src/document.rs:852
 msgid "Erneut versuchen"
 msgstr "yInIDqa'"
 
-#: src/document.rs:527
+#: src/document.rs:534
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "tlhegh 100 000 ngutlh law' ghaj: ghItlh vam \"{}\" Hol lo'be'lu' (Qorwagh tammoHbe'meH)"
 
-#: src/document.rs:793
+#: src/document.rs:800
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "pollu'DI' {} Daq latlh mIw ghItlhlu' De'wI' teywI' vam ngutlh tlheghmey (ngutlh Sovbe'lu'bogh). polDI' De'wI' teywI' choHlu' – ghelDI' neH."
 
-#: src/document.rs:801
+#: src/document.rs:808
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{} laDlu'DI' ngutlh 'op choHlaHbe'lu' (� lo'lu'). polDI' De'wI' teywI' choHlu'ta' – ghelDI' neH."
 
-#: src/document.rs:809
+#: src/document.rs:816
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "tlhegh van ghomHa'lu' ({}). pollu'DI' polmeH; tlhegh chu' {} Hev. wa' mIw: Dotlh → tlhegh van."
 
-#: src/document.rs:826
+#: src/document.rs:833
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "yIqIm: De'wI' teywI' ghItlh He choHbogh {n} ngutlh So'lu'bogh ngaS (wa'DIch tlhegh {line}). ghItlh ngoq je DaH lughajbe'bogh Dep luleghmoH (\"Trojan Source\"). leghmeH: legh → Degh yI'ang → ngutlh ghItlhlaHbe'lu'bogh."
 
-#: src/document.rs:932
+#: src/document.rs:939
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "DaH \"{}\" naw'laHbe'lu' ({why}). ratlh QIn mI'; pagh ghIQlu'."
 
 #: src/editor.rs:216
-#: src/tabs.rs:684
+#: src/tabs.rs:685
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1681,7 +1681,7 @@ msgstr "De'wI' teywI' yIpoSmoH (Ctrl+O)"
 
 #: src/editor.rs:242
 #: src/panels.rs:536
-#: src/prefs24.rs:238
+#: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "ret poSmoHlu'pu'bogh"
 
@@ -1871,7 +1871,7 @@ msgid "Zwischenablage"
 msgstr "nIqHom"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1522
+#: src/fileio.rs:1587
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "poH pollaHbe'lu'"
 
@@ -2009,236 +2009,253 @@ msgstr "nobHa'lu': {}"
 msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde nichts geschrieben."
 msgstr "5 lup qaSpa' jangbe' Daq; pagh ghItlhlu'."
 
-#: src/fileio.rs:211
+#: src/fileio.rs:225
 msgid "In diesem Lauf werden keine Dateien geschrieben (-fullReadOnlySavingForbidden)"
 msgstr "DaH pagh De'wI' teywI' ghItlhlu' (-fullReadOnlySavingForbidden)"
 
-#: src/fileio.rs:213
+#: src/fileio.rs:227
 msgid "In diesem Lauf werden keine Dateien verändert (-fullReadOnly)"
 msgstr "DaH pagh De'wI' teywI' choHlu' (-fullReadOnly)"
 
-#: src/fileio.rs:228
+#: src/fileio.rs:242
 msgid "Dies ist ein weiteres Fenster: Sprachen, Farbschemata und Einstellungen des Hauptfensters werden hier nicht geändert."
 msgstr "Qorwagh chel ghaH: Qorwagh wa'DIch Holmey, rItlh mIwmey, DuHmey je naDev choHlu'be'."
 
-#: src/fileio.rs:429
+#: src/fileio.rs:443
 #: src/namedsession.rs:564
 msgid "Alle _öffnen"
 msgstr "Hoch _yIpoSmoH"
 
-#: src/fileio.rs:478
+#: src/fileio.rs:492
 msgid "Speicherort antwortet nicht"
 msgstr "Daq jangbe'"
 
-#: src/fileio.rs:507
+#: src/fileio.rs:521
 msgid "Datei nicht zugänglich"
 msgstr "De'wI' teywI' naw'laHbe'lu'"
 
-#: src/fileio.rs:515
+#: src/fileio.rs:529
 msgid "Datei nicht gefunden"
 msgstr "De'wI' teywI' tu'lu'be'"
 
-#: src/fileio.rs:575
+#: src/fileio.rs:589
 #: src/replacefiles.rs:337
 msgid "Binärdatei"
 msgstr "cha' mI' De'wI' teywI'"
 
-#: src/fileio.rs:579
+#: src/fileio.rs:593
 msgid "Keine Textdatei?"
 msgstr "ghItlh De'wI' teywI' ghaHbe''a'?"
 
-#: src/fileio.rs:581
+#: src/fileio.rs:595
+#: src/fileio.rs:770
 msgid "Als _Hex öffnen"
 msgstr "_hex mIw yIpoSmoH"
 
-#: src/fileio.rs:581
+#: src/fileio.rs:595
 msgid "Als _Text öffnen"
 msgstr "_ghItlh mIw yIpoSmoH"
 
-#: src/fileio.rs:589
-#: src/fileio.rs:596
-#: src/fileio.rs:622
+#: src/fileio.rs:603
+#: src/fileio.rs:610
+#: src/fileio.rs:636
 #: src/hexview.rs:1149
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "De'wI' teywI' poSmoHlaHbe'lu'"
 
-#: src/fileio.rs:686
+#: src/fileio.rs:700
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "ghItlh lI'lu'taH; loQ yIloS."
 
-#: src/fileio.rs:720
+#: src/fileio.rs:734
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "De'wI' teywI' tu'lu'be' (DaH)."
 
+#: src/fileio.rs:761
+msgid "Sehr lange Zeile"
+msgstr "tlhegh tIq law'"
+
 #: src/fileio.rs:771
+msgid "_Trotzdem normal öffnen"
+msgstr "_motlh yIpoSmoH"
+
+#: src/fileio.rs:772
+msgid "_Eingeschränkt öffnen"
+msgstr "_ngaj yIpoSmoH"
+
+#: src/fileio.rs:815
+msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
+msgstr "ngaj poSmoHlu': laD neH, tlhegh tlheDbe'"
+
+#: src/fileio.rs:836
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "not ghItlh vam pollu'."
 
-#: src/fileio.rs:1175
-#: src/fileio.rs:790
+#: src/fileio.rs:1240
+#: src/fileio.rs:855
 msgid "Neu laden fehlgeschlagen"
 msgstr "lI'qa' luj"
 
-#: src/fileio.rs:797
-#: src/mcp_tools.rs:707
+#: src/fileio.rs:862
+#: src/mcp_tools.rs:734
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "choHmey pollu'be'bogh yIwoD'a'?"
 
-#: src/fileio.rs:1165
-#: src/fileio.rs:802
+#: src/fileio.rs:1230
+#: src/fileio.rs:867
 msgid "_Neu laden"
 msgstr "_yIlI'qa'"
 
-#: src/fileio.rs:825
+#: src/fileio.rs:890
 msgid "gelöscht oder verschoben"
 msgstr "Qaw'lu' pagh vIHmoHlu'"
 
-#: src/fileio.rs:825
+#: src/fileio.rs:890
 msgid "geändert"
 msgstr "choHlu'"
 
-#: src/fileio.rs:886
+#: src/fileio.rs:951
 msgid "Speichern nicht möglich"
 msgstr "pollaHbe'lu'"
 
-#: src/fileio.rs:886
+#: src/fileio.rs:951
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "De'wI' teywI' vam naw'laHbe'lu'pu'; ghItlh not lI'lu'."
 
-#: src/fileio.rs:891
+#: src/fileio.rs:956
 msgid "Speichern unter"
 msgstr "latlh pong yIpol"
 
-#: src/fileio.rs:951
+#: src/fileio.rs:1016
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "latlh QIn mI' Daq De'wI' teywI' poSmoHlu'"
 
-#: src/fileio.rs:955
+#: src/fileio.rs:1020
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – choHmey pollu'be'bogh ghaj"
 
-#: src/fileio.rs:1029
-#: src/fileio.rs:1166
-#: src/fileio.rs:957
-#: src/hexview.rs:1406
+#: src/fileio.rs:1022
+#: src/fileio.rs:1094
+#: src/fileio.rs:1231
+#: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "yI_ghIQ"
 
-#: src/fileio.rs:1003
-#: src/fileio.rs:1010
-#: src/fileio.rs:1201
-#: src/tabs.rs:677
+#: src/fileio.rs:1068
+#: src/fileio.rs:1075
+#: src/fileio.rs:1266
+#: src/tabs.rs:678
 msgid "Nicht gespeichert"
 msgstr "pollu'be'"
 
-#: src/fileio.rs:1024
+#: src/fileio.rs:1089
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "ghItlh wa'DIch yIghIQ'a'?"
 
-#: src/fileio.rs:1054
+#: src/fileio.rs:1119
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "ngoq Daq ngutlhmey 'elbe'"
 
-#: src/fileio.rs:1068
-#: src/fileio.rs:1075
+#: src/fileio.rs:1133
+#: src/fileio.rs:1140
 msgid "Als _UTF-8 speichern"
 msgstr "_UTF-8 mIw yIpol"
 
-#: src/fileio.rs:1069
+#: src/fileio.rs:1134
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "latlh ngoq _lo'taHvIS yIlI'qa'"
 
-#: src/fileio.rs:1086
+#: src/fileio.rs:1151
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Dotlh → ngoq → ghom → \"ngoq lo'taHvIS yIlI'qa'\""
 
-#: src/fileio.rs:1121
+#: src/fileio.rs:1186
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "De'wI' teywI' Hoch laDlu'be'"
 
-#: src/fileio.rs:1123
+#: src/fileio.rs:1188
 msgid "_Trotzdem speichern"
 msgstr "yIpol _vaj"
 
-#: src/fileio.rs:1143
+#: src/fileio.rs:1208
 msgid "Speicherort nicht erreichbar"
 msgstr "Daq naw'laHbe'lu'"
 
-#: src/fileio.rs:1158
-#: src/hexview.rs:1402
-#: src/hexview.rs:1415
+#: src/fileio.rs:1223
+#: src/hexview.rs:1408
+#: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "Hur De'wI' teywI' choHlu'pu'"
 
-#: src/fileio.rs:1219
-#: src/fileio.rs:1295
+#: src/fileio.rs:1284
+#: src/fileio.rs:1360
 msgid "Speichern fehlgeschlagen"
 msgstr "pol luj"
 
-#: src/fileio.rs:1236
-#: src/hexview.rs:1535
+#: src/fileio.rs:1301
+#: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "ngeQ chenmoHtaHvIS poH natlhlu'"
 
-#: src/fileio.rs:1241
-#: src/hexview.rs:1423
+#: src/fileio.rs:1306
+#: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "ngeQ chenmoHlaHbe'lu'"
 
-#: src/fileio.rs:1243
-#: src/hexview.rs:1424
+#: src/fileio.rs:1308
+#: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "ngeQ Hutlh _yIpol"
 
-#: src/fileio.rs:1263
-#: src/hexview.rs:1521
+#: src/fileio.rs:1328
+#: src/hexview.rs:1527
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "ghItlhtaHvIS poH natlhlu' – Daq jangbe'"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1372
 msgid "Änderungen speichern?"
 msgstr "choHmey yIpol'a'?"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1372
 msgid "Alle Änderungen speichern?"
 msgstr "choHmey Hoch yIpol'a'?"
 
-#: src/fileio.rs:1317
-#: src/hexview.rs:1638
+#: src/fileio.rs:1382
+#: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:678
+#: src/mcp_tools.rs:709
 msgid "_Speichern"
 msgstr "_yIpol"
 
-#: src/fileio.rs:1465
+#: src/fileio.rs:1530
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "DaH QIn mI' tetlh choHlu'taH"
 
-#: src/fileio.rs:1480
+#: src/fileio.rs:1545
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "QIn mI' tetlh botlu'pu'"
 
-#: src/fileio.rs:1511
+#: src/fileio.rs:1576
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "poH poltaHvIS poH natlhlu' (20 lup)"
 
-#: src/fileio.rs:1608
+#: src/fileio.rs:1673
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "QIn mI'mey pollu'be'bogh toDlu'"
 
-#: src/fileio.rs:1609
+#: src/fileio.rs:1674
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Qav Kladde++ SoQmoHlu'pu', ghelbe'lu'. QIn mI'mey pollu'be'bogh chenqa'moHlu'."
 
-#: src/fileio.rs:1661
+#: src/fileio.rs:1726
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "poH Qav ret Kladde++ Hur De'wI' teywI' choHlu'pu'. ghItlhlIj pollu'be'bogh polmeH; polpa' ghel Kladde++."
 
-#: src/fileio.rs:1669
+#: src/fileio.rs:1734
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "De'wI' teywI' vam Hoch laDlu'be'; ghelDI' neH pol."
 
-#: src/fileio.rs:1812
+#: src/fileio.rs:1877
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "QIn mI' SoQmoHlu'pu'bogh chenqa'moHmeH tu'lu'be'"
 
@@ -2247,138 +2264,143 @@ msgstr "QIn mI' SoQmoHlu'pu'bogh chenqa'moHmeH tu'lu'be'"
 msgid "Die Verknüpfung zeigt auf keine erreichbare Datei ({e})."
 msgstr "rarwI' De'wI' teywI' naw'laHbogh tu'be' ({e})."
 
-#: src/fileio.rs:251
+#: src/fileio.rs:265
 #, rust-format
 msgid "Sprache „{lang}“ ist unbekannt"
 msgstr "Hol \"{lang}\" Sovbe'lu'"
 
-#: src/fileio.rs:287
+#: src/fileio.rs:301
 #, rust-format
 msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\" {ms} ms lI'lu'"
 
-#: src/fileio.rs:427
-#: src/main.rs:450
+#: src/fileio.rs:441
+#: src/main.rs:451
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} De'wI' teywI'mey yIpoSmoH'a'?"
 
-#: src/fileio.rs:428
+#: src/fileio.rs:442
 #, rust-format
 msgid "Es sollen {n} Dateien auf einmal geöffnet werden (z. B. von einem anderen Programm übergeben). Das kann viel Arbeitsspeicher brauchen."
 msgstr "nItebHa' {n} De'wI' teywI'mey poSmoHlu'nIS (latlh ghun nob). qawHaq law' poQlaH."
 
-#: src/fileio.rs:479
+#: src/fileio.rs:493
 #, rust-format
 msgid "{}\n\nDer Ort hat nicht innerhalb von 5 Sekunden geantwortet (Netzlaufwerk?)."
 msgstr "{}\n\n5 lup qaSpa' jangbe' Daq (De'wI' mIr?)."
 
-#: src/fileio.rs:508
+#: src/fileio.rs:522
 #, rust-format
 msgid "{}\n\nKladde++ läuft als Flatpak und sieht nur Dateien, die ihm übergeben werden. Öffnen Sie die Datei über „Öffnen …“, per Doppelklick im Dateimanager oder so:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ datei.txt @@"
 msgstr "{}\n\nFlatpak mIw Qap Kladde++; De'wI' teywI'mey nobbogh neH legh. \"yIpoSmoH…\" yIlo', De'wI' teywI' vu'wI' Daq cha'logh yIchu', pagh:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ file.txt @@"
 
-#: src/fileio.rs:515
+#: src/fileio.rs:529
 #, rust-format
 msgid "{}\n\nDer Ordner existiert nicht."
 msgstr "{}\n\nngaSwI' tu'lu'be'."
 
-#: src/fileio.rs:569
+#: src/fileio.rs:583
 #, rust-format
 msgid "„{}“ ist schon offen (dieselbe Datei)"
 msgstr "\"{}\" poSmoHlu'pu' (rap De'wI' teywI')"
 
-#: src/fileio.rs:580
+#: src/fileio.rs:594
 #, rust-format
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\n\"hex mIw yIpoSmoH\" 'otlhmey 'ang 'ej choH – polDI' 'otlhmey rap ghItlhqa'. \"ghItlh mIw yIpoSmoH\" ghItlh mIw 'ang (NUL 'otlh – �), laD neH – \"choH → laD neH\" QapHa'moHlu'DI' neH choHlaH."
 
-#: src/fileio.rs:724
+#: src/fileio.rs:738
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "Daq naw'laHbe'lu': {e}"
 
-#: src/fileio.rs:798
+#: src/fileio.rs:762
+#, rust-format
+msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
+msgstr "\"{}\" ghaj {} KB tlhegh (veH: {} KB, DuH choHlu'). tlhegh tIq law' qawHaq law' poQ, QIt QaptaHmoH.\n\n\"ngaj\" laD neH poSmoH, \"hex\" HIvje'mey neH cha'."
+
+#: src/fileio.rs:863
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "\"{}\" Hergh Daq lI'qa'lu'. Ctrl+Z lo'DI' choHmeylIj DaSuqqa'laH."
 
-#: src/fileio.rs:826
+#: src/fileio.rs:891
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "Kladde++ Hur De'wI' teywI' {what}."
 
-#: src/fileio.rs:952
+#: src/fileio.rs:1017
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "\"{}\" latlh QIn mI' Daq poSmoHlu'pu'{}. naDev Dapolchugh De'wI' teywI' ghIQlu', 'ej latlh QIn mI' Dotlh ngo' 'ang."
 
-#: src/fileio.rs:1004
+#: src/fileio.rs:1069
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "\"{}\" naw'laHbe'lu'pu'; ghItlh not lI'lu', vaj ghIQbe'lu'."
 
-#: src/fileio.rs:1025
+#: src/fileio.rs:1090
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "ghItlh De'wI' teywI' ghaHbe' \"{}\", 'ach \"yIpoSmoH vaj\" lo'DI' ghItlh mIw 'anglu'. polDI' ghItlh 'anglu'bogh UTF-8 mIw ghItlhlu' (� – 'otlh laDlaHbe'lu'bogh) – ghItlh wa'DIch luj 'ej chenqa'moHlaHbe'lu'."
 
-#: src/fileio.rs:1057
+#: src/fileio.rs:1122
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nngoq Sovbe'lu', ngoqvam ghoqlu' neH – yInuD. {} muj'a'? vaj ngoq lugh lo'taHvIS De'wI' teywI' yIlI'qa'. pagh pollu'."
 
-#: src/fileio.rs:1062
+#: src/fileio.rs:1127
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\npagh pollu'. UTF-8 Daq Hoch ngutlh polmeH."
 
-#: src/fileio.rs:1116
+#: src/fileio.rs:1181
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "\"{}\" poSmoHlu'DI' ngutlh 'op choHlaHbe'lu' (� rur). polDI' Daqmeyvam 'otlh wa'DIch reH choHlu' – luj.\n\nghojmoHghach: Dotlh Daq \"ngoq lo'taHvIS yIlI'qa'\" latlh ngoq nID."
 
-#: src/fileio.rs:1144
+#: src/fileio.rs:1209
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\npagh pollu'; choHwI' Daq ratlh ghItlhlIj."
 
-#: src/fileio.rs:1159
+#: src/fileio.rs:1224
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "Kladde++ \"{}\" poSmoHpu' pagh polpu'DI' choHlu'pu' – latlh ghun 'oHlaw'.\n\nghIQ latlh choHmey tam. lI'qa' choHwI' Daq choHmey qem (Ctrl+Z lo'DI' ghItlhlIj DaSuqlaH)."
 
-#: src/fileio.rs:1220
+#: src/fileio.rs:1285
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nHergh Daq De'wI' teywI' choHbe'lu'; choHwI' Daq ratlh ghItlhlIj."
 
-#: src/fileio.rs:1242
+#: src/fileio.rs:1307
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "polpa' \"{}\" ngeQ chenmoHnIS, 'ach luj:\n\n{e}\n\nngeQ Hutlh yIpol'a'?"
 
-#: src/fileio.rs:1296
+#: src/fileio.rs:1361
 #, rust-format
 msgid "{}\n\n{}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{}\n\nHergh Daq De'wI' teywI' choHbe'lu'; choHwI' Daq ratlh ghItlhlIj."
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1373
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "pagh choHmey pollu'be'bogh luj.\n\n{}"
 
-#: src/fileio.rs:1523
+#: src/fileio.rs:1588
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nDaH choHwI' Daq neH QIn mI'mey pollu'be'bogh tu'lu'. ghItlhmey potlh yIpol."
 
-#: src/fileio.rs:1647
+#: src/fileio.rs:1712
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "DaH \"{}\" tu'lu'be'. poH vo' ghItlh pollu'be'bogh chenqa'moHlu'; polDI' De'wI' teywI' chenqa'moHlu'."
 
-#: src/fileio.rs:1654
+#: src/fileio.rs:1719
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "DaH \"{}\" naw'laHbe'lu' ({e}). poH vo' ghItlh pollu'be'bogh chenqa'moHlu'."
@@ -2941,7 +2963,7 @@ msgid " · geändert"
 msgstr " · choHlu'"
 
 #: src/hexview.rs:1098
-#: src/hexview.rs:1382
+#: src/hexview.rs:1388
 #: src/hexview.rs:697
 #: src/hexview.rs:716
 msgid "Hex-Ansicht"
@@ -2963,10 +2985,10 @@ msgstr "ret ghItlh choHlu'pu' – 'otlhmeyvam ngo'."
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "ret De'wI' teywI' choHlu'pu' – 'otlhmeyvam ngo'."
 
-#: src/hexview.rs:1397
-#: src/hexview.rs:1405
-#: src/hexview.rs:1418
-#: src/hexview.rs:1426
+#: src/hexview.rs:1403
+#: src/hexview.rs:1411
+#: src/hexview.rs:1424
+#: src/hexview.rs:1432
 msgid "_Neu einlesen"
 msgstr "_yIlaDqa'"
 
@@ -3036,63 +3058,63 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "'otlhmey choHlu'pu'bogh lo'be'lu', pollu'be' je."
 
 #: src/hexview.rs:1050
-#: src/hexview.rs:1637
+#: src/hexview.rs:1643
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "yI_woD"
 
 #: src/hexview.rs:1245
-#: src/hexview.rs:1675
+#: src/hexview.rs:1681
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "DaH ghItlh poSmoHlu'be'"
 
-#: src/hexview.rs:1250
+#: src/hexview.rs:1251
 msgid "Übernehmen wird vorbereitet …"
 msgstr "lo'meH ghuHmoH …"
 
-#: src/hexview.rs:1258
+#: src/hexview.rs:1259
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "qechmey pagh Hex choHmey choHlu' – lo'be'lu'. yInIDqa'."
 
-#: src/hexview.rs:1323
-#: src/hexview.rs:1708
+#: src/hexview.rs:1324
+#: src/hexview.rs:1714
 msgid "Bytes übernommen"
 msgstr "'otlhmey lo'lu'"
 
-#: src/hexview.rs:1394
+#: src/hexview.rs:1400
 msgid "Dokument inzwischen geändert"
 msgstr "ret ghItlh choHlu'pu'"
 
-#: src/hexview.rs:1398
+#: src/hexview.rs:1404
 msgid "_Trotzdem übernehmen"
 msgstr "yIlo' _vaj"
 
-#: src/hexview.rs:1410
+#: src/hexview.rs:1416
 msgid "Datei gibt es nicht mehr"
 msgstr "DaH De'wI' teywI' tu'lu'be'"
 
-#: src/hexview.rs:1411
+#: src/hexview.rs:1417
 msgid "Neu _anlegen"
 msgstr "yI_chenqa'moH"
 
-#: src/hexview.rs:1426
+#: src/hexview.rs:1432
 msgid "Datei wurde ersetzt"
 msgstr "De'wI' teywI' tamlu'pu'"
 
-#: src/hexview.rs:1429
+#: src/hexview.rs:1435
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "hex legh 'otlhmey laDpu'DI' ghItlh choHlu'pu'. \"yIlaDqa'\" Dotlh chu' qem (naDev choHmey luj); \"yIlo' vaj\" ghItlh Hoch 'otlhmeyvam tam (ghItlh choHmey luj – ghItlh Daq Ctrl+Z lo'DI' cheghqa')."
 
-#: src/hexview.rs:1471
-#: src/hexview.rs:1688
+#: src/hexview.rs:1477
+#: src/hexview.rs:1694
 msgid "Keine Änderungen"
 msgstr "pagh choHmey"
 
-#: src/hexview.rs:1633
+#: src/hexview.rs:1639
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Hex choHmey DapolneS'a'?"
 
-#: src/hexview.rs:1730
+#: src/hexview.rs:1736
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "pagh 'otlhmey ngaS 'otlhmey – ghItlh mIw lo'be'lu'."
 
@@ -3122,34 +3144,34 @@ msgstr "{} Daq ghItlh 'otlhmey mIw ghItlhlaHbe'lu': {e:?}"
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1503
+#: src/hexview.rs:1509
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "pollu': {}"
 
-#: src/hexview.rs:1508
+#: src/hexview.rs:1514
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "pollu': {} – pollu'taHvIS choHmey pollu'be'."
 
-#: src/hexview.rs:1548
-#: src/hexview.rs:1565
+#: src/hexview.rs:1554
+#: src/hexview.rs:1571
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "\"{}\" ghItlh botlu' (ghItlh chaw' tu'lu'be') – pollu'be'."
 
-#: src/hexview.rs:1550
+#: src/hexview.rs:1556
 #, rust-format
 msgid "„{}“ wurde nicht gespeichert: {}"
 msgstr "\"{}\" pollu'be': {}"
 
-#: src/hexview.rs:1630
+#: src/hexview.rs:1636
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "pagh Hex choHmey luchIl.\n\n{}"
 
-#: src/hexview.rs:1728
-#: src/hexview.rs:1753
+#: src/hexview.rs:1734
+#: src/hexview.rs:1759
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "{} Daq 'otlhmey ghItlh lugh ghaHbe' – lo'be'lu'."
@@ -3935,65 +3957,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} ra'wI' tlheghmey 'ellu' – Hoch Hevbe'lu'"
 msgstr[1] "{n} ra'wI' tlheghmey 'ellu' – Hoch Hevbe'lu'"
 
-#: src/main.rs:452
-#: src/mcp_tools.rs:574
+#: src/main.rs:453
+#: src/mcp_tools.rs:605
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "yI_poSmoH"
 
-#: src/main.rs:581
+#: src/main.rs:582
 msgid "Einstellungen teilweise ungültig"
 msgstr "DuHmey 'op muj"
 
-#: src/main.rs:584
+#: src/main.rs:585
 msgid "Einstellungen beschädigt"
 msgstr "DuHmey QIHlu'"
 
-#: src/main.rs:585
+#: src/main.rs:586
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"yIghIQQo'\": poHvam choHmey latlh De'wI' teywI' (settings.json.ungespeichert) Daq ghoS 'ej lujbe'."
 
-#: src/main.rs:586
+#: src/main.rs:587
 msgid "_Nicht überschreiben"
 msgstr "yIghIQ_Qo'"
 
-#: src/main.rs:586
+#: src/main.rs:587
 msgid "Einstellungen neu _speichern"
 msgstr "DuHmey _yIpolqa'"
 
-#: src/main.rs:1303
+#: src/main.rs:1304
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1651
+#: src/main.rs:1652
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "DuH ngaSwI'vam lo'taHvIS Qap Kladde++: Qorwagh chel ghaH – poH, ret tetlh, DuHmey je choHbe'"
 
-#: src/main.rs:1653
+#: src/main.rs:1654
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Kladde++ Qorwagh chel: Qorwagh wa'DIch poH, ret tetlh, DuHmey je choHbe'"
 
-#: src/main.rs:379
+#: src/main.rs:380
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "lo'wI' Hol \"{n}\" 'ellu'be'"
 
-#: src/main.rs:451
+#: src/main.rs:452
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" {n} De'wI' teywI'mey rap tu'{note}."
 
-#: src/main.rs:461
+#: src/main.rs:462
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": nej ngajmoHlu'{note}"
 
-#: src/main.rs:465
+#: src/main.rs:466
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": De'wI' teywI'mey rap tu'lu'be'{note}"
 
-#: src/main.rs:599
+#: src/main.rs:600
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "\"{}\" Daq poHvam choHmey pollu' – settings.json Hotlu'be'."
@@ -4109,66 +4131,66 @@ msgstr "choHwI' Daq rar chaw'be'lu'."
 msgid "{p} (über {me})"
 msgstr "{p} ({me} lo')"
 
-#: src/mcp_tools.rs:160
+#: src/mcp_tools.rs:191
 msgid "KI-Schnittstelle nicht gestartet"
 msgstr "De'wI' boQ HIDjolev tagha'be'lu'"
 
-#: src/mcp_tools.rs:235
+#: src/mcp_tools.rs:266
 msgid "KI-Assistent getrennt"
 msgstr "De'wI' boQ rarHa'lu'"
 
-#: src/mcp_tools.rs:569
+#: src/mcp_tools.rs:600
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "De'wI' boQ De'wI' teywI' yIpoSmoH'a'?"
 
-#: src/mcp_tools.rs:616
+#: src/mcp_tools.rs:647
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "ngaSwI' ra'lu'pu'bogh Daq Daq tu'lu'be'."
 
-#: src/mcp_tools.rs:619
+#: src/mcp_tools.rs:650
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "pong chu' lo'DI' ghItlh pollu'."
 
-#: src/mcp_tools.rs:621
+#: src/mcp_tools.rs:652
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "De'wI' teywI' tu'lu'bogh ghIQlu'."
 
-#: src/mcp_tools.rs:671
+#: src/mcp_tools.rs:702
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "De'wI' boQ pol chaw''a'?"
 
-#: src/mcp_tools.rs:728
+#: src/mcp_tools.rs:764
 msgid "other_path needs the access mode 'Dateien' (the user sets it in Kladde++'s preferences); use other_document_id instead."
 msgstr "other_path 'el mIw 'Dateien' poQ (Kladde++ DuHmey Daq lo'wI' wIv); other_document_id yIlo'."
 
-#: src/mcp_tools.rs:1066
+#: src/mcp_tools.rs:1102
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "De'wI' boQ ngaSwI'vam yInob'a'?"
 
-#: src/mcp_tools.rs:1067
+#: src/mcp_tools.rs:1103
 msgid "Freigeben"
 msgstr "yIchaw'"
 
-#: src/mcp_tools.rs:1074
+#: src/mcp_tools.rs:1110
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "De'wI' boQ ngaSwI' noblu' (DuHmey → Hoch)"
 
-#: src/mcp_tools.rs:334
+#: src/mcp_tools.rs:365
 #, rust-format
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "MCP HIDjolev lo'DI' Kladde++ 'el neH ghun.\n\nghun: {} (PID {})\nmIw: {}\n\nDaH De'wI' boQ Datagha'chugh neH yIchaw'. ghun Qaptah vIS neH chaw' Qap. joqwI' Daq \"yIrarHa'\" lo'DI' reH rar DarInmoHlaH."
 
-#: src/mcp_tools.rs:570
+#: src/mcp_tools.rs:601
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "De'wI' teywI'vam poSmoH laD je neH De'wI' boQ:\n\n{}\n\nngaSwI' ra'lu'pu'bogh Daq tu'lu'be'."
 
-#: src/mcp_tools.rs:672
+#: src/mcp_tools.rs:703
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "Hergh Daq \"{}\" pol neH De'wI' boQ:\n\n{}\n\n{}\n\nCtrl+Z lo'DI' chellaHbe'lu'."
 
-#: src/mcp_tools.rs:708
+#: src/mcp_tools.rs:735
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "\"{}\" SoQmoH 'ej choHmey pollu'be'bogh woD neH De'wI' boQ."
@@ -4313,7 +4335,7 @@ msgid "Enthaltenden Ordner öffnen"
 msgstr "ngaSwI' ngaSbogh yIpoSmoH"
 
 #: src/menus.rs:223
-#: src/prefs24.rs:299
+#: src/prefs24.rs:315
 msgid "Im Internet suchen"
 msgstr "QIn ghoS Daq yInej"
 
@@ -5888,67 +5910,79 @@ msgstr "ngaSwI' Qav lo'lu'pu'bogh"
 msgid "Diesen Ordner gibt es nicht"
 msgstr "ngaSwI'vam tu'lu'be'"
 
-#: src/prefs24.rs:240
+#: src/prefs24.rs:239
+msgid "Sehr lange Zeilen"
+msgstr "tlheghmey tIq law'"
+
+#: src/prefs24.rs:241
+msgid "Nachfragen ab einer Zeilenlänge von (KB)"
+msgstr "tlhegh tIqghach vo' yIghel (KB)"
+
+#: src/prefs24.rs:242
+msgid "Beim Öffnen: eingeschränkt (schreibgeschützt, ohne Umbruch), als Hex oder normal. 0: nie fragen"
+msgstr "poSmoHDI': ngaj, hex, motlh. 0: not yIghel"
+
+#: src/prefs24.rs:256
 msgid "Einträge (0–30)"
 msgstr "ghItlhmey (0–30)"
 
-#: src/prefs24.rs:253
+#: src/prefs24.rs:269
 msgid "Vollständigen Pfad anzeigen"
 msgstr "He naQ yI'ang"
 
-#: src/prefs24.rs:264
+#: src/prefs24.rs:280
 msgid "Sicherung beim Speichern"
 msgstr "polDI' ngeQ"
 
-#: src/prefs24.rs:265
+#: src/prefs24.rs:281
 msgid "Vor dem Überschreiben wird der bisherige Inhalt der Datei gesichert. Einfach: „datei.bak“ daneben (ist der Ordner schreibgeschützt, im Sicherungsordner). Ausführlich: eine Kopie mit Datum und Uhrzeit im Sicherungsordner, der Pfad der Datei darunter nachgebildet. Gelingt die Sicherung nicht, fragt Kladde++ vor dem Speichern."
 msgstr "De'wI' teywI' ghIQlu'pa', ghItlh ngo' ngeQlu'. nap: retlh \"file.bak\" (ngaSwI' laD neH ghaHchugh ngeQ ngaSwI' Daq). naQ: ngeQ ngaSwI' Daq jaj rep je ghajbogh lI', bIng De'wI' teywI' He chenqa'moHlu'. ngeQ lujchugh, polpa' ghel Kladde++."
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Sicherung"
 msgstr "ngeQ"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Aus"
 msgstr "Qapbe'"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Einfach (.bak)"
 msgstr "nap (.bak)"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Ausführlich (mit Zeitstempel)"
 msgstr "naQ (poH Degh ghaj)"
 
-#: src/prefs24.rs:270
+#: src/prefs24.rs:286
 msgid "Sicherungsordner (leer: Standard)"
 msgstr "ngeQ ngaSwI' (chIm: motlh)"
 
-#: src/prefs24.rs:272
+#: src/prefs24.rs:288
 msgid "Bitte einen vollständigen Pfad angeben"
 msgstr "He naQ yInob"
 
-#: src/prefs24.rs:276
+#: src/prefs24.rs:292
 msgid "Kopien je Datei behalten (ausführlich)"
 msgstr "De'wI' teywI' wa' polmeH lI'mey (naQ)"
 
-#: src/prefs24.rs:287
+#: src/prefs24.rs:303
 msgid "Kopien löschen nach … Tagen (0: nie)"
 msgstr "… jaj ret lI'mey yIQaw' (0: not)"
 
-#: src/prefs24.rs:301
+#: src/prefs24.rs:317
 msgid "Eigene Adresse"
 msgstr "Daq pong nIH"
 
-#: src/prefs24.rs:303
+#: src/prefs24.rs:319
 msgid "Suchmaschine"
 msgstr "nejwI'"
 
-#: src/prefs24.rs:310
+#: src/prefs24.rs:326
 msgid "Eigene Adresse (https://…%s…)"
 msgstr "Daq pong nIH (https://…%s…)"
 
-#: src/prefs24.rs:312
+#: src/prefs24.rs:328
 msgid "Die Adresse muss mit https:// beginnen und %s enthalten"
 msgstr "https:// tagha'nIS Daq pong 'ej %s ngaSnIS"
 
@@ -6874,65 +6908,65 @@ msgstr "tam muj: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (tlhegh {line} vo')"
 
-#: src/settings.rs:304
+#: src/settings.rs:306
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "nav $(CURRENT_PRINTING_PAGE) / $(TOTAL_PAGES)"
 
-#: src/settings.rs:745
+#: src/settings.rs:748
 msgid "Einstellungen nicht gespeichert"
 msgstr "DuHmey pollu'be'"
 
-#: src/settings.rs:532
+#: src/settings.rs:535
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "veH Hur mI'mey lughmoHlu': {}."
 
-#: src/settings.rs:623
+#: src/settings.rs:626
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " \"{}\" Daq De'wI' teywI' wa'DIch tu'lu'."
 
-#: src/settings.rs:626
+#: src/settings.rs:629
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "DuHmey Daq mI'mey muj ({}) motlh mI'mey chenqa'moHlu'; latlh DuHmey Hoch ratlh.{kept} ({e})"
 
-#: src/settings.rs:636
+#: src/settings.rs:639
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " \"{}\" Daq lI' tu'lu'."
 
-#: src/settings.rs:640
+#: src/settings.rs:643
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "QIHlu' DuHmey (settings.json) ({e}).{kept} ngeQ \"{g}\" lo'lu'. Dachaw'DI' neH De'wI' teywI' QIHlu'bogh ghIQlu'."
 
-#: src/settings.rs:644
+#: src/settings.rs:647
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "QIHlu' DuHmey (settings.json) ({e}).{kept} DaH motlh mI'mey lo'lu'; Dachaw'DI' neH De'wI' teywI' QIHlu'bogh ghIQlu'."
 
-#: src/settings.rs:823
+#: src/settings.rs:826
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "poH De'wI' teywI' tu'lu'be'pu'; ngeQ \"{g}\" chenqa'moHlu'."
 
-#: src/settings.rs:829
+#: src/settings.rs:832
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " \"{}\" mIw pollu'."
 
-#: src/settings.rs:834
+#: src/settings.rs:837
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "QIHlu'pu' poH De'wI' teywI' ({e}).{kept} ngeQ \"{g}\" lI'lu'."
 
-#: src/settings.rs:838
+#: src/settings.rs:841
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "QIHlu'pu' poH De'wI' teywI' ({e}).{kept}"
 
-#: src/settings.rs:587
+#: src/settings.rs:590
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7893,47 +7927,47 @@ msgstr "Doq SuD"
 msgid "Rosa"
 msgstr "Doq wov"
 
-#: src/tabs.rs:622
+#: src/tabs.rs:623
 msgid "Datei nicht erreichbar"
 msgstr "De'wI' teywI' naw'laHbe'lu'"
 
-#: src/tabs.rs:624
+#: src/tabs.rs:625
 msgid "Ungespeicherte Änderungen"
 msgstr "choHmey pollu'be'bogh"
 
-#: src/tabs.rs:637
+#: src/tabs.rs:638
 msgid "Wird überwacht (tail -f)"
 msgstr "bejlu'taH (tail -f)"
 
-#: src/tabs.rs:639
+#: src/tabs.rs:640
 msgid "Schreibgeschützt"
 msgstr "laD neH"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:664
 msgid "Noch nicht gespeichert"
 msgstr "pollu'be'pu'"
 
-#: src/tabs.rs:652
+#: src/tabs.rs:653
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:653
+#: src/tabs.rs:654
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:659
+#: src/tabs.rs:660
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "ghItlh choHwI' – {label}"
 
-#: src/tabs.rs:680
+#: src/tabs.rs:681
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:714
+#: src/tabs.rs:715
 #, rust-format
 msgid "Neu {n}"
 msgstr "chu' {n}"
@@ -8420,179 +8454,179 @@ msgstr "{} {what} ({bytes}, {enc}, tlhegh bertlham {})"
 msgid "Fehler: {e}"
 msgstr "Qagh: {e}"
 
-#: src/udl.rs:267
+#: src/udl.rs:272
 msgid "Keine benutzerdefinierte Sprache von Notepad++ (es fehlt <UserLang>)."
 msgstr "Notepad++ lo'wI' Hol ghaHbe' (<UserLang> tu'lu'be')."
 
-#: src/udl.rs:276
+#: src/udl.rs:281
 msgid "Eine Sprache hat keinen Namen."
 msgstr "pong ghajbe' wa' Hol."
 
-#: src/udl.rs:1005
+#: src/udl.rs:1019
 msgid "Keine importierte Sprache"
 msgstr "Hol 'ellu'pu'bogh ghaHbe'"
 
-#: src/udl.rs:1171
+#: src/udl.rs:1185
 msgid "Vor Paket H importiert: nur Schlüsselwörter (in Liste 1), Kommentare, Farben, Endungen und Faltwörter sind erhalten."
 msgstr "Kladde++ ngo' lo'DI' 'ellu': mu' potlh (tetlh 1), QIn qorDu'mey, rItlhmey, Deghmey, lup mu'mey je neH pollu'."
 
-#: src/udl.rs:1183
+#: src/udl.rs:1197
 msgid "Die Sprache braucht einen Namen."
 msgstr "pong poQ Hol."
 
-#: src/udl.rs:1207
+#: src/udl.rs:1221
 msgid "Sprache nicht gefunden"
 msgstr "Hol tu'lu'be'"
 
-#: src/udl.rs:329
+#: src/udl.rs:334
 #, rust-format
 msgid "Eine Liste wurde auf {} Wörter gekürzt ({} nicht übernommen)."
 msgstr "tetlh {} mu'mey ngajmoHlu' ({} Hevbe'lu')."
 
-#: src/udl.rs:339
+#: src/udl.rs:344
 #, rust-format
 msgid "Schlüsselwörter {}: auf {} Wörter gekürzt ({} nicht übernommen)."
 msgstr "mu' potlh {}: {} mu'mey ngajmoHlu' ({} Hevbe'lu')."
 
-#: src/udl.rs:362
+#: src/udl.rs:370
 #, rust-format
 msgid "Begrenzer {}: auf {} Anfänge gekürzt ({} nicht übernommen)."
 msgstr "chevwI'mey {}: {} poSmoHmey ngajmoHlu' ({} Hevbe'lu')."
 
-#: src/udl.rs:370
+#: src/udl.rs:378
 #, rust-format
 msgid "Kommentare: auf {} Anfänge gekürzt ({} nicht übernommen)."
 msgstr "QIn qorDu'mey: {} poSmoHmey ngajmoHlu' ({} Hevbe'lu')."
 
-#: src/udl.rs:395
+#: src/udl.rs:403
 #, rust-format
 msgid "Faltwörter: auf {} gekürzt ({} nicht übernommen)."
 msgstr "lup mu'mey: {} ngajmoHlu' ({} Hevbe'lu')."
 
-#: src/udl.rs:771
+#: src/udl.rs:785
 #, rust-format
 msgid "Muster „{}…“ ({} KB): {}"
 msgstr "mIw \"{}…\" ({} KB): {}"
 
-#: src/udl.rs:1187
+#: src/udl.rs:1201
 #, rust-format
 msgid "Zu viele Wörter ({words}; höchstens {MAX_WORDS})."
 msgstr "mu'mey law' law' ({words}; {MAX_WORDS} law' Qo')."
 
-#: src/udl.rs:1191
+#: src/udl.rs:1205
 #, rust-format
 msgid "Zu viele Faltwörter ({folds}; höchstens {MAX_FOLD_WORDS})."
 msgstr "lup mu'mey law' law' ({folds}; {MAX_FOLD_WORDS} law' Qo')."
 
-#: src/udl.rs:1195
+#: src/udl.rs:1209
 #, rust-format
 msgid "Zu viele Kommentar- und Begrenzer-Anfänge ({coded})."
 msgstr "QIn qorDu' chevwI' je tagha'mey law' law' ({coded})."
 
-#: src/udl.rs:1199
+#: src/udl.rs:1213
 #, rust-format
 msgid "Ein Ausdruck der erzeugten Sprache ist ungültig: {b}"
 msgstr "Hol chenmoHlu'pu'bogh mu'tlhegh mIw muj: {b}"
 
-#: src/udl.rs:1210
+#: src/udl.rs:1224
 #, rust-format
 msgid "Eine Sprache „{new_name}“ gibt es schon."
 msgstr "Hol \"{new_name}\" tu'lu'pu'."
 
-#: src/udl.rs:1392
+#: src/udl.rs:1406
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "\"{}\" rItlh nobHa'laHbe'lu':\n{}"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Kommentar"
 msgstr "QIn qorDu'"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Zeilenkommentar"
 msgstr "tlhegh QIn qorDu'"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Zahl"
 msgstr "mI'"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 1"
 msgstr "mu' potlh 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 2"
 msgstr "mu' potlh 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 3"
 msgstr "mu' potlh 3"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 4"
 msgstr "mu' potlh 4"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 5"
 msgstr "mu' potlh 5"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 6"
 msgstr "mu' potlh 6"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 7"
 msgstr "mu' potlh 7"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 8"
 msgstr "mu' potlh 8"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Operator"
 msgstr "ra'wI' Degh"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Code 1"
 msgstr "ngoq Daq lup 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Code 2"
 msgstr "ngoq Daq lup 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Kommentar"
 msgstr "QIn qorDu'mey Daq lup"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 1"
 msgstr "chevwI'mey 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 2"
 msgstr "chevwI'mey 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 3"
 msgstr "chevwI'mey 3"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 4"
 msgstr "chevwI'mey 4"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 5"
 msgstr "chevwI'mey 5"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 6"
 msgstr "chevwI'mey 6"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 7"
 msgstr "chevwI'mey 7"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 8"
 msgstr "chevwI'mey 8"
 

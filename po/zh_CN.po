@@ -48,7 +48,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "此处没有可折叠的块开始"
 
 #: src/actions.rs:505
-#: src/fileio.rs:771
+#: src/fileio.rs:836
 msgid "Neu laden nicht möglich"
 msgstr "无法重新加载"
 
@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "没有更多匹配项"
 
 #: src/actions.rs:740
-#: src/document.rs:484
+#: src/document.rs:491
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -453,7 +453,7 @@ msgid "API-Liste wird importiert …"
 msgstr "正在导入 API 列表 …"
 
 #: src/acui.rs:565
-#: src/udl.rs:1380
+#: src/udl.rs:1394
 msgid "Import abgebrochen"
 msgstr "导入已取消"
 
@@ -466,7 +466,7 @@ msgid "Vorschläge"
 msgstr "提示"
 
 #: src/acui.rs:597
-#: src/tabs.rs:568
+#: src/tabs.rs:569
 msgid "Wörter im Dokument"
 msgstr "文档中的单词"
 
@@ -515,7 +515,7 @@ msgid "Die Liste enthält keine Wörter (<KeyWord>)."
 msgstr "列表中没有单词（<KeyWord>）。"
 
 #: src/autocomplete.rs:160
-#: src/udl.rs:257
+#: src/udl.rs:262
 #: src/xmlmini.rs:129
 #, rust-format
 msgid "Die Datei ist zu groß (höchstens {} MB)."
@@ -1209,7 +1209,7 @@ msgid "Allgemein"
 msgstr "常规"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1567
+#: src/fileio.rs:1632
 msgid "Sitzung"
 msgstr "会话"
 
@@ -1599,66 +1599,66 @@ msgstr "文档为只读。"
 msgid "Das Dokument wird gerade sortiert."
 msgstr "正在排序文档。"
 
-#: src/document.rs:302
+#: src/document.rs:307
 msgid "Texteditor"
 msgstr "文本编辑器"
 
-#: src/document.rs:328
-#: src/document.rs:847
+#: src/document.rs:333
+#: src/document.rs:854
 msgid "Ausblenden"
 msgstr "隐藏"
 
-#: src/document.rs:781
+#: src/document.rs:788
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "无法接收全部内容——文档设为只读，以免丢失任何内容。"
 
-#: src/document.rs:783
+#: src/document.rs:790
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "无法将文件的全部内容载入编辑器。"
 
-#: src/document.rs:844
+#: src/document.rs:851
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "重新加载"
 
-#: src/document.rs:845
+#: src/document.rs:852
 msgid "Erneut versuchen"
 msgstr "重试"
 
-#: src/document.rs:527
+#: src/document.rs:534
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "有一行超过 100 000 个字符：此文档不应用语言“{}”（否则窗口会卡住）"
 
-#: src/document.rs:793
+#: src/document.rs:800
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "保存时，此文件的部分字节序列在 {} 中会以不同方式写入（有歧义的字符）。保存会改变文件——仅在询问后进行。"
 
-#: src/document.rs:801
+#: src/document.rs:808
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "以 {} 读取时，部分字符无法转换（已替换为 �）。保存会改变文件——仅在询问后进行。"
 
-#: src/document.rs:809
+#: src/document.rs:816
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "行尾混合（{}）。保存时保持不变；新行使用 {}。如需统一：状态栏 → 行尾。"
 
-#: src/document.rs:826
+#: src/document.rs:833
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "注意：此文件包含 {n} 个改变书写方向的不可见字符（第一个位于第 {line} 行）。它们可能使文本和代码看起来与实际不同（“Trojan Source”）。如需显示：查看 → 显示符号 → 不可打印字符。"
 
-#: src/document.rs:932
+#: src/document.rs:939
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "“{}”当前无法访问（{why}）。标签页保留；不会覆盖任何内容。"
 
 #: src/editor.rs:216
-#: src/tabs.rs:684
+#: src/tabs.rs:685
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1673,7 +1673,7 @@ msgstr "打开文件（Ctrl+O）"
 
 #: src/editor.rs:242
 #: src/panels.rs:536
-#: src/prefs24.rs:238
+#: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "最近打开"
 
@@ -1863,7 +1863,7 @@ msgid "Zwischenablage"
 msgstr "剪贴板"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1522
+#: src/fileio.rs:1587
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "无法保存会话"
 
@@ -2001,236 +2001,253 @@ msgstr "已导出：{}"
 msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde nichts geschrieben."
 msgstr "该位置在 5 秒内没有响应；未写入任何内容。"
 
-#: src/fileio.rs:211
+#: src/fileio.rs:225
 msgid "In diesem Lauf werden keine Dateien geschrieben (-fullReadOnlySavingForbidden)"
 msgstr "本次运行不写入任何文件（-fullReadOnlySavingForbidden）"
 
-#: src/fileio.rs:213
+#: src/fileio.rs:227
 msgid "In diesem Lauf werden keine Dateien verändert (-fullReadOnly)"
 msgstr "本次运行不更改任何文件（-fullReadOnly）"
 
-#: src/fileio.rs:228
+#: src/fileio.rs:242
 msgid "Dies ist ein weiteres Fenster: Sprachen, Farbschemata und Einstellungen des Hauptfensters werden hier nicht geändert."
 msgstr "这是一个附加窗口：此处不会更改主窗口的语言、配色方案和首选项。"
 
-#: src/fileio.rs:429
+#: src/fileio.rs:443
 #: src/namedsession.rs:564
 msgid "Alle _öffnen"
 msgstr "全部打开(_A)"
 
-#: src/fileio.rs:478
+#: src/fileio.rs:492
 msgid "Speicherort antwortet nicht"
 msgstr "该位置无响应"
 
-#: src/fileio.rs:507
+#: src/fileio.rs:521
 msgid "Datei nicht zugänglich"
 msgstr "无法访问文件"
 
-#: src/fileio.rs:515
+#: src/fileio.rs:529
 msgid "Datei nicht gefunden"
 msgstr "未找到文件"
 
-#: src/fileio.rs:575
+#: src/fileio.rs:589
 #: src/replacefiles.rs:337
 msgid "Binärdatei"
 msgstr "二进制文件"
 
-#: src/fileio.rs:579
+#: src/fileio.rs:593
 msgid "Keine Textdatei?"
 msgstr "不是文本文件？"
 
-#: src/fileio.rs:581
+#: src/fileio.rs:595
+#: src/fileio.rs:770
 msgid "Als _Hex öffnen"
 msgstr "以十六进制打开(_H)"
 
-#: src/fileio.rs:581
+#: src/fileio.rs:595
 msgid "Als _Text öffnen"
 msgstr "以文本打开(_T)"
 
-#: src/fileio.rs:589
-#: src/fileio.rs:596
-#: src/fileio.rs:622
+#: src/fileio.rs:603
+#: src/fileio.rs:610
+#: src/fileio.rs:636
 #: src/hexview.rs:1149
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "无法打开文件"
 
-#: src/fileio.rs:686
+#: src/fileio.rs:700
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "正在加载文档，请稍候。"
 
-#: src/fileio.rs:720
+#: src/fileio.rs:734
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "文件不存在（或已不存在）。"
 
+#: src/fileio.rs:761
+msgid "Sehr lange Zeile"
+msgstr "非常长的行"
+
 #: src/fileio.rs:771
+msgid "_Trotzdem normal öffnen"
+msgstr "仍正常打开(_N)"
+
+#: src/fileio.rs:772
+msgid "_Eingeschränkt öffnen"
+msgstr "受限打开(_R)"
+
+#: src/fileio.rs:815
+msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
+msgstr "已受限打开：只读，不自动换行"
+
+#: src/fileio.rs:836
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "此文档从未保存过。"
 
-#: src/fileio.rs:1175
-#: src/fileio.rs:790
+#: src/fileio.rs:1240
+#: src/fileio.rs:855
 msgid "Neu laden fehlgeschlagen"
 msgstr "重新加载失败"
 
-#: src/fileio.rs:797
-#: src/mcp_tools.rs:707
+#: src/fileio.rs:862
+#: src/mcp_tools.rs:734
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "要丢弃未保存的更改吗？"
 
-#: src/fileio.rs:1165
-#: src/fileio.rs:802
+#: src/fileio.rs:1230
+#: src/fileio.rs:867
 msgid "_Neu laden"
 msgstr "重新加载(_R)"
 
-#: src/fileio.rs:825
+#: src/fileio.rs:890
 msgid "gelöscht oder verschoben"
 msgstr "已删除或移动"
 
-#: src/fileio.rs:825
+#: src/fileio.rs:890
 msgid "geändert"
 msgstr "已更改"
 
-#: src/fileio.rs:886
+#: src/fileio.rs:951
 msgid "Speichern nicht möglich"
 msgstr "无法保存"
 
-#: src/fileio.rs:886
+#: src/fileio.rs:951
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "此文件无法访问；其内容从未被加载。"
 
-#: src/fileio.rs:891
+#: src/fileio.rs:956
 msgid "Speichern unter"
 msgstr "另存为"
 
-#: src/fileio.rs:951
+#: src/fileio.rs:1016
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "文件已在另一个标签页中打开"
 
-#: src/fileio.rs:955
+#: src/fileio.rs:1020
 msgid " – mit ungespeicherten Änderungen"
 msgstr " ——有未保存的更改"
 
-#: src/fileio.rs:1029
-#: src/fileio.rs:1166
-#: src/fileio.rs:957
-#: src/hexview.rs:1406
+#: src/fileio.rs:1022
+#: src/fileio.rs:1094
+#: src/fileio.rs:1231
+#: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "覆盖(_O)"
 
-#: src/fileio.rs:1003
-#: src/fileio.rs:1010
-#: src/fileio.rs:1201
-#: src/tabs.rs:677
+#: src/fileio.rs:1068
+#: src/fileio.rs:1075
+#: src/fileio.rs:1266
+#: src/tabs.rs:678
 msgid "Nicht gespeichert"
 msgstr "未保存"
 
-#: src/fileio.rs:1024
+#: src/fileio.rs:1089
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "要覆盖原始内容吗？"
 
-#: src/fileio.rs:1054
+#: src/fileio.rs:1119
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "有字符无法用该编码表示"
 
-#: src/fileio.rs:1068
-#: src/fileio.rs:1075
+#: src/fileio.rs:1133
+#: src/fileio.rs:1140
 msgid "Als _UTF-8 speichern"
 msgstr "保存为 UTF-8(_U)"
 
-#: src/fileio.rs:1069
+#: src/fileio.rs:1134
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "用其他编码重新加载(_E)"
 
-#: src/fileio.rs:1086
+#: src/fileio.rs:1151
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "状态栏 → 编码 → 分组 → “用指定编码重新加载”"
 
-#: src/fileio.rs:1121
+#: src/fileio.rs:1186
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "文件未能无损读取"
 
-#: src/fileio.rs:1123
+#: src/fileio.rs:1188
 msgid "_Trotzdem speichern"
 msgstr "仍然保存(_S)"
 
-#: src/fileio.rs:1143
+#: src/fileio.rs:1208
 msgid "Speicherort nicht erreichbar"
 msgstr "无法访问该位置"
 
-#: src/fileio.rs:1158
-#: src/hexview.rs:1402
-#: src/hexview.rs:1415
+#: src/fileio.rs:1223
+#: src/hexview.rs:1408
+#: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "文件已在外部被更改"
 
-#: src/fileio.rs:1219
-#: src/fileio.rs:1295
+#: src/fileio.rs:1284
+#: src/fileio.rs:1360
 msgid "Speichern fehlgeschlagen"
 msgstr "保存失败"
 
-#: src/fileio.rs:1236
-#: src/hexview.rs:1535
+#: src/fileio.rs:1301
+#: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "创建备份时超时"
 
-#: src/fileio.rs:1241
-#: src/hexview.rs:1423
+#: src/fileio.rs:1306
+#: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "无法备份"
 
-#: src/fileio.rs:1243
-#: src/hexview.rs:1424
+#: src/fileio.rs:1308
+#: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "不备份直接保存(_S)"
 
-#: src/fileio.rs:1263
-#: src/hexview.rs:1521
+#: src/fileio.rs:1328
+#: src/hexview.rs:1527
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "写入超时——该位置无响应"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1372
 msgid "Änderungen speichern?"
 msgstr "要保存更改吗？"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1372
 msgid "Alle Änderungen speichern?"
 msgstr "要保存所有更改吗？"
 
-#: src/fileio.rs:1317
-#: src/hexview.rs:1638
+#: src/fileio.rs:1382
+#: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:678
+#: src/mcp_tools.rs:709
 msgid "_Speichern"
 msgstr "保存(_S)"
 
-#: src/fileio.rs:1465
+#: src/fileio.rs:1530
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "标签页列表正在更改"
 
-#: src/fileio.rs:1480
+#: src/fileio.rs:1545
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "标签页列表已被锁定"
 
-#: src/fileio.rs:1511
+#: src/fileio.rs:1576
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "保存会话超时（20 秒）"
 
-#: src/fileio.rs:1608
+#: src/fileio.rs:1673
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "已挽救未保存的标签页"
 
-#: src/fileio.rs:1609
+#: src/fileio.rs:1674
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "上次 Kladde++ 未经询问就被关闭。未保存的标签页已恢复。"
 
-#: src/fileio.rs:1661
+#: src/fileio.rs:1726
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "自上次会话以来，文件已在 Kladde++ 之外被更改。你未保存的文本会保留；Kladde++ 在保存前会询问。"
 
-#: src/fileio.rs:1669
+#: src/fileio.rs:1734
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "此文件未能无损读取；仅在询问后保存。"
 
-#: src/fileio.rs:1812
+#: src/fileio.rs:1877
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "没有可恢复的已关闭标签页"
 
@@ -2239,138 +2256,143 @@ msgstr "没有可恢复的已关闭标签页"
 msgid "Die Verknüpfung zeigt auf keine erreichbare Datei ({e})."
 msgstr "链接未指向可访问的文件（{e}）。"
 
-#: src/fileio.rs:251
+#: src/fileio.rs:265
 #, rust-format
 msgid "Sprache „{lang}“ ist unbekannt"
 msgstr "语言“{lang}”未知"
 
-#: src/fileio.rs:287
+#: src/fileio.rs:301
 #, rust-format
 msgid "„{}“ geladen in {ms} ms"
 msgstr "“{}”已在 {ms} 毫秒内加载"
 
-#: src/fileio.rs:427
-#: src/main.rs:450
+#: src/fileio.rs:441
+#: src/main.rs:451
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "要打开 {n} 个文件吗？"
 
-#: src/fileio.rs:428
+#: src/fileio.rs:442
 #, rust-format
 msgid "Es sollen {n} Dateien auf einmal geöffnet werden (z. B. von einem anderen Programm übergeben). Das kann viel Arbeitsspeicher brauchen."
 msgstr "将一次打开 {n} 个文件（例如由其他程序传入）。这可能需要大量内存。"
 
-#: src/fileio.rs:479
+#: src/fileio.rs:493
 #, rust-format
 msgid "{}\n\nDer Ort hat nicht innerhalb von 5 Sekunden geantwortet (Netzlaufwerk?)."
 msgstr "{}\n\n该位置在 5 秒内没有响应（网络驱动器？）。"
 
-#: src/fileio.rs:508
+#: src/fileio.rs:522
 #, rust-format
 msgid "{}\n\nKladde++ läuft als Flatpak und sieht nur Dateien, die ihm übergeben werden. Öffnen Sie die Datei über „Öffnen …“, per Doppelklick im Dateimanager oder so:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ datei.txt @@"
 msgstr "{}\n\nKladde++ 以 Flatpak 方式运行，只能看到传给它的文件。请通过“打开…”、在文件管理器中双击，或按以下方式打开文件：\n\nflatpak run --file-forwarding app.kladde.Kladde @@ file.txt @@"
 
-#: src/fileio.rs:515
+#: src/fileio.rs:529
 #, rust-format
 msgid "{}\n\nDer Ordner existiert nicht."
 msgstr "{}\n\n文件夹不存在。"
 
-#: src/fileio.rs:569
+#: src/fileio.rs:583
 #, rust-format
 msgid "„{}“ ist schon offen (dieselbe Datei)"
 msgstr "“{}”已打开（同一个文件）"
 
-#: src/fileio.rs:580
+#: src/fileio.rs:594
 #, rust-format
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\n“以十六进制打开”显示并编辑字节本身——保存时原样写回这些字节。“以文本打开”将其显示为文本（NUL 字节显示为 �），只读——需关闭“编辑 → 只读”后才能编辑。"
 
-#: src/fileio.rs:724
+#: src/fileio.rs:738
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "无法访问该位置：{e}"
 
-#: src/fileio.rs:798
+#: src/fileio.rs:762
+#, rust-format
+msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
+msgstr "“{}”中有一行大小为 {} KB（上限：{} KB，可在首选项 → 文件中设置）。非常长的行会让编辑器占用大量内存并变慢。\n\n“受限”以只读且不自动换行的方式打开，“十六进制”只显示字节。"
+
+#: src/fileio.rs:863
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "正在从磁盘重新加载“{}”。之后可以用 Ctrl+Z 找回你的更改。"
 
-#: src/fileio.rs:826
+#: src/fileio.rs:891
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "文件已在 Kladde++ 之外被{what}。"
 
-#: src/fileio.rs:952
+#: src/fileio.rs:1017
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "“{}”已在另一个标签页中打开{}。如果在这里保存，该文件会被覆盖，另一个标签页随后显示的就是过时的状态。"
 
-#: src/fileio.rs:1004
+#: src/fileio.rs:1069
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "“{}”无法访问；其内容从未被加载，因此不会被覆盖。"
 
-#: src/fileio.rs:1025
+#: src/fileio.rs:1090
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "“{}”虽然不是文本文件，但通过“仍然打开”以文本显示。保存会把显示的文本以 UTF-8（不可读的字节显示为 �）覆盖该文件——其原始内容将丢失且无法恢复。"
 
-#: src/fileio.rs:1057
+#: src/fileio.rs:1122
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\n编码只是推测得出——请检查。如果 {} 不正确，请用正确的编码重新加载文件。未保存任何内容。"
 
-#: src/fileio.rs:1062
+#: src/fileio.rs:1127
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\n未保存任何内容。使用 UTF-8 可保留所有字符。"
 
-#: src/fileio.rs:1116
+#: src/fileio.rs:1181
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "打开“{}”时，部分字符无法转换（显示为 �）。保存会永久替换这些位置的原始字节——它们将丢失。\n\n提示：状态栏中的“用指定编码重新加载”可尝试其他编码。"
 
-#: src/fileio.rs:1144
+#: src/fileio.rs:1209
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\n未保存任何内容；你的文本仍在编辑器中。"
 
-#: src/fileio.rs:1159
+#: src/fileio.rs:1224
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "自 Kladde++ 打开或保存“{}”以来，它已被更改——可能是其他程序所为。\n\n“覆盖”会替换这些其他更改。“重新加载”会把它们载入编辑器（你的版本仍可用 Ctrl+Z 找回）。"
 
-#: src/fileio.rs:1220
+#: src/fileio.rs:1285
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\n磁盘上的文件未改变；你的文本仍在编辑器中。"
 
-#: src/fileio.rs:1242
+#: src/fileio.rs:1307
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "保存前应先备份“{}”，但备份失败：\n\n{e}\n\n不备份直接保存吗？"
 
-#: src/fileio.rs:1296
+#: src/fileio.rs:1361
 #, rust-format
 msgid "{}\n\n{}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{}\n\n磁盘上的文件未改变；你的文本仍在编辑器中。"
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1373
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "否则未保存的更改将丢失。\n\n{}"
 
-#: src/fileio.rs:1523
+#: src/fileio.rs:1588
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\n未保存的标签页目前只存在于编辑器中。请保存重要文档。"
 
-#: src/fileio.rs:1647
+#: src/fileio.rs:1712
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "“{}”目前不存在。未保存的文本已从会话中恢复；保存时会在原位置重新创建该文件。"
 
-#: src/fileio.rs:1654
+#: src/fileio.rs:1719
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "“{}”目前无法访问（{e}）。未保存的文本已从会话中恢复。"
@@ -2929,7 +2951,7 @@ msgid " · geändert"
 msgstr " · 已更改"
 
 #: src/hexview.rs:1098
-#: src/hexview.rs:1382
+#: src/hexview.rs:1388
 #: src/hexview.rs:697
 #: src/hexview.rs:716
 msgid "Hex-Ansicht"
@@ -2951,10 +2973,10 @@ msgstr "文档在此期间已更改——这些字节已过时。"
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "文件在此期间已更改——这些字节已过时。"
 
-#: src/hexview.rs:1397
-#: src/hexview.rs:1405
-#: src/hexview.rs:1418
-#: src/hexview.rs:1426
+#: src/hexview.rs:1403
+#: src/hexview.rs:1411
+#: src/hexview.rs:1424
+#: src/hexview.rs:1432
 msgid "_Neu einlesen"
 msgstr "重新读取(_R)"
 
@@ -3024,63 +3046,63 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "更改的字节尚未应用或保存。"
 
 #: src/hexview.rs:1050
-#: src/hexview.rs:1637
+#: src/hexview.rs:1643
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "丢弃(_D)"
 
 #: src/hexview.rs:1245
-#: src/hexview.rs:1675
+#: src/hexview.rs:1681
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "文档已不再打开"
 
-#: src/hexview.rs:1250
+#: src/hexview.rs:1251
 msgid "Übernehmen wird vorbereitet …"
 msgstr "正在准备应用 …"
 
-#: src/hexview.rs:1258
+#: src/hexview.rs:1259
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "在此期间文档或字节已更改——未应用。请重试。"
 
-#: src/hexview.rs:1323
-#: src/hexview.rs:1708
+#: src/hexview.rs:1324
+#: src/hexview.rs:1714
 msgid "Bytes übernommen"
 msgstr "已应用字节"
 
-#: src/hexview.rs:1394
+#: src/hexview.rs:1400
 msgid "Dokument inzwischen geändert"
 msgstr "文档在此期间已更改"
 
-#: src/hexview.rs:1398
+#: src/hexview.rs:1404
 msgid "_Trotzdem übernehmen"
 msgstr "仍然应用(_A)"
 
-#: src/hexview.rs:1410
+#: src/hexview.rs:1416
 msgid "Datei gibt es nicht mehr"
 msgstr "文件已不存在"
 
-#: src/hexview.rs:1411
+#: src/hexview.rs:1417
 msgid "Neu _anlegen"
 msgstr "重新创建(_C)"
 
-#: src/hexview.rs:1426
+#: src/hexview.rs:1432
 msgid "Datei wurde ersetzt"
 msgstr "文件已被替换"
 
-#: src/hexview.rs:1429
+#: src/hexview.rs:1435
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "十六进制视图读取字节后，文档已被更改。“重新读取”获取新状态（此处的更改将丢失）；“仍然应用”用这些字节替换整个文本（文档中的更改将丢失——在文档中按 Ctrl+Z 可找回）。"
 
-#: src/hexview.rs:1471
-#: src/hexview.rs:1688
+#: src/hexview.rs:1477
+#: src/hexview.rs:1694
 msgid "Keine Änderungen"
 msgstr "没有更改"
 
-#: src/hexview.rs:1633
+#: src/hexview.rs:1639
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "保存十六进制视图的更改吗？"
 
-#: src/hexview.rs:1730
+#: src/hexview.rs:1736
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "这些字节包含空字节——未作为文本应用。"
 
@@ -3110,34 +3132,34 @@ msgstr "无法将文本写为 {} 中的字节：{e:?}"
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1503
+#: src/hexview.rs:1509
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "已保存：{}"
 
-#: src/hexview.rs:1508
+#: src/hexview.rs:1514
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "已保存：{}——保存期间所做的更改尚未保存"
 
-#: src/hexview.rs:1548
-#: src/hexview.rs:1565
+#: src/hexview.rs:1554
+#: src/hexview.rs:1571
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "“{}”受写保护（没有写入权限）——未保存。"
 
-#: src/hexview.rs:1550
+#: src/hexview.rs:1556
 #, rust-format
 msgid "„{}“ wurde nicht gespeichert: {}"
 msgstr "“{}”未保存：{}"
 
-#: src/hexview.rs:1630
+#: src/hexview.rs:1636
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "否则已更改的字节会丢失。\n\n{}"
 
-#: src/hexview.rs:1728
-#: src/hexview.rs:1753
+#: src/hexview.rs:1734
+#: src/hexview.rs:1759
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "这些字节在 {} 中不是有效文本——未应用。"
@@ -3918,65 +3940,65 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "已导入 {n} 个宏——并非全部采用"
 
-#: src/main.rs:452
-#: src/mcp_tools.rs:574
+#: src/main.rs:453
+#: src/mcp_tools.rs:605
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "打开(_O)"
 
-#: src/main.rs:581
+#: src/main.rs:582
 msgid "Einstellungen teilweise ungültig"
 msgstr "首选项部分无效"
 
-#: src/main.rs:584
+#: src/main.rs:585
 msgid "Einstellungen beschädigt"
 msgstr "首选项已损坏"
 
-#: src/main.rs:585
+#: src/main.rs:586
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“不覆盖”：本次会话的更改会写入单独的文件（settings.json.ungespeichert），不会丢失。"
 
-#: src/main.rs:586
+#: src/main.rs:587
 msgid "_Nicht überschreiben"
 msgstr "不覆盖(_D)"
 
-#: src/main.rs:586
+#: src/main.rs:587
 msgid "Einstellungen neu _speichern"
 msgstr "重新保存首选项(_A)"
 
-#: src/main.rs:1303
+#: src/main.rs:1304
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1651
+#: src/main.rs:1652
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ 已在使用此设置文件夹运行：这是一个附加窗口——会话、最近列表和设置保持不变"
 
-#: src/main.rs:1653
+#: src/main.rs:1654
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "附加的 Kladde++ 窗口：主窗口的会话、最近列表和设置保持不变"
 
-#: src/main.rs:379
+#: src/main.rs:380
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "未导入用户自定义语言“{n}”"
 
-#: src/main.rs:451
+#: src/main.rs:452
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "“-r”找到 {n} 个匹配文件{note}。"
 
-#: src/main.rs:461
+#: src/main.rs:462
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”：搜索已截断{note}"
 
-#: src/main.rs:465
+#: src/main.rs:466
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”：没有匹配的文件{note}"
 
-#: src/main.rs:599
+#: src/main.rs:600
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "本次会话的更改保存在“{}”中——settings.json 保持不变。"
@@ -4092,66 +4114,66 @@ msgstr "编辑器中未允许该连接。"
 msgid "{p} (über {me})"
 msgstr "{p}（通过 {me}）"
 
-#: src/mcp_tools.rs:160
+#: src/mcp_tools.rs:191
 msgid "KI-Schnittstelle nicht gestartet"
 msgstr "AI 接口未启动"
 
-#: src/mcp_tools.rs:235
+#: src/mcp_tools.rs:266
 msgid "KI-Assistent getrennt"
 msgstr "AI 助手已断开"
 
-#: src/mcp_tools.rs:569
+#: src/mcp_tools.rs:600
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "要为 AI 助手打开该文件吗？"
 
-#: src/mcp_tools.rs:616
+#: src/mcp_tools.rs:647
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "该位置不在共享文件夹中。"
 
-#: src/mcp_tools.rs:619
+#: src/mcp_tools.rs:650
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "文档将以新名称保存。"
 
-#: src/mcp_tools.rs:621
+#: src/mcp_tools.rs:652
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "将覆盖一个现有文件。"
 
-#: src/mcp_tools.rs:671
+#: src/mcp_tools.rs:702
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "要允许 AI 助手保存吗？"
 
-#: src/mcp_tools.rs:728
+#: src/mcp_tools.rs:764
 msgid "other_path needs the access mode 'Dateien' (the user sets it in Kladde++'s preferences); use other_document_id instead."
 msgstr "other_path 需要访问模式 'Dateien'（由用户在 Kladde++ 的首选项中设置）；请改用 other_document_id。"
 
-#: src/mcp_tools.rs:1066
+#: src/mcp_tools.rs:1102
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "要与 AI 助手共享此文件夹吗？"
 
-#: src/mcp_tools.rs:1067
+#: src/mcp_tools.rs:1103
 msgid "Freigeben"
 msgstr "允许"
 
-#: src/mcp_tools.rs:1074
+#: src/mcp_tools.rs:1110
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "已与 AI 助手共享文件夹（首选项 → 常规）"
 
-#: src/mcp_tools.rs:334
+#: src/mcp_tools.rs:365
 #, rust-format
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "有程序想通过 MCP 接口访问 Kladde++。\n\n程序：{}（PID {}）\n模式：{}\n\n只有在你刚刚亲自启动了 AI 助手时才允许。该权限只在此程序运行期间对它有效。随时可以用横幅中的“断开连接”结束连接。"
 
-#: src/mcp_tools.rs:570
+#: src/mcp_tools.rs:601
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "AI 助手想打开并读取此文件：\n\n{}\n\n它不在共享文件夹中。"
 
-#: src/mcp_tools.rs:672
+#: src/mcp_tools.rs:703
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "AI 助手想把“{}”保存到磁盘：\n\n{}\n\n{}\n\n此操作无法用 Ctrl+Z 撤销。"
 
-#: src/mcp_tools.rs:708
+#: src/mcp_tools.rs:735
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "AI 助手想关闭“{}”并丢弃未保存的更改。"
@@ -4296,7 +4318,7 @@ msgid "Enthaltenden Ordner öffnen"
 msgstr "打开所在文件夹"
 
 #: src/menus.rs:223
-#: src/prefs24.rs:299
+#: src/prefs24.rs:315
 msgid "Im Internet suchen"
 msgstr "在互联网上搜索"
 
@@ -5860,67 +5882,79 @@ msgstr "上次使用的文件夹"
 msgid "Diesen Ordner gibt es nicht"
 msgstr "此文件夹不存在"
 
-#: src/prefs24.rs:240
+#: src/prefs24.rs:239
+msgid "Sehr lange Zeilen"
+msgstr "非常长的行"
+
+#: src/prefs24.rs:241
+msgid "Nachfragen ab einer Zeilenlänge von (KB)"
+msgstr "从此行长度起询问（KB）"
+
+#: src/prefs24.rs:242
+msgid "Beim Öffnen: eingeschränkt (schreibgeschützt, ohne Umbruch), als Hex oder normal. 0: nie fragen"
+msgstr "打开时：受限（只读，不换行）、十六进制或正常。0：从不询问"
+
+#: src/prefs24.rs:256
 msgid "Einträge (0–30)"
 msgstr "条目数（0–30）"
 
-#: src/prefs24.rs:253
+#: src/prefs24.rs:269
 msgid "Vollständigen Pfad anzeigen"
 msgstr "显示完整路径"
 
-#: src/prefs24.rs:264
+#: src/prefs24.rs:280
 msgid "Sicherung beim Speichern"
 msgstr "保存时备份"
 
-#: src/prefs24.rs:265
+#: src/prefs24.rs:281
 msgid "Vor dem Überschreiben wird der bisherige Inhalt der Datei gesichert. Einfach: „datei.bak“ daneben (ist der Ordner schreibgeschützt, im Sicherungsordner). Ausführlich: eine Kopie mit Datum und Uhrzeit im Sicherungsordner, der Pfad der Datei darunter nachgebildet. Gelingt die Sicherung nicht, fragt Kladde++ vor dem Speichern."
 msgstr "在文件被覆盖之前，会备份其原有内容。简单：在旁边生成“文件.bak”（若所在文件夹只读，则放在备份文件夹中）。详细：在备份文件夹中生成带日期和时间的副本，并在其下重建文件的路径。如果备份失败，Kladde++ 会在保存前询问。"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Sicherung"
 msgstr "备份"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Aus"
 msgstr "关闭"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Einfach (.bak)"
 msgstr "简单（.bak）"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Ausführlich (mit Zeitstempel)"
 msgstr "详细（带时间戳）"
 
-#: src/prefs24.rs:270
+#: src/prefs24.rs:286
 msgid "Sicherungsordner (leer: Standard)"
 msgstr "备份文件夹（留空：默认）"
 
-#: src/prefs24.rs:272
+#: src/prefs24.rs:288
 msgid "Bitte einen vollständigen Pfad angeben"
 msgstr "请提供完整路径"
 
-#: src/prefs24.rs:276
+#: src/prefs24.rs:292
 msgid "Kopien je Datei behalten (ausführlich)"
 msgstr "每个文件保留的副本数（详细）"
 
-#: src/prefs24.rs:287
+#: src/prefs24.rs:303
 msgid "Kopien löschen nach … Tagen (0: nie)"
 msgstr "… 天后删除副本（0：从不）"
 
-#: src/prefs24.rs:301
+#: src/prefs24.rs:317
 msgid "Eigene Adresse"
 msgstr "自定义地址"
 
-#: src/prefs24.rs:303
+#: src/prefs24.rs:319
 msgid "Suchmaschine"
 msgstr "搜索引擎"
 
-#: src/prefs24.rs:310
+#: src/prefs24.rs:326
 msgid "Eigene Adresse (https://…%s…)"
 msgstr "自定义地址（https://…%s…）"
 
-#: src/prefs24.rs:312
+#: src/prefs24.rs:328
 msgid "Die Adresse muss mit https:// beginnen und %s enthalten"
 msgstr "地址必须以 https:// 开头并包含 %s"
 
@@ -6836,65 +6870,65 @@ msgstr "无效的替换内容：{}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg}（从第 {line} 行起）"
 
-#: src/settings.rs:304
+#: src/settings.rs:306
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "第 $(CURRENT_PRINTING_PAGE) 页，共 $(TOTAL_PAGES) 页"
 
-#: src/settings.rs:745
+#: src/settings.rs:748
 msgid "Einstellungen nicht gespeichert"
 msgstr "设置未保存"
 
-#: src/settings.rs:532
+#: src/settings.rs:535
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "已调整超出允许范围的值：{}。"
 
-#: src/settings.rs:623
+#: src/settings.rs:626
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " 原始文件位于“{}”。"
 
-#: src/settings.rs:626
+#: src/settings.rs:629
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "首选项中的无效值（{}）已恢复为默认值；其他首选项保持不变。{kept}（{e}）"
 
-#: src/settings.rs:636
+#: src/settings.rs:639
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " 副本位于“{}”。"
 
-#: src/settings.rs:640
+#: src/settings.rs:643
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "首选项（settings.json）已损坏（{e}）。{kept} 正在使用备份“{g}”。只有在你同意时才会覆盖损坏的文件。"
 
-#: src/settings.rs:644
+#: src/settings.rs:647
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "首选项（settings.json）已损坏（{e}）。{kept} 暂时使用默认值；只有在你同意时才会覆盖损坏的文件。"
 
-#: src/settings.rs:823
+#: src/settings.rs:826
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "会话文件缺失；已恢复备份“{g}”。"
 
-#: src/settings.rs:829
+#: src/settings.rs:832
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " 已保留为“{}”。"
 
-#: src/settings.rs:834
+#: src/settings.rs:837
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "会话文件已损坏（{e}）。{kept} 已加载备份“{g}”。"
 
-#: src/settings.rs:838
+#: src/settings.rs:841
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "会话文件已损坏（{e}）。{kept}"
 
-#: src/settings.rs:587
+#: src/settings.rs:590
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7854,47 +7888,47 @@ msgstr "橙色"
 msgid "Rosa"
 msgstr "粉色"
 
-#: src/tabs.rs:622
+#: src/tabs.rs:623
 msgid "Datei nicht erreichbar"
 msgstr "无法访问文件"
 
-#: src/tabs.rs:624
+#: src/tabs.rs:625
 msgid "Ungespeicherte Änderungen"
 msgstr "未保存的更改"
 
-#: src/tabs.rs:637
+#: src/tabs.rs:638
 msgid "Wird überwacht (tail -f)"
 msgstr "正在监视（tail -f）"
 
-#: src/tabs.rs:639
+#: src/tabs.rs:640
 msgid "Schreibgeschützt"
 msgstr "只读"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:664
 msgid "Noch nicht gespeichert"
 msgstr "尚未保存"
 
-#: src/tabs.rs:652
+#: src/tabs.rs:653
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}，{l}"
 
-#: src/tabs.rs:653
+#: src/tabs.rs:654
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:659
+#: src/tabs.rs:660
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "文本编辑器 – {label}"
 
-#: src/tabs.rs:680
+#: src/tabs.rs:681
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:714
+#: src/tabs.rs:715
 #, rust-format
 msgid "Neu {n}"
 msgstr "新建 {n}"
@@ -8379,179 +8413,179 @@ msgstr "{} {what}（{bytes}，{enc}，行尾 {}）"
 msgid "Fehler: {e}"
 msgstr "错误：{e}"
 
-#: src/udl.rs:267
+#: src/udl.rs:272
 msgid "Keine benutzerdefinierte Sprache von Notepad++ (es fehlt <UserLang>)."
 msgstr "不是 Notepad++ 用户自定义语言（缺少 <UserLang>）。"
 
-#: src/udl.rs:276
+#: src/udl.rs:281
 msgid "Eine Sprache hat keinen Namen."
 msgstr "有一种语言没有名称。"
 
-#: src/udl.rs:1005
+#: src/udl.rs:1019
 msgid "Keine importierte Sprache"
 msgstr "不是导入的语言"
 
-#: src/udl.rs:1171
+#: src/udl.rs:1185
 msgid "Vor Paket H importiert: nur Schlüsselwörter (in Liste 1), Kommentare, Farben, Endungen und Faltwörter sind erhalten."
 msgstr "由较旧版本的 Kladde++ 导入：只保留了关键字（列表 1 中）、注释、颜色、扩展名和折叠词。"
 
-#: src/udl.rs:1183
+#: src/udl.rs:1197
 msgid "Die Sprache braucht einen Namen."
 msgstr "该语言需要一个名称。"
 
-#: src/udl.rs:1207
+#: src/udl.rs:1221
 msgid "Sprache nicht gefunden"
 msgstr "未找到语言"
 
-#: src/udl.rs:329
+#: src/udl.rs:334
 #, rust-format
 msgid "Eine Liste wurde auf {} Wörter gekürzt ({} nicht übernommen)."
 msgstr "一个列表被截短为 {} 个词（{} 个未采用）。"
 
-#: src/udl.rs:339
+#: src/udl.rs:344
 #, rust-format
 msgid "Schlüsselwörter {}: auf {} Wörter gekürzt ({} nicht übernommen)."
 msgstr "关键字 {}：截短为 {} 个词（{} 个未采用）。"
 
-#: src/udl.rs:362
+#: src/udl.rs:370
 #, rust-format
 msgid "Begrenzer {}: auf {} Anfänge gekürzt ({} nicht übernommen)."
 msgstr "分隔符 {}：截短为 {} 个开头（{} 个未采用）。"
 
-#: src/udl.rs:370
+#: src/udl.rs:378
 #, rust-format
 msgid "Kommentare: auf {} Anfänge gekürzt ({} nicht übernommen)."
 msgstr "注释：截短为 {} 个开头（{} 个未采用）。"
 
-#: src/udl.rs:395
+#: src/udl.rs:403
 #, rust-format
 msgid "Faltwörter: auf {} gekürzt ({} nicht übernommen)."
 msgstr "折叠词：截短为 {} 个（{} 个未采用）。"
 
-#: src/udl.rs:771
+#: src/udl.rs:785
 #, rust-format
 msgid "Muster „{}…“ ({} KB): {}"
 msgstr "模式“{}…”（{} KB）：{}"
 
-#: src/udl.rs:1187
+#: src/udl.rs:1201
 #, rust-format
 msgid "Zu viele Wörter ({words}; höchstens {MAX_WORDS})."
 msgstr "词太多（{words}；最多 {MAX_WORDS}）。"
 
-#: src/udl.rs:1191
+#: src/udl.rs:1205
 #, rust-format
 msgid "Zu viele Faltwörter ({folds}; höchstens {MAX_FOLD_WORDS})."
 msgstr "折叠词太多（{folds}；最多 {MAX_FOLD_WORDS}）。"
 
-#: src/udl.rs:1195
+#: src/udl.rs:1209
 #, rust-format
 msgid "Zu viele Kommentar- und Begrenzer-Anfänge ({coded})."
 msgstr "注释和分隔符的开头太多（{coded}）。"
 
-#: src/udl.rs:1199
+#: src/udl.rs:1213
 #, rust-format
 msgid "Ein Ausdruck der erzeugten Sprache ist ungültig: {b}"
 msgstr "生成的语言中有一个表达式无效：{b}"
 
-#: src/udl.rs:1210
+#: src/udl.rs:1224
 #, rust-format
 msgid "Eine Sprache „{new_name}“ gibt es schon."
 msgstr "已存在语言“{new_name}”。"
 
-#: src/udl.rs:1392
+#: src/udl.rs:1406
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "无法为“{}”着色：\n{}"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Kommentar"
 msgstr "注释"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Zeilenkommentar"
 msgstr "行注释"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Zahl"
 msgstr "数字"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 1"
 msgstr "关键字 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 2"
 msgstr "关键字 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 3"
 msgstr "关键字 3"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 4"
 msgstr "关键字 4"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 5"
 msgstr "关键字 5"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 6"
 msgstr "关键字 6"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 7"
 msgstr "关键字 7"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 8"
 msgstr "关键字 8"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Operator"
 msgstr "运算符"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Code 1"
 msgstr "代码中的折叠 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Code 2"
 msgstr "代码中的折叠 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Kommentar"
 msgstr "注释中的折叠"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 1"
 msgstr "分隔符 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 2"
 msgstr "分隔符 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 3"
 msgstr "分隔符 3"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 4"
 msgstr "分隔符 4"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 5"
 msgstr "分隔符 5"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 6"
 msgstr "分隔符 6"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 7"
 msgstr "分隔符 7"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 8"
 msgstr "分隔符 8"
 

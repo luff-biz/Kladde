@@ -533,7 +533,8 @@ impl Editor {
         *doc.block_comment_override.borrow_mut() = eff.block.clone();
         for v in &views {
             v.set_highlight_current_line(s.highlight_line);
-            v.set_wrap_mode(if s.wrap { gtk::WrapMode::WordChar } else { gtk::WrapMode::None });
+            // (issue #7) a tab opened "eingeschränkt" (very long line) never wraps
+            v.set_wrap_mode(if s.wrap && !doc.no_wrap.get() { gtk::WrapMode::WordChar } else { gtk::WrapMode::None });
             v.set_tab_width(eff.tab_width);
             v.set_indent_width(-1);
             v.set_insert_spaces_instead_of_tabs(eff.insert_spaces);

@@ -152,6 +152,11 @@ pub struct Document {
     pub notice: Cell<Notice>,
     /// counts every change of the buffer (to know whether it changed while saving)
     pub edits: std::rc::Rc<Cell<u64>>,
+    /// Issue #7: opened "eingeschränkt" because of a very long line – no line
+    /// wrapping whatever the preferences say (and read-only)
+    pub no_wrap: Cell<bool>,
+    /// Issue #7: the question about a very long line was answered for this tab
+    pub long_line_answered: Cell<bool>,
     /// the file could not be read (e.g. NAS not mounted): the tab only keeps
     /// its place; nothing in it may ever be saved over the file
     pub placeholder: Cell<bool>,
@@ -383,6 +388,8 @@ impl Document {
             missing: Cell::new(false),
             notice: Cell::new(Notice::None),
             edits,
+            no_wrap: Cell::new(false),
+            long_line_answered: Cell::new(false),
             placeholder: Cell::new(false),
             loading: Cell::new(false),
             edit_origin: Cell::new(None),

@@ -35,3 +35,16 @@ fn i8_export_keeps_codes_01_02() {
     let xml = crate::udl::to_xml(&u);
     assert!(xml.contains("00# 01\\ 02((EOL))"), "{xml}");
 }
+
+/// Issue #7: the longest line of a file's bytes (what the question at opening
+/// is based on) – LF, CR and CRLF end a line.
+#[test]
+fn i7_longest_line() {
+    use crate::fileio::longest_line;
+    assert_eq!(longest_line(b""), 0);
+    assert_eq!(longest_line(b"abc"), 3);
+    assert_eq!(longest_line(b"a\nbbbb\r\ncc\rddddd"), 5);
+    let big = "x".repeat(3 * 1024 * 1024) + "\nkurz\n";
+    assert_eq!(longest_line(big.as_bytes()), 3 * 1024 * 1024);
+    assert_eq!(crate::settings::Settings::default().long_line_warn_kb, 1024);
+}

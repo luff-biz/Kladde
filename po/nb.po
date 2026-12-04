@@ -48,7 +48,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Ingen brettbar blokk begynner her"
 
 #: src/actions.rs:505
-#: src/fileio.rs:771
+#: src/fileio.rs:836
 msgid "Neu laden nicht möglich"
 msgstr "Kan ikke laste inn på nytt"
 
@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Ingen flere forekomster"
 
 #: src/actions.rs:740
-#: src/document.rs:484
+#: src/document.rs:491
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -457,7 +457,7 @@ msgid "API-Liste wird importiert …"
 msgstr "Importerer API-listen …"
 
 #: src/acui.rs:565
-#: src/udl.rs:1380
+#: src/udl.rs:1394
 msgid "Import abgebrochen"
 msgstr "Import avbrutt"
 
@@ -470,7 +470,7 @@ msgid "Vorschläge"
 msgstr "Forslag"
 
 #: src/acui.rs:597
-#: src/tabs.rs:568
+#: src/tabs.rs:569
 msgid "Wörter im Dokument"
 msgstr "Ord i dokumentet"
 
@@ -520,7 +520,7 @@ msgid "Die Liste enthält keine Wörter (<KeyWord>)."
 msgstr "Listen inneholder ingen ord (<KeyWord>)."
 
 #: src/autocomplete.rs:160
-#: src/udl.rs:257
+#: src/udl.rs:262
 #: src/xmlmini.rs:129
 #, rust-format
 msgid "Die Datei ist zu groß (höchstens {} MB)."
@@ -1217,7 +1217,7 @@ msgid "Allgemein"
 msgstr "Generelt"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1567
+#: src/fileio.rs:1632
 msgid "Sitzung"
 msgstr "Økt"
 
@@ -1607,66 +1607,66 @@ msgstr "Dokumentet er skrivebeskyttet."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Dokumentet sorteres."
 
-#: src/document.rs:302
+#: src/document.rs:307
 msgid "Texteditor"
 msgstr "Tekstbehandler"
 
-#: src/document.rs:328
-#: src/document.rs:847
+#: src/document.rs:333
+#: src/document.rs:854
 msgid "Ausblenden"
 msgstr "Skjul"
 
-#: src/document.rs:781
+#: src/document.rs:788
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Hele innholdet kunne ikke tas imot – dokumentet er skrivebeskyttet så ingenting går tapt."
 
-#: src/document.rs:783
+#: src/document.rs:790
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Innholdet i filen kunne ikke overføres helt til redigeringsprogrammet."
 
-#: src/document.rs:844
+#: src/document.rs:851
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "Last inn på nytt"
 
-#: src/document.rs:845
+#: src/document.rs:852
 msgid "Erneut versuchen"
 msgstr "Prøv igjen"
 
-#: src/document.rs:527
+#: src/document.rs:534
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "En linje har flere enn 100 000 tegn: språket «{}» brukes ikke på dette dokumentet (ellers ville vinduet henge)"
 
-#: src/document.rs:793
+#: src/document.rs:800
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Noen bytesekvenser i denne filen ville blitt skrevet annerledes i {} ved lagring (tvetydige tegn). Lagring endrer filen – bare etter spørsmål."
 
-#: src/document.rs:801
+#: src/document.rs:808
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Ved lesing som {} kunne noen tegn ikke konverteres (erstattet med �). Lagring ville endre filen – bare etter spørsmål."
 
-#: src/document.rs:809
+#: src/document.rs:816
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Blandede linjeskift ({}). De beholdes ved lagring; nye linjer får {}. For å gjøre dem like: statuslinjen → linjeskift."
 
-#: src/document.rs:826
+#: src/document.rs:833
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Advarsel: filen inneholder {n} usynlige tegn som endrer skriveretningen (det første på linje {line}). De kan få tekst og kode til å se annerledes ut enn de er («Trojan Source»). For å se dem: Vis → Vis symboler → Tegn som ikke skrives ut."
 
-#: src/document.rs:932
+#: src/document.rs:939
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "«{}» kan ikke nås akkurat nå ({why}). Fanen blir værende; ingenting overskrives."
 
 #: src/editor.rs:216
-#: src/tabs.rs:684
+#: src/tabs.rs:685
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1681,7 +1681,7 @@ msgstr "Åpne en fil (Ctrl+O)"
 
 #: src/editor.rs:242
 #: src/panels.rs:536
-#: src/prefs24.rs:238
+#: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Nylig åpnet"
 
@@ -1871,7 +1871,7 @@ msgid "Zwischenablage"
 msgstr "Utklippstavle"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1522
+#: src/fileio.rs:1587
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Økten kunne ikke lagres"
 
@@ -2009,236 +2009,253 @@ msgstr "Eksportert: {}"
 msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde nichts geschrieben."
 msgstr "Stedet svarte ikke innen 5 sekunder; ingenting ble skrevet."
 
-#: src/fileio.rs:211
+#: src/fileio.rs:225
 msgid "In diesem Lauf werden keine Dateien geschrieben (-fullReadOnlySavingForbidden)"
 msgstr "Ingen filer skrives i denne kjøringen (-fullReadOnlySavingForbidden)"
 
-#: src/fileio.rs:213
+#: src/fileio.rs:227
 msgid "In diesem Lauf werden keine Dateien verändert (-fullReadOnly)"
 msgstr "Ingen filer endres i denne kjøringen (-fullReadOnly)"
 
-#: src/fileio.rs:228
+#: src/fileio.rs:242
 msgid "Dies ist ein weiteres Fenster: Sprachen, Farbschemata und Einstellungen des Hauptfensters werden hier nicht geändert."
 msgstr "Dette er et ekstra vindu: språk, fargeskjemaer og innstillinger for hovedvinduet endres ikke her."
 
-#: src/fileio.rs:429
+#: src/fileio.rs:443
 #: src/namedsession.rs:564
 msgid "Alle _öffnen"
 msgstr "Åp_ne alle"
 
-#: src/fileio.rs:478
+#: src/fileio.rs:492
 msgid "Speicherort antwortet nicht"
 msgstr "Stedet svarer ikke"
 
-#: src/fileio.rs:507
+#: src/fileio.rs:521
 msgid "Datei nicht zugänglich"
 msgstr "Filen er utilgjengelig"
 
-#: src/fileio.rs:515
+#: src/fileio.rs:529
 msgid "Datei nicht gefunden"
 msgstr "Fant ikke filen"
 
-#: src/fileio.rs:575
+#: src/fileio.rs:589
 #: src/replacefiles.rs:337
 msgid "Binärdatei"
 msgstr "binærfil"
 
-#: src/fileio.rs:579
+#: src/fileio.rs:593
 msgid "Keine Textdatei?"
 msgstr "Ikke en tekstfil?"
 
-#: src/fileio.rs:581
+#: src/fileio.rs:595
+#: src/fileio.rs:770
 msgid "Als _Hex öffnen"
 msgstr "Åpne som _heks"
 
-#: src/fileio.rs:581
+#: src/fileio.rs:595
 msgid "Als _Text öffnen"
 msgstr "Åpne som _tekst"
 
-#: src/fileio.rs:589
-#: src/fileio.rs:596
-#: src/fileio.rs:622
+#: src/fileio.rs:603
+#: src/fileio.rs:610
+#: src/fileio.rs:636
 #: src/hexview.rs:1149
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "Filen kunne ikke åpnes"
 
-#: src/fileio.rs:686
+#: src/fileio.rs:700
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "Dokumentet lastes inn; vent litt."
 
-#: src/fileio.rs:720
+#: src/fileio.rs:734
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "Filen finnes ikke (lenger)."
 
+#: src/fileio.rs:761
+msgid "Sehr lange Zeile"
+msgstr "Svært lang linje"
+
 #: src/fileio.rs:771
+msgid "_Trotzdem normal öffnen"
+msgstr "Åpne _normalt likevel"
+
+#: src/fileio.rs:772
+msgid "_Eingeschränkt öffnen"
+msgstr "Åpne _begrenset"
+
+#: src/fileio.rs:815
+msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
+msgstr "Åpnet begrenset: skrivebeskyttet, uten linjebryting"
+
+#: src/fileio.rs:836
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Dette dokumentet har aldri blitt lagret."
 
-#: src/fileio.rs:1175
-#: src/fileio.rs:790
+#: src/fileio.rs:1240
+#: src/fileio.rs:855
 msgid "Neu laden fehlgeschlagen"
 msgstr "Kunne ikke laste inn på nytt"
 
-#: src/fileio.rs:797
-#: src/mcp_tools.rs:707
+#: src/fileio.rs:862
+#: src/mcp_tools.rs:734
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Forkaste endringer som ikke er lagret?"
 
-#: src/fileio.rs:1165
-#: src/fileio.rs:802
+#: src/fileio.rs:1230
+#: src/fileio.rs:867
 msgid "_Neu laden"
 msgstr "_Last inn på nytt"
 
-#: src/fileio.rs:825
+#: src/fileio.rs:890
 msgid "gelöscht oder verschoben"
 msgstr "slettet eller flyttet"
 
-#: src/fileio.rs:825
+#: src/fileio.rs:890
 msgid "geändert"
 msgstr "endret"
 
-#: src/fileio.rs:886
+#: src/fileio.rs:951
 msgid "Speichern nicht möglich"
 msgstr "Kan ikke lagre"
 
-#: src/fileio.rs:886
+#: src/fileio.rs:951
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Denne filen var utilgjengelig; innholdet ble aldri lastet inn."
 
-#: src/fileio.rs:891
+#: src/fileio.rs:956
 msgid "Speichern unter"
 msgstr "Lagre som"
 
-#: src/fileio.rs:951
+#: src/fileio.rs:1016
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "Filen er åpen i en annen fane"
 
-#: src/fileio.rs:955
+#: src/fileio.rs:1020
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – med endringer som ikke er lagret"
 
-#: src/fileio.rs:1029
-#: src/fileio.rs:1166
-#: src/fileio.rs:957
-#: src/hexview.rs:1406
+#: src/fileio.rs:1022
+#: src/fileio.rs:1094
+#: src/fileio.rs:1231
+#: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "_Overskriv"
 
-#: src/fileio.rs:1003
-#: src/fileio.rs:1010
-#: src/fileio.rs:1201
-#: src/tabs.rs:677
+#: src/fileio.rs:1068
+#: src/fileio.rs:1075
+#: src/fileio.rs:1266
+#: src/tabs.rs:678
 msgid "Nicht gespeichert"
 msgstr "Ikke lagret"
 
-#: src/fileio.rs:1024
+#: src/fileio.rs:1089
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Overskrive det opprinnelige innholdet?"
 
-#: src/fileio.rs:1054
+#: src/fileio.rs:1119
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Tegn passer ikke i kodingen"
 
-#: src/fileio.rs:1068
-#: src/fileio.rs:1075
+#: src/fileio.rs:1133
+#: src/fileio.rs:1140
 msgid "Als _UTF-8 speichern"
 msgstr "Lagre som _UTF-8"
 
-#: src/fileio.rs:1069
+#: src/fileio.rs:1134
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Last inn på nytt med annen _koding"
 
-#: src/fileio.rs:1086
+#: src/fileio.rs:1151
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Statuslinjen → Koding → gruppe → «Last inn på nytt med koding»"
 
-#: src/fileio.rs:1121
+#: src/fileio.rs:1186
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "Filen ble ikke lest uten tap"
 
-#: src/fileio.rs:1123
+#: src/fileio.rs:1188
 msgid "_Trotzdem speichern"
 msgstr "_Lagre likevel"
 
-#: src/fileio.rs:1143
+#: src/fileio.rs:1208
 msgid "Speicherort nicht erreichbar"
 msgstr "Stedet kan ikke nås"
 
-#: src/fileio.rs:1158
-#: src/hexview.rs:1402
-#: src/hexview.rs:1415
+#: src/fileio.rs:1223
+#: src/hexview.rs:1408
+#: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "Filen er endret utenfra"
 
-#: src/fileio.rs:1219
-#: src/fileio.rs:1295
+#: src/fileio.rs:1284
+#: src/fileio.rs:1360
 msgid "Speichern fehlgeschlagen"
 msgstr "Lagring mislyktes"
 
-#: src/fileio.rs:1236
-#: src/hexview.rs:1535
+#: src/fileio.rs:1301
+#: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Tidsavbrudd under sikkerhetskopiering"
 
-#: src/fileio.rs:1241
-#: src/hexview.rs:1423
+#: src/fileio.rs:1306
+#: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "Sikkerhetskopi er ikke mulig"
 
-#: src/fileio.rs:1243
-#: src/hexview.rs:1424
+#: src/fileio.rs:1308
+#: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "_Lagre uten sikkerhetskopi"
 
-#: src/fileio.rs:1263
-#: src/hexview.rs:1521
+#: src/fileio.rs:1328
+#: src/hexview.rs:1527
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "Tidsavbrudd ved skriving – stedet svarer ikke"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1372
 msgid "Änderungen speichern?"
 msgstr "Lagre endringene?"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1372
 msgid "Alle Änderungen speichern?"
 msgstr "Lagre alle endringer?"
 
-#: src/fileio.rs:1317
-#: src/hexview.rs:1638
+#: src/fileio.rs:1382
+#: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:678
+#: src/mcp_tools.rs:709
 msgid "_Speichern"
 msgstr "_Lagre"
 
-#: src/fileio.rs:1465
+#: src/fileio.rs:1530
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "Fanelisten endres akkurat nå"
 
-#: src/fileio.rs:1480
+#: src/fileio.rs:1545
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "Fanelisten var låst"
 
-#: src/fileio.rs:1511
+#: src/fileio.rs:1576
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Tidsavbrudd ved lagring av økten (20 s)"
 
-#: src/fileio.rs:1608
+#: src/fileio.rs:1673
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Faner som ikke var lagret, er reddet"
 
-#: src/fileio.rs:1609
+#: src/fileio.rs:1674
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Forrige gang ble Kladde++ lukket uten å spørre. Fanene som ikke var lagret, er gjenopprettet."
 
-#: src/fileio.rs:1661
+#: src/fileio.rs:1726
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Filen er endret utenfor Kladde++ siden forrige økt. Teksten din som ikke er lagret, beholdes; Kladde++ spør før den lagres."
 
-#: src/fileio.rs:1669
+#: src/fileio.rs:1734
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Denne filen ble ikke lest uten tap; lagring bare etter spørsmål."
 
-#: src/fileio.rs:1812
+#: src/fileio.rs:1877
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Ingen lukket fane å gjenopprette"
 
@@ -2247,138 +2264,143 @@ msgstr "Ingen lukket fane å gjenopprette"
 msgid "Die Verknüpfung zeigt auf keine erreichbare Datei ({e})."
 msgstr "Lenken peker ikke til en fil som kan nås ({e})."
 
-#: src/fileio.rs:251
+#: src/fileio.rs:265
 #, rust-format
 msgid "Sprache „{lang}“ ist unbekannt"
 msgstr "Språket «{lang}» er ukjent"
 
-#: src/fileio.rs:287
+#: src/fileio.rs:301
 #, rust-format
 msgid "„{}“ geladen in {ms} ms"
 msgstr "«{}» lastet inn på {ms} ms"
 
-#: src/fileio.rs:427
-#: src/main.rs:450
+#: src/fileio.rs:441
+#: src/main.rs:451
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Åpne {n} filer?"
 
-#: src/fileio.rs:428
+#: src/fileio.rs:442
 #, rust-format
 msgid "Es sollen {n} Dateien auf einmal geöffnet werden (z. B. von einem anderen Programm übergeben). Das kann viel Arbeitsspeicher brauchen."
 msgstr "{n} filer skal åpnes samtidig (f.eks. overlevert av et annet program). Det kan kreve mye minne."
 
-#: src/fileio.rs:479
+#: src/fileio.rs:493
 #, rust-format
 msgid "{}\n\nDer Ort hat nicht innerhalb von 5 Sekunden geantwortet (Netzlaufwerk?)."
 msgstr "{}\n\nStedet svarte ikke innen 5 sekunder (nettverksstasjon?)."
 
-#: src/fileio.rs:508
+#: src/fileio.rs:522
 #, rust-format
 msgid "{}\n\nKladde++ läuft als Flatpak und sieht nur Dateien, die ihm übergeben werden. Öffnen Sie die Datei über „Öffnen …“, per Doppelklick im Dateimanager oder so:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ datei.txt @@"
 msgstr "{}\n\nKladde++ kjører som Flatpak og ser bare filer som gis til det. Åpne filen via «Åpne…», med dobbeltklikk i filbehandleren eller slik:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ fil.txt @@"
 
-#: src/fileio.rs:515
+#: src/fileio.rs:529
 #, rust-format
 msgid "{}\n\nDer Ordner existiert nicht."
 msgstr "{}\n\nMappen finnes ikke."
 
-#: src/fileio.rs:569
+#: src/fileio.rs:583
 #, rust-format
 msgid "„{}“ ist schon offen (dieselbe Datei)"
 msgstr "«{}» er allerede åpen (samme fil)"
 
-#: src/fileio.rs:580
+#: src/fileio.rs:594
 #, rust-format
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\n«Åpne som heks» viser og redigerer selve bytene – lagring skriver nøyaktig dem tilbake. «Åpne som tekst» viser dem som tekst (NUL-byte som �), skrivebeskyttet – redigering først når «Rediger → Skrivebeskyttet» er slått av."
 
-#: src/fileio.rs:724
+#: src/fileio.rs:738
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "Stedet kan ikke nås: {e}"
 
-#: src/fileio.rs:798
+#: src/fileio.rs:762
+#, rust-format
+msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
+msgstr "«{}» har en linje på {} KB (grense: {} KB, kan stilles inn under Innstillinger → Filer). Svært lange linjer krever mye minne i redigeringsprogrammet og gjør det tregt.\n\n«Begrenset» åpner den skrivebeskyttet og uten linjebryting, «Som heks» viser bare bytene."
+
+#: src/fileio.rs:863
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "«{}» lastes inn på nytt fra disken. Du kan få endringene tilbake etterpå med Ctrl+Z."
 
-#: src/fileio.rs:826
+#: src/fileio.rs:891
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "Filen ble {what} utenfor Kladde++."
 
-#: src/fileio.rs:952
+#: src/fileio.rs:1017
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "«{}» er allerede åpen i en annen fane{}. Hvis du lagrer her, overskrives filen, og den andre fanen viser deretter en utdatert tilstand."
 
-#: src/fileio.rs:1004
+#: src/fileio.rs:1069
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "«{}» kunne ikke nås; innholdet ble aldri lastet inn og overskrives derfor ikke."
 
-#: src/fileio.rs:1025
+#: src/fileio.rs:1090
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "«{}» ble vist som tekst via «Åpne likevel», selv om det ikke er en tekstfil. Lagring skriver den viste teksten som UTF-8 (med � i stedet for uleselige byte) over filen – det opprinnelige innholdet går tapt og kan ikke gjenopprettes."
 
-#: src/fileio.rs:1057
+#: src/fileio.rs:1122
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nKodingen ble bare gjettet – kontroller den. Hvis {} er feil, last inn filen på nytt med riktig koding. Ingenting er lagret."
 
-#: src/fileio.rs:1062
+#: src/fileio.rs:1127
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nIngenting er lagret. I UTF-8 beholdes alle tegn."
 
-#: src/fileio.rs:1116
+#: src/fileio.rs:1181
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "Da «{}» ble åpnet, kunne noen tegn ikke konverteres (de vises som �). Lagring erstatter de opprinnelige bytene på disse stedene for godt – de går tapt.\n\nTips: «Last inn på nytt med koding» i statuslinjen prøver en annen koding."
 
-#: src/fileio.rs:1144
+#: src/fileio.rs:1209
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nIngenting ble lagret; teksten din er fortsatt i redigeringsprogrammet."
 
-#: src/fileio.rs:1159
+#: src/fileio.rs:1224
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "«{}» er endret siden Kladde++ åpnet eller lagret den – kanskje av et annet program.\n\nOverskriv erstatter disse andre endringene. Last inn på nytt henter dem inn i redigeringsprogrammet (din versjon kan fortsatt nås med Ctrl+Z)."
 
-#: src/fileio.rs:1220
+#: src/fileio.rs:1285
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nFilen på disken er uendret; teksten din er fortsatt i redigeringsprogrammet."
 
-#: src/fileio.rs:1242
+#: src/fileio.rs:1307
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Før lagring skulle det tas en sikkerhetskopi av «{}», men det mislyktes:\n\n{e}\n\nLagre uten sikkerhetskopi?"
 
-#: src/fileio.rs:1296
+#: src/fileio.rs:1361
 #, rust-format
 msgid "{}\n\n{}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{}\n\nFilen på disken er uendret; teksten din er fortsatt i redigeringsprogrammet."
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1373
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Ellers går endringer som ikke er lagret, tapt.\n\n{}"
 
-#: src/fileio.rs:1523
+#: src/fileio.rs:1588
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nFaner som ikke er lagret, finnes akkurat nå bare i redigeringsprogrammet. Lagre viktige dokumenter."
 
-#: src/fileio.rs:1647
+#: src/fileio.rs:1712
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "«{}» finnes ikke akkurat nå. Teksten som ikke var lagret, er gjenopprettet fra økten; lagring oppretter filen der igjen."
 
-#: src/fileio.rs:1654
+#: src/fileio.rs:1719
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "«{}» kan ikke nås akkurat nå ({e}). Teksten som ikke var lagret, er gjenopprettet fra økten."
@@ -2941,7 +2963,7 @@ msgid " · geändert"
 msgstr " · endret"
 
 #: src/hexview.rs:1098
-#: src/hexview.rs:1382
+#: src/hexview.rs:1388
 #: src/hexview.rs:697
 #: src/hexview.rs:716
 msgid "Hex-Ansicht"
@@ -2963,10 +2985,10 @@ msgstr "Dokumentet er endret i mellomtiden – disse bytene er utdaterte."
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "Filen er endret i mellomtiden – disse bytene er utdaterte."
 
-#: src/hexview.rs:1397
-#: src/hexview.rs:1405
-#: src/hexview.rs:1418
-#: src/hexview.rs:1426
+#: src/hexview.rs:1403
+#: src/hexview.rs:1411
+#: src/hexview.rs:1424
+#: src/hexview.rs:1432
 msgid "_Neu einlesen"
 msgstr "_Les på nytt"
 
@@ -3036,63 +3058,63 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "De endrede bytene er ikke brukt eller lagret ennå."
 
 #: src/hexview.rs:1050
-#: src/hexview.rs:1637
+#: src/hexview.rs:1643
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "_Forkast"
 
 #: src/hexview.rs:1245
-#: src/hexview.rs:1675
+#: src/hexview.rs:1681
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "Dokumentet er ikke lenger åpent"
 
-#: src/hexview.rs:1250
+#: src/hexview.rs:1251
 msgid "Übernehmen wird vorbereitet …"
 msgstr "Bruken forberedes …"
 
-#: src/hexview.rs:1258
+#: src/hexview.rs:1259
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "Dokumentet eller bytene ble endret i mellomtiden – ikke tatt i bruk. Prøv igjen."
 
-#: src/hexview.rs:1323
-#: src/hexview.rs:1708
+#: src/hexview.rs:1324
+#: src/hexview.rs:1714
 msgid "Bytes übernommen"
 msgstr "Byte brukt"
 
-#: src/hexview.rs:1394
+#: src/hexview.rs:1400
 msgid "Dokument inzwischen geändert"
 msgstr "Dokumentet er endret i mellomtiden"
 
-#: src/hexview.rs:1398
+#: src/hexview.rs:1404
 msgid "_Trotzdem übernehmen"
 msgstr "_Bruk likevel"
 
-#: src/hexview.rs:1410
+#: src/hexview.rs:1416
 msgid "Datei gibt es nicht mehr"
 msgstr "Filen finnes ikke lenger"
 
-#: src/hexview.rs:1411
+#: src/hexview.rs:1417
 msgid "Neu _anlegen"
 msgstr "_Opprett på nytt"
 
-#: src/hexview.rs:1426
+#: src/hexview.rs:1432
 msgid "Datei wurde ersetzt"
 msgstr "Filen er erstattet"
 
-#: src/hexview.rs:1429
+#: src/hexview.rs:1435
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "Dokumentet er endret siden heksvisningen leste bytene. «Les på nytt» henter den nye tilstanden (endringene her går tapt); «Bruk likevel» erstatter hele teksten med disse bytene (endringene i dokumentet går tapt – Ctrl+Z i dokumentet henter dem tilbake)."
 
-#: src/hexview.rs:1471
-#: src/hexview.rs:1688
+#: src/hexview.rs:1477
+#: src/hexview.rs:1694
 msgid "Keine Änderungen"
 msgstr "Ingen endringer"
 
-#: src/hexview.rs:1633
+#: src/hexview.rs:1639
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Lagre endringene i hexvisningen?"
 
-#: src/hexview.rs:1730
+#: src/hexview.rs:1736
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "Bytene inneholder nullbyte – ikke brukt som tekst."
 
@@ -3122,34 +3144,34 @@ msgstr "Teksten kan ikke skrives som byte i {}: {e:?}"
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1503
+#: src/hexview.rs:1509
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "Lagret: {}"
 
-#: src/hexview.rs:1508
+#: src/hexview.rs:1514
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "Lagret: {} – endringer gjort under lagringen er ikke lagret ennå"
 
-#: src/hexview.rs:1548
-#: src/hexview.rs:1565
+#: src/hexview.rs:1554
+#: src/hexview.rs:1571
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "«{}» er skrivebeskyttet (ingen skrivetilgang) – ikke lagret."
 
-#: src/hexview.rs:1550
+#: src/hexview.rs:1556
 #, rust-format
 msgid "„{}“ wurde nicht gespeichert: {}"
 msgstr "«{}» ble ikke lagret: {}"
 
-#: src/hexview.rs:1630
+#: src/hexview.rs:1636
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "Ellers går de endrede bytene tapt.\n\n{}"
 
-#: src/hexview.rs:1728
-#: src/hexview.rs:1753
+#: src/hexview.rs:1734
+#: src/hexview.rs:1759
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "Bytene er ikke gyldig tekst i {} – ikke brukt."
@@ -3935,65 +3957,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro importert – ikke alt ble overtatt"
 msgstr[1] "{n} makroer importert – ikke alt ble overtatt"
 
-#: src/main.rs:452
-#: src/mcp_tools.rs:574
+#: src/main.rs:453
+#: src/mcp_tools.rs:605
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Åpne"
 
-#: src/main.rs:581
+#: src/main.rs:582
 msgid "Einstellungen teilweise ungültig"
 msgstr "Innstillingene er delvis ugyldige"
 
-#: src/main.rs:584
+#: src/main.rs:585
 msgid "Einstellungen beschädigt"
 msgstr "Innstillingene er skadet"
 
-#: src/main.rs:585
+#: src/main.rs:586
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "«Ikke overskriv»: endringene fra denne økten går til en egen fil (settings.json.ungespeichert) og går ikke tapt."
 
-#: src/main.rs:586
+#: src/main.rs:587
 msgid "_Nicht überschreiben"
 msgstr "_Ikke overskriv"
 
-#: src/main.rs:586
+#: src/main.rs:587
 msgid "Einstellungen neu _speichern"
 msgstr "Lagre innstillingene _på nytt"
 
-#: src/main.rs:1303
+#: src/main.rs:1304
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1651
+#: src/main.rs:1652
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ kjører allerede med denne innstillingsmappen: dette er et ekstra vindu – økt, nylig-liste og innstillinger forblir uendret"
 
-#: src/main.rs:1653
+#: src/main.rs:1654
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Ekstra Kladde++-vindu: hovedvinduets økt, nylig-liste og innstillinger forblir uendret"
 
-#: src/main.rs:379
+#: src/main.rs:380
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Det brukerdefinerte språket «{n}» importeres ikke"
 
-#: src/main.rs:451
+#: src/main.rs:452
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "«-r» fant {n} passende filer{note}."
 
-#: src/main.rs:461
+#: src/main.rs:462
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "«-r»: søket ble avkortet{note}"
 
-#: src/main.rs:465
+#: src/main.rs:466
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "«-r»: ingen passende filer{note}"
 
-#: src/main.rs:599
+#: src/main.rs:600
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Endringene fra denne økten lagres i «{}» – settings.json forblir urørt."
@@ -4109,66 +4131,66 @@ msgstr "Tilkoblingen ble ikke tillatt i redigeringsprogrammet."
 msgid "{p} (über {me})"
 msgstr "{p} (via {me})"
 
-#: src/mcp_tools.rs:160
+#: src/mcp_tools.rs:191
 msgid "KI-Schnittstelle nicht gestartet"
 msgstr "KI-grensesnittet er ikke startet"
 
-#: src/mcp_tools.rs:235
+#: src/mcp_tools.rs:266
 msgid "KI-Assistent getrennt"
 msgstr "KI-assistenten er koblet fra"
 
-#: src/mcp_tools.rs:569
+#: src/mcp_tools.rs:600
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Åpne filen for KI-assistenten?"
 
-#: src/mcp_tools.rs:616
+#: src/mcp_tools.rs:647
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Stedet ligger ikke i en delt mappe."
 
-#: src/mcp_tools.rs:619
+#: src/mcp_tools.rs:650
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Dokumentet lagres under et nytt navn."
 
-#: src/mcp_tools.rs:621
+#: src/mcp_tools.rs:652
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "En eksisterende fil blir overskrevet."
 
-#: src/mcp_tools.rs:671
+#: src/mcp_tools.rs:702
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "La KI-assistenten lagre?"
 
-#: src/mcp_tools.rs:728
+#: src/mcp_tools.rs:764
 msgid "other_path needs the access mode 'Dateien' (the user sets it in Kladde++'s preferences); use other_document_id instead."
 msgstr "other_path krever tilgangsmodusen 'Dateien' (brukeren stiller den inn i Kladde++-innstillingene); bruk other_document_id i stedet."
 
-#: src/mcp_tools.rs:1066
+#: src/mcp_tools.rs:1102
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Dele denne mappen med KI-assistenten?"
 
-#: src/mcp_tools.rs:1067
+#: src/mcp_tools.rs:1103
 msgid "Freigeben"
 msgstr "Tillat"
 
-#: src/mcp_tools.rs:1074
+#: src/mcp_tools.rs:1110
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Mappen er delt med KI-assistenten (Innstillinger → Generelt)"
 
-#: src/mcp_tools.rs:334
+#: src/mcp_tools.rs:365
 #, rust-format
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Et program vil ha tilgang til Kladde++ via MCP-grensesnittet.\n\nProgram: {} (PID {})\nModus: {}\n\nTillat dette bare hvis du selv nettopp startet KI-assistenten. Tillatelsen gjelder bare dette programmet mens det kjører. Med «Koble fra» i banneret kan du avslutte tilkoblingen når som helst."
 
-#: src/mcp_tools.rs:570
+#: src/mcp_tools.rs:601
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "KI-assistenten vil åpne og lese denne filen:\n\n{}\n\nDen ligger ikke i en delt mappe."
 
-#: src/mcp_tools.rs:672
+#: src/mcp_tools.rs:703
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "KI-assistenten vil lagre «{}» på disken:\n\n{}\n\n{}\n\nDette kan ikke angres med Ctrl+Z."
 
-#: src/mcp_tools.rs:708
+#: src/mcp_tools.rs:735
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "KI-assistenten vil lukke «{}» og forkaste endringer som ikke er lagret."
@@ -4313,7 +4335,7 @@ msgid "Enthaltenden Ordner öffnen"
 msgstr "Åpne overordnet mappe"
 
 #: src/menus.rs:223
-#: src/prefs24.rs:299
+#: src/prefs24.rs:315
 msgid "Im Internet suchen"
 msgstr "Søk på Internett"
 
@@ -5888,67 +5910,79 @@ msgstr "Sist brukte mappe"
 msgid "Diesen Ordner gibt es nicht"
 msgstr "Denne mappen finnes ikke"
 
-#: src/prefs24.rs:240
+#: src/prefs24.rs:239
+msgid "Sehr lange Zeilen"
+msgstr "Svært lange linjer"
+
+#: src/prefs24.rs:241
+msgid "Nachfragen ab einer Zeilenlänge von (KB)"
+msgstr "Spør fra en linjelengde på (KB)"
+
+#: src/prefs24.rs:242
+msgid "Beim Öffnen: eingeschränkt (schreibgeschützt, ohne Umbruch), als Hex oder normal. 0: nie fragen"
+msgstr "Ved åpning: begrenset (skrivebeskyttet, uten bryting), som heks eller normalt. 0: spør aldri"
+
+#: src/prefs24.rs:256
 msgid "Einträge (0–30)"
 msgstr "Oppføringer (0–30)"
 
-#: src/prefs24.rs:253
+#: src/prefs24.rs:269
 msgid "Vollständigen Pfad anzeigen"
 msgstr "Vis hele stien"
 
-#: src/prefs24.rs:264
+#: src/prefs24.rs:280
 msgid "Sicherung beim Speichern"
 msgstr "Sikkerhetskopi ved lagring"
 
-#: src/prefs24.rs:265
+#: src/prefs24.rs:281
 msgid "Vor dem Überschreiben wird der bisherige Inhalt der Datei gesichert. Einfach: „datei.bak“ daneben (ist der Ordner schreibgeschützt, im Sicherungsordner). Ausführlich: eine Kopie mit Datum und Uhrzeit im Sicherungsordner, der Pfad der Datei darunter nachgebildet. Gelingt die Sicherung nicht, fragt Kladde++ vor dem Speichern."
 msgstr "Før en fil overskrives, tas det en sikkerhetskopi av det forrige innholdet. Enkel: «fil.bak» ved siden av (i sikkerhetskopimappen hvis mappen er skrivebeskyttet). Utførlig: en kopi med dato og klokkeslett i sikkerhetskopimappen, med filens sti gjenskapt under den. Hvis sikkerhetskopien mislykkes, spør Kladde++ før lagring."
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Sicherung"
 msgstr "Sikkerhetskopi"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Aus"
 msgstr "Av"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Einfach (.bak)"
 msgstr "Enkel (.bak)"
 
-#: src/prefs24.rs:267
+#: src/prefs24.rs:283
 msgid "Ausführlich (mit Zeitstempel)"
 msgstr "Utførlig (med tidsstempel)"
 
-#: src/prefs24.rs:270
+#: src/prefs24.rs:286
 msgid "Sicherungsordner (leer: Standard)"
 msgstr "Sikkerhetskopimappe (tom: standard)"
 
-#: src/prefs24.rs:272
+#: src/prefs24.rs:288
 msgid "Bitte einen vollständigen Pfad angeben"
 msgstr "Oppgi en fullstendig sti"
 
-#: src/prefs24.rs:276
+#: src/prefs24.rs:292
 msgid "Kopien je Datei behalten (ausführlich)"
 msgstr "Kopier å beholde per fil (utførlig)"
 
-#: src/prefs24.rs:287
+#: src/prefs24.rs:303
 msgid "Kopien löschen nach … Tagen (0: nie)"
 msgstr "Slett kopier etter … dager (0: aldri)"
 
-#: src/prefs24.rs:301
+#: src/prefs24.rs:317
 msgid "Eigene Adresse"
 msgstr "Egen adresse"
 
-#: src/prefs24.rs:303
+#: src/prefs24.rs:319
 msgid "Suchmaschine"
 msgstr "Søkemotor"
 
-#: src/prefs24.rs:310
+#: src/prefs24.rs:326
 msgid "Eigene Adresse (https://…%s…)"
 msgstr "Egen adresse (https://…%s…)"
 
-#: src/prefs24.rs:312
+#: src/prefs24.rs:328
 msgid "Die Adresse muss mit https:// beginnen und %s enthalten"
 msgstr "Adressen må begynne med https:// og inneholde %s"
 
@@ -6874,65 +6908,65 @@ msgstr "Ugyldig erstatning: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (fra linje {line})"
 
-#: src/settings.rs:304
+#: src/settings.rs:306
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "Side $(CURRENT_PRINTING_PAGE) av $(TOTAL_PAGES)"
 
-#: src/settings.rs:745
+#: src/settings.rs:748
 msgid "Einstellungen nicht gespeichert"
 msgstr "Innstillinger ikke lagret"
 
-#: src/settings.rs:532
+#: src/settings.rs:535
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "Verdier utenfor tillatt område ble justert: {}."
 
-#: src/settings.rs:623
+#: src/settings.rs:626
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " Den opprinnelige filen ligger i «{}»."
 
-#: src/settings.rs:626
+#: src/settings.rs:629
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "Ugyldige verdier i innstillingene ({}) ble satt til standard; alle andre innstillinger beholdes.{kept} ({e})"
 
-#: src/settings.rs:636
+#: src/settings.rs:639
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " En kopi ligger i «{}»."
 
-#: src/settings.rs:640
+#: src/settings.rs:643
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Innstillingene (settings.json) er skadet ({e}).{kept} Sikkerhetskopien «{g}» brukes. Den skadde filen overskrives bare hvis du godtar det."
 
-#: src/settings.rs:644
+#: src/settings.rs:647
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Innstillingene (settings.json) er skadet ({e}).{kept} Foreløpig gjelder standardverdiene; den skadde filen overskrives bare hvis du godtar det."
 
-#: src/settings.rs:823
+#: src/settings.rs:826
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "Øktfilen manglet; sikkerhetskopien «{g}» ble gjenopprettet."
 
-#: src/settings.rs:829
+#: src/settings.rs:832
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " Den ble beholdt som «{}»."
 
-#: src/settings.rs:834
+#: src/settings.rs:837
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "Øktfilen var skadet ({e}).{kept} Sikkerhetskopien «{g}» ble lastet inn."
 
-#: src/settings.rs:838
+#: src/settings.rs:841
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "Øktfilen var skadet ({e}).{kept}"
 
-#: src/settings.rs:587
+#: src/settings.rs:590
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7893,47 +7927,47 @@ msgstr "Oransje"
 msgid "Rosa"
 msgstr "Rosa"
 
-#: src/tabs.rs:622
+#: src/tabs.rs:623
 msgid "Datei nicht erreichbar"
 msgstr "Filen kan ikke nås"
 
-#: src/tabs.rs:624
+#: src/tabs.rs:625
 msgid "Ungespeicherte Änderungen"
 msgstr "Endringer som ikke er lagret"
 
-#: src/tabs.rs:637
+#: src/tabs.rs:638
 msgid "Wird überwacht (tail -f)"
 msgstr "Overvåkes (tail -f)"
 
-#: src/tabs.rs:639
+#: src/tabs.rs:640
 msgid "Schreibgeschützt"
 msgstr "Skrivebeskyttet"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:664
 msgid "Noch nicht gespeichert"
 msgstr "Ikke lagret ennå"
 
-#: src/tabs.rs:652
+#: src/tabs.rs:653
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:653
+#: src/tabs.rs:654
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:659
+#: src/tabs.rs:660
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Tekstbehandler – {label}"
 
-#: src/tabs.rs:680
+#: src/tabs.rs:681
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:714
+#: src/tabs.rs:715
 #, rust-format
 msgid "Neu {n}"
 msgstr "Ny {n}"
@@ -8420,179 +8454,179 @@ msgstr "{} {what} ({bytes}, {enc}, linjeslutt {})"
 msgid "Fehler: {e}"
 msgstr "Feil: {e}"
 
-#: src/udl.rs:267
+#: src/udl.rs:272
 msgid "Keine benutzerdefinierte Sprache von Notepad++ (es fehlt <UserLang>)."
 msgstr "Ikke et brukerdefinert språk fra Notepad++ (<UserLang> mangler)."
 
-#: src/udl.rs:276
+#: src/udl.rs:281
 msgid "Eine Sprache hat keinen Namen."
 msgstr "Et språk har ikke noe navn."
 
-#: src/udl.rs:1005
+#: src/udl.rs:1019
 msgid "Keine importierte Sprache"
 msgstr "Ikke et importert språk"
 
-#: src/udl.rs:1171
+#: src/udl.rs:1185
 msgid "Vor Paket H importiert: nur Schlüsselwörter (in Liste 1), Kommentare, Farben, Endungen und Faltwörter sind erhalten."
 msgstr "Importert med en eldre versjon av Kladde++: bare nøkkelordene (i liste 1), kommentarer, farger, filendelser og brettord beholdes."
 
-#: src/udl.rs:1183
+#: src/udl.rs:1197
 msgid "Die Sprache braucht einen Namen."
 msgstr "Språket trenger et navn."
 
-#: src/udl.rs:1207
+#: src/udl.rs:1221
 msgid "Sprache nicht gefunden"
 msgstr "Fant ikke språket"
 
-#: src/udl.rs:329
+#: src/udl.rs:334
 #, rust-format
 msgid "Eine Liste wurde auf {} Wörter gekürzt ({} nicht übernommen)."
 msgstr "En liste ble avkortet til {} ord ({} ikke overtatt)."
 
-#: src/udl.rs:339
+#: src/udl.rs:344
 #, rust-format
 msgid "Schlüsselwörter {}: auf {} Wörter gekürzt ({} nicht übernommen)."
 msgstr "Nøkkelord {}: avkortet til {} ord ({} ikke overtatt)."
 
-#: src/udl.rs:362
+#: src/udl.rs:370
 #, rust-format
 msgid "Begrenzer {}: auf {} Anfänge gekürzt ({} nicht übernommen)."
 msgstr "Skilletegn {}: avkortet til {} åpninger ({} ikke overtatt)."
 
-#: src/udl.rs:370
+#: src/udl.rs:378
 #, rust-format
 msgid "Kommentare: auf {} Anfänge gekürzt ({} nicht übernommen)."
 msgstr "Kommentarer: avkortet til {} åpninger ({} ikke overtatt)."
 
-#: src/udl.rs:395
+#: src/udl.rs:403
 #, rust-format
 msgid "Faltwörter: auf {} gekürzt ({} nicht übernommen)."
 msgstr "Brettord: avkortet til {} ({} ikke overtatt)."
 
-#: src/udl.rs:771
+#: src/udl.rs:785
 #, rust-format
 msgid "Muster „{}…“ ({} KB): {}"
 msgstr "Mønster «{}…» ({} KB): {}"
 
-#: src/udl.rs:1187
+#: src/udl.rs:1201
 #, rust-format
 msgid "Zu viele Wörter ({words}; höchstens {MAX_WORDS})."
 msgstr "For mange ord ({words}; høyst {MAX_WORDS})."
 
-#: src/udl.rs:1191
+#: src/udl.rs:1205
 #, rust-format
 msgid "Zu viele Faltwörter ({folds}; höchstens {MAX_FOLD_WORDS})."
 msgstr "For mange brettord ({folds}; høyst {MAX_FOLD_WORDS})."
 
-#: src/udl.rs:1195
+#: src/udl.rs:1209
 #, rust-format
 msgid "Zu viele Kommentar- und Begrenzer-Anfänge ({coded})."
 msgstr "For mange begynnelser av kommentarer og skilletegn ({coded})."
 
-#: src/udl.rs:1199
+#: src/udl.rs:1213
 #, rust-format
 msgid "Ein Ausdruck der erzeugten Sprache ist ungültig: {b}"
 msgstr "Et uttrykk i det genererte språket er ugyldig: {b}"
 
-#: src/udl.rs:1210
+#: src/udl.rs:1224
 #, rust-format
 msgid "Eine Sprache „{new_name}“ gibt es schon."
 msgstr "Det finnes allerede et språk «{new_name}»."
 
-#: src/udl.rs:1392
+#: src/udl.rs:1406
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "«{}» kan ikke fargelegges:\n{}"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Kommentar"
 msgstr "Kommentar"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Zeilenkommentar"
 msgstr "Linjekommentar"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Zahl"
 msgstr "Tall"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 1"
 msgstr "Nøkkelord 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 2"
 msgstr "Nøkkelord 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 3"
 msgstr "Nøkkelord 3"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 4"
 msgstr "Nøkkelord 4"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 5"
 msgstr "Nøkkelord 5"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 6"
 msgstr "Nøkkelord 6"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 7"
 msgstr "Nøkkelord 7"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Schlüsselwörter 8"
 msgstr "Nøkkelord 8"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Operator"
 msgstr "Operator"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Code 1"
 msgstr "Bretting i kode 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Code 2"
 msgstr "Bretting i kode 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Faltung im Kommentar"
 msgstr "Bretting i kommentarer"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 1"
 msgstr "Skilletegn 1"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 2"
 msgstr "Skilletegn 2"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 3"
 msgstr "Skilletegn 3"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 4"
 msgstr "Skilletegn 4"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 5"
 msgstr "Skilletegn 5"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 6"
 msgstr "Skilletegn 6"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 7"
 msgstr "Skilletegn 7"
 
-#: src/udl.rs:107
+#: src/udl.rs:112
 msgid "Begrenzer 8"
 msgstr "Skilletegn 8"
 

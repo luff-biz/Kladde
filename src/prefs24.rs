@@ -235,6 +235,22 @@ pub fn files_page(ed: &Rc<Editor>) -> adw::PreferencesPage {
     ));
     page.add(&dirs);
 
+    // Issue #7: the limit of the question about very long lines
+    let long = adw::PreferencesGroup::builder().title(crate::i18n::t("Sehr lange Zeilen")).build();
+    let ll = adw::SpinRow::with_range(0.0, 1_048_576.0, 256.0);
+    ll.set_title(crate::i18n::t("Nachfragen ab einer Zeilenlänge von (KB)"));
+    ll.set_subtitle(crate::i18n::t("Beim Öffnen: eingeschränkt (schreibgeschützt, ohne Umbruch), als Hex oder normal. 0: nie fragen"));
+    ll.set_value(s.long_line_warn_kb as f64);
+    let w = Rc::downgrade(ed);
+    ll.connect_value_notify(move |r| {
+        if let Some(ed) = w.upgrade() {
+            ed.settings.borrow_mut().long_line_warn_kb = r.value() as u32;
+            ed.settings.borrow().save();
+        }
+    });
+    long.add(&ll);
+    page.add(&long);
+
     let recent = adw::PreferencesGroup::builder().title(crate::i18n::t("Zuletzt geöffnet")).build();
     let n = adw::SpinRow::with_range(0.0, 30.0, 1.0);
     n.set_title(crate::i18n::t("Einträge (0–30)"));

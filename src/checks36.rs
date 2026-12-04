@@ -68,7 +68,7 @@ fn hexes_close() {
 /// The dialog on screen: heading, body and answer ids.
 fn dialog(ed: &Editor) -> Option<(String, String, Vec<String>)> {
     let a = ed.window.visible_dialog()?.downcast::<adw::AlertDialog>().ok()?;
-    let ids = ["cancel", "discard", "save", "save-as", "reload", "force", "keep", "ok", "overwrite"].iter().filter(|id| a.has_response(id)).map(|s| s.to_string()).collect();
+    let ids = ["cancel", "discard", "save", "save-as", "reload", "force", "keep", "ok", "overwrite", "hex", "normal", "restricted"].iter().filter(|id| a.has_response(id)).map(|s| s.to_string()).collect();
     Some((a.heading().unwrap_or_default().to_string(), a.body().to_string(), ids))
 }
 
@@ -109,6 +109,7 @@ pub fn round36_checks(ed: &Rc<Editor>) {
         "quit" => quit(),
         "eol" => eol(),
         "mcpclose" => mcpclose(),
+        "longline" => longline(),
         _ => VecDeque::new(),
     };
     go(
@@ -475,4 +476,111 @@ fn mcpclose() -> VecDeque<S> {
         W::Ms(10)
     }));
     s
+}
+
+// ------------------------------------------------------------------ #7
+fn rss_mb() -> u64 {
+    std::fs::read_to_string("/proc/self/status").ok().and_then(|s| s.lines().find(|l| l.starts_with("VmRSS")).and_then(|l| l.split_whitespace().nth(1)).and_then(|k| k.parse::<u64>().ok())).unwrap_or(0) / 1024
+}
+
+fn long_file(name: &str, mb: usize) -> PathBuf {
+    let p = dir().join(name);
+    let mut t = String::from("kurze Zeile\n");
+    while t.len() < mb * 1024 * 1024 {
+        t.push_str("abcdefghij klmnopqrst uvwxyz 0123456789 ");
+    }
+    t.push_str("\nEnde\n");
+    std::fs::write(&p, t).unwrap();
+    p
+}
+
+fn longline() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        ed.settings.borrow_mut().long_line_warn_kb = 1024;
+        let p = long_file("lang1.txt", 3);
+        open(ed, "l1", &p);
+        W::Until(Box::new(|| crate::fileio::logged().iter().any(|l| l.contains("Sehr lange Zeile") || l.contains("Very long line"))), 10000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let q = dialog(ed);
+        check("7-very-long-line-asks", q.as_ref().is_some_and(|(_, _, ids)| ["cancel", "hex", "normal", "restricted"].iter().all(|a| ids.iter().any(|x| x == a))), format!("{:?}", q.map(|q| q.2)));
+        answer(ed, "restricted");
+        W::Until(Box::new(|| try_get("l1").is_some()), 20000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("l1");
+        let wraps = d.views().iter().any(|v| v.wrap_mode() != gtk::WrapMode::None);
+        check("7-restricted-is-read-only-without-wrapping", d.edit_block().is_some() && !wraps && d.buffer.line_count() >= 3, format!("blocked {:?} wraps {wraps} lines {} rss {} MB", d.edit_block().map(|b| b.de()), d.buffer.line_count(), rss_mb()));
+        // the preferences don't bring wrapping back
+        ed.settings.borrow_mut().wrap = true;
+        ed.apply_settings_to_all();
+        let wraps = d.views().iter().any(|v| v.wrap_mode() != gtk::WrapMode::None);
+        check("7-restricted-stays-without-wrapping", !wraps, "");
+        ed.settings.borrow_mut().wrap = false;
+        ed.apply_settings_to_all();
+        // „Als Hex öffnen“: no text tab, a hex window of the file
+        let p = long_file("lang2.txt", 3);
+        open(ed, "l2", &p);
+        W::Until(Box::new(|| crate::fileio::logged().iter().filter(|l| l.contains("Sehr lange Zeile") || l.contains("Very long line")).count() >= 2), 10000)
+    }));
+    s.push_back(Box::new(|ed| {
+        answer(ed, "hex");
+        W::Until(Box::new(|| crate::hexview::last().is_some()), 20000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let tab = try_get("l2").is_some();
+        let hex = crate::hexview::last().is_some_and(|h| h.window.title().is_some_and(|t| t.contains("lang2.txt")));
+        check("7-as-hex-opens-only-the-bytes", !tab && hex, format!("text tab {tab}, hex window {hex}"));
+        hexes_close();
+        // the limit 0: never asks
+        ed.settings.borrow_mut().long_line_warn_kb = 0;
+        let p = long_file("lang3.txt", 2);
+        open(ed, "l3", &p);
+        W::Until(Box::new(|| try_get("l3").is_some()), 20000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let n = crate::fileio::logged().iter().filter(|l| l.contains("Sehr lange Zeile") || l.contains("Very long line")).count();
+        check("7-limit-0-never-asks", n == 2 && try_get("l3").is_some(), format!("{n} questions"));
+        // a hex change far apart in a 2 MB line: only the bytes that differ go in
+        let d = get("l3");
+        ed.select_doc(&d);
+        let h = crate::hexview::open_doc(ed).unwrap();
+        h.set_cursor(20);
+        h.put(b'Q');
+        h.set_cursor(1_500_000);
+        h.put(b'R');
+        put_rss(rss_mb());
+        gap_reset();
+        set_flag(0);
+        crate::hexview::commit_with_then(ed, &h, crate::hexview::Allow::default(), |ok| set_flag(if ok { 1 } else { 2 }));
+        W::Until(Box::new(|| flag() != 0), 60000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("l3");
+        let more = rss_mb() as i64 - get_rss() as i64;
+        let t = d.text();
+        let ok = t.as_bytes().get(20 - 0) == Some(&b'Q') || t.contains('Q');
+        check("7-long-line-hex-apply-memory", ok && more < 200, format!("applied {ok}, +{more} MB, longest pause {} ms", gap()));
+        close_dialogs(ed);
+        hexes_close();
+        for k in ["l1", "l3"] {
+            if let Some(d) = try_get(k) {
+                d.buffer.set_modified(false);
+                ed.close_doc(&d);
+            }
+        }
+        W::Ms(10)
+    }));
+    s
+}
+
+thread_local! {
+    static RSS0: Cell<u64> = const { Cell::new(0) };
+}
+fn put_rss(v: u64) {
+    RSS0.with(|x| x.set(v));
+}
+fn get_rss() -> u64 {
+    RSS0.with(|x| x.get())
 }

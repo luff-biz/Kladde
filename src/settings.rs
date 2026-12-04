@@ -192,6 +192,8 @@ pub struct Settings {
     pub custom_global: std::collections::BTreeMap<String, (bool, bool)>,
     /// hex view: bytes per row (8, 16, 32)
     pub hex_width: u32,
+    /// Issue #7: a file with a line longer than this (KB) asks how to open it (0: never)
+    pub long_line_warn_kb: u32,
     /// round 23: fields of later versions (unknown here) – kept when saving
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -310,6 +312,7 @@ impl Default for Settings {
             lang_exts: std::collections::BTreeMap::new(),
             custom_global: std::collections::BTreeMap::new(),
             hex_width: 16,
+            long_line_warn_kb: 1024,
             extra: serde_json::Map::new(),
         }
     }

@@ -175,6 +175,20 @@ pub fn log_dialog(heading: &str, body: &str) {
     }
 }
 
+/// Issue #7: the length in bytes of the longest line of `bytes` (LF, CR or
+/// CRLF end a line; UTF-16 counts its bytes too).
+pub fn longest_line(bytes: &[u8]) -> usize {
+    let mut longest = 0;
+    let mut start = 0;
+    for (i, b) in bytes.iter().enumerate() {
+        if *b == b'\n' || *b == b'\r' {
+            longest = longest.max(i - start);
+            start = i + 1;
+        }
+    }
+    longest.max(bytes.len() - start)
+}
+
 pub(crate) fn file_label(f: &gio::File) -> String {
     f.path().map(|p| p.display().to_string()).unwrap_or_else(|| f.uri().to_string())
 }
@@ -727,11 +741,52 @@ impl Editor {
             };
             // only regular files, size looked at first, read with a hard limit
             // (a question above 64 MB) – for every way a file comes in
-            let read = crate::safeopen::read_for_tab(&ed, &file, LOAD_TIMEOUT, Some(doc.id)).await;
+            let mut read = crate::safeopen::read_for_tab(&ed, &file, LOAD_TIMEOUT, Some(doc.id)).await;
             if ed.doc_by_id(doc.id).is_none() {
                 // closed meanwhile: nothing to put anywhere, no messages
                 doc.loading.set(false);
                 return;
+            }
+            // Issue #7: a very long line costs the text view a lot of memory (a line of
+            // 20 MB: over 1.5 GB) – the person chooses how to open it
+            let mut restricted = false;
+            let limit = ed.settings.borrow().long_line_warn_kb as usize * 1024;
+            let longest = match &read {
+                Ok((bytes, _)) if limit > 0 && !doc.long_line_answered.get() => longest_line(bytes),
+                _ => 0,
+            };
+            if limit > 0 && longest > limit {
+                let (tx, rx) = async_channel::bounded::<String>(1);
+                ed.choose(
+                    crate::i18n::t("Sehr lange Zeile"),
+                    &crate::tr!(
+                        "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes.",
+                        file_label(&file),
+                        longest / 1024,
+                        limit / 1024
+                    ),
+                    &[
+                        ("cancel", crate::i18n::t("_Abbrechen"), None),
+                        ("hex", crate::i18n::t("Als _Hex öffnen"), None),
+                        ("normal", crate::i18n::t("_Trotzdem normal öffnen"), Some(adw::ResponseAppearance::Destructive)),
+                        ("restricted", crate::i18n::t("_Eingeschränkt öffnen"), Some(adw::ResponseAppearance::Suggested)),
+                    ],
+                    move |r| {
+                        let _ = tx.send_blocking(r);
+                    },
+                );
+                match rx.recv().await.unwrap_or_default().as_str() {
+                    "restricted" => restricted = true,
+                    "normal" => {}
+                    "hex" => {
+                        if let Some(p) = file.path() {
+                            let _ = crate::hexview::open_path(&ed, &p);
+                        }
+                        read = Err(crate::safeopen::DECLINED.into());
+                    }
+                    _ => read = Err(crate::safeopen::DECLINED.into()),
+                }
+                doc.long_line_answered.set(true);
             }
             let result = match read {
                 Err(e) => Err(e),
@@ -749,6 +804,16 @@ impl Editor {
                         let r = doc.apply_decoded(&decoded, undoable);
                         doc.stamp.set(stamp);
                         doc.file_id.set(id);
+                        if restricted {
+                            // (issue #7) read-only and without line wrapping
+                            doc.no_wrap.set(true);
+                            doc.user_readonly.set(true);
+                            for v in doc.views() {
+                                v.set_wrap_mode(gtk::WrapMode::None);
+                            }
+                            doc.sync_editable();
+                            ed.toast(crate::i18n::t("Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"));
+                        }
                         ed.refresh_editorconfig(&doc);
                         if first {
                             doc.guess_language();
