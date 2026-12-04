@@ -138,6 +138,33 @@ auf aktueller Grundlage – Rust, GTK 4, libadwaita, GtkSourceView 5, Flatpak �
 Arbeitsweise von Notepad++ beibehält und Eigenes ergänzt, etwa die MCP-Schnittstelle für
 KI-Assistenten und eine Sitzung, die nie ungespeicherten Text verliert.
 
+#### Kladde++, Notepadqq und NotepadNext im Vergleich
+
+Stand: 4. Dezember 2026, verglichen mit **Notepadqq 2.1.1** (3. Juli 2026) und
+**NotepadNext 0.15** (22. September 2026). Jede Zelle der beiden anderen Editoren ist mit
+einem Issue, Release-Hinweis oder Commit des Projekts belegt (verlinkt); die Spalte Kladde++
+folgt [docs/FEATURES.md](docs/FEATURES.md). ✔ ja · ◐ teilweise · ✘ nein
+
+| Funktion | Notepadqq 2.1.1 | NotepadNext 0.15 | Kladde++ |
+|---|---|---|---|
+| Makros (aufzeichnen, abspielen, speichern) | ✘ ([#1062](https://github.com/notepadqq/notepadqq/issues/1062)) | ✔ ([#193](https://github.com/dail8859/NotepadNext/issues/193)) | ✔ |
+| Spaltenmodus | ◐ nur mit der Maus ([#758](https://github.com/notepadqq/notepadqq/issues/758)) | ✔ Maus und Tastatur ([#1008](https://github.com/dail8859/NotepadNext/issues/1008)) | ✔ mit Spalten-Editor |
+| Dateien vergleichen | ✘ ([#944](https://github.com/notepadqq/notepadqq/issues/944)) | ✘ ([#173](https://github.com/dail8859/NotepadNext/issues/173)) | ✔ auch mit gespeicherter Fassung und git |
+| Benutzerdefinierte Sprachen, Notepad++-UDL-Import | ✘ ([#321](https://github.com/notepadqq/notepadqq/issues/321)) | ✘ ([#142](https://github.com/dail8859/NotepadNext/issues/142)) | ✔ |
+| Suchen/Ersetzen in Dateien | ✔ ([#870](https://github.com/notepadqq/notepadqq/issues/870)) | ✘ ([#48](https://github.com/dail8859/NotepadNext/issues/48)) | ✔ mit Vorschau und Rückgängig |
+| Zeilen einer Suche mit Lesezeichen markieren | ✘ ([#734](https://github.com/notepadqq/notepadqq/issues/734)) | ✔ (Release-Hinweise [0.15](https://github.com/dail8859/NotepadNext/releases/tag/v0.15)) | ✔ |
+| Kodierungen außer UTF-8 (Windows-1252 …) | ✔ ([#730](https://github.com/notepadqq/notepadqq/issues/730)) | ◐ UTF-16 seit 0.15, andere offen ([#49](https://github.com/dail8859/NotepadNext/issues/49)) | ✔ |
+| Ungespeicherte Tabs überstehen einen Absturz | ✔ (Release-Hinweise [2.1.0](https://github.com/notepadqq/notepadqq/releases/tag/v2.1.0), [#1183](https://github.com/notepadqq/notepadqq/issues/1183)) | ◐ ([#302](https://github.com/dail8859/NotepadNext/issues/302)) | ✔ |
+| Dunkler Stil für das ganze Fenster | ◐ nur Editor-Themes ([#1061](https://github.com/notepadqq/notepadqq/issues/1061)) | ✘ ([#407](https://github.com/dail8859/NotepadNext/issues/407)) | ✔ |
+| Plugins | ◐ Erweiterungen, experimentell ([#686](https://github.com/notepadqq/notepadqq/issues/686)) | ✘ ([#736](https://github.com/dail8859/NotepadNext/issues/736), [#422](https://github.com/dail8859/NotepadNext/issues/422)) | ✘ bewusst (eingebaute Werkzeuge stattdessen) |
+
+Nicht in der Tabelle, weil Issues und Release-Hinweise der anderen Projekte es nicht für
+beide belegen: Hex-Ansicht (NotepadNext hat seinen Hex-Viewer im März 2026 entfernt,
+[25783a27](https://github.com/dail8859/NotepadNext/commit/25783a27)), Funktionsliste, Dokumentübersicht, Änderungsverlauf,
+Rechtschreibprüfung, Zwischenablage-Verlauf, die KI-Schnittstelle (MCP) und die Zahl der
+Oberflächensprachen. Kladde++ hat sie alle (Kladde++: 26 Sprachen). Korrekturen sind
+willkommen – der Stand der anderen Projekte ändert sich.
+
 ## Sicherheit und MCP
 
 - **MCP ist ab Werk aus.** Wenn Sie es einschalten (Einstellungen → Allgemein), muss jede

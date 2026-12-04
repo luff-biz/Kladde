@@ -110,6 +110,33 @@ libadwaita, GtkSourceView 5, Flatpak – that keeps the Notepad++ way of working
 things of its own, such as the MCP interface for AI assistants and a session that never
 loses unsaved text.
 
+#### Kladde++, Notepadqq and NotepadNext compared
+
+As of 4 December 2026, against **Notepadqq 2.1.1** (3 July 2026) and **NotepadNext 0.15**
+(22 September 2026). Every cell of the other two editors is backed by an issue, a release
+note or a commit of the project (linked); the Kladde++ column follows [docs/FEATURES.md](docs/FEATURES.md).
+✔ yes · ◐ partly · ✘ no
+
+| Feature | Notepadqq 2.1.1 | NotepadNext 0.15 | Kladde++ |
+|---|---|---|---|
+| Macros (record, play, save) | ✘ ([#1062](https://github.com/notepadqq/notepadqq/issues/1062)) | ✔ ([#193](https://github.com/dail8859/NotepadNext/issues/193)) | ✔ |
+| Column mode | ◐ mouse only ([#758](https://github.com/notepadqq/notepadqq/issues/758)) | ✔ mouse and keyboard ([#1008](https://github.com/dail8859/NotepadNext/issues/1008)) | ✔ with column editor |
+| Compare files | ✘ ([#944](https://github.com/notepadqq/notepadqq/issues/944)) | ✘ ([#173](https://github.com/dail8859/NotepadNext/issues/173)) | ✔ also with the saved version and git |
+| User defined languages, Notepad++ UDL import | ✘ ([#321](https://github.com/notepadqq/notepadqq/issues/321)) | ✘ ([#142](https://github.com/dail8859/NotepadNext/issues/142)) | ✔ |
+| Find/replace in files | ✔ ([#870](https://github.com/notepadqq/notepadqq/issues/870)) | ✘ ([#48](https://github.com/dail8859/NotepadNext/issues/48)) | ✔ with preview and undo |
+| Mark lines of a search with bookmarks | ✘ ([#734](https://github.com/notepadqq/notepadqq/issues/734)) | ✔ (release notes [0.15](https://github.com/dail8859/NotepadNext/releases/tag/v0.15)) | ✔ |
+| Encodings beyond UTF-8 (Windows-1252 …) | ✔ ([#730](https://github.com/notepadqq/notepadqq/issues/730)) | ◐ UTF-16 since 0.15, others open ([#49](https://github.com/dail8859/NotepadNext/issues/49)) | ✔ |
+| Unsaved tabs survive a crash | ✔ (release notes [2.1.0](https://github.com/notepadqq/notepadqq/releases/tag/v2.1.0), [#1183](https://github.com/notepadqq/notepadqq/issues/1183)) | ◐ ([#302](https://github.com/dail8859/NotepadNext/issues/302)) | ✔ |
+| Dark style of the whole window | ◐ editor themes only ([#1061](https://github.com/notepadqq/notepadqq/issues/1061)) | ✘ ([#407](https://github.com/dail8859/NotepadNext/issues/407)) | ✔ |
+| Plugins | ◐ extensions, experimental ([#686](https://github.com/notepadqq/notepadqq/issues/686)) | ✘ ([#736](https://github.com/dail8859/NotepadNext/issues/736), [#422](https://github.com/dail8859/NotepadNext/issues/422)) | ✘ on purpose (built-in tools instead) |
+
+Not in the table, because the other projects' issues and release notes don't settle it for
+both of them: hex view (NotepadNext removed its hex viewer in March 2026,
+[25783a27](https://github.com/dail8859/NotepadNext/commit/25783a27)), function list, document map, change history, spell
+checking, clipboard history, the AI interface (MCP) and the number of interface languages.
+Kladde++ has all of them (Kladde++: 26 languages). Corrections are welcome – the state of the
+other projects changes.
+
 ## Security and MCP
 
 - **MCP is off by default.** When you switch it on (Preferences → General), every first connection of a program in a session has to be confirmed in a dialog, a banner shows while an assistant is connected, and "Disconnect" ends it at any time.
