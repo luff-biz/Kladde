@@ -5,8 +5,18 @@
 # names other folders – here a folder in the cache folder of the checks). Run on the host from app/ (NOT inside isolated.sh).
 cd "$(dirname "$0")/.."
 fails=0
-mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/kladde-tmp"
-T=$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/kladde-tmp/kladde-guard31-$$.XXXXXX")
+# (issue #18) the guard never watches /tmp, /var/tmp or /dev/shm – a cache folder
+# there (XDG_CACHE_HOME below /tmp) can't hold the watched folder: ~/.cache then
+gbase="${XDG_CACHE_HOME:-$HOME/.cache}/kladde-tmp"
+case "$gbase" in /tmp | /tmp/* | /var/tmp | /var/tmp/* | /dev/shm/*) gbase="$HOME/.cache/kladde-tmp" ;; esac
+case "$gbase" in
+    /tmp | /tmp/* | /var/tmp | /var/tmp/* | /dev/shm/*)
+        echo "check-guard31: SKIP (no folder outside /tmp for the watched folder: $gbase)"
+        exit 0
+        ;;
+esac
+mkdir -p "$gbase"
+T=$(mktemp -d "$gbase/kladde-guard31-$$.XXXXXX")
 # Korrekturrunde N (Teil 0): the folder goes also when the check is stopped
 trap 'chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"' EXIT
 trap 'exit 143' INT TERM HUP
@@ -33,11 +43,19 @@ fi
 # 3: the default folders are the ones above the project (with spaces in their names)
 out=$(timeout --foreground -k5 60 env -u KLADDE_GUARD_DIRS tools/isolated.sh sh -c 'echo "WATCHING:$KLADDE_GUARD_WATCHING"' 2>&1 | grep '^WATCHING:')
 parent=$(cd .. && pwd -P)
+case "$parent" in
+    /tmp | /tmp/* | /var/tmp | /var/tmp/* | /dev/shm/*)
+        # (issue #18) a project below /tmp: the guard never watches there – by design
+        echo "check-guard31: watches-the-folders-above-the-project SKIP (the project lies below /tmp, /var/tmp or /dev/shm, which the guard never watches)"
+        ;;
+    *)
 if echo "$out" | grep -qF "$parent"; then
     echo "check-guard31: watches-the-folders-above-the-project PASS"
 else
     echo "check-guard31: watches-the-folders-above-the-project FAIL ($out)"
     fails=1
 fi
+        ;;
+esac
 python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1], ignore_errors=True)" "$T"
 [ "$fails" = 0 ] && echo "check-guard31: PASS" || echo "check-guard31: FAIL"

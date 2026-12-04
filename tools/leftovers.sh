@@ -15,7 +15,8 @@ for p in $(pgrep -x kladde-gtk); do
 done
 s=0
 for p in $(pgrep -x sleep); do
-    case "$(tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null)" in
+    # (issue #18: a process may end meanwhile – no message about its /proc entry)
+    case "$({ tr '\0' ' ' < "/proc/$p/cmdline"; } 2>/dev/null)" in
         "sleep 9"[0-9][0-9]*|"sleep 30"[0-9]*) s=$((s + 1)) ;;
     esac
 done

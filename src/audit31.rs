@@ -20,9 +20,11 @@ fn l4_debuginfo_sandbox_hides_folders() {
         assert!(l.contains(token), "{token} missing in:\n{l}");
     }
     // a path outside the home folder: no user name
-    let user = gtk::glib::user_name().to_string_lossy().to_string();
-    let p = PathBuf::from(format!("/tmp/claude-1000/-home-{user}/x/config/kladde")); // N4-ok: only a name, nothing is written
-    assert!(!crate::debuginfo::tilde(&p).contains(&user), "{}", crate::debuginfo::tilde(&p));
+    // (issue #18: a neutral example user, never a real name; the real user name is checked too)
+    for user in ["beispiel", &gtk::glib::user_name().to_string_lossy().to_string()] {
+        let p = PathBuf::from(format!("/tmp/app-1000/-home-{user}/x/config/kladde")); // N4-ok: only a name, nothing is written
+        assert!(!crate::debuginfo::tilde(&p).contains(user), "{}", crate::debuginfo::tilde(&p));
+    }
 }
 
 /// 5: the id of a customised scheme can't leave the style folder.

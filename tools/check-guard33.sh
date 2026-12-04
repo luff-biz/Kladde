@@ -7,8 +7,18 @@
 # Run on the host from app/ (NOT inside isolated.sh).
 cd "$(dirname "$0")/.."
 fails=0
-mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/kladde-tmp"
-T=$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/kladde-tmp/kladde-guard33-$$.XXXXXX")
+# (issue #18) the guard never watches /tmp, /var/tmp or /dev/shm – a cache folder
+# there (XDG_CACHE_HOME below /tmp) can't hold the watched folder: ~/.cache then
+gbase="${XDG_CACHE_HOME:-$HOME/.cache}/kladde-tmp"
+case "$gbase" in /tmp | /tmp/* | /var/tmp | /var/tmp/* | /dev/shm/*) gbase="$HOME/.cache/kladde-tmp" ;; esac
+case "$gbase" in
+    /tmp | /tmp/* | /var/tmp | /var/tmp/* | /dev/shm/*)
+        echo "check-guard33: SKIP (no folder outside /tmp for the watched folder: $gbase)"
+        exit 0
+        ;;
+esac
+mkdir -p "$gbase"
+T=$(mktemp -d "$gbase/kladde-guard33-$$.XXXXXX")
 # Korrekturrunde N (Teil 0): the folder goes also when the check is stopped
 trap 'chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"' EXIT
 trap 'exit 143' INT TERM HUP

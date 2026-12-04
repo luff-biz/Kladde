@@ -24,7 +24,7 @@ leftover_list() {
         ls -d .tmp/hidpi-inner.sh .tmp/lang-* 2>/dev/null
         # (issue #9) processes of isolated runs whose script is gone (compositor, bus, cargo)
         for p in $(pgrep -u "$(id -u)" -f "kladde-iso-" 2>/dev/null); do
-            echo "process: $(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | cut -c1-80)"
+            echo "process: $({ tr '\0' ' ' < /proc/$p/cmdline; } 2>/dev/null | cut -c1-80)"
         done | grep -v "process: $" | grep -v "regress" 
     } | sort
 }
@@ -39,7 +39,8 @@ trap stopped INT TERM HUP
 trap 'sh tools/stop-stray.sh > /dev/null 2>&1' EXIT
 # Korrekturrunde N (Teil 0b): the unit tests of EVERY target (the launcher too –
 # testing only the kladde-gtk binary hid that the launcher's tests no longer built)
-timeout --foreground -k5 1500 tools/isolated.sh sh tools/cargo.sh test 2>&1 | head -c 20M > .tmp/r_UNIT34.log
+# (issue #18: --no-fail-fast – a failure in one target never hides the tests of the other)
+timeout --foreground -k5 1500 tools/isolated.sh sh tools/cargo.sh test --no-fail-fast 2>&1 | head -c 20M > .tmp/r_UNIT34.log
 echo "UNIT34 done"
 GUI=target/debug/kladde-gtk
 run() {
@@ -304,3 +305,17 @@ python3 tools/check-tmp34.py >> .tmp/r_TMP33.log 2>&1
 python3 tools/check-tmp33.py >> .tmp/r_TMP33.log 2>&1
 sh tools/stop-stray.sh > /dev/null
 sh tools/leftovers.sh
+# issue #18: the run's result is its exit code – every FAIL line, failed test
+# target and panic of THIS run is listed in .tmp/regress.fails, and the run
+# ends with 1 when there is one (before, a run with failures ended with 0)
+find .tmp -maxdepth 1 -name 'r_*.log' -newer .tmp/regress.start | sort | while read -r f; do
+    grep -aE ' FAIL( |$)|^ *FAIL |: FAIL|^test result: FAILED|panicked at' "$f" | sed "s|^|$f: |"
+done > .tmp/regress.fails
+n=$(wc -l < .tmp/regress.fails)
+if [ "$n" -gt 0 ]; then
+    echo "regress: $n failure lines (.tmp/regress.fails):"
+    head -40 .tmp/regress.fails
+    exit 1
+fi
+echo "regress: no failure"
+exit 0

@@ -149,7 +149,11 @@ fn test_folders_go_with_the_process() {
     let d = root().join("probe");
     std::fs::create_dir_all(&d).unwrap();
     assert!(d.starts_with(base()), "{}", d.display());
-    assert!(!d.starts_with("/tmp"));
+    // issue #18: below the cache folder – also when that lies below /tmp (the
+    // person's XDG_CACHE_HOME); only the default never puts it into /tmp
+    if std::env::var_os("XDG_CACHE_HOME").is_none_or(|c| c.is_empty()) {
+        assert!(!d.starts_with("/tmp"));
+    }
     assert!(!d.starts_with(env!("CARGO_MANIFEST_DIR")), "never inside the project (a synced folder)");
     let v = visible_root();
     assert!(!v.components().any(|c| c.as_os_str().to_string_lossy().starts_with('.')));

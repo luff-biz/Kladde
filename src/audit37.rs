@@ -184,3 +184,45 @@ fn i16_invalid_bytes_are_written_back_unchanged() {
     let p = decode(&pua, None).unwrap();
     assert_eq!(p.raw_bytes, 0);
 }
+
+/// Issue #18: no real user's home folder in the sources and tools – the
+/// examples use neutral names. The name of the user running the tests (the
+/// developer's own machine) must never appear after "/home/".
+#[test]
+fn i18_no_real_home_folders_in_the_code() {
+    let me = gtk::glib::user_name().to_string_lossy().to_string();
+    let neutral = ["x", "a", "b", "u", "beispiel", "user", "name", "ich", "nutzer", "runner"];
+    let re = regex_lite_home();
+    for dir in ["src", "tools"] {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(dir);
+        for e in std::fs::read_dir(&base).unwrap().flatten() {
+            let p = e.path();
+            if !p.is_file() || !matches!(p.extension().and_then(|x| x.to_str()), Some("rs" | "sh" | "py")) {
+                continue;
+            }
+            let text = std::fs::read_to_string(&p).unwrap_or_default();
+            for (i, line) in text.lines().enumerate() {
+                for name in re(line) {
+                    let real = name == me && !neutral.contains(&name.as_str());
+                    assert!(!real, "{}:{}: /home/{name}", p.display(), i + 1);
+                }
+            }
+        }
+    }
+}
+
+/// The names after "/home/" in a line (a small scanner – no regex crate needed).
+fn regex_lite_home() -> impl Fn(&str) -> Vec<String> {
+    |line: &str| {
+        let mut out = Vec::new();
+        let mut rest = line;
+        while let Some(i) = rest.find("/home/") {
+            rest = &rest[i + 6..];
+            let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-').collect();
+            if !name.is_empty() && name.chars().next().is_some_and(|c| c.is_ascii_lowercase()) {
+                out.push(name);
+            }
+        }
+        out
+    }
+}

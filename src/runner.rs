@@ -878,12 +878,15 @@ mod tests {
         let log = dir.join("log");
         let stub = |name: &str| {
             let p = bin.join(name);
-            std::fs::write(&p, format!("#!/bin/sh\necho \"{name} $* $(pwd)\" > '{}'\n", log.display())).unwrap();
+            // (issue #18: the physical folder – a path with ".." or a link in it, e.g.
+            // from XDG_CACHE_HOME, is compared with its canonical form)
+            std::fs::write(&p, format!("#!/bin/sh\necho \"{name} $* $(pwd -P)\" > '{}'\n", log.display())).unwrap();
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
         };
         let work = dir.join("mein ordner");
         let _ = std::fs::create_dir_all(&work);
+        let real = std::fs::canonicalize(&work).unwrap();
         let run = || {
             let _ = std::fs::remove_file(&log);
             Command::new("/bin/sh")
@@ -897,10 +900,10 @@ mod tests {
         stub("kgx");
         let has = |name: &str| ["/usr/bin", "/bin"].iter().any(|d| Path::new(d).join(name).exists());
         if !has("xdg-terminal-exec") {
-            assert_eq!(run().trim(), format!("kgx --working-directory={} {}", work.display(), work.display()));
+            assert_eq!(run().trim(), format!("kgx --working-directory={} {}", work.display(), real.display()));
         }
         stub("xdg-terminal-exec");
-        assert_eq!(run().trim(), format!("xdg-terminal-exec  {}", work.display()));
+        assert_eq!(run().trim(), format!("xdg-terminal-exec  {}", real.display()));
         let _ = std::fs::remove_dir_all(&dir);
     }
 
