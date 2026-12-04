@@ -1551,6 +1551,7 @@ impl Editor {
             disk_mtime: stamp.map(|s| s.mtime_us),
             disk_size: stamp.map(|s| s.size),
             lossy: d.lossy.get(),
+            raw_bytes: d.raw_bytes.get(),
             pinned,
             folds: d.folded_headers(),
             hidden: d.hidden_blocks(),
@@ -1809,6 +1810,7 @@ impl Editor {
                     doc.bom.set(t.bom || bom_from_variant);
                     doc.eol.set(t.eol);
                     doc.lossy.set(t.lossy);
+                    doc.raw_bytes.set(t.raw_bytes);
                     if let (Some(m), Some(s)) = (t.disk_mtime, t.disk_size) {
                         doc.stamp.set(Some(Stamp { mtime_us: m, size: s }));
                     }
@@ -1977,6 +1979,7 @@ impl Editor {
             encoding: d.encoding.get(),
             bom: d.bom.get(),
             eol: d.eol.get(),
+            raw_bytes: d.raw_bytes.get(),
             ..Default::default()
         };
         let unsaved = tab.text.is_some();
@@ -1994,6 +1997,7 @@ impl Editor {
                 let d = self.new_document();
                 d.set_initial_text(&t.restored_text(text));
                 d.encoding.set(t.encoding);
+                d.raw_bytes.set(t.raw_bytes);
                 d.bom.set(t.bom);
                 d.eol.set(t.eol);
                 let f = gio::File::for_uri(uri);

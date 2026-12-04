@@ -1077,6 +1077,12 @@ Switched on in Preferences → Ausführen (see **Security** below). Then:
 - Without a BOM and when the bytes aren't valid UTF-8 the encoding is **guessed with
   chardetng** (as in Firefox; Windows-1252 when it can't tell); the status bar then shows
   e.g. „Shift_JIS (erkannt)“.
+- Issue #16: bytes that are valid UTF-8 apart from a few broken bytes (at least three valid
+  non-ASCII characters per broken byte, or one or two broken bytes) open as **UTF-8**, not
+  as a guessed legacy encoding. Each broken byte is shown as a private-use character
+  (U+EF80–U+EFFF, a box with EFxx) and written back as exactly that byte; a notice says so
+  and offers „Neu laden als …“. „Mit Kodierung neu laden → UTF-8“ keeps broken bytes the
+  same way. Typed text is UTF-8, so the file never mixes two encodings.
 - Saving into an encoding that can't hold a character: nothing is written; the message
   names the first such character with line and column („Zur Stelle springen“ selects it)
   and offers UTF-8 – never a silent replacement.

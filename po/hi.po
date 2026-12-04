@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "कोई और मिलान नहीं"
 
 #: src/actions.rs:740
-#: src/document.rs:500
+#: src/document.rs:505
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -471,7 +471,7 @@ msgid "Vorschläge"
 msgstr "सुझाव"
 
 #: src/acui.rs:597
-#: src/tabs.rs:575
+#: src/tabs.rs:582
 msgid "Wörter im Dokument"
 msgstr "दस्तावेज़ के शब्द"
 
@@ -1218,7 +1218,7 @@ msgid "Allgemein"
 msgstr "सामान्य"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1743
+#: src/fileio.rs:1744
 msgid "Sitzung"
 msgstr "सत्र"
 
@@ -1608,70 +1608,81 @@ msgstr "दस्तावेज़ केवल पढ़ने योग्य
 msgid "Das Dokument wird gerade sortiert."
 msgstr "दस्तावेज़ क्रमबद्ध हो रहा है।"
 
-#: src/document.rs:309
+#: src/document.rs:313
 msgid "Texteditor"
 msgstr "टेक्स्ट एडिटर"
 
-#: src/document.rs:335
-#: src/document.rs:864
+#: src/document.rs:339
+#: src/document.rs:882
 msgid "Ausblenden"
 msgstr "छिपाएँ"
 
-#: src/document.rs:797
+#: src/document.rs:803
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "पूरी सामग्री नहीं ली जा सकी – दस्तावेज़ केवल पढ़ने योग्य है ताकि कुछ न खोए।"
 
-#: src/document.rs:799
+#: src/document.rs:805
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "फ़ाइल की सामग्री पूरी तरह एडिटर में नहीं लाई जा सकी।"
 
-#: src/document.rs:860
+#: src/document.rs:877
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "फिर से लोड करें"
 
-#: src/document.rs:861
+#: src/document.rs:878
 msgid "Erneut versuchen"
 msgstr "फिर से प्रयास करें"
 
-#: src/document.rs:862
+#: src/document.rs:879
 msgid "Trotzdem bearbeiten"
 msgstr "फिर भी संपादित करें"
 
-#: src/document.rs:543
+#: src/document.rs:880
+msgid "Neu laden als …"
+msgstr "इस रूप में फिर से लोड करें…"
+
+#: src/document.rs:548
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "एक पंक्ति में 100 000 से अधिक वर्ण हैं: इस दस्तावेज़ पर भाषा \"{}\" लागू नहीं की जाती (वरना विंडो अटक जाती)"
 
-#: src/document.rs:809
+#: src/document.rs:826
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "इस फ़ाइल के कुछ बाइट अनुक्रम सहेजते समय {} में अलग तरह से लिखे जाएँगे (अस्पष्ट वर्ण)। सहेजने से फ़ाइल बदलती है – केवल पूछने के बाद।"
 
-#: src/document.rs:817
+#: src/document.rs:834
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{} के रूप में पढ़ते समय कुछ वर्ण बदले नहीं जा सके (� से बदले गए)। सहेजने से फ़ाइल बदल जाएगी – केवल पूछने के बाद।"
 
-#: src/document.rs:825
+#: src/document.rs:842
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "मिश्रित पंक्ति अंत ({})। सहेजते समय ये बने रहते हैं; नई पंक्तियों को {} मिलता है। एक जैसा करने के लिए: स्थिति बार → पंक्ति अंत।"
 
-#: src/document.rs:842
+#: src/document.rs:859
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "सावधान: फ़ाइल में लेखन की दिशा बदलने वाले {n} अदृश्य वर्ण हैं (पहला पंक्ति {line} में)। इनसे टेक्स्ट और कोड जैसे हैं उससे अलग दिख सकते हैं (\"Trojan Source\")। इन्हें देखने के लिए: दृश्य → प्रतीक दिखाएँ → न छपने वाले वर्ण।"
 
-#: src/document.rs:949
+#: src/document.rs:967
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "\"{}\" अभी उपलब्ध नहीं है ({why})। टैब बना रहता है; कुछ भी अधिलेखित नहीं होता।"
 
+#: src/document.rs:816
+#, rust-format
+msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
+msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
+msgstr[0] "UTF-8 के रूप में खोला गया, हालाँकि {} बाइट मान्य UTF-8 नहीं है (EFxx वाले बॉक्स के रूप में दिखाया गया)। सहेजते समय यह नहीं बदलता। यदि फ़ाइल किसी दूसरे एन्कोडिंग में है, तो उसी से फिर से लोड करें।"
+msgstr[1] "UTF-8 के रूप में खोला गया, हालाँकि {} बाइट मान्य UTF-8 नहीं हैं (EFxx वाले बॉक्स के रूप में दिखाए गए)। सहेजते समय ये नहीं बदलते। यदि फ़ाइल किसी दूसरे एन्कोडिंग में है, तो उसी से फिर से लोड करें।"
+
 #: src/editor.rs:216
-#: src/tabs.rs:694
+#: src/tabs.rs:701
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1876,7 +1887,7 @@ msgid "Zwischenablage"
 msgstr "क्लिपबोर्ड"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1698
+#: src/fileio.rs:1699
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "सत्र सहेजा नहीं जा सका"
 
@@ -2158,7 +2169,7 @@ msgstr "अधिलेखित करें(_O)"
 #: src/fileio.rs:1165
 #: src/fileio.rs:1172
 #: src/fileio.rs:1363
-#: src/tabs.rs:687
+#: src/tabs.rs:694
 msgid "Nicht gespeichert"
 msgstr "सहेजा नहीं गया"
 
@@ -2180,6 +2191,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "दूसरी एन्कोडिंग से फिर से लोड करें(_E)"
 
 #: src/fileio.rs:1248
+#: src/tabs.rs:267
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "स्थिति बार → एन्कोडिंग → समूह → \"एन्कोडिंग के साथ फिर से लोड करें\""
 
@@ -2245,35 +2257,35 @@ msgstr "सभी बदलाव सहेजें?"
 msgid "_Speichern"
 msgstr "सहेजें(_S)"
 
-#: src/fileio.rs:1641
+#: src/fileio.rs:1642
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "टैब सूची अभी बदली जा रही है"
 
-#: src/fileio.rs:1656
+#: src/fileio.rs:1657
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "टैब सूची लॉक थी"
 
-#: src/fileio.rs:1687
+#: src/fileio.rs:1688
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "सत्र सहेजते समय समय समाप्त (20 से.)"
 
-#: src/fileio.rs:1784
+#: src/fileio.rs:1785
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "बिना सहेजे टैब बचाए गए"
 
-#: src/fileio.rs:1785
+#: src/fileio.rs:1786
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "पिछली बार Kladde++ बिना पूछे बंद हो गया था। बिना सहेजे टैब पुनर्स्थापित कर दिए गए हैं।"
 
-#: src/fileio.rs:1837
+#: src/fileio.rs:1839
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "पिछले सत्र के बाद से फ़ाइल Kladde++ के बाहर बदली गई है। आपका बिना सहेजा टेक्स्ट बना रहता है; Kladde++ सहेजने से पहले पूछता है।"
 
-#: src/fileio.rs:1845
+#: src/fileio.rs:1847
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "यह फ़ाइल बिना हानि के नहीं पढ़ी गई; सहेजना केवल पूछने के बाद।"
 
-#: src/fileio.rs:1988
+#: src/fileio.rs:1991
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "पुनर्स्थापित करने के लिए कोई बंद टैब नहीं"
 
@@ -2433,17 +2445,17 @@ msgstr "• {} (फ़ाइल हटाई या खिसकाई गई)"
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "वरना बिना सहेजे बदलाव खो जाएँगे।\n\n{}"
 
-#: src/fileio.rs:1699
+#: src/fileio.rs:1700
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nबिना सहेजे टैब अभी केवल एडिटर में हैं। कृपया ज़रूरी दस्तावेज़ सहेजें।"
 
-#: src/fileio.rs:1823
+#: src/fileio.rs:1825
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "\"{}\" अभी मौजूद नहीं है। बिना सहेजा टेक्स्ट सत्र से पुनर्स्थापित किया गया; सहेजने पर फ़ाइल वहाँ फिर से बनती है।"
 
-#: src/fileio.rs:1830
+#: src/fileio.rs:1832
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "\"{}\" अभी उपलब्ध नहीं है ({e})। बिना सहेजा टेक्स्ट सत्र से पुनर्स्थापित किया गया।"
@@ -6342,7 +6354,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "तब से बदली – पुनर्स्थापित नहीं"
 
 #: src/replacefiles.rs:257
-#: src/searchcore.rs:570
+#: src/searchcore.rs:576
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "अमान्य फ़िल्टर \"{f}\": {e}"
@@ -6918,11 +6930,11 @@ msgstr "पढ़ते समय फ़ाइल {} MB से बड़ी ह�
 msgid "Ungültiger regulärer Ausdruck"
 msgstr "अमान्य रेगुलर एक्सप्रेशन"
 
-#: src/searchcore.rs:223
+#: src/searchcore.rs:229
 msgid "Der Suchtext ist leer"
 msgstr "खोज टेक्स्ट खाली है"
 
-#: src/searchcore.rs:232
+#: src/searchcore.rs:238
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "शून्य वर्ण (\\0) खोजा नहीं जा सकता"
 
@@ -6931,12 +6943,12 @@ msgstr "शून्य वर्ण (\\0) खोजा नहीं जा स�
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "अमान्य रेगुलर एक्सप्रेशन: {}"
 
-#: src/searchcore.rs:391
+#: src/searchcore.rs:397
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "अमान्य बदलाव: {}"
 
-#: src/searchcore.rs:495
+#: src/searchcore.rs:501
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (पंक्ति {line} से)"
@@ -6945,61 +6957,61 @@ msgstr "{msg} (पंक्ति {line} से)"
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "पृष्ठ $(CURRENT_PRINTING_PAGE) / $(TOTAL_PAGES)"
 
-#: src/settings.rs:748
+#: src/settings.rs:750
 msgid "Einstellungen nicht gespeichert"
 msgstr "सेटिंग सहेजी नहीं गईं"
 
-#: src/settings.rs:535
+#: src/settings.rs:537
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "अनुमत सीमा से बाहर के मान समायोजित किए गए: {}।"
 
-#: src/settings.rs:626
+#: src/settings.rs:628
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " मूल फ़ाइल \"{}\" में है।"
 
-#: src/settings.rs:629
+#: src/settings.rs:631
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "प्राथमिकताओं के अमान्य मान ({}) डिफ़ॉल्ट पर लौटाए गए; बाकी सभी प्राथमिकताएँ बनी रहती हैं।{kept} ({e})"
 
-#: src/settings.rs:639
+#: src/settings.rs:641
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " एक प्रति \"{}\" में है।"
 
-#: src/settings.rs:643
+#: src/settings.rs:645
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "प्राथमिकताएँ (settings.json) क्षतिग्रस्त हैं ({e})।{kept} बैकअप \"{g}\" का उपयोग होता है। क्षतिग्रस्त फ़ाइल केवल आपकी सहमति से अधिलेखित होती है।"
 
-#: src/settings.rs:647
+#: src/settings.rs:649
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "प्राथमिकताएँ (settings.json) क्षतिग्रस्त हैं ({e})।{kept} फ़िलहाल डिफ़ॉल्ट लागू हैं; क्षतिग्रस्त फ़ाइल केवल आपकी सहमति से अधिलेखित होती है।"
 
-#: src/settings.rs:831
+#: src/settings.rs:833
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "सत्र फ़ाइल नहीं थी; बैकअप \"{g}\" पुनर्स्थापित किया गया।"
 
-#: src/settings.rs:837
+#: src/settings.rs:839
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " इसे \"{}\" के रूप में रखा गया।"
 
-#: src/settings.rs:842
+#: src/settings.rs:844
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "सत्र फ़ाइल क्षतिग्रस्त थी ({e})।{kept} बैकअप \"{g}\" लोड किया गया।"
 
-#: src/settings.rs:846
+#: src/settings.rs:848
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "सत्र फ़ाइल क्षतिग्रस्त थी ({e})।{kept}"
 
-#: src/settings.rs:590
+#: src/settings.rs:592
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7960,51 +7972,51 @@ msgstr "नारंगी"
 msgid "Rosa"
 msgstr "गुलाबी"
 
-#: src/tabs.rs:629
+#: src/tabs.rs:636
 msgid "Datei nicht erreichbar"
 msgstr "फ़ाइल उपलब्ध नहीं"
 
-#: src/tabs.rs:631
+#: src/tabs.rs:638
 msgid "Ungespeicherte Änderungen"
 msgstr "बिना सहेजे बदलाव"
 
-#: src/tabs.rs:634
+#: src/tabs.rs:641
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "फ़ाइल हटाई या खिसकाई गई – पाठ अब केवल संपादक में है"
 
-#: src/tabs.rs:647
+#: src/tabs.rs:654
 msgid "Wird überwacht (tail -f)"
 msgstr "निगरानी में (tail -f)"
 
-#: src/tabs.rs:649
+#: src/tabs.rs:656
 msgid "Schreibgeschützt"
 msgstr "केवल पढ़ने योग्य"
 
-#: src/tabs.rs:673
+#: src/tabs.rs:680
 msgid "Noch nicht gespeichert"
 msgstr "अभी सहेजा नहीं गया"
 
-#: src/tabs.rs:662
+#: src/tabs.rs:669
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:670
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:669
+#: src/tabs.rs:676
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "टेक्स्ट एडिटर – {label}"
 
-#: src/tabs.rs:690
+#: src/tabs.rs:697
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:733
 #, rust-format
 msgid "Neu {n}"
 msgstr "नया {n}"
@@ -8062,82 +8074,82 @@ msgstr "थाई"
 msgid "UTF-8 mit BOM"
 msgstr "UTF-8 BOM के साथ"
 
-#: src/textio.rs:725
+#: src/textio.rs:809
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "लगातार बहुत अधिक लिंक"
 
-#: src/textio.rs:790
+#: src/textio.rs:874
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "प्रतीकात्मक लिंक है – नहीं लिखी गई"
 
-#: src/textio.rs:840
+#: src/textio.rs:924
 msgid "keine normale Datei"
 msgstr "सामान्य फ़ाइल नहीं"
 
-#: src/textio.rs:1045
+#: src/textio.rs:1129
 msgid "ungültiger Ordnername"
 msgstr "अमान्य फ़ोल्डर नाम"
 
-#: src/textio.rs:1221
+#: src/textio.rs:1305
 msgid "kein Dateiname"
 msgstr "कोई फ़ाइल नाम नहीं"
 
-#: src/textio.rs:1243
-#: src/textio.rs:1289
+#: src/textio.rs:1327
+#: src/textio.rs:1373
 msgid "keine temporäre Datei möglich"
 msgstr "अस्थायी फ़ाइल संभव नहीं"
 
-#: src/textio.rs:455
+#: src/textio.rs:500
 msgid "Die Datei enthält Nullbytes und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "फ़ाइल में शून्य बाइट हैं और यह शायद टेक्स्ट फ़ाइल नहीं है (बाइनरी फ़ाइल)।"
 
-#: src/textio.rs:457
+#: src/textio.rs:502
 msgid "Die Datei enthält viele Steuerzeichen und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "फ़ाइल में बहुत से नियंत्रण वर्ण हैं और यह शायद टेक्स्ट फ़ाइल नहीं है (बाइनरी फ़ाइल)।"
 
-#: src/textio.rs:589
+#: src/textio.rs:653
 #, rust-format
 msgid "Das Zeichen „{}“ (U+{:04X}) in Zeile {}, Spalte {} lässt sich in {} nicht speichern"
 msgstr "वर्ण \"{}\" (U+{:04X}) पंक्ति {}, कॉलम {} में {} में सहेजा नहीं जा सकता"
 
-#: src/textio.rs:592
+#: src/textio.rs:656
 #, rust-format
 msgid " – insgesamt {} solche Zeichen"
 msgstr " – कुल {} ऐसे वर्ण"
 
-#: src/textio.rs:675
+#: src/textio.rs:759
 #, rust-format
 msgid "der Weg zum Ziel führt durch „{}“, in den auch andere schreiben dürfen"
 msgstr "लक्ष्य तक का रास्ता \"{}\" से होकर जाता है, जहाँ दूसरे भी लिख सकते हैं"
 
-#: src/textio.rs:711
-#: src/textio.rs:745
+#: src/textio.rs:795
+#: src/textio.rs:829
 #, rust-format
 msgid "der Ordner des Ziels „{}“ fehlt"
 msgstr "लक्ष्य \"{}\" का फ़ोल्डर नहीं है"
 
-#: src/textio.rs:715
+#: src/textio.rs:799
 #, rust-format
 msgid "das Ziel „{}“ liegt in einem Ordner, in den auch andere schreiben dürfen"
 msgstr "लक्ष्य \"{}\" ऐसे फ़ोल्डर में है जहाँ दूसरे भी लिख सकते हैं"
 
-#: src/textio.rs:721
+#: src/textio.rs:805
 #, rust-format
 msgid "die Verknüpfung „{}“ gehört nicht Ihnen"
 msgstr "लिंक \"{}\" आपका नहीं है"
 
-#: src/textio.rs:740
-#: src/textio.rs:749
+#: src/textio.rs:824
+#: src/textio.rs:833
 #, rust-format
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "लक्ष्य \"{}\" आपकी अपनी सामान्य फ़ाइल नहीं है"
 
-#: src/textio.rs:757
+#: src/textio.rs:841
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "\"{}\" एक लिंक है – नहीं लिखा गया, जैसा है वैसा रहता है: {e}"
 
-#: src/textio.rs:1063
+#: src/textio.rs:1147
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "\"{}\" एक लिंक है या फ़ोल्डर नहीं – अनुसरण नहीं किया गया"

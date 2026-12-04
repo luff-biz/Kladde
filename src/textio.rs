@@ -351,6 +351,51 @@ pub struct Decoded {
     pub eol_marks: Vec<(usize, Eol)>,
     /// some bytes would be written back differently (also counted as `lossy`)
     pub ambiguous: bool,
+    /// issue #16: invalid bytes of a mostly-UTF-8 file, kept as `raw_byte_char`s
+    /// (written back as the same bytes)
+    pub raw_bytes: usize,
+}
+
+/// Issue #16: an invalid byte (0x80–0xFF) of a mostly-UTF-8 file is held in the
+/// text as the private-use character U+EF80–U+EFFF (like MirBSD's OPTU-8) and
+/// written back as exactly that byte.
+pub fn raw_byte_char(b: u8) -> char {
+    char::from_u32(0xEF00 + b as u32).unwrap_or('\u{FFFD}')
+}
+
+/// The byte a `raw_byte_char` stands for.
+pub fn raw_byte_of(c: char) -> Option<u8> {
+    let u = c as u32;
+    (0xEF80..=0xEFFF).contains(&u).then(|| (u - 0xEF00) as u8)
+}
+
+/// Issue #16: UTF-8 with a few invalid bytes. Some((text, invalid bytes)) when
+/// the bytes are valid UTF-8 apart from them – with `any` always (the person
+/// chose UTF-8), else only when the valid non-ASCII characters clearly
+/// outweigh them (at least 3 per invalid byte, or 1–2 invalid bytes next to
+/// at least one valid one). None when the text itself holds characters of
+/// U+EF80–U+EFFF (they could not be told apart then) or has no invalid byte.
+pub fn utf8_with_raw_bytes(bytes: &[u8], any: bool) -> Option<(String, usize)> {
+    let mut text = String::with_capacity(bytes.len() + 16);
+    let (mut good, mut bad) = (0usize, 0usize);
+    for chunk in bytes.utf8_chunks() {
+        let v = chunk.valid();
+        for c in v.chars() {
+            if raw_byte_of(c).is_some() {
+                return None;
+            }
+            if c as u32 >= 0x80 {
+                good += 1;
+            }
+        }
+        text.push_str(v);
+        for b in chunk.invalid() {
+            bad += 1;
+            text.push(raw_byte_char(*b));
+        }
+    }
+    let few = good >= 1 && (good >= 3 * bad || bad <= 2);
+    (bad > 0 && (any || few)).then_some((text, bad))
 }
 
 /// Guesses the encoding of bytes that are neither UTF-8 nor have a BOM
@@ -469,7 +514,7 @@ pub fn decode_lenient(bytes: &[u8]) -> Decoded {
     let text: String = text.chars().map(|c| if c == '\u{1a}' { '\u{FFFD}' } else { c }).collect();
     let eol_counts = EolCounts::of(&text);
     let eol = eol_counts.dominant();
-    Decoded { eol, eol_counts, eol_marks: Vec::new(), text, enc, bom: false, lossy: true, ambiguous: false, guessed: true }
+    Decoded { eol, eol_counts, eol_marks: Vec::new(), text, enc, bom: false, lossy: true, ambiguous: false, guessed: true, raw_bytes: 0 }
 }
 
 /// Decodes file content. With `forced`, exactly that encoding is used (no
@@ -509,6 +554,8 @@ fn utf16_without_bom(bytes: &[u8]) -> Option<Enc> {
 
 pub fn decode(bytes: &[u8], forced: Option<Enc>) -> Result<Decoded, DecodeError> {
     let mut guessed = false;
+    // issue #16: the text of a mostly-UTF-8 file with its invalid bytes kept
+    let mut raw: Option<(String, usize)> = None;
     let (enc, bom) = match forced {
         Some(e) => {
             let (e, _) = e.split();
@@ -532,17 +579,33 @@ pub fn decode(bytes: &[u8], forced: Option<Enc>) -> Result<Decoded, DecodeError>
                 return Err(DecodeError::Binary { nul: false });
             } else if std::str::from_utf8(bytes).is_ok() {
                 (Enc::Utf8, false)
+            } else if let Some(r) = utf8_with_raw_bytes(bytes, false) {
+                // (issue #16) UTF-8 apart from a few bytes: UTF-8, not a guessed legacy encoding
+                guessed = true;
+                raw = Some(r);
+                (Enc::Utf8, false)
             } else {
                 guessed = true;
                 (guess_encoding(bytes), false)
             }
         }
     };
+    // "Mit Kodierung neu laden" → UTF-8: its invalid bytes are kept too
+    if forced.is_some() && enc == Enc::Utf8 && raw.is_none() {
+        let body = if bom { &bytes[BOM_UTF8.len()..] } else { bytes };
+        if !body.contains(&0) && std::str::from_utf8(body).is_err() {
+            raw = utf8_with_raw_bytes(body, true);
+        }
+    }
     let body = if bom { &bytes[enc.bom_bytes().len()..] } else { bytes };
     if !enc.is_utf16() && body.contains(&0) {
         return Err(DecodeError::Binary { nul: true });
     }
-    let (text, lossy) = enc.rs().decode_without_bom_handling(body);
+    let raw_bytes = raw.as_ref().map(|r| r.1).unwrap_or(0);
+    let (text, lossy) = match raw {
+        Some((t, _)) => (std::borrow::Cow::Owned(t), false),
+        None => enc.rs().decode_without_bom_handling(body),
+    };
     if text.contains('\0') {
         return Err(DecodeError::Binary { nul: true });
     }
@@ -566,6 +629,7 @@ pub fn decode(bytes: &[u8], forced: Option<Enc>) -> Result<Decoded, DecodeError>
         lossy: lossy || ambiguous,
         ambiguous,
         guessed,
+        raw_bytes,
     })
 }
 
@@ -593,6 +657,26 @@ impl std::fmt::Display for EncodeError {
         }
         write!(f, ".")
     }
+}
+
+/// Issue #16: `encode` of a document that holds invalid bytes of its UTF-8 file
+/// (`raw`): each `raw_byte_char` goes back to disk as its byte, unchanged.
+pub fn encode_raw(text: &str, enc: Enc, bom: bool, raw: bool) -> Result<Vec<u8>, EncodeError> {
+    if !raw || !matches!(enc.split().0, Enc::Utf8) {
+        return encode(text, enc, bom);
+    }
+    let mut out = Vec::with_capacity(text.len() + 4);
+    if bom || enc == Enc::Utf8Bom {
+        out.extend_from_slice(BOM_UTF8);
+    }
+    let mut buf = [0u8; 4];
+    for c in text.chars() {
+        match raw_byte_of(c) {
+            Some(b) => out.push(b),
+            None => out.extend_from_slice(c.encode_utf8(&mut buf).as_bytes()),
+        }
+    }
+    Ok(out)
 }
 
 /// Encodes text for disk. Never substitutes characters (no "&#…;" entities):
@@ -1415,7 +1499,15 @@ mod tests {
 
     #[test]
     fn lossy_and_binary_detection() {
+        // issue #16: UTF-8 chosen for bytes that aren't valid: the broken byte is
+        // kept (not replaced by U+FFFD, nothing lost)
         let d = decode(b"ab\xFF", Some(Enc::Utf8)).unwrap();
+        assert!(!d.lossy && d.raw_bytes == 1);
+        assert_eq!(encode_raw(&d.text, d.enc, d.bom, true).unwrap(), b"ab\xFF");
+        // a text that holds U+EF80–U+EFFF itself can't keep them: replaced, lossy
+        let mut b = "ab\u{ef90}".as_bytes().to_vec();
+        b.push(0xff);
+        let d = decode(&b, Some(Enc::Utf8)).unwrap();
         assert!(d.lossy);
         assert!(d.text.contains('\u{FFFD}'));
         assert_eq!(decode(b"PNG\0\x01", None), Err(DecodeError::Binary { nul: true }));

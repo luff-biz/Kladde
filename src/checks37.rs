@@ -104,6 +104,7 @@ pub fn round37_checks(ed: &Rc<Editor>) {
         "clipboard" => clipboard(),
         "deleted" => deleted(),
         "readonly" => readonly(),
+        "badutf8" => badutf8(),
         _ => VecDeque::new(),
     };
     go(
@@ -497,6 +498,69 @@ fn readonly() -> VecDeque<S> {
         ed.close_doc(&d);
         use std::os::unix::fs::PermissionsExt;
         let _ = std::fs::set_permissions(dir().join("nur-lesen.txt"), std::fs::Permissions::from_mode(0o644));
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #16 UTF-8 with a broken byte
+
+const BAD_UTF8: &[u8] = b"Gr\xc3\xbc\xc3\x9fe aus K\xc3\xb6ln \xff und mehr \xe2\x82\xac\n";
+
+fn badutf8() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        std::fs::write(dir().join("bad.txt"), BAD_UTF8).unwrap();
+        open(ed, "b", &dir().join("bad.txt"));
+        W::Until(Box::new(|| try_get("b").is_some()), 8000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("b");
+        let notice = format!("{:?}", d.notice.get());
+        check(
+            "16-opened-as-utf8-with-a-notice",
+            d.encoding.get() == Enc::Utf8 && d.text().starts_with("Grüße aus Köln") && notice == "RawBytes" && d.banner.is_revealed(),
+            format!("enc={:?} notice={notice} text={:?} banner={:?}", d.encoding.get(), d.text().chars().take(30).collect::<String>(), d.banner.title()),
+        );
+        // a change that is undone by a second one: byte for byte the same file
+        append(&d, "Z");
+        let _ = d.edit(Origin::Command, |b| {
+            let mut e = b.end_iter();
+            let mut a = e;
+            a.backward_char();
+            b.delete(&mut a, &mut e);
+        });
+        set_flag(0);
+        ed.save_doc(&d, |ok| set_flag(if ok { 1 } else { 2 }));
+        W::Until(Box::new(|| flag() != 0), 8000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let q = dialog(ed);
+        if q.is_some() {
+            answer(ed, "save");
+            close_dialogs(ed);
+        }
+        W::Ms(600)
+    }));
+    s.push_back(Box::new(|ed| {
+        let now = std::fs::read(dir().join("bad.txt")).unwrap_or_default();
+        check("16-saved-byte-for-byte", now == BAD_UTF8, format!("{:02x?}", &now[..now.len().min(40)]));
+        // typing: UTF-8 – the broken byte stays, nothing else changes
+        let d = get("b");
+        let _ = d.edit(Origin::Command, |b| b.insert(&mut b.start_iter(), "äöü "));
+        set_flag(0);
+        ed.save_doc(&d, |ok| set_flag(if ok { 1 } else { 2 }));
+        W::Until(Box::new(|| flag() != 0), 8000)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let now = std::fs::read(dir().join("bad.txt")).unwrap_or_default();
+        let mut want = "äöü ".as_bytes().to_vec();
+        want.extend_from_slice(BAD_UTF8);
+        check("16-typed-text-is-utf8-and-the-byte-stays", now == want, format!("{:02x?}", &now[..now.len().min(48)]));
+        let d = get("b");
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
         W::Ms(100)
     }));
     s

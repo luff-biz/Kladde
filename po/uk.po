@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Більше входжень немає"
 
 #: src/actions.rs:740
-#: src/document.rs:500
+#: src/document.rs:505
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -475,7 +475,7 @@ msgid "Vorschläge"
 msgstr "Підказки"
 
 #: src/acui.rs:597
-#: src/tabs.rs:575
+#: src/tabs.rs:582
 msgid "Wörter im Dokument"
 msgstr "Слова в документі"
 
@@ -1226,7 +1226,7 @@ msgid "Allgemein"
 msgstr "Загальні"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1743
+#: src/fileio.rs:1744
 msgid "Sitzung"
 msgstr "Сеанс"
 
@@ -1616,70 +1616,82 @@ msgstr "Документ лише для читання."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Документ сортується."
 
-#: src/document.rs:309
+#: src/document.rs:313
 msgid "Texteditor"
 msgstr "Текстовий редактор"
 
-#: src/document.rs:335
-#: src/document.rs:864
+#: src/document.rs:339
+#: src/document.rs:882
 msgid "Ausblenden"
 msgstr "Сховати"
 
-#: src/document.rs:797
+#: src/document.rs:803
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Не вдалося прийняти весь вміст – документ лише для читання, щоб нічого не втратилося."
 
-#: src/document.rs:799
+#: src/document.rs:805
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Не вдалося повністю передати вміст файлу до редактора."
 
-#: src/document.rs:860
+#: src/document.rs:877
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "Перезавантажити"
 
-#: src/document.rs:861
+#: src/document.rs:878
 msgid "Erneut versuchen"
 msgstr "Повторити"
 
-#: src/document.rs:862
+#: src/document.rs:879
 msgid "Trotzdem bearbeiten"
 msgstr "Все одно редагувати"
 
-#: src/document.rs:543
+#: src/document.rs:880
+msgid "Neu laden als …"
+msgstr "Перезавантажити як…"
+
+#: src/document.rs:548
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Рядок має понад 100 000 символів: мова «{}» не застосовується до цього документа (інакше вікно зависло б)"
 
-#: src/document.rs:809
+#: src/document.rs:826
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Деякі послідовності байтів цього файлу під час збереження були б записані в {} інакше (неоднозначні символи). Збереження змінить файл – лише після запитання."
 
-#: src/document.rs:817
+#: src/document.rs:834
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Під час читання як {} деякі символи не вдалося перетворити (замінено на �). Збереження змінило б файл – лише після запитання."
 
-#: src/document.rs:825
+#: src/document.rs:842
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Змішані кінці рядків ({}). Вони зберігаються під час запису; нові рядки отримують {}. Щоб уніфікувати: рядок стану → кінець рядка."
 
-#: src/document.rs:842
+#: src/document.rs:859
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Увага: файл містить {n} невидимих символів, що змінюють напрямок письма (перший у рядку {line}). Через них текст і код можуть виглядати не так, як є насправді («Trojan Source»). Щоб їх побачити: Перегляд → Показати символи → Недруковні символи."
 
-#: src/document.rs:949
+#: src/document.rs:967
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "«{}» зараз недоступний ({why}). Вкладка залишається; нічого не перезаписується."
 
+#: src/document.rs:816
+#, rust-format
+msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
+msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
+msgstr[0] "Відкрито як UTF-8, хоча {} байт не є коректним UTF-8 (показано як квадрат з EFxx). Під час збереження він не зміниться. Якщо файл в іншому кодуванні, перезавантажте його в ньому."
+msgstr[1] "Відкрито як UTF-8, хоча {} байти не є коректним UTF-8 (показано як квадрати з EFxx). Під час збереження вони не зміняться. Якщо файл в іншому кодуванні, перезавантажте його в ньому."
+msgstr[2] "Відкрито як UTF-8, хоча {} байтів не є коректним UTF-8 (показано як квадрати з EFxx). Під час збереження вони не зміняться. Якщо файл в іншому кодуванні, перезавантажте його в ньому."
+
 #: src/editor.rs:216
-#: src/tabs.rs:694
+#: src/tabs.rs:701
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1884,7 +1896,7 @@ msgid "Zwischenablage"
 msgstr "Буфер обміну"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1698
+#: src/fileio.rs:1699
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Не вдалося зберегти сеанс"
 
@@ -2166,7 +2178,7 @@ msgstr "Пере_записати"
 #: src/fileio.rs:1165
 #: src/fileio.rs:1172
 #: src/fileio.rs:1363
-#: src/tabs.rs:687
+#: src/tabs.rs:694
 msgid "Nicht gespeichert"
 msgstr "Не збережено"
 
@@ -2188,6 +2200,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "Перезавантажити в іншому _кодуванні"
 
 #: src/fileio.rs:1248
+#: src/tabs.rs:267
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Рядок стану → Кодування → група → «Перезавантажити в кодуванні»"
 
@@ -2253,35 +2266,35 @@ msgstr "Зберегти всі зміни?"
 msgid "_Speichern"
 msgstr "_Зберегти"
 
-#: src/fileio.rs:1641
+#: src/fileio.rs:1642
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "Список вкладок зараз змінюється"
 
-#: src/fileio.rs:1656
+#: src/fileio.rs:1657
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "Список вкладок був заблокований"
 
-#: src/fileio.rs:1687
+#: src/fileio.rs:1688
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Час очікування збереження сеансу вичерпано (20 с)"
 
-#: src/fileio.rs:1784
+#: src/fileio.rs:1785
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Незбережені вкладки врятовано"
 
-#: src/fileio.rs:1785
+#: src/fileio.rs:1786
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Минулого разу Kladde++ закрили без запитання. Незбережені вкладки відновлено."
 
-#: src/fileio.rs:1837
+#: src/fileio.rs:1839
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Від минулого сеансу файл змінено поза Kladde++. Ваш незбережений текст залишається; Kladde++ запитає перед збереженням."
 
-#: src/fileio.rs:1845
+#: src/fileio.rs:1847
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Цей файл прочитано з втратами; збереження лише після запитання."
 
-#: src/fileio.rs:1988
+#: src/fileio.rs:1991
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Немає закритих вкладок для відновлення"
 
@@ -2441,17 +2454,17 @@ msgstr "• {} (файл видалено або переміщено)"
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Інакше незбережені зміни буде втрачено.\n\n{}"
 
-#: src/fileio.rs:1699
+#: src/fileio.rs:1700
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nНезбережені вкладки зараз існують лише в редакторі. Збережіть важливі документи."
 
-#: src/fileio.rs:1823
+#: src/fileio.rs:1825
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "«{}» зараз не існує. Незбережений текст відновлено із сеансу; збереження знову створить там файл."
 
-#: src/fileio.rs:1830
+#: src/fileio.rs:1832
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "«{}» зараз недоступний ({e}). Незбережений текст відновлено із сеансу."
@@ -6371,7 +6384,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "відтоді змінено – не відновлено"
 
 #: src/replacefiles.rs:257
-#: src/searchcore.rs:570
+#: src/searchcore.rs:576
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Неправильний фільтр «{f}»: {e}"
@@ -6956,11 +6969,11 @@ msgstr "Під час читання файл став більшим за {} М
 msgid "Ungültiger regulärer Ausdruck"
 msgstr "Неправильний регулярний вираз"
 
-#: src/searchcore.rs:223
+#: src/searchcore.rs:229
 msgid "Der Suchtext ist leer"
 msgstr "Текст пошуку порожній"
 
-#: src/searchcore.rs:232
+#: src/searchcore.rs:238
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Нульовий символ (\\0) не можна шукати"
 
@@ -6969,12 +6982,12 @@ msgstr "Нульовий символ (\\0) не можна шукати"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Неправильний регулярний вираз: {}"
 
-#: src/searchcore.rs:391
+#: src/searchcore.rs:397
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Неправильна заміна: {}"
 
-#: src/searchcore.rs:495
+#: src/searchcore.rs:501
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (з рядка {line})"
@@ -6983,61 +6996,61 @@ msgstr "{msg} (з рядка {line})"
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "Сторінка $(CURRENT_PRINTING_PAGE) з $(TOTAL_PAGES)"
 
-#: src/settings.rs:748
+#: src/settings.rs:750
 msgid "Einstellungen nicht gespeichert"
 msgstr "Налаштування не збережено"
 
-#: src/settings.rs:535
+#: src/settings.rs:537
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "Значення поза дозволеним діапазоном виправлено: {}."
 
-#: src/settings.rs:626
+#: src/settings.rs:628
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " Початковий файл розташовано в «{}»."
 
-#: src/settings.rs:629
+#: src/settings.rs:631
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "Неправильні значення в налаштуваннях ({}) скинуто до типових; решта налаштувань залишається.{kept} ({e})"
 
-#: src/settings.rs:639
+#: src/settings.rs:641
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " Копію розташовано в «{}»."
 
-#: src/settings.rs:643
+#: src/settings.rs:645
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Налаштування (settings.json) пошкоджено ({e}).{kept} Використовується резервна копія «{g}». Пошкоджений файл буде перезаписано лише з вашої згоди."
 
-#: src/settings.rs:647
+#: src/settings.rs:649
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Налаштування (settings.json) пошкоджено ({e}).{kept} Поки діють типові значення; пошкоджений файл буде перезаписано лише з вашої згоди."
 
-#: src/settings.rs:831
+#: src/settings.rs:833
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "Файл сеансу був відсутній; відновлено резервну копію «{g}»."
 
-#: src/settings.rs:837
+#: src/settings.rs:839
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " Його збережено як «{}»."
 
-#: src/settings.rs:842
+#: src/settings.rs:844
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "Файл сеансу був пошкоджений ({e}).{kept} Завантажено резервну копію «{g}»."
 
-#: src/settings.rs:846
+#: src/settings.rs:848
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "Файл сеансу був пошкоджений ({e}).{kept}"
 
-#: src/settings.rs:590
+#: src/settings.rs:592
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7999,51 +8012,51 @@ msgstr "Помаранчевий"
 msgid "Rosa"
 msgstr "Рожевий"
 
-#: src/tabs.rs:629
+#: src/tabs.rs:636
 msgid "Datei nicht erreichbar"
 msgstr "Файл недоступний"
 
-#: src/tabs.rs:631
+#: src/tabs.rs:638
 msgid "Ungespeicherte Änderungen"
 msgstr "Незбережені зміни"
 
-#: src/tabs.rs:634
+#: src/tabs.rs:641
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Файл видалено або переміщено — текст тепер лише в редакторі"
 
-#: src/tabs.rs:647
+#: src/tabs.rs:654
 msgid "Wird überwacht (tail -f)"
 msgstr "Відстежується (tail -f)"
 
-#: src/tabs.rs:649
+#: src/tabs.rs:656
 msgid "Schreibgeschützt"
 msgstr "Лише для читання"
 
-#: src/tabs.rs:673
+#: src/tabs.rs:680
 msgid "Noch nicht gespeichert"
 msgstr "Ще не збережено"
 
-#: src/tabs.rs:662
+#: src/tabs.rs:669
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:670
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:669
+#: src/tabs.rs:676
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Текстовий редактор – {label}"
 
-#: src/tabs.rs:690
+#: src/tabs.rs:697
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:733
 #, rust-format
 msgid "Neu {n}"
 msgstr "Новий {n}"
@@ -8101,82 +8114,82 @@ msgstr "Тайська"
 msgid "UTF-8 mit BOM"
 msgstr "UTF-8 з BOM"
 
-#: src/textio.rs:725
+#: src/textio.rs:809
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "забагато посилань поспіль"
 
-#: src/textio.rs:790
+#: src/textio.rs:874
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "є символічним посиланням – не записано"
 
-#: src/textio.rs:840
+#: src/textio.rs:924
 msgid "keine normale Datei"
 msgstr "не звичайний файл"
 
-#: src/textio.rs:1045
+#: src/textio.rs:1129
 msgid "ungültiger Ordnername"
 msgstr "неправильна назва теки"
 
-#: src/textio.rs:1221
+#: src/textio.rs:1305
 msgid "kein Dateiname"
 msgstr "немає назви файлу"
 
-#: src/textio.rs:1243
-#: src/textio.rs:1289
+#: src/textio.rs:1327
+#: src/textio.rs:1373
 msgid "keine temporäre Datei möglich"
 msgstr "тимчасовий файл неможливий"
 
-#: src/textio.rs:455
+#: src/textio.rs:500
 msgid "Die Datei enthält Nullbytes und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Файл містить нульові байти і, схоже, не є текстовим (двійковий файл)."
 
-#: src/textio.rs:457
+#: src/textio.rs:502
 msgid "Die Datei enthält viele Steuerzeichen und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Файл містить багато керівних символів і, схоже, не є текстовим (двійковий файл)."
 
-#: src/textio.rs:589
+#: src/textio.rs:653
 #, rust-format
 msgid "Das Zeichen „{}“ (U+{:04X}) in Zeile {}, Spalte {} lässt sich in {} nicht speichern"
 msgstr "Символ «{}» (U+{:04X}) у рядку {}, стовпці {} не можна зберегти в {}"
 
-#: src/textio.rs:592
+#: src/textio.rs:656
 #, rust-format
 msgid " – insgesamt {} solche Zeichen"
 msgstr " – усього таких символів: {}"
 
-#: src/textio.rs:675
+#: src/textio.rs:759
 #, rust-format
 msgid "der Weg zum Ziel führt durch „{}“, in den auch andere schreiben dürfen"
 msgstr "шлях до цілі проходить через «{}», куди можуть писати й інші"
 
-#: src/textio.rs:711
-#: src/textio.rs:745
+#: src/textio.rs:795
+#: src/textio.rs:829
 #, rust-format
 msgid "der Ordner des Ziels „{}“ fehlt"
 msgstr "немає теки цілі «{}»"
 
-#: src/textio.rs:715
+#: src/textio.rs:799
 #, rust-format
 msgid "das Ziel „{}“ liegt in einem Ordner, in den auch andere schreiben dürfen"
 msgstr "ціль «{}» розташована в теці, куди можуть писати й інші"
 
-#: src/textio.rs:721
+#: src/textio.rs:805
 #, rust-format
 msgid "die Verknüpfung „{}“ gehört nicht Ihnen"
 msgstr "посилання «{}» вам не належить"
 
-#: src/textio.rs:740
-#: src/textio.rs:749
+#: src/textio.rs:824
+#: src/textio.rs:833
 #, rust-format
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "ціль «{}» – не ваш звичайний файл"
 
-#: src/textio.rs:757
+#: src/textio.rs:841
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "«{}» – посилання; не записано, залишається як є: {e}"
 
-#: src/textio.rs:1063
+#: src/textio.rs:1147
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "«{}» – посилання або не тека; не використовується"

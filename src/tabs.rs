@@ -259,6 +259,13 @@ impl Editor {
                     // keep the encoding chosen for this document
                     let enc = d.encoding.get();
                     ed.reload(&d, Some(enc));
+                } else if d.notice.get() == crate::document::Notice::RawBytes {
+                    // issue #16: the encoding menu of the status bar ("Mit Kodierung neu laden")
+                    if ed.st_encoding.is_mapped() {
+                        ed.st_encoding.popup();
+                    } else {
+                        ed.toast(crate::i18n::t("Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"));
+                    }
                 } else if d.notice.get() == crate::document::Notice::NoWrite {
                     // issue #14: "Trotzdem bearbeiten" – saving will offer "Speichern unter …"
                     d.show_notice(crate::document::Notice::None, "");

@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "latlh Daq tu'lu'be'"
 
 #: src/actions.rs:740
-#: src/document.rs:500
+#: src/document.rs:505
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -471,7 +471,7 @@ msgid "Vorschläge"
 msgstr "chupmey"
 
 #: src/acui.rs:597
-#: src/tabs.rs:575
+#: src/tabs.rs:582
 msgid "Wörter im Dokument"
 msgstr "ghItlhDaq mu'mey"
 
@@ -1218,7 +1218,7 @@ msgid "Allgemein"
 msgstr "Hoch"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1743
+#: src/fileio.rs:1744
 msgid "Sitzung"
 msgstr "poH"
 
@@ -1608,70 +1608,81 @@ msgstr "ghItlh laD neH."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "ghItlh Damlu'taH."
 
-#: src/document.rs:309
+#: src/document.rs:313
 msgid "Texteditor"
 msgstr "ghItlh choHwI'"
 
-#: src/document.rs:335
-#: src/document.rs:864
+#: src/document.rs:339
+#: src/document.rs:882
 msgid "Ausblenden"
 msgstr "yISo'"
 
-#: src/document.rs:797
+#: src/document.rs:803
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Hoch ghItlh Hevbe'lu' – pagh luj'eghmeH laD neH ghItlh."
 
-#: src/document.rs:799
+#: src/document.rs:805
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "De'wI' teywI' ghItlh Hoch choHwI' lI'laHbe'."
 
-#: src/document.rs:860
+#: src/document.rs:877
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "yIlI'qa'"
 
-#: src/document.rs:861
+#: src/document.rs:878
 msgid "Erneut versuchen"
 msgstr "yInIDqa'"
 
-#: src/document.rs:862
+#: src/document.rs:879
 msgid "Trotzdem bearbeiten"
 msgstr "vaj choH"
 
-#: src/document.rs:543
+#: src/document.rs:880
+msgid "Neu laden als …"
+msgstr "latlh mIwvaD lI'qa'…"
+
+#: src/document.rs:548
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "tlhegh 100 000 ngutlh law' ghaj: ghItlh vam \"{}\" Hol lo'be'lu' (Qorwagh tammoHbe'meH)"
 
-#: src/document.rs:809
+#: src/document.rs:826
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "pollu'DI' {} Daq latlh mIw ghItlhlu' De'wI' teywI' vam ngutlh tlheghmey (ngutlh Sovbe'lu'bogh). polDI' De'wI' teywI' choHlu' – ghelDI' neH."
 
-#: src/document.rs:817
+#: src/document.rs:834
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{} laDlu'DI' ngutlh 'op choHlaHbe'lu' (� lo'lu'). polDI' De'wI' teywI' choHlu'ta' – ghelDI' neH."
 
-#: src/document.rs:825
+#: src/document.rs:842
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "tlhegh van ghomHa'lu' ({}). pollu'DI' polmeH; tlhegh chu' {} Hev. wa' mIw: Dotlh → tlhegh van."
 
-#: src/document.rs:842
+#: src/document.rs:859
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "yIqIm: De'wI' teywI' ghItlh He choHbogh {n} ngutlh So'lu'bogh ngaS (wa'DIch tlhegh {line}). ghItlh ngoq je DaH lughajbe'bogh Dep luleghmoH (\"Trojan Source\"). leghmeH: legh → Degh yI'ang → ngutlh ghItlhlaHbe'lu'bogh."
 
-#: src/document.rs:949
+#: src/document.rs:967
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "DaH \"{}\" naw'laHbe'lu' ({why}). ratlh QIn mI'; pagh ghIQlu'."
 
+#: src/document.rs:816
+#, rust-format
+msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
+msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
+msgstr[0] "UTF-8 mIw lo'lu'pu', 'ach UTF-8 lugh ghaj {} 'ay' neH (EFxx ngaSwI' 'ay' cha'lu'). polDI' choHbe'. latlh mIw lo'chugh De'wI' QIn, ghu' lI'qa'."
+msgstr[1] "UTF-8 mIw lo'lu'pu', 'ach UTF-8 lugh ghajbe' {} 'ay'mey (EFxx ngaSwI' 'ay'mey cha'lu'). polDI' choHbe'. latlh mIw lo'chugh De'wI' QIn, ghu' lI'qa'."
+
 #: src/editor.rs:216
-#: src/tabs.rs:694
+#: src/tabs.rs:701
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1876,7 +1887,7 @@ msgid "Zwischenablage"
 msgstr "nIqHom"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1698
+#: src/fileio.rs:1699
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "poH pollaHbe'lu'"
 
@@ -2158,7 +2169,7 @@ msgstr "yI_ghIQ"
 #: src/fileio.rs:1165
 #: src/fileio.rs:1172
 #: src/fileio.rs:1363
-#: src/tabs.rs:687
+#: src/tabs.rs:694
 msgid "Nicht gespeichert"
 msgstr "pollu'be'"
 
@@ -2180,6 +2191,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "latlh ngoq _lo'taHvIS yIlI'qa'"
 
 #: src/fileio.rs:1248
+#: src/tabs.rs:267
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Dotlh → ngoq → ghom → \"ngoq lo'taHvIS yIlI'qa'\""
 
@@ -2245,35 +2257,35 @@ msgstr "choHmey Hoch yIpol'a'?"
 msgid "_Speichern"
 msgstr "_yIpol"
 
-#: src/fileio.rs:1641
+#: src/fileio.rs:1642
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "DaH QIn mI' tetlh choHlu'taH"
 
-#: src/fileio.rs:1656
+#: src/fileio.rs:1657
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "QIn mI' tetlh botlu'pu'"
 
-#: src/fileio.rs:1687
+#: src/fileio.rs:1688
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "poH poltaHvIS poH natlhlu' (20 lup)"
 
-#: src/fileio.rs:1784
+#: src/fileio.rs:1785
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "QIn mI'mey pollu'be'bogh toDlu'"
 
-#: src/fileio.rs:1785
+#: src/fileio.rs:1786
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Qav Kladde++ SoQmoHlu'pu', ghelbe'lu'. QIn mI'mey pollu'be'bogh chenqa'moHlu'."
 
-#: src/fileio.rs:1837
+#: src/fileio.rs:1839
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "poH Qav ret Kladde++ Hur De'wI' teywI' choHlu'pu'. ghItlhlIj pollu'be'bogh polmeH; polpa' ghel Kladde++."
 
-#: src/fileio.rs:1845
+#: src/fileio.rs:1847
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "De'wI' teywI' vam Hoch laDlu'be'; ghelDI' neH pol."
 
-#: src/fileio.rs:1988
+#: src/fileio.rs:1991
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "QIn mI' SoQmoHlu'pu'bogh chenqa'moHmeH tu'lu'be'"
 
@@ -2433,17 +2445,17 @@ msgstr "• {} (De'wI' QIn Qaw'lu' pagh vIHmoHlu')"
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "pagh choHmey pollu'be'bogh luj.\n\n{}"
 
-#: src/fileio.rs:1699
+#: src/fileio.rs:1700
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nDaH choHwI' Daq neH QIn mI'mey pollu'be'bogh tu'lu'. ghItlhmey potlh yIpol."
 
-#: src/fileio.rs:1823
+#: src/fileio.rs:1825
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "DaH \"{}\" tu'lu'be'. poH vo' ghItlh pollu'be'bogh chenqa'moHlu'; polDI' De'wI' teywI' chenqa'moHlu'."
 
-#: src/fileio.rs:1830
+#: src/fileio.rs:1832
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "DaH \"{}\" naw'laHbe'lu' ({e}). poH vo' ghItlh pollu'be'bogh chenqa'moHlu'."
@@ -6342,7 +6354,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "ret choHlu' – chenqa'moHlu'be'"
 
 #: src/replacefiles.rs:257
-#: src/searchcore.rs:570
+#: src/searchcore.rs:576
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "wIvwI' muj \"{f}\": {e}"
@@ -6918,11 +6930,11 @@ msgstr "laDlu'taHvIS {} MB tIn law' De'wI' teywI'."
 msgid "Ungültiger regulärer Ausdruck"
 msgstr "mu'tlhegh mIw muj"
 
-#: src/searchcore.rs:223
+#: src/searchcore.rs:229
 msgid "Der Suchtext ist leer"
 msgstr "nej ghItlh chIm"
 
-#: src/searchcore.rs:232
+#: src/searchcore.rs:238
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "pagh ngutlh (\\0) nejlaHbe'lu'"
 
@@ -6931,12 +6943,12 @@ msgstr "pagh ngutlh (\\0) nejlaHbe'lu'"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "mu'tlhegh mIw muj: {}"
 
-#: src/searchcore.rs:391
+#: src/searchcore.rs:397
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "tam muj: {}"
 
-#: src/searchcore.rs:495
+#: src/searchcore.rs:501
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (tlhegh {line} vo')"
@@ -6945,61 +6957,61 @@ msgstr "{msg} (tlhegh {line} vo')"
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "nav $(CURRENT_PRINTING_PAGE) / $(TOTAL_PAGES)"
 
-#: src/settings.rs:748
+#: src/settings.rs:750
 msgid "Einstellungen nicht gespeichert"
 msgstr "DuHmey pollu'be'"
 
-#: src/settings.rs:535
+#: src/settings.rs:537
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "veH Hur mI'mey lughmoHlu': {}."
 
-#: src/settings.rs:626
+#: src/settings.rs:628
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " \"{}\" Daq De'wI' teywI' wa'DIch tu'lu'."
 
-#: src/settings.rs:629
+#: src/settings.rs:631
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "DuHmey Daq mI'mey muj ({}) motlh mI'mey chenqa'moHlu'; latlh DuHmey Hoch ratlh.{kept} ({e})"
 
-#: src/settings.rs:639
+#: src/settings.rs:641
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " \"{}\" Daq lI' tu'lu'."
 
-#: src/settings.rs:643
+#: src/settings.rs:645
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "QIHlu' DuHmey (settings.json) ({e}).{kept} ngeQ \"{g}\" lo'lu'. Dachaw'DI' neH De'wI' teywI' QIHlu'bogh ghIQlu'."
 
-#: src/settings.rs:647
+#: src/settings.rs:649
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "QIHlu' DuHmey (settings.json) ({e}).{kept} DaH motlh mI'mey lo'lu'; Dachaw'DI' neH De'wI' teywI' QIHlu'bogh ghIQlu'."
 
-#: src/settings.rs:831
+#: src/settings.rs:833
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "poH De'wI' teywI' tu'lu'be'pu'; ngeQ \"{g}\" chenqa'moHlu'."
 
-#: src/settings.rs:837
+#: src/settings.rs:839
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " \"{}\" mIw pollu'."
 
-#: src/settings.rs:842
+#: src/settings.rs:844
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "QIHlu'pu' poH De'wI' teywI' ({e}).{kept} ngeQ \"{g}\" lI'lu'."
 
-#: src/settings.rs:846
+#: src/settings.rs:848
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "QIHlu'pu' poH De'wI' teywI' ({e}).{kept}"
 
-#: src/settings.rs:590
+#: src/settings.rs:592
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7960,51 +7972,51 @@ msgstr "Doq SuD"
 msgid "Rosa"
 msgstr "Doq wov"
 
-#: src/tabs.rs:629
+#: src/tabs.rs:636
 msgid "Datei nicht erreichbar"
 msgstr "De'wI' teywI' naw'laHbe'lu'"
 
-#: src/tabs.rs:631
+#: src/tabs.rs:638
 msgid "Ungespeicherte Änderungen"
 msgstr "choHmey pollu'be'bogh"
 
-#: src/tabs.rs:634
+#: src/tabs.rs:641
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "De'wI' QIn Qaw'lu' pagh vIHmoHlu' – ra'wI'Daq neH ghItlh ratlh"
 
-#: src/tabs.rs:647
+#: src/tabs.rs:654
 msgid "Wird überwacht (tail -f)"
 msgstr "bejlu'taH (tail -f)"
 
-#: src/tabs.rs:649
+#: src/tabs.rs:656
 msgid "Schreibgeschützt"
 msgstr "laD neH"
 
-#: src/tabs.rs:673
+#: src/tabs.rs:680
 msgid "Noch nicht gespeichert"
 msgstr "pollu'be'pu'"
 
-#: src/tabs.rs:662
+#: src/tabs.rs:669
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:670
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:669
+#: src/tabs.rs:676
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "ghItlh choHwI' – {label}"
 
-#: src/tabs.rs:690
+#: src/tabs.rs:697
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:733
 #, rust-format
 msgid "Neu {n}"
 msgstr "chu' {n}"
@@ -8062,82 +8074,82 @@ msgstr "Thai Hol"
 msgid "UTF-8 mit BOM"
 msgstr "UTF-8 BOM ghaj"
 
-#: src/textio.rs:725
+#: src/textio.rs:809
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "rarwI'mey law' law' tlhegh"
 
-#: src/textio.rs:790
+#: src/textio.rs:874
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "rarwI' Degh ghaH – ghItlhlu'be'"
 
-#: src/textio.rs:840
+#: src/textio.rs:924
 msgid "keine normale Datei"
 msgstr "De'wI' teywI' motlh ghaHbe'"
 
-#: src/textio.rs:1045
+#: src/textio.rs:1129
 msgid "ungültiger Ordnername"
 msgstr "ngaSwI' pong muj"
 
-#: src/textio.rs:1221
+#: src/textio.rs:1305
 msgid "kein Dateiname"
 msgstr "De'wI' teywI' pong tu'lu'be'"
 
-#: src/textio.rs:1243
-#: src/textio.rs:1289
+#: src/textio.rs:1327
+#: src/textio.rs:1373
 msgid "keine temporäre Datei möglich"
 msgstr "De'wI' teywI' ratlhbe'bogh chenmoHlaHbe'lu'"
 
-#: src/textio.rs:455
+#: src/textio.rs:500
 msgid "Die Datei enthält Nullbytes und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "pagh 'otlhmey ngaS De'wI' teywI' 'ej ghItlh De'wI' teywI' ghaHbe'law' (cha' mI' De'wI' teywI')."
 
-#: src/textio.rs:457
+#: src/textio.rs:502
 msgid "Die Datei enthält viele Steuerzeichen und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "SeH ngutlhmey law' ngaS De'wI' teywI' 'ej ghItlh De'wI' teywI' ghaHbe'law' (cha' mI' De'wI' teywI')."
 
-#: src/textio.rs:589
+#: src/textio.rs:653
 #, rust-format
 msgid "Das Zeichen „{}“ (U+{:04X}) in Zeile {}, Spalte {} lässt sich in {} nicht speichern"
 msgstr "ngutlh \"{}\" (U+{:04X}) tlhegh {}, tut {} Daq {} Daq pollaHbe'lu'"
 
-#: src/textio.rs:592
+#: src/textio.rs:656
 #, rust-format
 msgid " – insgesamt {} solche Zeichen"
 msgstr " – ngutlhmeyvam {} Hoch"
 
-#: src/textio.rs:675
+#: src/textio.rs:759
 #, rust-format
 msgid "der Weg zum Ziel führt durch „{}“, in den auch andere schreiben dürfen"
 msgstr "ghoS He \"{}\" vegh, pa' ghItlhlaH latlh je"
 
-#: src/textio.rs:711
-#: src/textio.rs:745
+#: src/textio.rs:795
+#: src/textio.rs:829
 #, rust-format
 msgid "der Ordner des Ziels „{}“ fehlt"
 msgstr "ghoS \"{}\" ngaSwI' tu'lu'be'"
 
-#: src/textio.rs:715
+#: src/textio.rs:799
 #, rust-format
 msgid "das Ziel „{}“ liegt in einem Ordner, in den auch andere schreiben dürfen"
 msgstr "ngaSwI' ghItlhlaHbogh latlh Daq ghoS \"{}\" tu'lu'"
 
-#: src/textio.rs:721
+#: src/textio.rs:805
 #, rust-format
 msgid "die Verknüpfung „{}“ gehört nicht Ihnen"
 msgstr "rarwI' \"{}\" Daghajbe'"
 
-#: src/textio.rs:740
-#: src/textio.rs:749
+#: src/textio.rs:824
+#: src/textio.rs:833
 #, rust-format
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "ghoS \"{}\" De'wI' teywI' motlh DaghajmoHbe'"
 
-#: src/textio.rs:757
+#: src/textio.rs:841
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "rarwI' ghaH \"{}\" – ghItlhlu'be', ratlh: {e}"
 
-#: src/textio.rs:1063
+#: src/textio.rs:1147
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "rarwI' ghaH \"{}\" pagh ngaSwI' ghaHbe' – tlha'lu'be'"

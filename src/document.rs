@@ -99,6 +99,8 @@ pub enum Notice {
     Unreachable,
     /// issue #14: no write permission – opened read-only, button "Trotzdem bearbeiten"
     NoWrite,
+    /// issue #16: UTF-8 with a few invalid bytes (kept) – button "Neu laden als …"
+    RawBytes,
 }
 
 pub struct Document {
@@ -127,6 +129,8 @@ pub struct Document {
     pub format: std::rc::Rc<FormatWatch>,
     /// the encoding was guessed while loading (no BOM, not UTF-8)
     pub enc_guessed: Cell<bool>,
+    /// issue #16: the text holds invalid bytes of its UTF-8 file (U+EF80–U+EFFF), written back as they were
+    pub raw_bytes: Cell<bool>,
     pub eol: Watched<Eol>,
     /// mtime/size of the file when it was loaded or saved last
     pub stamp: Cell<Option<Stamp>>,
@@ -376,6 +380,7 @@ impl Document {
             bom: Watched::new(false, &format),
             format: format.clone(),
             enc_guessed: Cell::new(false),
+            raw_bytes: Cell::new(false),
             eol: Watched::new(Eol::Lf, &format),
             stamp: Cell::new(None),
             lossy: Cell::new(false),
@@ -783,6 +788,7 @@ impl Document {
         self.encoding.set(d.enc.split().0);
         self.bom.set(d.bom || d.enc == Enc::Utf8Bom);
         self.enc_guessed.set(d.guessed);
+        self.raw_bytes.set(d.raw_bytes > 0);
         self.eol.set(d.eol);
         self.lossy.set(d.lossy);
         self.missing.set(false);
@@ -803,7 +809,18 @@ impl Document {
         self.buffer.set_modified(false);
         // round 20: the text as opened is the origin of the change history
         self.change_reset();
-        if d.ambiguous {
+        if d.raw_bytes > 0 {
+            // issue #16: UTF-8 with a few invalid bytes – they stay as they are
+            self.show_notice(
+                Notice::RawBytes,
+                &crate::trn!(
+                    d.raw_bytes,
+                    "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu.",
+                    "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu.",
+                    d.raw_bytes
+                ),
+            );
+        } else if d.ambiguous {
             self.show_notice(
                 Notice::Lossy,
                 &crate::tr!(
@@ -860,6 +877,7 @@ impl Document {
             Notice::ChangedOnDisk => Some(crate::i18n::t("Neu laden")),
             Notice::Unreachable => Some(crate::i18n::t("Erneut versuchen")),
             Notice::NoWrite => Some(crate::i18n::t("Trotzdem bearbeiten")),
+            Notice::RawBytes => Some(crate::i18n::t("Neu laden als …")),
             Notice::ReadOnly => None,
             _ => Some(crate::i18n::t("Ausblenden")),
         });
@@ -928,7 +946,7 @@ impl Document {
     /// encoding errors are reported.
     pub fn disk_bytes(&self) -> Result<Vec<u8>, crate::textio::EncodeError> {
         let text = self.text();
-        crate::textio::encode(&text, self.encoding.get(), self.bom.get())
+        crate::textio::encode_raw(&text, self.encoding.get(), self.bom.get(), self.raw_bytes.get())
     }
 
     /// Whether a probe result means "changed by someone else".

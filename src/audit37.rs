@@ -141,3 +141,46 @@ fn i15_dollar_ampersand_is_the_whole_match() {
     let out = re.replace("a1b22", 0, &dollar_refs("<$&>"), gtk::glib::RegexMatchFlags::empty()).unwrap();
     assert_eq!(out.as_str(), "a<1>b<22>");
 }
+
+/// Issue #16 (builds with v0.1.0 too): a UTF-8 file with one broken byte is
+/// opened as UTF-8 (not as Windows-1252, which garbled every umlaut); a real
+/// Windows-1252 file stays Windows-1252.
+#[test]
+fn i16_mostly_utf8_is_opened_as_utf8() {
+    use crate::textio::{decode, Enc};
+    let bad = b"Gr\xc3\xbc\xc3\x9fe aus K\xc3\xb6ln \xff und mehr \xe2\x82\xac\n";
+    let d = decode(bad, None).unwrap();
+    assert_eq!(d.enc, Enc::Utf8, "{:?}", d.text);
+    assert!(d.text.starts_with("Grüße aus Köln "), "{:?}", d.text);
+    assert!(!d.lossy);
+    let cp = decode(b"Gr\xfc\xdfe aus K\xf6ln\n", None).unwrap();
+    assert_eq!(cp.enc, Enc::Windows1252);
+}
+
+/// Issue #16: the broken bytes stay byte for byte – after an edit elsewhere,
+/// with "Reload with encoding → UTF-8" too; a file whose text itself holds
+/// U+EF80–U+EFFF is never read that way (they could not be told apart).
+#[test]
+fn i16_invalid_bytes_are_written_back_unchanged() {
+    use crate::textio::{decode, encode_raw, Enc};
+    let bad: &[u8] = b"Gr\xc3\xbc\xc3\x9fe aus K\xc3\xb6ln \xff und mehr \xe2\x82\xac\n";
+    let d = decode(bad, None).unwrap();
+    assert_eq!(d.raw_bytes, 1);
+    assert_eq!(encode_raw(&d.text, d.enc, d.bom, true).unwrap(), bad);
+    // typed text is UTF-8, the broken byte stays
+    let t = d.text.replace("mehr", "mehr äöü");
+    let out = encode_raw(&t, d.enc, d.bom, true).unwrap();
+    assert!(out.windows(2).any(|w| w == b" \xff"), "{out:02x?}");
+    assert!(std::str::from_utf8(&out).is_err());
+    assert!(String::from_utf8_lossy(&out).contains("mehr äöü"));
+    // chosen by the person: UTF-8 also with many broken bytes
+    let latin: &[u8] = b"Gr\xfc\xdfe K\xf6ln \xe4\xf6\xfc\n";
+    let r = decode(latin, Some(Enc::Utf8)).unwrap();
+    assert!(r.raw_bytes > 0 && !r.lossy);
+    assert_eq!(encode_raw(&r.text, r.enc, r.bom, true).unwrap(), latin);
+    // a text with characters of the private range itself: the old way (no raw bytes)
+    let mut pua = "Grüße \u{ef90} ".as_bytes().to_vec();
+    pua.push(0xff);
+    let p = decode(&pua, None).unwrap();
+    assert_eq!(p.raw_bytes, 0);
+}

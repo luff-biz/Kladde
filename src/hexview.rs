@@ -684,7 +684,7 @@ impl Hex {
         match &self.source {
             Source::Doc(wd) => {
                 let Some(d) = wd.upgrade() else { return };
-                match crate::textio::encode(&d.text(), d.encoding.get(), d.bom.get()) {
+                match crate::textio::encode_raw(&d.text(), d.encoding.get(), d.bom.get(), d.raw_bytes.get()) {
                     Ok(b) => {
                         *self.bytes.borrow_mut() = b;
                         self.edits.set(self.edits.get() + 1);
@@ -1092,7 +1092,7 @@ pub fn open_doc(ed: &Rc<Editor>) -> Option<Rc<Hex>> {
         return Some(h);
     }
     let text = d.text();
-    let bytes = match crate::textio::encode(&text, d.encoding.get(), d.bom.get()) {
+    let bytes = match crate::textio::encode_raw(&text, d.encoding.get(), d.bom.get(), d.raw_bytes.get()) {
         Ok(b) => b,
         Err(e) => {
             ed.show_error(crate::i18n::t("Hex-Ansicht"), &crate::tr!("Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}", d.encoding.get().label()));

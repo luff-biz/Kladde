@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Başka eşleşme yok"
 
 #: src/actions.rs:740
-#: src/document.rs:500
+#: src/document.rs:505
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -467,7 +467,7 @@ msgid "Vorschläge"
 msgstr "Öneriler"
 
 #: src/acui.rs:597
-#: src/tabs.rs:575
+#: src/tabs.rs:582
 msgid "Wörter im Dokument"
 msgstr "Belgedeki sözcükler"
 
@@ -1210,7 +1210,7 @@ msgid "Allgemein"
 msgstr "Genel"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1743
+#: src/fileio.rs:1744
 msgid "Sitzung"
 msgstr "Oturum"
 
@@ -1600,70 +1600,80 @@ msgstr "Belge salt okunur."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Belge sıralanıyor."
 
-#: src/document.rs:309
+#: src/document.rs:313
 msgid "Texteditor"
 msgstr "Metin düzenleyici"
 
-#: src/document.rs:335
-#: src/document.rs:864
+#: src/document.rs:339
+#: src/document.rs:882
 msgid "Ausblenden"
 msgstr "Gizle"
 
-#: src/document.rs:797
+#: src/document.rs:803
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "İçeriğin tamamı alınamadı – hiçbir şey kaybolmasın diye belge salt okunur."
 
-#: src/document.rs:799
+#: src/document.rs:805
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Dosyanın içeriği düzenleyiciye tamamen aktarılamadı."
 
-#: src/document.rs:860
+#: src/document.rs:877
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "Yeniden yükle"
 
-#: src/document.rs:861
+#: src/document.rs:878
 msgid "Erneut versuchen"
 msgstr "Yeniden dene"
 
-#: src/document.rs:862
+#: src/document.rs:879
 msgid "Trotzdem bearbeiten"
 msgstr "Yine de düzenle"
 
-#: src/document.rs:543
+#: src/document.rs:880
+msgid "Neu laden als …"
+msgstr "Farklı yeniden yükle…"
+
+#: src/document.rs:548
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Bir satırda 100 000'den fazla karakter var: \"{}\" dili bu belgeye uygulanmıyor (yoksa pencere donardı)"
 
-#: src/document.rs:809
+#: src/document.rs:826
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Bu dosyadaki bazı bayt dizileri kaydederken {} içinde farklı yazılırdı (belirsiz karakterler). Kaydetmek dosyayı değiştirir – yalnızca sorduktan sonra."
 
-#: src/document.rs:817
+#: src/document.rs:834
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{} olarak okunurken bazı karakterler dönüştürülemedi (� ile değiştirildi). Kaydetmek dosyayı değiştirirdi – yalnızca sorduktan sonra."
 
-#: src/document.rs:825
+#: src/document.rs:842
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Karışık satır sonları ({}). Kaydederken korunurlar; yeni satırlar {} alır. Eşitlemek için: durum çubuğu → satır sonu."
 
-#: src/document.rs:842
+#: src/document.rs:859
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Uyarı: dosya yazı yönünü değiştiren {n} görünmez karakter içeriyor (ilki {line}. satırda). Bunlar metin ve kodun olduğundan farklı görünmesine yol açabilir (\"Trojan Source\"). Görmek için: Görünüm → Sembolleri göster → Yazdırılamayan karakterler."
 
-#: src/document.rs:949
+#: src/document.rs:967
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "\"{}\" şu anda erişilemez ({why}). Sekme kalır; hiçbir şeyin üzerine yazılmaz."
 
+#: src/document.rs:816
+#, rust-format
+msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
+msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
+msgstr[0] "{} bayt geçerli UTF-8 olmadığı hâlde UTF-8 olarak açıldı (EFxx içeren kutular olarak gösterilir). Kaydederken değişmeden kalır. Dosya başka bir kodlama kullanıyorsa onunla yeniden yükleyin."
+
 #: src/editor.rs:216
-#: src/tabs.rs:694
+#: src/tabs.rs:701
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1868,7 +1878,7 @@ msgid "Zwischenablage"
 msgstr "Pano"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1698
+#: src/fileio.rs:1699
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Oturum kaydedilemedi"
 
@@ -2150,7 +2160,7 @@ msgstr "Ü_zerine yaz"
 #: src/fileio.rs:1165
 #: src/fileio.rs:1172
 #: src/fileio.rs:1363
-#: src/tabs.rs:687
+#: src/tabs.rs:694
 msgid "Nicht gespeichert"
 msgstr "Kaydedilmedi"
 
@@ -2172,6 +2182,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "Başka bir _kodlamayla yeniden yükle"
 
 #: src/fileio.rs:1248
+#: src/tabs.rs:267
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Durum çubuğu → Kodlama → grup → \"Kodlamayla yeniden yükle\""
 
@@ -2237,35 +2248,35 @@ msgstr "Tüm değişiklikler kaydedilsin mi?"
 msgid "_Speichern"
 msgstr "_Kaydet"
 
-#: src/fileio.rs:1641
+#: src/fileio.rs:1642
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "Sekme listesi şu anda değiştiriliyor"
 
-#: src/fileio.rs:1656
+#: src/fileio.rs:1657
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "Sekme listesi kilitliydi"
 
-#: src/fileio.rs:1687
+#: src/fileio.rs:1688
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Oturum kaydedilirken zaman aşımı (20 sn)"
 
-#: src/fileio.rs:1784
+#: src/fileio.rs:1785
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Kaydedilmemiş sekmeler kurtarıldı"
 
-#: src/fileio.rs:1785
+#: src/fileio.rs:1786
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Kladde++ geçen sefer sormadan kapatıldı. Kaydedilmemiş sekmeler geri yüklendi."
 
-#: src/fileio.rs:1837
+#: src/fileio.rs:1839
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Dosya son oturumdan beri Kladde++ dışında değiştirildi. Kaydedilmemiş metniniz korunur; Kladde++ kaydetmeden önce sorar."
 
-#: src/fileio.rs:1845
+#: src/fileio.rs:1847
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Bu dosya kayıpsız okunmadı; kaydetme yalnızca sorduktan sonra."
 
-#: src/fileio.rs:1988
+#: src/fileio.rs:1991
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Geri yüklenecek kapalı sekme yok"
 
@@ -2425,17 +2436,17 @@ msgstr "• {} (dosya silindi veya taşındı)"
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Aksi halde kaydedilmemiş değişiklikler kaybolur.\n\n{}"
 
-#: src/fileio.rs:1699
+#: src/fileio.rs:1700
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nKaydedilmemiş sekmeler şu anda yalnızca düzenleyicide var. Lütfen önemli belgeleri kaydedin."
 
-#: src/fileio.rs:1823
+#: src/fileio.rs:1825
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "\"{}\" şu anda yok. Kaydedilmemiş metin oturumdan geri yüklendi; kaydetmek dosyayı orada yeniden oluşturur."
 
-#: src/fileio.rs:1830
+#: src/fileio.rs:1832
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "\"{}\" şu anda erişilemez ({e}). Kaydedilmemiş metin oturumdan geri yüklendi."
@@ -6313,7 +6324,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "o zamandan beri değişti – geri yüklenmedi"
 
 #: src/replacefiles.rs:257
-#: src/searchcore.rs:570
+#: src/searchcore.rs:576
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Geçersiz süzgeç \"{f}\": {e}"
@@ -6880,11 +6891,11 @@ msgstr "Dosya okunurken {} MB'tan büyük oldu."
 msgid "Ungültiger regulärer Ausdruck"
 msgstr "Geçersiz düzenli ifade"
 
-#: src/searchcore.rs:223
+#: src/searchcore.rs:229
 msgid "Der Suchtext ist leer"
 msgstr "Arama metni boş"
 
-#: src/searchcore.rs:232
+#: src/searchcore.rs:238
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Boş karakter (\\0) aranamaz"
 
@@ -6893,12 +6904,12 @@ msgstr "Boş karakter (\\0) aranamaz"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Geçersiz düzenli ifade: {}"
 
-#: src/searchcore.rs:391
+#: src/searchcore.rs:397
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Geçersiz değiştirme: {}"
 
-#: src/searchcore.rs:495
+#: src/searchcore.rs:501
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} ({line}. satırdan itibaren)"
@@ -6907,61 +6918,61 @@ msgstr "{msg} ({line}. satırdan itibaren)"
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "Sayfa $(CURRENT_PRINTING_PAGE) / $(TOTAL_PAGES)"
 
-#: src/settings.rs:748
+#: src/settings.rs:750
 msgid "Einstellungen nicht gespeichert"
 msgstr "Ayarlar kaydedilmedi"
 
-#: src/settings.rs:535
+#: src/settings.rs:537
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "İzin verilen aralığın dışındaki değerler düzeltildi: {}."
 
-#: src/settings.rs:626
+#: src/settings.rs:628
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " Özgün dosya \"{}\" içinde."
 
-#: src/settings.rs:629
+#: src/settings.rs:631
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "Tercihlerdeki geçersiz değerler ({}) varsayılana döndürüldü; diğer tüm tercihler kalır.{kept} ({e})"
 
-#: src/settings.rs:639
+#: src/settings.rs:641
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " Bir kopyası \"{}\" içinde."
 
-#: src/settings.rs:643
+#: src/settings.rs:645
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Tercihler (settings.json) hasarlı ({e}).{kept} \"{g}\" yedeği kullanılıyor. Hasarlı dosyanın üzerine yalnızca onayınızla yazılır."
 
-#: src/settings.rs:647
+#: src/settings.rs:649
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Tercihler (settings.json) hasarlı ({e}).{kept} Şimdilik varsayılanlar geçerli; hasarlı dosyanın üzerine yalnızca onayınızla yazılır."
 
-#: src/settings.rs:831
+#: src/settings.rs:833
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "Oturum dosyası eksikti; \"{g}\" yedeği geri yüklendi."
 
-#: src/settings.rs:837
+#: src/settings.rs:839
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " \"{}\" olarak saklandı."
 
-#: src/settings.rs:842
+#: src/settings.rs:844
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "Oturum dosyası hasarlıydı ({e}).{kept} \"{g}\" yedeği yüklendi."
 
-#: src/settings.rs:846
+#: src/settings.rs:848
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "Oturum dosyası hasarlıydı ({e}).{kept}"
 
-#: src/settings.rs:590
+#: src/settings.rs:592
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7921,51 +7932,51 @@ msgstr "Turuncu"
 msgid "Rosa"
 msgstr "Pembe"
 
-#: src/tabs.rs:629
+#: src/tabs.rs:636
 msgid "Datei nicht erreichbar"
 msgstr "Dosyaya erişilemiyor"
 
-#: src/tabs.rs:631
+#: src/tabs.rs:638
 msgid "Ungespeicherte Änderungen"
 msgstr "Kaydedilmemiş değişiklikler"
 
-#: src/tabs.rs:634
+#: src/tabs.rs:641
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Dosya silindi veya taşındı – metin artık yalnızca düzenleyicide"
 
-#: src/tabs.rs:647
+#: src/tabs.rs:654
 msgid "Wird überwacht (tail -f)"
 msgstr "İzleniyor (tail -f)"
 
-#: src/tabs.rs:649
+#: src/tabs.rs:656
 msgid "Schreibgeschützt"
 msgstr "Salt okunur"
 
-#: src/tabs.rs:673
+#: src/tabs.rs:680
 msgid "Noch nicht gespeichert"
 msgstr "Henüz kaydedilmedi"
 
-#: src/tabs.rs:662
+#: src/tabs.rs:669
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:670
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:669
+#: src/tabs.rs:676
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Metin düzenleyici – {label}"
 
-#: src/tabs.rs:690
+#: src/tabs.rs:697
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:733
 #, rust-format
 msgid "Neu {n}"
 msgstr "Yeni {n}"
@@ -8023,82 +8034,82 @@ msgstr "Tayca"
 msgid "UTF-8 mit BOM"
 msgstr "BOM'lu UTF-8"
 
-#: src/textio.rs:725
+#: src/textio.rs:809
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "art arda çok fazla bağlantı"
 
-#: src/textio.rs:790
+#: src/textio.rs:874
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "sembolik bir bağlantı – yazılmadı"
 
-#: src/textio.rs:840
+#: src/textio.rs:924
 msgid "keine normale Datei"
 msgstr "normal dosya değil"
 
-#: src/textio.rs:1045
+#: src/textio.rs:1129
 msgid "ungültiger Ordnername"
 msgstr "geçersiz klasör adı"
 
-#: src/textio.rs:1221
+#: src/textio.rs:1305
 msgid "kein Dateiname"
 msgstr "dosya adı yok"
 
-#: src/textio.rs:1243
-#: src/textio.rs:1289
+#: src/textio.rs:1327
+#: src/textio.rs:1373
 msgid "keine temporäre Datei möglich"
 msgstr "geçici dosya oluşturulamıyor"
 
-#: src/textio.rs:455
+#: src/textio.rs:500
 msgid "Die Datei enthält Nullbytes und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Dosya boş baytlar içeriyor ve görünüşe göre metin dosyası değil (ikili dosya)."
 
-#: src/textio.rs:457
+#: src/textio.rs:502
 msgid "Die Datei enthält viele Steuerzeichen und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Dosya çok sayıda denetim karakteri içeriyor ve görünüşe göre metin dosyası değil (ikili dosya)."
 
-#: src/textio.rs:589
+#: src/textio.rs:653
 #, rust-format
 msgid "Das Zeichen „{}“ (U+{:04X}) in Zeile {}, Spalte {} lässt sich in {} nicht speichern"
 msgstr "\"{}\" karakteri (U+{:04X}), satır {}, sütun {} içinde {} olarak kaydedilemiyor"
 
-#: src/textio.rs:592
+#: src/textio.rs:656
 #, rust-format
 msgid " – insgesamt {} solche Zeichen"
 msgstr " – toplam {} böyle karakter"
 
-#: src/textio.rs:675
+#: src/textio.rs:759
 #, rust-format
 msgid "der Weg zum Ziel führt durch „{}“, in den auch andere schreiben dürfen"
 msgstr "hedefe giden yol, başkalarının da yazabildiği \"{}\" üzerinden geçiyor"
 
-#: src/textio.rs:711
-#: src/textio.rs:745
+#: src/textio.rs:795
+#: src/textio.rs:829
 #, rust-format
 msgid "der Ordner des Ziels „{}“ fehlt"
 msgstr "\"{}\" hedefinin klasörü eksik"
 
-#: src/textio.rs:715
+#: src/textio.rs:799
 #, rust-format
 msgid "das Ziel „{}“ liegt in einem Ordner, in den auch andere schreiben dürfen"
 msgstr "\"{}\" hedefi başkalarının da yazabildiği bir klasörde"
 
-#: src/textio.rs:721
+#: src/textio.rs:805
 #, rust-format
 msgid "die Verknüpfung „{}“ gehört nicht Ihnen"
 msgstr "\"{}\" bağlantısı size ait değil"
 
-#: src/textio.rs:740
-#: src/textio.rs:749
+#: src/textio.rs:824
+#: src/textio.rs:833
 #, rust-format
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "\"{}\" hedefi size ait normal bir dosya değil"
 
-#: src/textio.rs:757
+#: src/textio.rs:841
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "\"{}\" bir bağlantı – yazılmadı, olduğu gibi kalıyor: {e}"
 
-#: src/textio.rs:1063
+#: src/textio.rs:1147
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "\"{}\" bir bağlantı ya da klasör değil – izlenmedi"

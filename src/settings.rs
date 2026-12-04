@@ -402,6 +402,8 @@ pub struct SessionTab {
     pub tab_colour: u8,
     /// also shown in the other view (clone)
     pub cloned: bool,
+    /// issue #16: `text` holds invalid bytes of the UTF-8 file (U+EF80–U+EFFF)
+    pub raw_bytes: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, Default, PartialEq)]
