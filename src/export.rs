@@ -396,6 +396,20 @@ pub struct Chunk {
 /// Reads the highlighting between `a` and `b` (char offsets) into `chunk`,
 /// with the styles numbered in `table`.
 pub(crate) fn read_into(buf: &sourceview5::Buffer, a: i32, b: i32, skip: &[gtk::TextTag], table: &mut HashMap<Style, usize>, chunk: &mut Chunk) {
+    // Issue #9: the highlighted pair of brackets at the cursor (GtkSourceView's own
+    // tag, in the scheme's "bracket-match" colours, updated after a cursor move) is no
+    // colour of the text – off while reading, so it never comes into an export
+    let brackets = buf.is_highlight_matching_brackets();
+    if brackets {
+        buf.set_highlight_matching_brackets(false);
+    }
+    read_into_inner(buf, a, b, skip, table, chunk);
+    if brackets {
+        buf.set_highlight_matching_brackets(true);
+    }
+}
+
+fn read_into_inner(buf: &sourceview5::Buffer, a: i32, b: i32, skip: &[gtk::TextTag], table: &mut HashMap<Style, usize>, chunk: &mut Chunk) {
     let (s, e) = (buf.iter_at_offset(a), buf.iter_at_offset(b));
     buf.ensure_highlight(&s, &e);
     let mut it = s;

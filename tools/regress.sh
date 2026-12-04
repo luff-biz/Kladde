@@ -19,6 +19,13 @@ leftover_list() {
     {
         ls -d "$TMPDIR"/kladde-* /tmp/kladde-* /tmp/kladde_* /var/tmp/kladde-* 2>/dev/null
         find . -maxdepth 2 -name 'kladde-*' ! -path './target/*' ! -path './data/*' ! -path './tools/*' 2>/dev/null
+        # (issue #9) the bus and runtime folders of isolated runs, the helper files of the scripts
+        find /tmp -maxdepth 1 \( -name 'kb.*' -o -name 'kl.*' \) -user "$(id -u)" 2>/dev/null
+        ls -d .tmp/hidpi-inner.sh .tmp/lang-* 2>/dev/null
+        # (issue #9) processes of isolated runs whose script is gone (compositor, bus, cargo)
+        for p in $(pgrep -u "$(id -u)" -f "kladde-iso-" 2>/dev/null); do
+            echo "process: $(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | cut -c1-80)"
+        done | grep -v "process: $" | grep -v "regress" 
     } | sort
 }
 leftover_list > .tmp/regress.left-before
@@ -162,6 +169,17 @@ for l in ru ja de en; do
 done
 timeout --foreground -k5 200 tools/isolated.sh sh tools/check-lang35.sh 2>&1 | head -c 20M > .tmp/r_LANG35.log
 echo "ROUND35 done"
+# round 36 (Korrekturrunde O, GitHub issues): every part of ROUND36, and the
+# interruption check of issue #9 (SIGTERM to cargo test, SIGKILL to isolated.sh)
+for part in reload filerace race quit eol mcpclose longline; do
+    ( LIMIT=400 run ROUND36_$part 300 KLADDE_SCREENSHOT_ROUND36=$part ) &
+    job=$!
+    sh tools/memguard.sh $job .tmp/r_ROUND36_$part.mem
+    wait $job
+done
+timeout --foreground -k5 900 sh tools/check-interrupt36.sh > .tmp/r_INTERRUPT36.log 2>&1
+python3 tools/check-writes33.py > .tmp/r_WRITES36.log 2>&1
+echo "ROUND36 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language

@@ -78,17 +78,43 @@ pub fn sweep(dir: &Path) -> usize {
     n
 }
 
+/// Issue #9: SIGTERM, SIGINT and SIGHUP (a stopped `cargo test`) delete the
+/// folders too, then end the process like the signal would.
+extern "C" fn on_signal(sig: libc::c_int) {
+    remove_all();
+    // SAFETY: back to the default action of the signal, then raise it again
+    unsafe {
+        libc::signal(sig, libc::SIG_DFL);
+        libc::raise(sig);
+    }
+}
+
 fn make(base: PathBuf) -> PathBuf {
     let _ = std::fs::create_dir_all(&base);
     sweep(&base);
     let r = base.join(format!("kladde-tests-{}", std::process::id()));
     let _ = std::fs::create_dir_all(&r);
     static ONCE: std::sync::Once = std::sync::Once::new();
-    // SAFETY: atexit with a plain extern "C" function without arguments
+    // SAFETY: atexit and signal with plain extern "C" functions (the handler only
+    // deletes files of this test process – std::fs is not async-signal-safe, but the
+    // process ends right after it anyway)
     ONCE.call_once(|| unsafe {
         libc::atexit(remove_all);
+        for sig in [libc::SIGTERM, libc::SIGINT, libc::SIGHUP] {
+            libc::signal(sig, on_signal as extern "C" fn(libc::c_int) as libc::sighandler_t);
+        }
     });
     r
+}
+
+/// (tools/check-interrupt36.sh) a test that only waits – so that a signal can stop it.
+#[test]
+#[ignore = "only for tools/check-interrupt36.sh"]
+fn i9_wait_for_a_signal() {
+    let d = root().join("waiting");
+    std::fs::create_dir_all(&d).unwrap();
+    let _ = visible_root();
+    std::thread::sleep(std::time::Duration::from_secs(60));
 }
 
 /// The folder of this test process (deleted at the end).

@@ -219,6 +219,20 @@ setsid dbus-run-session --config-file="$base/bus.conf" -- sh "$base/inner.sh" "$
 child=$!
 echo "$$ $child $base" > "$busdir/owner"
 echo "$$ $child $base" > "$runtime/owner"
+# Issue #9: a keeper outside the run – when this script is killed hard (SIGKILL,
+# timeout -k), nothing of it runs any more: the keeper then stops the run's
+# process group (cargo test, mutter, the editor) and deletes its folders. It
+# is started with setsid, so stopping this script's group does not stop it.
+keeper_pid=$$
+[ "${KLADDE_KEEP_ISOLATED:-}" = 1 ] || setsid sh -c '
+    while kill -0 "$1" 2>/dev/null; do sleep 1; done
+    if pgrep -g "$2" -f "$3" > /dev/null 2>&1; then
+        kill -TERM -- "-$2" 2>/dev/null
+        sleep 1
+        kill -KILL -- "-$2" 2>/dev/null
+    fi
+    rm -rf "$3" "$4" "$5"
+' keeper "$keeper_pid" "$child" "$base" "$busdir" "$runtime" < /dev/null > /dev/null 2>&1 &
 # round 31: the guard runs beside the run
 (
     while kill -0 "$child" 2>/dev/null; do
