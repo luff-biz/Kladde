@@ -547,7 +547,17 @@ invalid input leaves the text unchanged and shows why.
   in the search (`\n`, `\r\n` or a literal one) finds every line break, a line break in
   the replacement becomes exactly one line ending of the file, `$1`/`${name}` work besides
   `\1`/`\g<name>`, `$&` and `$0` are the whole match (issue #15, like Notepad++), `$$` is a
-  `$`, and it is one undo step. Issue #33: the single „Ersetzen“ (also as a macro step)
+  `$`, and it is one undo step. Issue #34: a bulk replacement (and its undo and redo) runs
+  without GtkSourceView's search contexts – they looked again after every single change –
+  and without the per-change work of the status bar and the side panels; changes at most
+  1 024 characters apart go in as blocks of up to 64 K characters that never cover a
+  bookmark, a fold, hidden lines, the „In Auswahl“ range or style markings. In a document of
+  more than 2 million characters the plan is made in a worker thread and the text changes
+  piece by piece (the window keeps answering; progress in the search bar, a message with
+  „Abbrechen“ – a cancel leaves the text as it was; the document is held meanwhile). The
+  search bar counts its matches in a worker thread with the same engine. Measured on
+  50 MB with 783 726 lines (checkopt build): 8 080 replacements 0.37 s, 783 726 regex
+  replacements 1.9 s, each undo below 2 s, the longest pause of the window 62 ms. Issue #33: the single „Ersetzen“ (also as a macro step)
   uses the same engine – before, it put `$1` or `$&` in literally. With folded or hidden lines the search bar
   finds inside them too (and shows them). Option **„. findet Zeilenumbruch“**
   (search options menu, find-in-files dialog, mark dialog; recorded in macros).

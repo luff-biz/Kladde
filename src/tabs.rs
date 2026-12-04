@@ -112,6 +112,11 @@ impl Editor {
         let ed = Rc::downgrade(self);
         let d = Rc::downgrade(&doc);
         doc.buffer.connect_cursor_position_notify(move |_| {
+            // issue #34: GTK says this after every single change – a bulk step
+            // updates the status bar once at its end (below)
+            if d.upgrade().is_some_and(|d| d.bulk.get()) {
+                return;
+            }
             if let Some(ed) = ed.upgrade() {
                 ed.update_status();
             }
@@ -144,6 +149,17 @@ impl Editor {
                 ed.update_status();
             }
         });
+        let (ed2, d2) = (Rc::downgrade(self), Rc::downgrade(&doc));
+        doc.after_bulk.borrow_mut().push(Box::new(move || {
+            if let Some(ed) = ed2.upgrade() {
+                ed.update_status();
+            }
+            if let Some(d) = d2.upgrade() {
+                for n in [d.line_numbers.borrow().clone(), d.clone_numbers.borrow().clone()].into_iter().flatten() {
+                    n.queue_draw();
+                }
+            }
+        }));
         let ed = Rc::downgrade(self);
         doc.view.connect_overwrite_notify(move |_| {
             if let Some(ed) = ed.upgrade() {

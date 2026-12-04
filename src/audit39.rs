@@ -39,3 +39,63 @@ fn i33_one_replacement_engine() {
         assert_eq!(c.orig(c.norm(o)), o, "{o}");
     }
 }
+
+/// Issue #34: blocks of neighbouring changes give the same text as the single
+/// changes, and never cover a mark or tagged text between two changes.
+#[test]
+fn i34_blocks_are_the_same_text() {
+    use crate::docreplace::coalesce;
+    fn apply(text: &str, changes: &[(i32, i32, String)]) -> String {
+        let chars: Vec<char> = text.chars().collect();
+        let mut out = String::new();
+        let mut at = 0usize;
+        for (s, e, new) in changes {
+            out.extend(&chars[at..*s as usize]);
+            out.push_str(new);
+            at = *e as usize;
+        }
+        out.extend(&chars[at..]);
+        out
+    }
+    // a small random generator (no crate): xorshift
+    let mut seed = 0x9E37_79B9_7F4A_7C15u64;
+    let mut rnd = move |n: u64| {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        seed % n.max(1)
+    };
+    for round in 0..300 {
+        let len = 1 + rnd(3000) as usize;
+        let text: String = (0..len).map(|_| ['a', 'ä', '\n', 'x', '€', ' '][rnd(6) as usize]).collect();
+        let n = text.chars().count() as i32;
+        let mut changes = Vec::new();
+        let mut p = 0i32;
+        while p < n {
+            p += rnd(40) as i32;
+            if p > n {
+                break;
+            }
+            let e = (p + rnd(4) as i32).min(n);
+            changes.push((p, e, ["", "Z", "ÖÖ", "\n"][rnd(4) as usize].to_string()));
+            p = e + 1;
+        }
+        let barriers: Vec<i32> = (0..rnd(5)).map(|_| rnd(n as u64 + 1) as i32).collect();
+        let prot: Vec<(i32, i32)> = (0..rnd(4)).map(|_| {
+            let s = rnd(n as u64 + 1) as i32;
+            (s, (s + rnd(50) as i32).min(n))
+        }).collect();
+        let blocks = coalesce(&text, &changes, &barriers, &prot);
+        assert_eq!(apply(&text, &blocks), apply(&text, &changes), "round {round}");
+        assert!(blocks.len() <= changes.len());
+        // inside a block: no mark and no tagged text between two of its changes
+        for (bs, be, _) in &blocks {
+            let inner: Vec<&(i32, i32, String)> = changes.iter().filter(|(s, e, _)| s >= bs && e <= be).collect();
+            for w in inner.windows(2) {
+                let (gap_s, gap_e) = (w[0].1, w[1].0);
+                assert!(!barriers.iter().any(|p| *p >= gap_s && *p <= gap_e), "round {round}: mark in a block");
+                assert!(!prot.iter().any(|(s, e)| *s < gap_e && *e > gap_s), "round {round}: tagged text in a block");
+            }
+        }
+    }
+}

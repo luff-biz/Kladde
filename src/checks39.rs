@@ -12,6 +12,7 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use adw::prelude::*;
+use sourceview5::prelude::*;
 use gtk::{gio, glib};
 
 use crate::checks18::{doc, get, go, put, run, try_get, Step as S, W};
@@ -87,6 +88,7 @@ pub fn round39_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r39: part {part}");
     let s: VecDeque<S> = match part.as_str() {
         "replace" => replace_ways(),
+        "big" => big(),
         _ => VecDeque::new(),
     };
     go(
@@ -198,6 +200,171 @@ fn replace_ways() -> VecDeque<S> {
         d.buffer.set_modified(false);
         ed.close_doc(&d);
         W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #34 bulk replacements in 50 MB
+
+thread_local! {
+    static TICK: Cell<Option<Instant>> = const { Cell::new(None) };
+    static GAP: Cell<Duration> = const { Cell::new(Duration::ZERO) };
+    static T0: Cell<Option<Instant>> = const { Cell::new(None) };
+    static ORIG: RefCell<String> = const { RefCell::new(String::new()) };
+}
+
+/// The longest pause of the main loop since the last `reset_gap` (a 10 ms
+/// timer notes every gap between its runs).
+fn watch_pauses() {
+    TICK.with(|t| t.set(Some(Instant::now())));
+    glib::timeout_add_local(Duration::from_millis(10), || {
+        let now = Instant::now();
+        if let Some(last) = TICK.with(|t| t.replace(Some(now))) {
+            GAP.with(|g| g.set(g.get().max(now - last)));
+        }
+        glib::ControlFlow::Continue
+    });
+}
+
+fn reset_gap() {
+    TICK.with(|t| t.set(Some(Instant::now())));
+    GAP.with(|g| g.set(Duration::ZERO));
+    T0.with(|t| t.set(Some(Instant::now())));
+}
+
+fn gap_ms() -> u128 {
+    GAP.with(|g| g.get().as_millis())
+}
+
+fn el() -> f64 {
+    T0.with(|t| t.get().map(|t| t.elapsed().as_secs_f64()).unwrap_or(0.0))
+}
+
+fn rss_mb() -> u64 {
+    std::fs::read_to_string("/proc/self/statm").ok().and_then(|s| s.split_whitespace().nth(1)?.parse::<u64>().ok()).map(|p| p * 4096 / 1024 / 1024).unwrap_or(0)
+}
+
+fn bar(ed: &Rc<Editor>, text: &str, regex: bool) {
+    let st = &ed.search_settings;
+    st.set_case_sensitive(true);
+    st.set_at_word_boundaries(false);
+    st.set_regex_enabled(regex);
+    st.set_wrap_around(true);
+    ed.actions.change_action_state("search-extended", &false.to_variant());
+    ed.search_entry.set_text(text);
+    ed.apply_search_text();
+}
+
+fn label_has(ed: &Editor, n: &str) -> bool {
+    ed.search_info.label().contains(n)
+}
+
+/// Issue #34 (release build): 50 MB, 783 726 lines. Counting in the search bar
+/// does not block; "Alle ersetzen" with 8 080 matches takes < 3 s, with 783 726
+/// regex matches < 30 s, each undo < 5 s, the window keeps running (longest
+/// pause < 200 ms while a replacement runs), a cancel leaves the text as it
+/// was.
+fn big() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    // (the limits are those of the release build; the debug build keeps them too)
+    let lim = move |name: &str, ok: bool, detail: String| check(name, ok, detail);
+    let lim = Rc::new(lim);
+    s.push_back(Box::new(|ed| {
+        let p = crate::checks18::dir().join("r39-big.txt");
+        use std::io::Write;
+        let mut f = std::io::BufWriter::new(std::fs::File::create(&p).unwrap());
+        let (mut n, mut i) = (0usize, 0usize);
+        while n < 50 * 1024 * 1024 {
+            let l = format!("Zeile {i:08} lorem ipsum dolor sit amet foo{} bar baz qux äöü\n", i % 97);
+            n += l.len();
+            f.write_all(l.as_bytes()).unwrap();
+            i += 1;
+        }
+        drop(f);
+        ORIG.with(|o| *o.borrow_mut() = std::fs::read_to_string(&p).unwrap());
+        eprintln!("kladde-r39: (big file {n} bytes {i} lines)");
+        watch_pauses();
+        ed.open_file(gio::File::for_path(&p), move |r| match r {
+            Ok(d) => put("big", &d),
+            Err(e) => eprintln!("kladde-r39: open big ERR {e}"),
+        });
+        W::Until(Box::new(|| try_get("big").is_some_and(|d| !d.loading.get() && d.buffer.char_count() > 1000)), 180_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        ed.select_doc(&get("big"));
+        ed.show_search(true);
+        reset_gap();
+        bar(ed, "foo42 ", false);
+        W::Until(Box::new({
+            let ed = ed.clone();
+            move || label_has(&ed, "8080")
+        }), 120_000)
+    }));
+    let l = lim.clone();
+    s.push_back(Box::new(move |ed| {
+        let (t, g) = (el(), gap_ms());
+        l("34-count-in-the-background", label_has(ed, "8080") && g < 200, format!("{t:.2}s longest pause {g} ms label {:?}", ed.search_info.label()));
+        get("big").buffer.place_cursor(&get("big").buffer.start_iter());
+        ed.replace_entry.set_text("FOO42 ");
+        reset_gap();
+        ed.replace_all(false);
+        W::Until(Box::new(|| !crate::docreplace::running(&get("big"))), 300_000)
+    }));
+    let l = lim.clone();
+    s.push_back(Box::new(move |ed| {
+        let (t, g) = (el(), gap_ms());
+        let d = get("big");
+        let text = d.text();
+        let ok = text.matches("FOO42 ").count() == 8080 && !text.contains("foo42 ");
+        l("34-replace-8080-under-3s", ok && t < 3.0 && g < 200, format!("{t:.2}s longest pause {g} ms correct={ok} rss={}MB", rss_mb()));
+        reset_gap();
+        run(ed, "undo");
+        let t = el();
+        let back = ORIG.with(|o| d.text() == *o.borrow());
+        l("34-undo-8080-under-5s", back && t < 5.0, format!("{t:.2}s back={back} rss={}MB", rss_mb()));
+        bar(ed, "Zeile (\\d+)", true);
+        ed.replace_entry.set_text("L$1");
+        reset_gap();
+        ed.replace_all(false);
+        W::Until(Box::new(|| !crate::docreplace::running(&get("big"))), 600_000)
+    }));
+    let l = lim.clone();
+    s.push_back(Box::new(move |ed| {
+        let (t, g) = (el(), gap_ms());
+        let d = get("big");
+        let text = d.text();
+        let ok = text.starts_with("L00000000 lorem") && !text.contains("Zeile ");
+        l("34-regex-783726-under-30s", ok && t < 30.0 && g < 200, format!("{t:.2}s longest pause {g} ms correct={ok} rss={}MB", rss_mb()));
+        drop(text);
+        reset_gap();
+        run(ed, "undo");
+        let t = el();
+        let back = ORIG.with(|o| d.text() == *o.borrow());
+        l("34-undo-783726-under-5s", back && t < 5.0, format!("{t:.2}s back={back} rss={}MB", rss_mb()));
+        // a cancel: the text stays as it was
+        reset_gap();
+        ed.replace_all(false);
+        W::Ms(400)
+    }));
+    let l = lim.clone();
+    s.push_back(Box::new(move |_ed| {
+        let d = get("big");
+        let was_running = crate::docreplace::running(&d);
+        crate::docreplace::cancel(&d);
+        let _ = was_running;
+        W::Until(Box::new(|| !crate::docreplace::running(&get("big"))), 60_000)
+    }));
+    let l2 = lim.clone();
+    s.push_back(Box::new(move |ed| {
+        let d = get("big");
+        let same = ORIG.with(|o| d.text() == *o.borrow());
+        let _ = &l;
+        l2("34-cancel-leaves-the-text", same, format!("unchanged={same} modified={}", d.is_modified()));
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        let _ = std::fs::remove_file(crate::checks18::dir().join("r39-big.txt"));
+        W::Ms(300)
     }));
     s
 }

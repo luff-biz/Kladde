@@ -130,6 +130,11 @@ pub struct Editor {
     pub mcp_conn_owner: RefCell<std::collections::HashMap<u64, String>>,
     /// cancel flags of running MCP calls (per connection)
     pub mcp_running: RefCell<Vec<(u64, std::sync::Arc<std::sync::atomic::AtomicBool>)>>,
+    /// issue #34: the editor itself (for the answers of background work)
+    pub me: RefCell<std::rc::Weak<Editor>>,
+    /// issue #34: the count of the search bar – (key, result) of the last one
+    /// started; the result is None while it runs in a worker thread
+    pub search_count: RefCell<Option<(String, Option<Result<usize, String>>)>>,
     /// open MCP confirmation dialogs with their "answer no" function ("Trennen" closes them)
     #[allow(clippy::type_complexity)]
     pub mcp_dialogs: RefCell<Vec<(glib::WeakRef<adw::AlertDialog>, Rc<dyn Fn(bool)>)>>,
@@ -710,6 +715,8 @@ impl Editor {
             mcp_approved: RefCell::new(std::collections::HashSet::new()),
             mcp_conn_owner: RefCell::new(std::collections::HashMap::new()),
             mcp_running: RefCell::new(Vec::new()),
+            me: RefCell::new(std::rc::Weak::new()),
+            search_count: RefCell::new(None),
             mcp_dialogs: RefCell::new(Vec::new()),
             mcp_banner,
             mcp_last: RefCell::new(String::new()),
@@ -736,6 +743,7 @@ impl Editor {
         crate::cliphist::watch(&ed);
         // Paket H: the JSON tree and the project panels
         crate::actions29::add_pages(&ed);
+        *ed.me.borrow_mut() = Rc::downgrade(&ed);
         ed.install_mru_keys();
         ed.setup_results_panel();
         ed.setup_function_list();

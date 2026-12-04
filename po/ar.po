@@ -11,125 +11,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: src/actions.rs:270
+#: src/actions.rs:271
 msgid "doppelte Zeilen"
 msgstr "الأسطر المكررة"
 
-#: src/actions.rs:274
+#: src/actions.rs:275
 msgid "aufeinanderfolgende Duplikate"
 msgstr "تكرارات متتالية"
 
-#: src/actions.rs:278
+#: src/actions.rs:279
 msgid "leere Zeilen"
 msgstr "الأسطر الفارغة"
 
-#: src/actions.rs:282
+#: src/actions.rs:283
 msgid "leere Zeilen (auch mit Leerraum)"
 msgstr "الأسطر الفارغة (ومنها التي فيها مسافات)"
 
-#: src/actions.rs:299
+#: src/actions.rs:300
 msgid "Für diese Sprache ist kein Zeilenkommentar bekannt"
 msgstr "لا يُعرف تعليق سطري لهذه اللغة"
 
-#: src/actions.rs:308
+#: src/actions.rs:309
 msgid "Für diese Sprache ist kein Blockkommentar bekannt"
 msgstr "لا يُعرف تعليق كتلي لهذه اللغة"
 
-#: src/actions.rs:413
+#: src/actions.rs:414
 msgid "Keine ausgeblendeten Zeilen"
 msgstr "لا توجد أسطر مخفية"
 
-#: src/actions.rs:422
+#: src/actions.rs:423
 msgid "Änderungsverlauf gelöscht"
 msgstr "مُسح سجل التغييرات"
 
-#: src/actions.rs:434
+#: src/actions.rs:435
 msgid "Einklappen braucht eine Sprache (Ansicht → Sprache); sehr große Dateien werden nicht eingeklappt"
 msgstr "الطي يحتاج إلى لغة (عرض ← اللغة)؛ الملفات الكبيرة جدًا لا تُطوى"
 
-#: src/actions.rs:436
+#: src/actions.rs:437
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "لا تبدأ هنا كتلة قابلة للطي"
 
-#: src/actions.rs:515
+#: src/actions.rs:516
 #: src/fileio.rs:915
 msgid "Neu laden nicht möglich"
 msgstr "إعادة التحميل غير ممكنة"
 
-#: src/actions.rs:515
+#: src/actions.rs:516
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "يمكن إعادة تحميل الملفات المحفوظة فقط بترميز آخر."
 
-#: src/actions.rs:558
+#: src/actions.rs:559
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "تسجيل الماكرو جارٍ – أوقفه بـ Ctrl+Shift+R"
 
-#: src/actions.rs:663
+#: src/actions.rs:664
 msgid "Kein weiteres Vorkommen"
 msgstr "لا يوجد تطابق آخر"
 
-#: src/actions.rs:750
-#: src/document.rs:518
-#: src/editor.rs:518
-#: src/panels.rs:125
+#: src/actions.rs:751
+#: src/document.rs:532
+#: src/editor.rs:523
+#: src/panels.rs:181
 msgid "Normaler Text"
 msgstr "نص عادي"
 
-#: src/actions.rs:751
-#: src/editor.rs:504
+#: src/actions.rs:752
+#: src/editor.rs:509
 msgid "Sprache suchen"
 msgstr "ابحث عن لغة"
 
-#: src/actions.rs:777
+#: src/actions.rs:778
 #: src/acui.rs:87
 #: src/menus.rs:623
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "اللغة"
 
-#: src/actions.rs:809
+#: src/actions.rs:810
 msgid "Dateipfad kopiert"
 msgstr "نُسخ مسار الملف"
 
-#: src/actions.rs:811
+#: src/actions.rs:812
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "لم يُحفظ هذا المستند بعد"
 
-#: src/actions.rs:816
+#: src/actions.rs:817
 msgid "Dateien öffnen"
 msgstr "فتح ملفات"
 
-#: src/actions.rs:835
-#: src/editor.rs:367
+#: src/actions.rs:836
+#: src/editor.rs:372
 msgid "Ordner öffnen"
 msgstr "فتح مجلد"
 
-#: src/actions.rs:853
-#: src/actions.rs:869
+#: src/actions.rs:854
+#: src/actions.rs:870
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "أوقف التسجيل أولًا (Ctrl+Shift+R)"
 
-#: src/actions.rs:859
+#: src/actions.rs:860
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "لم يُسجَّل أي ماكرو"
 
-#: src/actions.rs:266
+#: src/actions.rs:267
 #, rust-format
 msgid "{n} {what} entfernt"
 msgstr "أُزيل {n} من {what}"
 
-#: src/actions.rs:495
+#: src/actions.rs:496
 #, rust-format
 msgid "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
 msgstr "تنبيه: لا يمكن حفظ البايتات غير الصالحة في هذا الملف (U+EF80–U+EFFF) بترميز {} – سيسأل الحفظ أولًا."
 
-#: src/actions.rs:413
+#: src/actions.rs:414
 #, rust-format
 msgid "{n} Block wieder eingeblendet"
 msgid_plural "{n} Blöcke wieder eingeblendet"
@@ -140,7 +140,7 @@ msgstr[3] "أُظهرت {n} كتل مجددًا"
 msgstr[4] "أُظهرت {n} كتلة مجددًا"
 msgstr[5] "أُظهرت {n} كتلة مجددًا"
 
-#: src/actions.rs:555
+#: src/actions.rs:556
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
@@ -151,7 +151,7 @@ msgstr[3] "سُجّل الماكرو ({n} خطوات) – شغّله بـ {key}"
 msgstr[4] "سُجّل الماكرو ({n} خطوة) – شغّله بـ {key}"
 msgstr[5] "سُجّل الماكرو ({n} خطوة) – شغّله بـ {key}"
 
-#: src/actions.rs:636
+#: src/actions.rs:637
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
@@ -162,7 +162,7 @@ msgstr[3] "عُلّمت {n} مواضع بالنمط {style}"
 msgstr[4] "عُلّم {n} موضعًا بالنمط {style}"
 msgstr[5] "عُلّم {n} موضع بالنمط {style}"
 
-#: src/actions.rs:672
+#: src/actions.rs:673
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -387,7 +387,7 @@ msgstr "موضع البايت"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:967
+#: src/editor.rs:975
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "إلغاء(_C)"
@@ -526,7 +526,7 @@ msgid "Vorschläge"
 msgstr "الاقتراحات"
 
 #: src/acui.rs:597
-#: src/tabs.rs:598
+#: src/tabs.rs:614
 msgid "Wörter im Dokument"
 msgstr "الكلمات في المستند"
 
@@ -712,7 +712,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "الاستخدام: kladde [OPTIONS] [FILES …]\n\n  file:line[:column]    افتح الملف وانتقل إلى السطر (والعمود)\n  -n<line>              انتقل إلى السطر (مثلًا -n120)\n  -c<column>            انتقل إلى العمود (مثلًا -c5)\n  -l<language>          لغة تلوين الصياغة (مثلًا -lpython)\n  -p<position>          انتقل إلى موضع البايت (مثلًا -p1500)\n  -ro                   افتح الملفات للقراءة فقط\n  -fullReadOnly         كل ملف في هذا التشغيل للقراءة فقط (والملفات المفتوحة لاحقًا أيضًا)\n  -fullReadOnlySavingForbidden\n                        مثل -fullReadOnly، والحفظ مقفل تمامًا\n  -udl=NAME             لغة مستوردة (معرّفة من المستخدم) باسمها\n  -titleAdd=TEXT        أضف نصًا إلى عنوان النافذة\n  -settingsDir=FOLDER   كل الإعدادات في FOLDER (محمول؛ نافذة\n                        خاصة، وجلسة النافذة الرئيسية تبقى كما هي)\n  -r                    ابحث عن أنماط أسماء الملفات في المجلدات الفرعية أيضًا\n                        (مثلًا -r \"src/*.rs\"؛ يسأل ابتداءً من 50 ملفًا؛ على الأكثر\n                        1000 ملف و20 000 مجلد و5 ث؛ دون المجلدات المرتبطة)\n  -monitor              راقب الملفات (مثل “tail -f”)\n  -quickPrint           اطبع – دون الحوار إن اختيرت طابعة من قبل\n  -notabbar             دون شريط الألسنة\n  -loadingTime          اعرض المدة التي استغرقها الفتح\n  --new                 افتح لسانًا فارغًا جديدًا\n  -nosession            لا تحمّل الجلسة الأخيرة ولا تكتب فوقها\n  -multiInst            نافذة Kladde++ خاصة بدل النافذة العاملة\n  -openSession FILE     حمّل جلسة مسماة (جلسة Kladde++ أو session.xml من Notepad++)؛\n                        الجلسة التلقائية تبقى كما هي\n  --                    كل ما بعده اسم ملف\n  --mcp                 خادم MCP عبر stdin/stdout (يتصل بالمحرر العامل)\n  --screenshot FILE     ارسم النافذة واحفظها بصيغة PNG ثم اخرج\n  --help                هذه المساعدة\n  --version             اعرض الإصدار\n\nإن كان Kladde++ يعمل بالفعل، يفتح الملفات هناك. هذه الخيارات تبدأ\nنافذة خاصة بدلًا من ذلك وتترك النافذة العاملة دون تغيير: -nosession و-multiInst\nو-openSession و-settingsDir و-fullReadOnly و-fullReadOnlySavingForbidden\nو-notabbar و-titleAdd. باستثناء -settingsDir (مجلد خاص بها)، هذه النوافذ\nلا تقرأ ولا تكتب الجلسة ولا النسخ الطارئة ولا قائمة الملفات الأخيرة ولا\nإعدادات النافذة الرئيسية.\nإن كان Kladde++ آخر يستخدم مجلد الإعدادات نفسه (ولو عبر رابط أو\nدون ناقل جلسة)، فهذه النافذة إضافية أيضًا: لا تكتب شيئًا هناك."
 
 #: src/compare.rs:364
-#: src/editor.rs:399
+#: src/editor.rs:404
 msgid "Kein Ordner"
 msgstr "لا يوجد مجلد"
 
@@ -1269,8 +1269,8 @@ msgid "Randlinie bei Spalte"
 msgstr "الهامش الأيمن عند العمود"
 
 #: src/dialogs.rs:117
-#: src/editor.rs:524
-#: src/editor.rs:537
+#: src/editor.rs:529
+#: src/editor.rs:542
 msgid "Einrückung"
 msgstr "المسافة البادئة"
 
@@ -1665,7 +1665,7 @@ msgid "Aktivieren"
 msgstr "تفعيل"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:269
+#: src/editor.rs:274
 #: src/hexview.rs:963
 #: src/menus.rs:261
 msgid "Speichern"
@@ -1689,19 +1689,28 @@ msgstr "النوافذ"
 msgid "Dokumente"
 msgstr "المستندات"
 
-#: src/docreplace.rs:34
-#: src/docreplace.rs:51
+#: src/docreplace.rs:40
+#: src/docreplace.rs:57
+#: src/docreplace.rs:93
 msgid "Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden."
 msgstr "لا يمكن البحث عن المحرف الفارغ (\\0) أو إدراجه."
 
-#: src/docreplace.rs:39
-#: src/docreplace.rs:56
-#: src/panels.rs:308
+#: src/docreplace.rs:45
+#: src/docreplace.rs:62
+#: src/panels.rs:364
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "لا يمكن إدراج المحرف الفارغ (\\0)."
 
-#: src/docreplace.rs:60
+#: src/docreplace.rs:428
+msgid "Abgebrochen – nichts wurde geändert."
+msgstr "أُلغي – لم يتغير شيء."
+
+#: src/docreplace.rs:490
+msgid "Interner Fehler beim Ersetzen"
+msgstr "خطأ داخلي أثناء الاستبدال"
+
+#: src/docreplace.rs:66
 #, rust-format
 msgid "Mehr als {MAX} Treffer – bitte die Suche eingrenzen. Nichts wurde geändert."
 msgstr "أكثر من {MAX} تطابق – يُرجى تضييق البحث. لم يتغير شيء."
@@ -1711,99 +1720,103 @@ msgstr "أكثر من {MAX} تطابق – يُرجى تضييق البحث. ل�
 msgid "Zeitüberschreitung – der Speicherort antwortet nicht"
 msgstr "انتهت المهلة – الموقع لا يستجيب"
 
-#: src/document.rs:65
+#: src/document.rs:67
 msgid "Die Datei konnte nicht gelesen werden; dieser Tab hält nur ihren Platz."
 msgstr "تعذرت قراءة الملف؛ هذا اللسان يحفظ مكانه فقط."
 
-#: src/document.rs:66
+#: src/document.rs:68
 msgid "Das Dokument wird gerade geladen."
 msgstr "يجري تحميل المستند."
 
-#: src/document.rs:67
+#: src/document.rs:69
 msgid "Das Dokument ist schreibgeschützt."
 msgstr "المستند للقراءة فقط."
 
-#: src/document.rs:68
+#: src/document.rs:70
 msgid "Das Dokument wird gerade sortiert."
 msgstr "يجري فرز المستند."
 
-#: src/document.rs:321
+#: src/document.rs:71
+msgid "Im Dokument wird gerade ersetzt."
+msgstr "يجري استبدال في المستند الآن."
+
+#: src/document.rs:332
 msgid "Texteditor"
 msgstr "محرر النصوص"
 
-#: src/document.rs:351
-#: src/document.rs:920
+#: src/document.rs:362
+#: src/document.rs:936
 msgid "Ausblenden"
 msgstr "إخفاء"
 
-#: src/document.rs:823
+#: src/document.rs:839
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "تعذر أخذ المحتوى كاملًا – المستند للقراءة فقط كي لا يضيع شيء."
 
-#: src/document.rs:825
+#: src/document.rs:841
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "تعذر أخذ محتوى الملف كاملًا إلى المحرر."
 
-#: src/document.rs:914
+#: src/document.rs:930
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "إعادة التحميل"
 
-#: src/document.rs:915
+#: src/document.rs:931
 msgid "Erneut versuchen"
 msgstr "أعد المحاولة"
 
-#: src/document.rs:916
+#: src/document.rs:932
 msgid "Trotzdem bearbeiten"
 msgstr "حرّر على أي حال"
 
-#: src/document.rs:917
+#: src/document.rs:933
 msgid "Neu laden als …"
 msgstr "إعادة التحميل بترميز…"
 
-#: src/document.rs:918
+#: src/document.rs:934
 msgid "Als UTF-8 neu laden (kaputte Bytes behalten)"
 msgstr "إعادة التحميل كـ UTF-8 (مع الإبقاء على البايتات التالفة)"
 
-#: src/document.rs:561
+#: src/document.rs:575
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "سطر فيه أكثر من 100 000 محرف: لا تُطبَّق اللغة “{}” على هذا المستند (وإلا لتوقفت النافذة)"
 
-#: src/document.rs:846
+#: src/document.rs:862
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "بعض تسلسلات البايتات في هذا الملف ستُكتب بشكل مختلف في {} عند الحفظ (محارف ملتبسة). الحفظ يغيّر الملف – فقط بعد السؤال."
 
-#: src/document.rs:854
+#: src/document.rs:870
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "عند القراءة بترميز {} تعذر تحويل بعض المحارف (استُبدلت بـ �). الحفظ سيغيّر الملف – فقط بعد السؤال."
 
-#: src/document.rs:862
+#: src/document.rs:878
 #, rust-format
 msgid "Die Kodierung {} wurde erraten – die Datei hat keine BOM und ist kein gültiges UTF-8. Sieht der Text falsch aus, laden Sie sie mit der richtigen Kodierung neu."
 msgstr "تم تخمين الترميز {} – الملف بلا BOM وليس UTF-8 صالحًا. إذا بدا النص خاطئًا فأعد تحميله بالترميز الصحيح."
 
-#: src/document.rs:869
-#: src/document.rs:879
+#: src/document.rs:885
+#: src/document.rs:895
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "نهايات أسطر مختلطة ({}). تُحفظ كما هي عند الحفظ؛ الأسطر الجديدة تأخذ {}. لتوحيدها: شريط الحالة ← نهاية السطر."
 
-#: src/document.rs:896
+#: src/document.rs:912
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "تحذير: يحتوي الملف على {n} محارف غير مرئية تغيّر اتجاه الكتابة (أولها في السطر {line}). قد تجعل النص والشيفرة يبدوان على غير حقيقتهما (“Trojan Source”). لرؤيتها: عرض ← إظهار الرموز ← المحارف غير القابلة للطباعة."
 
-#: src/document.rs:1005
+#: src/document.rs:1021
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "“{}” غير متاح حاليًا ({why}). يبقى اللسان؛ ولا يُكتب فوق أي شيء."
 
-#: src/document.rs:836
+#: src/document.rs:852
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -1814,221 +1827,221 @@ msgstr[3] "فُتح بترميز UTF-8 رغم أن {} بايتات ليست UTF-
 msgstr[4] "فُتح بترميز UTF-8 رغم أن {} بايتًا ليست UTF-8 صالحًا (تظهر كمربعات فيها EFxx). تبقى دون تغيير عند الحفظ. إن كان الملف بترميز آخر، فأعد تحميله به."
 msgstr[5] "فُتح بترميز UTF-8 رغم أن {} بايت ليست UTF-8 صالحًا (تظهر كمربعات فيها EFxx). تبقى دون تغيير عند الحفظ. إن كان الملف بترميز آخر، فأعد تحميله به."
 
-#: src/editor.rs:220
-#: src/tabs.rs:717
+#: src/editor.rs:225
+#: src/tabs.rs:733
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:242
+#: src/editor.rs:247
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "فتح"
 
-#: src/editor.rs:245
+#: src/editor.rs:250
 msgid "Datei öffnen (Strg+O)"
 msgstr "فتح ملف (Ctrl+O)"
 
-#: src/editor.rs:246
-#: src/panels.rs:544
+#: src/editor.rs:251
+#: src/panels.rs:645
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "المفتوحة مؤخرًا"
 
-#: src/editor.rs:252
+#: src/editor.rs:257
 msgid "Neuer Tab (Strg+N)"
 msgstr "لسان جديد (Ctrl+N)"
 
-#: src/editor.rs:257
+#: src/editor.rs:262
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "الشريط الجانبي للمجلدات (F9)"
 
-#: src/editor.rs:265
+#: src/editor.rs:270
 msgid "Hauptmenü"
 msgstr "القائمة الرئيسية"
 
-#: src/editor.rs:271
+#: src/editor.rs:276
 msgid "Speichern (Strg+S)"
 msgstr "حفظ (Ctrl+S)"
 
-#: src/editor.rs:276
+#: src/editor.rs:281
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "بحث واستبدال (Ctrl+F)"
 
-#: src/editor.rs:290
+#: src/editor.rs:295
 msgid "Alle Tabs anzeigen"
 msgstr "عرض كل الألسنة"
 
-#: src/editor.rs:296
+#: src/editor.rs:301
 #: src/findui.rs:968
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "بحث"
 
-#: src/editor.rs:301
+#: src/editor.rs:306
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "التطابق السابق (Shift+F3)"
 
-#: src/editor.rs:306
+#: src/editor.rs:311
 msgid "Nächster Treffer (F3)"
 msgstr "التطابق التالي (F3)"
 
-#: src/editor.rs:314
+#: src/editor.rs:319
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "إظهار الاستبدال (Ctrl+H)"
 
-#: src/editor.rs:319
+#: src/editor.rs:324
 msgid "Suchoptionen"
 msgstr "خيارات البحث"
 
-#: src/editor.rs:324
+#: src/editor.rs:329
 msgid "Suche schließen (Esc)"
 msgstr "إغلاق البحث (Esc)"
 
-#: src/editor.rs:335
+#: src/editor.rs:340
 msgid "Ersetzen durch"
 msgstr "استبدل بـ"
 
-#: src/editor.rs:336
+#: src/editor.rs:341
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "استبدال"
 
-#: src/editor.rs:337
+#: src/editor.rs:342
 msgid "Alle ersetzen"
 msgstr "استبدال الكل"
 
-#: src/editor.rs:358
-#: src/editor.rs:426
+#: src/editor.rs:363
+#: src/editor.rs:431
 #: src/findui.rs:930
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "المجلد"
 
-#: src/editor.rs:379
+#: src/editor.rs:384
 msgid "Versteckte Dateien zeigen"
 msgstr "إظهار الملفات المخفية"
 
-#: src/editor.rs:383
+#: src/editor.rs:388
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "إضافة مجلد إلى مساحة العمل"
 
-#: src/editor.rs:386
+#: src/editor.rs:391
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "تصفية الملفات (مثلًا *.rs)"
 
-#: src/editor.rs:400
+#: src/editor.rs:405
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "افتح مجلدًا لترى ملفاته هنا."
 
-#: src/editor.rs:405
+#: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:546
+#: src/panels.rs:647
 msgid "Ordner öffnen …"
 msgstr "فتح مجلد…"
 
-#: src/editor.rs:427
+#: src/editor.rs:432
 msgid "Funktionen"
 msgstr "الدوال"
 
-#: src/editor.rs:485
+#: src/editor.rs:490
 msgid "● Aufnahme"
 msgstr "● تسجيل"
 
-#: src/editor.rs:488
+#: src/editor.rs:493
 msgid "Umwandeln"
 msgstr "تحويل"
 
-#: src/editor.rs:488
+#: src/editor.rs:493
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "كل نهايات الأسطر كما يطلب .editorconfig (خطوة تراجع واحدة)"
 
-#: src/editor.rs:494
-#: src/panels.rs:108
+#: src/editor.rs:499
+#: src/panels.rs:164
 msgid "EINF"
 msgstr "إدراج"
 
-#: src/editor.rs:496
+#: src/editor.rs:501
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "إدراج/كتابة فوق (Ins)"
 
-#: src/editor.rs:501
+#: src/editor.rs:506
 msgid "Zoom (Strg+Mausrad)"
 msgstr "التكبير (Ctrl+عجلة الفأرة)"
 
-#: src/editor.rs:518
+#: src/editor.rs:523
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "لغة تلوين الصياغة"
 
-#: src/editor.rs:520
-#: src/panels.rs:98
+#: src/editor.rs:525
+#: src/panels.rs:154
 msgid "Zeichenkodierung"
 msgstr "ترميز المحارف"
 
-#: src/editor.rs:522
-#: src/editor.rs:536
+#: src/editor.rs:527
+#: src/editor.rs:541
 #: src/menus.rs:760
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "نهاية السطر"
 
-#: src/editor.rs:524
+#: src/editor.rs:529
 msgid "Leerzeichen: 4"
 msgstr "مسافات: 4"
 
-#: src/editor.rs:531
+#: src/editor.rs:536
 msgid "Sprache …"
 msgstr "اللغة…"
 
-#: src/editor.rs:532
+#: src/editor.rs:537
 #: src/menus.rs:520
 #: src/menus.rs:629
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "اللغات المعرّفة من المستخدم…"
 
-#: src/editor.rs:535
+#: src/editor.rs:540
 #: src/menus.rs:622
 #: src/menus.rs:748
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "الترميز"
 
-#: src/editor.rs:543
+#: src/editor.rs:548
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "اللغة، الترميز، نهاية السطر، المسافة البادئة"
 
-#: src/editor.rs:573
+#: src/editor.rs:578
 msgid "Menüleiste"
 msgstr "شريط القوائم"
 
-#: src/editor.rs:577
+#: src/editor.rs:582
 msgid "KI-Assistent verbunden"
 msgstr "مساعد ذكاء اصطناعي متصل"
 
-#: src/editor.rs:578
+#: src/editor.rs:583
 msgid "Trennen"
 msgstr "قطع الاتصال"
 
-#: src/editor.rs:609
+#: src/editor.rs:614
 msgid "Alle"
 msgstr "الكل"
 
-#: src/editor.rs:735
+#: src/editor.rs:742
 msgid "Zwischenablage"
 msgstr "الحافظة"
 
-#: src/editor.rs:964
+#: src/editor.rs:972
 #: src/fileio.rs:1701
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "تعذر حفظ الجلسة"
 
-#: src/editor.rs:968
+#: src/editor.rs:976
 msgid "Dokumente _speichern …"
 msgstr "حفظ المستندات(_S)…"
 
-#: src/editor.rs:965
+#: src/editor.rs:973
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nستضيع الألسنة غير المحفوظة عند الخروج. احفظ المستندات الآن واحدًا تلو الآخر أو ألغِ."
@@ -2302,7 +2315,7 @@ msgstr "الكتابة فوقه(_O)"
 #: src/fileio.rs:1167
 #: src/fileio.rs:1174
 #: src/fileio.rs:1365
-#: src/tabs.rs:710
+#: src/tabs.rs:726
 msgid "Nicht gespeichert"
 msgstr "لم يُحفظ"
 
@@ -2330,7 +2343,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "إعادة التحميل بترميز آخر(_E)"
 
 #: src/fileio.rs:1250
-#: src/tabs.rs:281
+#: src/tabs.rs:297
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "شريط الحالة ← الترميز ← المجموعة ← “إعادة التحميل بترميز”"
 
@@ -2796,6 +2809,7 @@ msgstr "افصل بين عدة أنماط بـ “;” أو مسافات، و“
 
 #: src/findui.rs:970
 #: src/menus.rs:416
+#: src/panels.rs:35
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "استبدال…"
@@ -2874,7 +2888,7 @@ msgstr " · {} مع خطأ: {}"
 #: src/findui.rs:1136
 #: src/findui.rs:1143
 #: src/findui.rs:870
-#: src/panels.rs:429
+#: src/panels.rs:540
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -5936,117 +5950,147 @@ msgstr "يجيب الخادم بالحالة {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – سمة Notepad++</description>\n"
 
-#: src/panels.rs:108
+#: src/panels.rs:574
+#: src/panels.rs:602
+#: src/panels.rs:64
+msgid "Ersetzen fehlgeschlagen"
+msgstr "فشل الاستبدال"
+
+#: src/panels.rs:164
 msgid "ÜB"
 msgstr "كتابة فوق"
 
-#: src/panels.rs:273
+#: src/panels.rs:329
 msgid "\\0 (Nullzeichen) kann nicht gesucht werden"
 msgstr "لا يمكن البحث عن \\0 (المحرف الفارغ)"
 
-#: src/panels.rs:274
+#: src/panels.rs:330
 msgid "\\0 nicht möglich"
 msgstr "\\0 غير ممكن"
 
-#: src/panels.rs:398
+#: src/panels.rs:452
+msgid "Interner Fehler beim Zählen"
+msgstr "خطأ داخلي أثناء العد"
+
+#: src/panels.rs:495
 msgid "Keine Treffer in der Auswahl"
 msgstr "لا توجد تطابقات في التحديد"
 
-#: src/panels.rs:412
+#: src/panels.rs:522
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:416
+#: src/panels.rs:527
 msgid "Keine Treffer"
 msgstr "لا توجد تطابقات"
 
-#: src/panels.rs:441
-#: src/panels.rs:475
+#: src/panels.rs:552
+#: src/panels.rs:586
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "الاستبدال غير ممكن"
 
-#: src/panels.rs:463
-#: src/panels.rs:491
-#: src/panels.rs:508
-msgid "Ersetzen fehlgeschlagen"
-msgstr "فشل الاستبدال"
-
-#: src/panels.rs:542
+#: src/panels.rs:643
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "لا توجد ملفات مفتوحة مؤخرًا"
 
-#: src/panels.rs:547
+#: src/panels.rs:648
 msgid "Liste leeren"
 msgstr "إفراغ القائمة"
 
-#: src/panels.rs:654
+#: src/panels.rs:755
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "لـ “في التحديد” حدّد بعض النص أولًا"
 
-#: src/panels.rs:42
+#: src/panels.rs:27
+#, rust-format
+msgid "Ersetzen in „{}“ …"
+msgstr "جارٍ الاستبدال في «{}» …"
+
+#: src/panels.rs:50
+#, rust-format
+msgid "Ersetzen … {} %"
+msgstr "جارٍ الاستبدال … {} %"
+
+#: src/panels.rs:98
 #, rust-format
 msgid "Die Datei hat {}-Zeilenenden, .editorconfig verlangt {}. Kladde++ ändert vorhandene Dateien nicht von sich aus; „Umwandeln“ stellt alle Zeilenenden um (ein Rückgängig-Schritt)."
 msgstr "الملف فيه نهايات أسطر {}، و.editorconfig يطلب {}. لا يغيّر Kladde++ الملفات الموجودة من تلقاء نفسه؛ “تحويل” يغيّر كل نهايات الأسطر (خطوة تراجع واحدة)."
 
-#: src/panels.rs:56
+#: src/panels.rs:112
 #, rust-format
 msgid "Zeile {}, Spalte {}"
 msgstr "السطر {}، العمود {}"
 
-#: src/panels.rs:60
+#: src/panels.rs:116
 #, rust-format
 msgid "  ·  Auswahl: {chars} {in_lines}"
 msgstr "  ·  التحديد: {chars} {in_lines}"
 
-#: src/panels.rs:85
+#: src/panels.rs:141
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
 
-#: src/panels.rs:94
+#: src/panels.rs:150
 #, rust-format
 msgid "{enc} (erkannt)"
 msgstr "{enc} (مكتشف)"
 
-#: src/panels.rs:95
+#: src/panels.rs:151
 #, rust-format
 msgid "Zeichenkodierung – {enc} wurde automatisch erkannt (keine BOM, kein UTF-8)"
 msgstr "ترميز المحارف – اكتُشف {enc} تلقائيًا (دون BOM، ليس UTF-8)"
 
-#: src/panels.rs:103
+#: src/panels.rs:159
 #, rust-format
 msgid "Leerzeichen: {}{}"
 msgstr "مسافات: {}{}"
 
-#: src/panels.rs:105
+#: src/panels.rs:161
 #, rust-format
 msgid "Tabbreite: {}{}"
 msgstr "عرض الجدولة: {}{}"
 
-#: src/panels.rs:384
+#: src/panels.rs:481
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "تعبير غير صالح: {m}"
 
-#: src/panels.rs:404
+#: src/panels.rs:501
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "{} من {n} في التحديد"
 
-#: src/panels.rs:427
+#: src/panels.rs:512
+#, rust-format
+msgid "Mehr als {} Treffer"
+msgstr "أكثر من {} تطابق"
+
+#: src/panels.rs:538
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} من {count}"
 
-#: src/panels.rs:490
+#: src/panels.rs:601
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "استُبدل {n} تطابقًا في التحديد"
 
-#: src/panels.rs:62
-#: src/panels.rs:88
+#: src/panels.rs:21
+#, rust-format
+msgid "{total} Treffer ersetzt"
+msgid_plural "{total} Treffer ersetzt"
+msgstr[0] "استُبدل {total} تطابق"
+msgstr[1] "استُبدل تطابق واحد ({total})"
+msgstr[2] "استُبدل تطابقان ({total})"
+msgstr[3] "استُبدلت {total} تطابقات"
+msgstr[4] "استُبدل {total} تطابقًا"
+msgstr[5] "استُبدل {total} تطابق"
+
+#: src/panels.rs:118
+#: src/panels.rs:144
 #, rust-format
 msgid "{} Zeichen"
 msgid_plural "{} Zeichen"
@@ -6057,7 +6101,7 @@ msgstr[3] "{} محارف"
 msgstr[4] "{} محرفًا"
 msgstr[5] "{} محرف"
 
-#: src/panels.rs:63
+#: src/panels.rs:119
 #, rust-format
 msgid "in {} Zeile"
 msgid_plural "in {} Zeilen"
@@ -6068,7 +6112,7 @@ msgstr[3] "في {} أسطر"
 msgstr[4] "في {} سطرًا"
 msgstr[5] "في {} سطر"
 
-#: src/panels.rs:84
+#: src/panels.rs:140
 #, rust-format
 msgid "  ·  {n} Wort"
 msgid_plural "  ·  {n} Wörter"
@@ -6079,7 +6123,7 @@ msgstr[3] "  ·  {n} كلمات"
 msgstr[4] "  ·  {n} كلمة"
 msgstr[5] "  ·  {n} كلمة"
 
-#: src/panels.rs:87
+#: src/panels.rs:143
 #, rust-format
 msgid "{} Zeile"
 msgid_plural "{} Zeilen"
@@ -6090,7 +6134,7 @@ msgstr[3] "{} أسطر"
 msgstr[4] "{} سطرًا"
 msgstr[5] "{} سطر"
 
-#: src/panels.rs:405
+#: src/panels.rs:502
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6100,17 +6144,6 @@ msgstr[2] "تطابقان ({n}) في التحديد"
 msgstr[3] "{n} تطابقات في التحديد"
 msgstr[4] "{n} تطابقًا في التحديد"
 msgstr[5] "{n} تطابق في التحديد"
-
-#: src/panels.rs:513
-#, rust-format
-msgid "{total} Treffer ersetzt"
-msgid_plural "{total} Treffer ersetzt"
-msgstr[0] "استُبدل {total} تطابق"
-msgstr[1] "استُبدل تطابق واحد ({total})"
-msgstr[2] "استُبدل تطابقان ({total})"
-msgstr[3] "استُبدلت {total} تطابقات"
-msgstr[4] "استُبدل {total} تطابقًا"
-msgstr[5] "استُبدل {total} تطابق"
 
 #: src/prefs24.rs:169
 msgid "Bearbeiten (wie Notepad++)"
@@ -8293,51 +8326,51 @@ msgstr "برتقالي"
 msgid "Rosa"
 msgstr "وردي"
 
-#: src/tabs.rs:652
+#: src/tabs.rs:668
 msgid "Datei nicht erreichbar"
 msgstr "الملف غير متاح"
 
-#: src/tabs.rs:654
+#: src/tabs.rs:670
 msgid "Ungespeicherte Änderungen"
 msgstr "تغييرات غير محفوظة"
 
-#: src/tabs.rs:657
+#: src/tabs.rs:673
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "حُذف الملف أو نُقل – النص الآن في المحرر فقط"
 
-#: src/tabs.rs:670
+#: src/tabs.rs:686
 msgid "Wird überwacht (tail -f)"
 msgstr "قيد المراقبة (tail -f)"
 
-#: src/tabs.rs:672
+#: src/tabs.rs:688
 msgid "Schreibgeschützt"
 msgstr "للقراءة فقط"
 
-#: src/tabs.rs:696
+#: src/tabs.rs:712
 msgid "Noch nicht gespeichert"
 msgstr "لم يُحفظ بعد"
 
-#: src/tabs.rs:685
+#: src/tabs.rs:701
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}، {l}"
 
-#: src/tabs.rs:686
+#: src/tabs.rs:702
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:692
+#: src/tabs.rs:708
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "محرر النصوص – {label}"
 
-#: src/tabs.rs:713
+#: src/tabs.rs:729
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:749
+#: src/tabs.rs:765
 #, rust-format
 msgid "Neu {n}"
 msgstr "جديد {n}"

@@ -57,6 +57,8 @@ pub enum EditBlock {
     ReadOnly,
     /// round 30 (Korrekturrunde K, 5): sorting runs in the background
     Busy,
+    /// issue #34: "Alle ersetzen" runs (with progress) in a big document
+    Replacing,
 }
 
 impl EditBlock {
@@ -66,6 +68,7 @@ impl EditBlock {
             EditBlock::Loading => crate::i18n::t("Das Dokument wird gerade geladen."),
             EditBlock::ReadOnly => crate::i18n::t("Das Dokument ist schreibgeschützt."),
             EditBlock::Busy => crate::i18n::t("Das Dokument wird gerade sortiert."),
+            EditBlock::Replacing => crate::i18n::t("Im Dokument wird gerade ersetzt."),
         }
     }
     pub fn en(self) -> &'static str {
@@ -74,6 +77,7 @@ impl EditBlock {
             EditBlock::Loading => "The document is still loading; try again in a moment.",
             EditBlock::ReadOnly => "The document is read-only in the editor; it cannot be changed or saved.",
             EditBlock::Busy => "The document is being sorted; try again in a moment.",
+            EditBlock::Replacing => "A replacement runs in the document; try again in a moment.",
         }
     }
 }
@@ -183,6 +187,8 @@ pub struct Document {
     /// what those handlers do once after such an edit
     #[allow(clippy::type_complexity)]
     pub after_bulk: RefCell<Vec<Box<dyn Fn()>>>,
+    /// issue #34: how many `docreplace::quiet` steps hold `bulk` now
+    pub bulk_owner: Cell<u32>,
     /// cursors of multi edits for undo/redo (see multicursor.rs)
     pub multi_undo: RefCell<Vec<crate::multicursor::UndoCarets>>,
     pub multi_redo: RefCell<Vec<crate::multicursor::UndoCarets>>,
@@ -221,6 +227,11 @@ pub struct Document {
     /// round 30 (Korrekturrunde K, 5): sorting runs in the background – the
     /// document is held (a state of its own: `sync_editable` keeps it)
     pub sorting: Cell<bool>,
+    /// issue #34: "Alle ersetzen" runs with progress – the document is held
+    pub replacing: Cell<bool>,
+    /// issue #34: states (edit counter) whose undo or redo is a bulk step – it
+    /// runs without the search contexts and per-change work (docreplace::quiet)
+    pub big_steps: RefCell<std::collections::HashSet<u64>>,
     /// monitoring: bytes of the file shown so far, the timer, a read is running
     pub tail_known: Cell<u64>,
     pub tail_timer: RefCell<Option<glib::SourceId>>,
@@ -415,6 +426,7 @@ impl Document {
             edit_origin: Cell::new(None),
             bulk: Cell::new(false),
             after_bulk: RefCell::new(Vec::new()),
+            bulk_owner: Cell::new(0),
             multi_undo: RefCell::new(Vec::new()),
             multi_redo: RefCell::new(Vec::new()),
             ch: Default::default(),
@@ -435,6 +447,8 @@ impl Document {
             user_readonly: Cell::new(false),
             monitoring: Cell::new(false),
             sorting: Cell::new(false),
+            replacing: Cell::new(false),
+            big_steps: RefCell::new(std::collections::HashSet::new()),
             tail_known: Cell::new(0),
             tail_timer: RefCell::new(None),
             tail_busy: Cell::new(false),
@@ -574,6 +588,8 @@ impl Document {
             Some(EditBlock::Loading)
         } else if self.sorting.get() {
             Some(EditBlock::Busy)
+        } else if self.replacing.get() {
+            Some(EditBlock::Replacing)
         } else if !self.view.is_editable() || self.notice.get() == Notice::ReadOnly || self.locked() {
             Some(EditBlock::ReadOnly)
         } else {
@@ -596,7 +612,7 @@ impl Document {
     /// Typing allowed in the views only when nothing blocks it (Paket F: also
     /// -fullReadOnly for the whole run).
     pub fn sync_editable(&self) {
-        let editable = !(self.locked() || self.placeholder.get() || self.loading.get() || self.sorting.get() || self.notice.get() == Notice::ReadOnly);
+        let editable = !(self.locked() || self.placeholder.get() || self.loading.get() || self.sorting.get() || self.replacing.get() || self.notice.get() == Notice::ReadOnly);
         self.view.set_editable(editable);
         if let Some((_, second)) = self.clone_view.borrow().as_ref() {
             second.set_editable(editable);

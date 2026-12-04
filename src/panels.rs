@@ -14,6 +14,62 @@ use crate::editor::Editor;
 /// Selections up to this size are counted right away.
 const SMALL_SELECTION: i32 = 50_000;
 
+/// Issue #34: "Alle ersetzen" in `docs`, one after the other (a big document
+/// with progress in the search bar and a message with "Abbrechen").
+fn replace_docs(ed: Rc<Editor>, mut docs: std::collections::VecDeque<Rc<Document>>, q: crate::searchcore::Query, r: String, wait: bool, total: usize) {
+    let Some(d) = docs.pop_front() else {
+        ed.toast(&crate::trn!(total, "{total} Treffer ersetzt", "{total} Treffer ersetzt"));
+        ed.update_search_info();
+        return;
+    };
+    let big = !wait && d.buffer.char_count() >= crate::docreplace::BIG_TEXT;
+    let toast = big.then(|| {
+        let t = adw::Toast::builder().title(glib::markup_escape_text(&crate::tr!("Ersetzen in „{}“ …", d.title()))).button_label(crate::i18n::t("_Abbrechen")).timeout(0).build();
+        let dw = Rc::downgrade(&d);
+        t.connect_button_clicked(move |_| {
+            if let Some(d) = dw.upgrade() {
+                crate::docreplace::cancel(&d);
+            }
+        });
+        ed.toasts.add_toast(t.clone());
+        ed.search_info.set_label(crate::i18n::t("Ersetzen …"));
+        t
+    });
+    let (e1, e2) = (Rc::downgrade(&ed), ed.clone());
+    let d2 = d.clone();
+    let (q2, r2) = (q.clone(), r.clone());
+    crate::docreplace::replace_all_bg(
+        &d,
+        q,
+        r,
+        None,
+        wait,
+        move |done, all| {
+            if let Some(ed) = e1.upgrade() {
+                if ed.current().is_some_and(|c| Rc::ptr_eq(&c, &d2)) {
+                    ed.search_info.set_label(&crate::tr!("Ersetzen … {} %", done * 100 / all.max(1)));
+                }
+            }
+        },
+        move |res| {
+            if let Some(t) = toast {
+                t.dismiss();
+            }
+            match res {
+                Ok(n) => replace_docs(e2, docs, q2, r2, wait, total + n),
+                Err(e) => {
+                    if e == crate::docreplace::cancelled_text() {
+                        e2.toast(&e);
+                    } else {
+                        e2.show_error(crate::i18n::t("Ersetzen fehlgeschlagen"), &e);
+                    }
+                    e2.update_search_info();
+                }
+            }
+        },
+    );
+}
+
 impl Editor {
     // ----- status bar ------------------------------------------------------
 
@@ -364,6 +420,47 @@ impl Editor {
         found
     }
 
+    /// Issue #34: the number of matches of the search bar in `d` – from the
+    /// last count when the text and the search are the same, else None while a
+    /// worker thread counts (the search bar is updated when it is done).
+    fn background_count(&self, d: &Rc<Document>) -> Option<Result<usize, String>> {
+        let q = self.bar_query();
+        let key = format!("{}\u{1}{}\u{1}{:?}\u{1}{}\u{1}{}\u{1}{}", d.id, d.edits.get(), q.mode, q.case_sensitive, q.whole_word, q.dot_all) + "\u{1}" + &q.text;
+        if let Some((k, r)) = self.search_count.borrow().as_ref() {
+            if *k == key {
+                return r.clone();
+            }
+        }
+        *self.search_count.borrow_mut() = Some((key.clone(), None));
+        // nothing is counted while a replacement changes the document; the count
+        // starts when the text has rested for a moment (typing in 50 MB does not
+        // copy the whole text after every key)
+        if d.replacing.get() || d.bulk.get() {
+            return None;
+        }
+        let me = self.me.borrow().clone();
+        let dw = Rc::downgrade(d);
+        let rest = if d.buffer.char_count() > 1_000_000 { 250 } else { 0 };
+        glib::timeout_add_local_once(std::time::Duration::from_millis(rest), move || {
+            let (Some(ed), Some(d)) = (me.upgrade(), dw.upgrade()) else { return };
+            if !matches!(ed.search_count.borrow().as_ref(), Some((k, None)) if *k == key) || d.replacing.get() {
+                return;
+            }
+            let text = d.text();
+            let me = Rc::downgrade(&ed);
+            glib::spawn_future_local(async move {
+                let r = gio::spawn_blocking(move || crate::docreplace::count(&text, &q)).await.unwrap_or_else(|_| Err(crate::i18n::t("Interner Fehler beim Zählen").into()));
+                let Some(ed) = me.upgrade() else { return };
+                let current = matches!(ed.search_count.borrow().as_ref(), Some((k, _)) if *k == key);
+                if current {
+                    *ed.search_count.borrow_mut() = Some((key, Some(r)));
+                    ed.update_search_info();
+                }
+            });
+        });
+        None
+    }
+
     pub fn update_search_info(&self) {
         let Some(d) = self.current() else { return };
         if self.search_settings.search_text().is_none() {
@@ -407,11 +504,25 @@ impl Editor {
             }
             return;
         }
-        let count = d.search.occurrences_count();
-        if count < 0 {
-            self.search_info.set_label(crate::i18n::t("…"));
-            return;
-        }
+        // issue #34: counted in a worker thread with the engine of "Alle ersetzen"
+        // (GtkSourceView's own count took 45 s for 50 MB and the window waited)
+        let count = match self.background_count(&d) {
+            Some(Ok(n)) if n > crate::docreplace::MAX => {
+                self.search_entry.remove_css_class("error");
+                self.search_info.set_label(&crate::tr!("Mehr als {} Treffer", crate::docreplace::MAX));
+                return;
+            }
+            Some(Ok(n)) => n as i32,
+            Some(Err(e)) => {
+                self.search_info.set_label(&e);
+                self.search_entry.add_css_class("error");
+                return;
+            }
+            None => {
+                self.search_info.set_label(crate::i18n::t("…"));
+                return;
+            }
+        };
         if count == 0 {
             self.search_info.set_label(crate::i18n::t("Keine Treffer"));
             self.search_entry.add_css_class("error");
@@ -495,23 +606,13 @@ impl Editor {
                 }
             }
         }
-        let docs: Vec<Rc<Document>> =
-            if all_docs { self.docs.borrow().clone() } else { self.current().into_iter().collect() };
-        let mut total = 0;
-        for d in docs {
-            if !d.can_edit() {
-                continue;
-            }
-            match crate::docreplace::replace_all(&d, &q, &r, None, Origin::Command) {
-                Ok(n) => total += n,
-                Err(e) => {
-                    self.show_error(crate::i18n::t("Ersetzen fehlgeschlagen"), &e);
-                    return;
-                }
-            }
+        let docs: std::collections::VecDeque<Rc<Document>> =
+            if all_docs { self.docs.borrow().iter().filter(|d| d.can_edit()).cloned().collect() } else { self.current().into_iter().collect() };
+        if let Some(ed) = self.me.borrow().upgrade() {
+            // (macro playback waits for the result: big documents too)
+            let wait = self.recorder.borrow().is_playing();
+            replace_docs(ed, docs, q, r, wait, 0);
         }
-        self.toast(&crate::trn!(total, "{total} Treffer ersetzt", "{total} Treffer ersetzt"));
-        self.update_search_info();
     }
 
     // ----- folder sidebar ---------------------------------------------------------

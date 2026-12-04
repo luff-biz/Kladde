@@ -7,10 +7,16 @@
 //! Used by the search bar (whole document and "In Auswahl") and by MCP; one
 //! undo step.
 
+use gtk::glib;
 use gtk::prelude::*;
+use sourceview5::prelude::*;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use std::sync::atomic::AtomicBool;
+use std::time::{Duration, Instant};
 
 use crate::document::Document;
+use gtk::gio;
 use crate::macro_rec::Origin;
 use crate::searchcore::{self, Mode, Query};
 use crate::textio::Eol;
@@ -81,6 +87,16 @@ pub fn matches_in(text: &str, q: &Query, range: (i32, i32)) -> Result<Vec<(i32, 
     Ok(plan(text, q, "", crate::textio::Eol::Lf, Some(range))?.into_iter().map(|(s, e, _)| (s, e)).collect())
 }
 
+/// Issue #34: the number of matches of `q` in `text` (the count of the search bar).
+pub fn count(text: &str, q: &Query) -> Result<usize, String> {
+    if q.text.contains('\0') {
+        return Err(crate::i18n::t("Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden.").into());
+    }
+    let m = searchcore::build_regex(q)?.matcher();
+    let (found, more, _) = searchcore::replacements_cancellable(&m, text, "", false, MAX, &AtomicBool::new(false))?;
+    Ok(found.len() + usize::from(more))
+}
+
 /// Paket F: the next match inside `range` from `from` (wrapping inside the range).
 pub fn next_match_in(text: &str, q: &Query, from: i32, forward: bool, range: (i32, i32)) -> Result<Option<(i32, i32)>, String> {
     let all = matches_in(text, q, range)?;
@@ -103,7 +119,8 @@ pub fn next_match(text: &str, q: &Query, from: i32, forward: bool, wrap: bool) -
 }
 
 /// Replaces every match of `q` in `d` (inside `range` if given) as one undo
-/// step. Ok(number of replacements).
+/// step. Ok(number of replacements). Issue #34: without the search contexts and
+/// the per-change work while it runs (`quiet`).
 pub fn replace_all(d: &Document, q: &Query, replacement: &str, range: Option<(i32, i32)>, origin: Origin) -> Result<usize, String> {
     let changes = plan(&d.text(), q, replacement, d.eol.get(), range)?;
     if changes.is_empty() {
@@ -112,20 +129,427 @@ pub fn replace_all(d: &Document, q: &Query, replacement: &str, range: Option<(i3
     let n = changes.len();
     // a change inside hidden lines shows them (round 20)
     crate::hidelines::reveal_changed(d, &changes);
-    d.edit(origin, |buf| {
-        for (s, e, new) in changes.iter().rev() {
-            let mut a = buf.iter_at_offset(*s);
-            let mut b = buf.iter_at_offset(*e);
-            if s != e {
-                buf.delete(&mut a, &mut b);
+    let changes = if n >= COALESCE_MIN {
+        let (marks, prot) = barriers(d);
+        coalesce(&d.text(), &changes, &marks, &prot)
+    } else {
+        changes
+    };
+    quiet(d, || {
+        d.edit(origin, |buf| {
+            for (s, e, new) in changes.iter().rev() {
+                apply_one(buf, *s, *e, new);
             }
-            if !new.is_empty() {
-                buf.insert(&mut a, new);
-            }
-        }
+        })
     })
     .map_err(|b| b.de().to_string())?;
+    mark_big(d, n);
     Ok(n)
+}
+
+fn apply_one(buf: &sourceview5::Buffer, s: i32, e: i32, new: &str) {
+    let mut a = buf.iter_at_offset(s);
+    if s != e {
+        let mut b = buf.iter_at_offset(e);
+        buf.delete(&mut a, &mut b);
+    }
+    if !new.is_empty() {
+        buf.insert(&mut a, new);
+    }
+}
+
+// ---------------------------------------------------------------- issue #34: bulk steps
+
+// The search text that `quiet` took away (restored when the last one ends).
+thread_local! {
+    static QUIET: RefCell<Option<(sourceview5::SearchSettings, Option<glib::GString>, u32)>> = const { RefCell::new(None) };
+}
+
+/// Issue #34: a bulk step (a replacement, its undo and redo). GtkSourceView's
+/// search contexts look again at every single change (24 s for 8 080
+/// replacements in 50 MB, 1.2 s without): while it runs, the shared search
+/// settings have no search text – every context rests – and the per-change
+/// work of the document runs once at the end (`bulk`). Afterwards the search
+/// text comes back: the contexts look once, in the background.
+pub fn quiet<R>(d: &Document, f: impl FnOnce() -> R) -> R {
+    quiet_begin(d);
+    let r = f();
+    quiet_end(d);
+    r
+}
+
+pub fn quiet_begin(d: &Document) {
+    let st = d.search.settings();
+    QUIET.with(|q| {
+        let mut q = q.borrow_mut();
+        match q.as_mut() {
+            Some((_, _, depth)) => *depth += 1,
+            None => {
+                let text = st.search_text();
+                if text.is_some() {
+                    st.set_search_text(None);
+                }
+                *q = Some((st, text, 1));
+            }
+        }
+    });
+    if !d.bulk.replace(true) {
+        d.bulk_owner.set(d.bulk_owner.get() + 1);
+    }
+}
+
+pub fn quiet_end(d: &Document) {
+    if d.bulk_owner.get() > 0 {
+        d.bulk_owner.set(d.bulk_owner.get() - 1);
+        if d.bulk_owner.get() == 0 {
+            d.bulk.set(false);
+            for cb in d.after_bulk.borrow().iter() {
+                cb();
+            }
+        }
+    }
+    let back = QUIET.with(|q| {
+        let mut q = q.borrow_mut();
+        let last = matches!(q.as_ref(), Some((_, _, 1)));
+        if let Some((_, _, depth)) = q.as_mut() {
+            *depth -= 1;
+        }
+        if last {
+            q.take()
+        } else {
+            None
+        }
+    });
+    if let Some((st, Some(text), _)) = back {
+        st.set_search_text(Some(&text));
+    }
+}
+
+/// From this many changes on, neighbouring changes go in as blocks (issue #34).
+pub const COALESCE_MIN: usize = 2_000;
+/// A block covers at most this many characters of the old text.
+const BLOCK_SPAN: i32 = 64 * 1024;
+/// Only changes at most this many characters apart join a block (sparse
+/// changes are cheaper one by one than as blocks that write the text between
+/// them again: 8 080 changes in 50 MB 0.4 s one by one, 1.8 s as blocks).
+const BLOCK_GAP: i32 = 1024;
+
+/// Issue #34: `changes` (ascending, character offsets of `text`) as fewer,
+/// bigger changes: neighbours at most `BLOCK_GAP` characters apart whose old
+/// text together spans at most `BLOCK_SPAN` characters become one block with the unchanged text between
+/// them – 783 726 single changes cost 34 s and an undo of more than 1.5 GB of
+/// memory; as blocks they are about a thousand. A block never covers what a
+/// single change would have left alone: a position of `barriers` (marks –
+/// bookmarks, folds, hidden lines, the "In Auswahl" range) between two
+/// changes, and text with a tag of `protected` (style markings, hidden text …)
+/// between them, end the block. The result is the same text as the changes
+/// one by one.
+pub fn coalesce(text: &str, changes: &[(i32, i32, String)], barriers: &[i32], protected: &[(i32, i32)]) -> Vec<(i32, i32, String)> {
+    let mut barriers = barriers.to_vec();
+    barriers.sort_unstable();
+    let mut prot = protected.to_vec();
+    prot.sort_unstable();
+    // the highest end of the tagged ranges that start before a position
+    let mut max_end = Vec::with_capacity(prot.len());
+    let mut m = i32::MIN;
+    for (_, e) in &prot {
+        m = m.max(*e);
+        max_end.push(m);
+    }
+    let blocked = |be: i32, cs: i32| -> bool {
+        // a mark in [be, cs]
+        let i = barriers.partition_point(|p| *p < be);
+        if barriers.get(i).is_some_and(|p| *p <= cs) {
+            return true;
+        }
+        // tagged text in [be, cs)
+        let k = prot.partition_point(|(s, _)| *s < cs);
+        k > 0 && max_end[k - 1] > be
+    };
+    // character → byte, walking forward only
+    let mut at = (0i32, 0usize);
+    let mut byte = |c: i32| -> usize {
+        if c < at.0 {
+            at = (0, 0);
+        }
+        let rest = &text[at.1..];
+        let mut it = rest.char_indices();
+        let mut n = at.0;
+        let mut b = at.1;
+        while n < c {
+            match it.next() {
+                Some((_, ch)) => {
+                    b += ch.len_utf8();
+                    n += 1;
+                }
+                None => break,
+            }
+        }
+        at = (n, b);
+        b
+    };
+    let mut out: Vec<(i32, i32, String)> = Vec::new();
+    let mut cur: Option<(i32, i32, String)> = None;
+    for (s, e, new) in changes {
+        match cur.as_mut() {
+            Some((bs, be, txt)) if *s >= *be && *s - *be <= BLOCK_GAP && *e - *bs <= BLOCK_SPAN && !blocked(*be, *s) => {
+                let (a, b) = (byte(*be), byte(*s));
+                txt.push_str(&text[a..b]);
+                txt.push_str(new);
+                *be = *e;
+            }
+            _ => {
+                if let Some(c) = cur.take() {
+                    out.push(c);
+                }
+                cur = Some((*s, *e, new.clone()));
+            }
+        }
+    }
+    out.extend(cur);
+    out
+}
+
+/// The marks and tagged ranges of `d` a block must not cover (see `coalesce`).
+pub fn barriers(d: &Document) -> (Vec<i32>, Vec<(i32, i32)>) {
+    let buf = &d.buffer;
+    let mut marks = Vec::new();
+    // GtkSourceView marks: bookmarks, the lines of a comparison
+    let mut it = buf.start_iter();
+    if !buf.source_marks_at_iter(&mut it, None).is_empty() {
+        marks.push(0);
+    }
+    loop {
+        // (not bound in sourceview5: the C function)
+        use glib::translate::{ToGlibPtr, ToGlibPtrMut};
+        // SAFETY: a valid buffer and an iterator of it; NULL is "every category"
+        let moved = unsafe {
+            sourceview5::ffi::gtk_source_buffer_forward_iter_to_source_mark(
+                ToGlibPtr::<*mut sourceview5::ffi::GtkSourceBuffer>::to_glib_none(buf).0,
+                it.to_glib_none_mut().0,
+                std::ptr::null(),
+            )
+        };
+        if moved == 0 {
+            break;
+        }
+        marks.push(it.offset());
+    }
+    let pos = |m: &gtk::TextMark| (!m.is_deleted()).then(|| buf.iter_at_mark(m).offset());
+    for f in d.folds.borrow().iter() {
+        marks.extend([pos(&f.header), pos(&f.start), pos(&f.end)].into_iter().flatten());
+    }
+    for (s, e) in d.hidden_lines.borrow().iter() {
+        marks.extend([pos(s), pos(e)].into_iter().flatten());
+    }
+    if let Some(ed) = crate::fileio::the_editor() {
+        if let Some((_, s, e)) = ed.search_selection.borrow().as_ref().filter(|(id, _, _)| *id == d.id) {
+            marks.extend([pos(s), pos(e)].into_iter().flatten());
+        }
+    }
+    // Kladde++'s own tags that nothing makes again (style markings, folds, hidden
+    // text, comparisons …); links, the smart highlighting and the tag match come back
+    let mut prot = Vec::new();
+    let mut tags = Vec::new();
+    buf.tag_table().foreach(|t| {
+        if let Some(n) = t.name() {
+            if n.starts_with("kladde-") && !matches!(n.as_str(), "kladde-smart" | "kladde-link" | "kladde-tag-match") {
+                tags.push(t.clone());
+            }
+        }
+    });
+    for t in tags {
+        let mut it = buf.start_iter();
+        let mut on = it.has_tag(&t).then_some(0);
+        while it.forward_to_tag_toggle(Some(&t)) {
+            match on.take() {
+                Some(s) => prot.push((s, it.offset())),
+                None => on = Some(it.offset()),
+            }
+        }
+        if let Some(s) = on {
+            prot.push((s, buf.char_count()));
+        }
+    }
+    (marks, prot)
+}
+
+/// Below this many changes a step is no bulk step (its undo needs no care).
+const BIG_STEP: usize = 200;
+
+/// Notes that the step just done (and its undo/redo) is a bulk step.
+pub fn mark_big(d: &Document, changes: usize) {
+    if changes >= BIG_STEP {
+        d.big_steps.borrow_mut().insert(d.edits.get());
+    }
+}
+
+/// Undo or redo (`f`) – a bulk step quietly (issue #34: 37 s for the undo of
+/// 8 080 replacements in 50 MB before).
+pub fn undo_redo(d: &Document, f: impl FnOnce()) {
+    let big = d.big_steps.borrow().contains(&d.edits.get());
+    if big {
+        quiet(d, f);
+        d.big_steps.borrow_mut().insert(d.edits.get());
+    } else {
+        f();
+    }
+}
+
+/// Documents with more characters plan in the background and replace with
+/// progress (the window keeps answering).
+pub const BIG_TEXT: i32 = 2_000_000;
+/// Time per piece of work on the main loop while a replacement runs.
+const SLICE: Duration = Duration::from_millis(25);
+
+thread_local! {
+    /// documents (id) with a running replacement and their cancel flag
+    static JOBS: RefCell<Vec<(u32, Rc<Cell<bool>>)>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Whether "Alle ersetzen" runs in `d` right now.
+pub fn running(d: &Document) -> bool {
+    JOBS.with(|j| j.borrow().iter().any(|(id, _)| *id == d.id))
+}
+
+/// Cancels the running replacement of `d` (the text stays as it was).
+pub fn cancel(d: &Document) {
+    JOBS.with(|j| {
+        for (id, c) in j.borrow().iter() {
+            if *id == d.id {
+                c.set(true);
+            }
+        }
+    });
+}
+
+/// The message of a cancelled replacement.
+pub fn cancelled_text() -> &'static str {
+    crate::i18n::t("Abgebrochen – nichts wurde geändert.")
+}
+
+/// Issue #34: "Alle ersetzen" of the search bar. A small document is done at
+/// once (also during macro playback, `wait`). A big one is planned in a worker
+/// thread and changed piece by piece on the main loop – one undo step, the
+/// document held meanwhile, `progress(done, total)` after every piece; a
+/// cancel puts the text back. `done` gets the number of replacements, or
+/// `cancelled_text()` as the error after a cancel.
+pub fn replace_all_bg(
+    d: &Rc<Document>,
+    q: Query,
+    replacement: String,
+    range: Option<(i32, i32)>,
+    wait: bool,
+    progress: impl Fn(usize, usize) + 'static,
+    done: impl FnOnce(Result<usize, String>) + 'static,
+) {
+    if let Some(b) = d.edit_block() {
+        return done(Err(b.de().to_string()));
+    }
+    if wait || d.buffer.char_count() < BIG_TEXT {
+        return done(replace_all(d, &q, &replacement, range, Origin::Command));
+    }
+    let stop = Rc::new(Cell::new(false));
+    JOBS.with(|j| j.borrow_mut().push((d.id, stop.clone())));
+    d.replacing.set(true);
+    d.sync_editable();
+    let finish = {
+        let d = d.clone();
+        move || {
+            JOBS.with(|j| j.borrow_mut().retain(|(id, _)| *id != d.id));
+            d.replacing.set(false);
+            d.sync_editable();
+            // (undo, redo, save … were greyed while it ran)
+            if let Some(ed) = crate::fileio::the_editor() {
+                ed.update_action_states();
+            }
+        }
+    };
+    let text = d.text();
+    let eol = d.eol.get();
+    let (marks, prot) = barriers(d);
+    let d = d.clone();
+    glib::spawn_future_local(async move {
+        // (the changes for hidden lines, the blocks to apply, the number of changes)
+        let planned = gio::spawn_blocking(move || {
+            plan(&text, &q, &replacement, eol, range).map(|c| {
+                let n = c.len();
+                let blocks = if n >= COALESCE_MIN { coalesce(&text, &c, &marks, &prot) } else { c.clone() };
+                (c, blocks, n)
+            })
+        })
+        .await;
+        let (single, changes, total) = match planned {
+            Ok(Ok(c)) => c,
+            Ok(Err(e)) => {
+                finish();
+                return done(Err(e));
+            }
+            Err(_) => {
+                finish();
+                return done(Err(crate::i18n::t("Interner Fehler beim Ersetzen").into()));
+            }
+        };
+        if stop.get() || changes.is_empty() {
+            finish();
+            return done(if stop.get() { Err(cancelled_text().into()) } else { Ok(0) });
+        }
+        crate::hidelines::reveal_changed(&d, &single);
+        drop(single);
+        let pieces = changes.len();
+        quiet_begin(&d);
+        for v in d.views() {
+            crate::multicursor::clear(&v);
+        }
+        // the views rest while it runs: a shown view lays out every changed line
+        // again after each piece (15 s instead of 1 s for 8 080 changes)
+        let shown: Vec<gtk::Widget> = std::iter::once(d.root.clone().upcast::<gtk::Widget>()).chain(d.clone_root()).filter(|w| w.is_visible()).collect();
+        for w in &shown {
+            w.set_visible(false);
+        }
+        d.buffer.begin_user_action();
+        let mut left = pieces;
+        let done = RefCell::new(Some(done));
+        let finish = RefCell::new(Some(finish));
+        let d2 = d.clone();
+        // right after drawing (GDK's redraw is 120), before GtkTextView lays out
+        // the lines in the background (125): that takes a while in 50 MB and would
+        // keep an idle-priority job waiting for many seconds
+        glib::idle_add_local_full(glib::Priority::from(121), move || {
+            let t = Instant::now();
+            let prev = d2.edit_origin.replace(Some(Origin::Command));
+            while left > 0 && t.elapsed() < SLICE && !stop.get() {
+                left -= 1;
+                let (s, e, new) = &changes[left];
+                apply_one(&d2.buffer, *s, *e, new);
+            }
+            d2.edit_origin.set(prev);
+            if left > 0 && !stop.get() {
+                progress(pieces - left, pieces);
+                return glib::ControlFlow::Continue;
+            }
+            d2.buffer.end_user_action();
+            for w in &shown {
+                w.set_visible(true);
+            }
+            let cancelled = stop.get();
+            if cancelled && left < pieces {
+                // the pieces done so far go back (one step)
+                d2.buffer.undo();
+            }
+            quiet_end(&d2);
+            if !cancelled {
+                mark_big(&d2, total);
+            }
+            if let Some(f) = finish.borrow_mut().take() {
+                f();
+            }
+            if let Some(f) = done.borrow_mut().take() {
+                f(if cancelled { Err(cancelled_text().into()) } else { Ok(total) });
+            }
+            glib::ControlFlow::Break
+        });
+    });
 }
 
 #[cfg(test)]

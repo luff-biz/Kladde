@@ -11,146 +11,146 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: src/actions.rs:270
+#: src/actions.rs:271
 msgid "doppelte Zeilen"
 msgstr "lignes en double"
 
-#: src/actions.rs:274
+#: src/actions.rs:275
 msgid "aufeinanderfolgende Duplikate"
 msgstr "doublons consécutifs"
 
-#: src/actions.rs:278
+#: src/actions.rs:279
 msgid "leere Zeilen"
 msgstr "lignes vides"
 
-#: src/actions.rs:282
+#: src/actions.rs:283
 msgid "leere Zeilen (auch mit Leerraum)"
 msgstr "lignes vides (même avec des espaces)"
 
-#: src/actions.rs:299
+#: src/actions.rs:300
 msgid "Für diese Sprache ist kein Zeilenkommentar bekannt"
 msgstr "Aucun commentaire de ligne n'est connu pour ce langage"
 
-#: src/actions.rs:308
+#: src/actions.rs:309
 msgid "Für diese Sprache ist kein Blockkommentar bekannt"
 msgstr "Aucun commentaire de bloc n'est connu pour ce langage"
 
-#: src/actions.rs:413
+#: src/actions.rs:414
 msgid "Keine ausgeblendeten Zeilen"
 msgstr "Aucune ligne masquée"
 
-#: src/actions.rs:422
+#: src/actions.rs:423
 msgid "Änderungsverlauf gelöscht"
 msgstr "Historique des modifications effacé"
 
-#: src/actions.rs:434
+#: src/actions.rs:435
 msgid "Einklappen braucht eine Sprache (Ansicht → Sprache); sehr große Dateien werden nicht eingeklappt"
 msgstr "Le repliage nécessite un langage (Affichage → Langage) ; les très gros fichiers ne sont pas repliés"
 
-#: src/actions.rs:436
+#: src/actions.rs:437
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Aucun bloc repliable ne commence ici"
 
-#: src/actions.rs:515
+#: src/actions.rs:516
 #: src/fileio.rs:915
 msgid "Neu laden nicht möglich"
 msgstr "Rechargement impossible"
 
-#: src/actions.rs:515
+#: src/actions.rs:516
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "Seuls les fichiers enregistrés peuvent être rechargés avec un autre encodage."
 
-#: src/actions.rs:558
+#: src/actions.rs:559
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "L'enregistrement d'une macro est en cours – arrêtez-le avec Ctrl+Maj+R"
 
-#: src/actions.rs:663
+#: src/actions.rs:664
 msgid "Kein weiteres Vorkommen"
 msgstr "Aucune autre occurrence"
 
-#: src/actions.rs:750
-#: src/document.rs:518
-#: src/editor.rs:518
-#: src/panels.rs:125
+#: src/actions.rs:751
+#: src/document.rs:532
+#: src/editor.rs:523
+#: src/panels.rs:181
 msgid "Normaler Text"
 msgstr "Texte brut"
 
-#: src/actions.rs:751
-#: src/editor.rs:504
+#: src/actions.rs:752
+#: src/editor.rs:509
 msgid "Sprache suchen"
 msgstr "Rechercher un langage"
 
-#: src/actions.rs:777
+#: src/actions.rs:778
 #: src/acui.rs:87
 #: src/menus.rs:623
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "Langage"
 
-#: src/actions.rs:809
+#: src/actions.rs:810
 msgid "Dateipfad kopiert"
 msgstr "Chemin du fichier copié"
 
-#: src/actions.rs:811
+#: src/actions.rs:812
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "Ce document n'a pas encore été enregistré"
 
-#: src/actions.rs:816
+#: src/actions.rs:817
 msgid "Dateien öffnen"
 msgstr "Ouvrir des fichiers"
 
-#: src/actions.rs:835
-#: src/editor.rs:367
+#: src/actions.rs:836
+#: src/editor.rs:372
 msgid "Ordner öffnen"
 msgstr "Ouvrir un dossier"
 
-#: src/actions.rs:853
-#: src/actions.rs:869
+#: src/actions.rs:854
+#: src/actions.rs:870
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "Arrêtez d'abord l'enregistrement (Ctrl+Maj+R)"
 
-#: src/actions.rs:859
+#: src/actions.rs:860
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "Aucune macro enregistrée"
 
-#: src/actions.rs:266
+#: src/actions.rs:267
 #, rust-format
 msgid "{n} {what} entfernt"
 msgstr "{n} {what} supprimés"
 
-#: src/actions.rs:495
+#: src/actions.rs:496
 #, rust-format
 msgid "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
 msgstr "Attention : les octets invalides de ce fichier (U+EF80–U+EFFF) ne peuvent pas être enregistrés en {} – l’enregistrement demandera."
 
-#: src/actions.rs:413
+#: src/actions.rs:414
 #, rust-format
 msgid "{n} Block wieder eingeblendet"
 msgid_plural "{n} Blöcke wieder eingeblendet"
 msgstr[0] "{n} bloc réaffiché"
 msgstr[1] "{n} blocs réaffichés"
 
-#: src/actions.rs:555
+#: src/actions.rs:556
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
 msgstr[0] "Macro enregistrée ({n} étape) – la lire avec {key}"
 msgstr[1] "Macro enregistrée ({n} étapes) – lancez-la avec {key}"
 
-#: src/actions.rs:636
+#: src/actions.rs:637
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
 msgstr[0] "{n} endroit marqué avec le style {style}"
 msgstr[1] "{n} endroits marqués avec le style {style}"
 
-#: src/actions.rs:672
+#: src/actions.rs:673
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -371,7 +371,7 @@ msgstr "Position de l'octet"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:967
+#: src/editor.rs:975
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "_Annuler"
@@ -506,7 +506,7 @@ msgid "Vorschläge"
 msgstr "Suggestions"
 
 #: src/acui.rs:597
-#: src/tabs.rs:598
+#: src/tabs.rs:614
 msgid "Wörter im Dokument"
 msgstr "Mots du document"
 
@@ -684,7 +684,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "Utilisation : kladde [OPTIONS] [FICHIERS …]\n\n  fichier:ligne[:colonne]  ouvrir le fichier et aller à la ligne (et à la colonne)\n  -n<ligne>             aller à la ligne (par ex. -n120)\n  -c<colonne>           aller à la colonne (par ex. -c5)\n  -l<langage>           langage de la coloration syntaxique (par ex. -lpython)\n  -p<position>          aller à la position d'octet (par ex. -p1500)\n  -ro                   ouvrir les fichiers en lecture seule\n  -fullReadOnly         tous les fichiers de cette exécution en lecture seule (aussi ceux ouverts plus tard)\n  -fullReadOnlySavingForbidden\n                        comme -fullReadOnly, et l'enregistrement est entièrement bloqué\n  -udl=NOM              langage importé (défini par l'utilisateur) par son nom\n  -titleAdd=TEXTE       ajouter du texte au titre de la fenêtre\n  -settingsDir=DOSSIER  toute la configuration dans DOSSIER (portable ; une fenêtre\n                        à part, la session de la fenêtre principale reste intacte)\n  -r                    chercher aussi les motifs de noms de fichiers dans les sous-dossiers\n                        (par ex. -r \"src/*.rs\" ; demande à partir de 50 fichiers ; au plus\n                        1000 fichiers, 20 000 dossiers, 5 s ; sans dossiers liés)\n  -monitor              surveiller les fichiers (comme « tail -f »)\n  -quickPrint           imprimer – sans dialogue si une imprimante a déjà été choisie\n  -notabbar             sans barre d'onglets\n  -loadingTime          afficher combien de temps l'ouverture a pris\n  --new                 ouvrir un nouvel onglet vide\n  -nosession            ni charger ni écraser la dernière session\n  -multiInst            une fenêtre Kladde++ à part au lieu de celle en cours\n  -openSession FICHIER  charger une session nommée (Kladde++ ou session.xml de Notepad++) ;\n                        la session automatique reste intacte\n  --                    tout ce qui suit est un nom de fichier\n  --mcp                 serveur MCP sur stdin/stdout (se connecte à l'éditeur en cours)\n  --screenshot FICHIER  dessiner la fenêtre, l'enregistrer en PNG et quitter\n  --help                cette aide\n  --version             afficher la version\n\nSi Kladde++ est déjà lancé, il y ouvre les fichiers. Ces options démarrent plutôt\nune fenêtre à part et laissent celle en cours inchangée : -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Sauf -settingsDir (un dossier à part), ces fenêtres\nne lisent ni n'écrivent la session, les copies de secours, la liste des fichiers récents ni\nles préférences de la fenêtre principale.\nSi un autre Kladde++ utilise déjà le même dossier de préférences (aussi via un lien ou\nsans bus de session), cette fenêtre est également secondaire : elle n'y écrit rien."
 
 #: src/compare.rs:364
-#: src/editor.rs:399
+#: src/editor.rs:404
 msgid "Kein Ordner"
 msgstr "Aucun dossier"
 
@@ -1233,8 +1233,8 @@ msgid "Randlinie bei Spalte"
 msgstr "Marge droite à la colonne"
 
 #: src/dialogs.rs:117
-#: src/editor.rs:524
-#: src/editor.rs:537
+#: src/editor.rs:529
+#: src/editor.rs:542
 msgid "Einrückung"
 msgstr "Indentation"
 
@@ -1629,7 +1629,7 @@ msgid "Aktivieren"
 msgstr "Activer"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:269
+#: src/editor.rs:274
 #: src/hexview.rs:963
 #: src/menus.rs:261
 msgid "Speichern"
@@ -1653,19 +1653,28 @@ msgstr "Fenêtres"
 msgid "Dokumente"
 msgstr "Documents"
 
-#: src/docreplace.rs:34
-#: src/docreplace.rs:51
+#: src/docreplace.rs:40
+#: src/docreplace.rs:57
+#: src/docreplace.rs:93
 msgid "Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden."
 msgstr "Le caractère nul (\\0) ne peut être ni recherché ni inséré."
 
-#: src/docreplace.rs:39
-#: src/docreplace.rs:56
-#: src/panels.rs:308
+#: src/docreplace.rs:45
+#: src/docreplace.rs:62
+#: src/panels.rs:364
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "Le caractère nul (\\0) ne peut pas être inséré."
 
-#: src/docreplace.rs:60
+#: src/docreplace.rs:428
+msgid "Abgebrochen – nichts wurde geändert."
+msgstr "Annulé – rien n’a été modifié."
+
+#: src/docreplace.rs:490
+msgid "Interner Fehler beim Ersetzen"
+msgstr "Erreur interne lors du remplacement"
+
+#: src/docreplace.rs:66
 #, rust-format
 msgid "Mehr als {MAX} Treffer – bitte die Suche eingrenzen. Nichts wurde geändert."
 msgstr "Plus de {MAX} correspondances – veuillez affiner la recherche. Rien n'a été modifié."
@@ -1675,320 +1684,324 @@ msgstr "Plus de {MAX} correspondances – veuillez affiner la recherche. Rien n'
 msgid "Zeitüberschreitung – der Speicherort antwortet nicht"
 msgstr "Délai dépassé – l'emplacement ne répond pas"
 
-#: src/document.rs:65
+#: src/document.rs:67
 msgid "Die Datei konnte nicht gelesen werden; dieser Tab hält nur ihren Platz."
 msgstr "Le fichier n'a pas pu être lu ; cet onglet ne fait que garder sa place."
 
-#: src/document.rs:66
+#: src/document.rs:68
 msgid "Das Dokument wird gerade geladen."
 msgstr "Le document est en cours de chargement."
 
-#: src/document.rs:67
+#: src/document.rs:69
 msgid "Das Dokument ist schreibgeschützt."
 msgstr "Le document est en lecture seule."
 
-#: src/document.rs:68
+#: src/document.rs:70
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Le document est en cours de tri."
 
-#: src/document.rs:321
+#: src/document.rs:71
+msgid "Im Dokument wird gerade ersetzt."
+msgstr "Un remplacement est en cours dans le document."
+
+#: src/document.rs:332
 msgid "Texteditor"
 msgstr "Éditeur de texte"
 
-#: src/document.rs:351
-#: src/document.rs:920
+#: src/document.rs:362
+#: src/document.rs:936
 msgid "Ausblenden"
 msgstr "Masquer"
 
-#: src/document.rs:823
+#: src/document.rs:839
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Le contenu n'a pas pu être repris entièrement – le document est en lecture seule pour que rien ne soit perdu."
 
-#: src/document.rs:825
+#: src/document.rs:841
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Le contenu du fichier n'a pas pu être repris entièrement dans l'éditeur."
 
-#: src/document.rs:914
+#: src/document.rs:930
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Recharger"
 
-#: src/document.rs:915
+#: src/document.rs:931
 msgid "Erneut versuchen"
 msgstr "Réessayer"
 
-#: src/document.rs:916
+#: src/document.rs:932
 msgid "Trotzdem bearbeiten"
 msgstr "Modifier quand même"
 
-#: src/document.rs:917
+#: src/document.rs:933
 msgid "Neu laden als …"
 msgstr "Recharger en…"
 
-#: src/document.rs:918
+#: src/document.rs:934
 msgid "Als UTF-8 neu laden (kaputte Bytes behalten)"
 msgstr "Recharger en UTF-8 (garder les octets invalides)"
 
-#: src/document.rs:561
+#: src/document.rs:575
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Une ligne a plus de 100 000 caractères : le langage « {} » n'est pas appliqué à ce document (sinon la fenêtre se bloquerait)"
 
-#: src/document.rs:846
+#: src/document.rs:862
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Certaines séquences d'octets de ce fichier seraient écrites autrement en {} à l'enregistrement (caractères ambigus). L'enregistrement modifie le fichier – seulement après demande."
 
-#: src/document.rs:854
+#: src/document.rs:870
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "À la lecture en {}, certains caractères n'ont pas pu être convertis (remplacés par �). L'enregistrement modifierait le fichier – seulement après demande."
 
-#: src/document.rs:862
+#: src/document.rs:878
 #, rust-format
 msgid "Die Kodierung {} wurde erraten – die Datei hat keine BOM und ist kein gültiges UTF-8. Sieht der Text falsch aus, laden Sie sie mit der richtigen Kodierung neu."
 msgstr "L’encodage {} a été deviné : le fichier n’a pas de BOM et n’est pas de l’UTF-8 valide. Si le texte semble incorrect, rechargez-le avec le bon encodage."
 
-#: src/document.rs:869
-#: src/document.rs:879
+#: src/document.rs:885
+#: src/document.rs:895
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Fins de ligne mélangées ({}). Elles sont conservées à l'enregistrement ; les nouvelles lignes reçoivent {}. Pour les unifier : barre d'état → fin de ligne."
 
-#: src/document.rs:896
+#: src/document.rs:912
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Attention : le fichier contient {n} caractères invisibles qui changent le sens d'écriture (le premier à la ligne {line}). Ils peuvent faire paraître le texte et le code différents de ce qu'ils sont (« Trojan Source »). Pour les voir : Affichage → Afficher les symboles → Caractères non imprimables."
 
-#: src/document.rs:1005
+#: src/document.rs:1021
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "« {} » est injoignable pour le moment ({why}). L'onglet reste ; rien n'est écrasé."
 
-#: src/document.rs:836
+#: src/document.rs:852
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgstr[0] "Ouvert en UTF-8 bien que {} octet ne soit pas de l’UTF-8 valide (affiché comme une case EFxx). Il reste inchangé à l’enregistrement. Si le fichier utilise un autre codage, rechargez-le avec celui-ci."
 msgstr[1] "Ouvert en UTF-8 bien que {} octets ne soient pas de l’UTF-8 valide (affichés comme des cases EFxx). Ils restent inchangés à l’enregistrement. Si le fichier utilise un autre codage, rechargez-le avec celui-ci."
 
-#: src/editor.rs:220
-#: src/tabs.rs:717
+#: src/editor.rs:225
+#: src/tabs.rs:733
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:242
+#: src/editor.rs:247
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "Ouvrir"
 
-#: src/editor.rs:245
+#: src/editor.rs:250
 msgid "Datei öffnen (Strg+O)"
 msgstr "Ouvrir un fichier (Ctrl+O)"
 
-#: src/editor.rs:246
-#: src/panels.rs:544
+#: src/editor.rs:251
+#: src/panels.rs:645
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Ouverts récemment"
 
-#: src/editor.rs:252
+#: src/editor.rs:257
 msgid "Neuer Tab (Strg+N)"
 msgstr "Nouvel onglet (Ctrl+N)"
 
-#: src/editor.rs:257
+#: src/editor.rs:262
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "Panneau des dossiers (F9)"
 
-#: src/editor.rs:265
+#: src/editor.rs:270
 msgid "Hauptmenü"
 msgstr "Menu principal"
 
-#: src/editor.rs:271
+#: src/editor.rs:276
 msgid "Speichern (Strg+S)"
 msgstr "Enregistrer (Ctrl+S)"
 
-#: src/editor.rs:276
+#: src/editor.rs:281
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "Rechercher et remplacer (Ctrl+F)"
 
-#: src/editor.rs:290
+#: src/editor.rs:295
 msgid "Alle Tabs anzeigen"
 msgstr "Afficher tous les onglets"
 
-#: src/editor.rs:296
+#: src/editor.rs:301
 #: src/findui.rs:968
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "Rechercher"
 
-#: src/editor.rs:301
+#: src/editor.rs:306
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "Occurrence précédente (Maj+F3)"
 
-#: src/editor.rs:306
+#: src/editor.rs:311
 msgid "Nächster Treffer (F3)"
 msgstr "Occurrence suivante (F3)"
 
-#: src/editor.rs:314
+#: src/editor.rs:319
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "Afficher le remplacement (Ctrl+H)"
 
-#: src/editor.rs:319
+#: src/editor.rs:324
 msgid "Suchoptionen"
 msgstr "Options de recherche"
 
-#: src/editor.rs:324
+#: src/editor.rs:329
 msgid "Suche schließen (Esc)"
 msgstr "Fermer la recherche (Échap)"
 
-#: src/editor.rs:335
+#: src/editor.rs:340
 msgid "Ersetzen durch"
 msgstr "Remplacer par"
 
-#: src/editor.rs:336
+#: src/editor.rs:341
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "Remplacer"
 
-#: src/editor.rs:337
+#: src/editor.rs:342
 msgid "Alle ersetzen"
 msgstr "Tout remplacer"
 
-#: src/editor.rs:358
-#: src/editor.rs:426
+#: src/editor.rs:363
+#: src/editor.rs:431
 #: src/findui.rs:930
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Dossier"
 
-#: src/editor.rs:379
+#: src/editor.rs:384
 msgid "Versteckte Dateien zeigen"
 msgstr "Afficher les fichiers cachés"
 
-#: src/editor.rs:383
+#: src/editor.rs:388
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "Ajouter un dossier à l'espace de travail"
 
-#: src/editor.rs:386
+#: src/editor.rs:391
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "Filtrer les fichiers (par ex. *.rs)"
 
-#: src/editor.rs:400
+#: src/editor.rs:405
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "Ouvrez un dossier pour voir ses fichiers ici."
 
-#: src/editor.rs:405
+#: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:546
+#: src/panels.rs:647
 msgid "Ordner öffnen …"
 msgstr "Ouvrir un dossier…"
 
-#: src/editor.rs:427
+#: src/editor.rs:432
 msgid "Funktionen"
 msgstr "Fonctions"
 
-#: src/editor.rs:485
+#: src/editor.rs:490
 msgid "● Aufnahme"
 msgstr "● Enregistrement"
 
-#: src/editor.rs:488
+#: src/editor.rs:493
 msgid "Umwandeln"
 msgstr "Convertir"
 
-#: src/editor.rs:488
+#: src/editor.rs:493
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "Toutes les fins de ligne comme le demande .editorconfig (une seule étape d'annulation)"
 
-#: src/editor.rs:494
-#: src/panels.rs:108
+#: src/editor.rs:499
+#: src/panels.rs:164
 msgid "EINF"
 msgstr "INS"
 
-#: src/editor.rs:496
+#: src/editor.rs:501
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "Insertion/Refrappe (Inser)"
 
-#: src/editor.rs:501
+#: src/editor.rs:506
 msgid "Zoom (Strg+Mausrad)"
 msgstr "Zoom (Ctrl+molette)"
 
-#: src/editor.rs:518
+#: src/editor.rs:523
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "Langage de la coloration syntaxique"
 
-#: src/editor.rs:520
-#: src/panels.rs:98
+#: src/editor.rs:525
+#: src/panels.rs:154
 msgid "Zeichenkodierung"
 msgstr "Encodage des caractères"
 
-#: src/editor.rs:522
-#: src/editor.rs:536
+#: src/editor.rs:527
+#: src/editor.rs:541
 #: src/menus.rs:760
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "Fin de ligne"
 
-#: src/editor.rs:524
+#: src/editor.rs:529
 msgid "Leerzeichen: 4"
 msgstr "Espaces : 4"
 
-#: src/editor.rs:531
+#: src/editor.rs:536
 msgid "Sprache …"
 msgstr "Langage…"
 
-#: src/editor.rs:532
+#: src/editor.rs:537
 #: src/menus.rs:520
 #: src/menus.rs:629
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "Langages définis par l'utilisateur…"
 
-#: src/editor.rs:535
+#: src/editor.rs:540
 #: src/menus.rs:622
 #: src/menus.rs:748
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "Encodage"
 
-#: src/editor.rs:543
+#: src/editor.rs:548
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "Langage, encodage, fin de ligne, indentation"
 
-#: src/editor.rs:573
+#: src/editor.rs:578
 msgid "Menüleiste"
 msgstr "Barre de menus"
 
-#: src/editor.rs:577
+#: src/editor.rs:582
 msgid "KI-Assistent verbunden"
 msgstr "Assistant IA connecté"
 
-#: src/editor.rs:578
+#: src/editor.rs:583
 msgid "Trennen"
 msgstr "Déconnecter"
 
-#: src/editor.rs:609
+#: src/editor.rs:614
 msgid "Alle"
 msgstr "Tout"
 
-#: src/editor.rs:735
+#: src/editor.rs:742
 msgid "Zwischenablage"
 msgstr "Presse-papiers"
 
-#: src/editor.rs:964
+#: src/editor.rs:972
 #: src/fileio.rs:1701
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "La session n'a pas pu être enregistrée"
 
-#: src/editor.rs:968
+#: src/editor.rs:976
 msgid "Dokumente _speichern …"
 msgstr "_Enregistrer les documents…"
 
-#: src/editor.rs:965
+#: src/editor.rs:973
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nLes onglets non enregistrés seraient perdus en quittant. Enregistrez maintenant les documents un par un ou annulez."
@@ -2262,7 +2275,7 @@ msgstr "É_craser"
 #: src/fileio.rs:1167
 #: src/fileio.rs:1174
 #: src/fileio.rs:1365
-#: src/tabs.rs:710
+#: src/tabs.rs:726
 msgid "Nicht gespeichert"
 msgstr "Non enregistré"
 
@@ -2290,7 +2303,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "Recharger avec un autre _encodage"
 
 #: src/fileio.rs:1250
-#: src/tabs.rs:281
+#: src/tabs.rs:297
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Barre d'état → Encodage → groupe → « Recharger avec l'encodage »"
 
@@ -2756,6 +2769,7 @@ msgstr "Séparer plusieurs avec « ; » ou des espaces, « ! » exclut – par e
 
 #: src/findui.rs:970
 #: src/menus.rs:416
+#: src/panels.rs:35
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "Remplacer…"
@@ -2834,7 +2848,7 @@ msgstr " · {} avec une erreur : {}"
 #: src/findui.rs:1136
 #: src/findui.rs:1143
 #: src/findui.rs:870
-#: src/panels.rs:429
+#: src/panels.rs:540
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -5832,157 +5846,176 @@ msgstr "Le serveur répond avec le statut {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:108
+#: src/panels.rs:574
+#: src/panels.rs:602
+#: src/panels.rs:64
+msgid "Ersetzen fehlgeschlagen"
+msgstr "Le remplacement a échoué"
+
+#: src/panels.rs:164
 msgid "ÜB"
 msgstr "ÉCR"
 
-#: src/panels.rs:273
+#: src/panels.rs:329
 msgid "\\0 (Nullzeichen) kann nicht gesucht werden"
 msgstr "\\0 (caractère nul) ne peut pas être recherché"
 
-#: src/panels.rs:274
+#: src/panels.rs:330
 msgid "\\0 nicht möglich"
 msgstr "\\0 impossible"
 
-#: src/panels.rs:398
+#: src/panels.rs:452
+msgid "Interner Fehler beim Zählen"
+msgstr "Erreur interne lors du comptage"
+
+#: src/panels.rs:495
 msgid "Keine Treffer in der Auswahl"
 msgstr "Aucune correspondance dans la sélection"
 
-#: src/panels.rs:412
+#: src/panels.rs:522
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:416
+#: src/panels.rs:527
 msgid "Keine Treffer"
 msgstr "Aucune correspondance"
 
-#: src/panels.rs:441
-#: src/panels.rs:475
+#: src/panels.rs:552
+#: src/panels.rs:586
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Remplacement impossible"
 
-#: src/panels.rs:463
-#: src/panels.rs:491
-#: src/panels.rs:508
-msgid "Ersetzen fehlgeschlagen"
-msgstr "Le remplacement a échoué"
-
-#: src/panels.rs:542
+#: src/panels.rs:643
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Aucun fichier récent"
 
-#: src/panels.rs:547
+#: src/panels.rs:648
 msgid "Liste leeren"
 msgstr "Vider la liste"
 
-#: src/panels.rs:654
+#: src/panels.rs:755
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Pour « Dans la sélection », sélectionnez d'abord du texte"
 
-#: src/panels.rs:42
+#: src/panels.rs:27
+#, rust-format
+msgid "Ersetzen in „{}“ …"
+msgstr "Remplacement dans « {} » …"
+
+#: src/panels.rs:50
+#, rust-format
+msgid "Ersetzen … {} %"
+msgstr "Remplacement … {} %"
+
+#: src/panels.rs:98
 #, rust-format
 msgid "Die Datei hat {}-Zeilenenden, .editorconfig verlangt {}. Kladde++ ändert vorhandene Dateien nicht von sich aus; „Umwandeln“ stellt alle Zeilenenden um (ein Rückgängig-Schritt)."
 msgstr "Le fichier a des fins de ligne {}, .editorconfig demande {}. Kladde++ ne modifie pas de lui-même les fichiers existants ; « Convertir » modifie toutes les fins de ligne (une seule étape d'annulation)."
 
-#: src/panels.rs:56
+#: src/panels.rs:112
 #, rust-format
 msgid "Zeile {}, Spalte {}"
 msgstr "Ligne {}, colonne {}"
 
-#: src/panels.rs:60
+#: src/panels.rs:116
 #, rust-format
 msgid "  ·  Auswahl: {chars} {in_lines}"
 msgstr "  ·  Sélection : {chars} {in_lines}"
 
-#: src/panels.rs:85
+#: src/panels.rs:141
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
 
-#: src/panels.rs:94
+#: src/panels.rs:150
 #, rust-format
 msgid "{enc} (erkannt)"
 msgstr "{enc} (détecté)"
 
-#: src/panels.rs:95
+#: src/panels.rs:151
 #, rust-format
 msgid "Zeichenkodierung – {enc} wurde automatisch erkannt (keine BOM, kein UTF-8)"
 msgstr "Encodage des caractères – {enc} a été détecté automatiquement (pas de BOM, pas d'UTF-8)"
 
-#: src/panels.rs:103
+#: src/panels.rs:159
 #, rust-format
 msgid "Leerzeichen: {}{}"
 msgstr "Espaces : {}{}"
 
-#: src/panels.rs:105
+#: src/panels.rs:161
 #, rust-format
 msgid "Tabbreite: {}{}"
 msgstr "Largeur de tabulation : {}{}"
 
-#: src/panels.rs:384
+#: src/panels.rs:481
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "Expression invalide : {m}"
 
-#: src/panels.rs:404
+#: src/panels.rs:501
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "{} sur {n} dans la sélection"
 
-#: src/panels.rs:427
+#: src/panels.rs:512
+#, rust-format
+msgid "Mehr als {} Treffer"
+msgstr "Plus de {} résultats"
+
+#: src/panels.rs:538
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} sur {count}"
 
-#: src/panels.rs:490
+#: src/panels.rs:601
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "{n} correspondances remplacées dans la sélection"
 
-#: src/panels.rs:62
-#: src/panels.rs:88
+#: src/panels.rs:21
+#, rust-format
+msgid "{total} Treffer ersetzt"
+msgid_plural "{total} Treffer ersetzt"
+msgstr[0] "{total} correspondance remplacée"
+msgstr[1] "{total} correspondances remplacées"
+
+#: src/panels.rs:118
+#: src/panels.rs:144
 #, rust-format
 msgid "{} Zeichen"
 msgid_plural "{} Zeichen"
 msgstr[0] "{} caractère"
 msgstr[1] "{} caractères"
 
-#: src/panels.rs:63
+#: src/panels.rs:119
 #, rust-format
 msgid "in {} Zeile"
 msgid_plural "in {} Zeilen"
 msgstr[0] "sur {} ligne"
 msgstr[1] "sur {} lignes"
 
-#: src/panels.rs:84
+#: src/panels.rs:140
 #, rust-format
 msgid "  ·  {n} Wort"
 msgid_plural "  ·  {n} Wörter"
 msgstr[0] "  ·  {n} mot"
 msgstr[1] "  ·  {n} mots"
 
-#: src/panels.rs:87
+#: src/panels.rs:143
 #, rust-format
 msgid "{} Zeile"
 msgid_plural "{} Zeilen"
 msgstr[0] "{} ligne"
 msgstr[1] "{} lignes"
 
-#: src/panels.rs:405
+#: src/panels.rs:502
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
 msgstr[0] "{n} correspondance dans la sélection"
 msgstr[1] "{n} correspondances dans la sélection"
-
-#: src/panels.rs:513
-#, rust-format
-msgid "{total} Treffer ersetzt"
-msgid_plural "{total} Treffer ersetzt"
-msgstr[0] "{total} correspondance remplacée"
-msgstr[1] "{total} correspondances remplacées"
 
 #: src/prefs24.rs:169
 msgid "Bearbeiten (wie Notepad++)"
@@ -8121,51 +8154,51 @@ msgstr "Orange"
 msgid "Rosa"
 msgstr "Rose"
 
-#: src/tabs.rs:652
+#: src/tabs.rs:668
 msgid "Datei nicht erreichbar"
 msgstr "Fichier inaccessible"
 
-#: src/tabs.rs:654
+#: src/tabs.rs:670
 msgid "Ungespeicherte Änderungen"
 msgstr "Modifications non enregistrées"
 
-#: src/tabs.rs:657
+#: src/tabs.rs:673
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Fichier supprimé ou déplacé – le texte n’est plus que dans l’éditeur"
 
-#: src/tabs.rs:670
+#: src/tabs.rs:686
 msgid "Wird überwacht (tail -f)"
 msgstr "Sous surveillance (tail -f)"
 
-#: src/tabs.rs:672
+#: src/tabs.rs:688
 msgid "Schreibgeschützt"
 msgstr "Lecture seule"
 
-#: src/tabs.rs:696
+#: src/tabs.rs:712
 msgid "Noch nicht gespeichert"
 msgstr "Pas encore enregistré"
 
-#: src/tabs.rs:685
+#: src/tabs.rs:701
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:686
+#: src/tabs.rs:702
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:692
+#: src/tabs.rs:708
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Éditeur de texte – {label}"
 
-#: src/tabs.rs:713
+#: src/tabs.rs:729
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:749
+#: src/tabs.rs:765
 #, rust-format
 msgid "Neu {n}"
 msgstr "Nouveau {n}"
