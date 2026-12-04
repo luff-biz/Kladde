@@ -12,7 +12,8 @@ log=".tmp/${pre}_$part.log"
 if [ "$part" = fulldisk ]; then
     cache=${XDG_CACHE_HOME:-$HOME/.cache}
     mnt=$(mktemp -d "$cache/kladde-tmp/kladde-full-$$.XXXXXX") || exit 1
-    trap 'rmdir "$mnt" 2>/dev/null' EXIT INT TERM HUP
+    # (outside the namespace the mount point is an empty folder)
+    trap 'rm -rf "$mnt"' EXIT INT TERM HUP
     ( unshare -rm sh -c 'mount -t tmpfs -o size=4m kladde-full "$1" && shift && exec env KLADDE_R37_DIR="$0" "$@"' "$mnt" "$mnt" \
         env KLADDE_SCREENSHOT_ROUND37="$part" KLADDE_SCREENSHOT_FRAMES=300 timeout --foreground -k5 400 tools/isolated.sh "$gui" --screenshot ".tmp/${pre}_$part.png" 2>&1 | head -c 20M > "$log" ) &
 else
