@@ -23,6 +23,38 @@ use std::sync::OnceLock;
 pub const DOMAIN: &str = "kladde";
 
 static CATALOG: OnceLock<Catalog> = OnceLock::new();
+/// Issue #19: the English catalog for texts that go to programs (MCP answers).
+static ENGLISH: OnceLock<Catalog> = OnceLock::new();
+
+thread_local! {
+    /// > 0 while `english` runs on this thread
+    static FORCE_ENGLISH: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+}
+
+/// Issue #19: runs `f` with the English texts on this thread – for errors that
+/// MCP shares with the interface (an AI assistant reads them; the interface
+/// itself stays in the person's language).
+pub fn english<R>(f: impl FnOnce() -> R) -> R {
+    FORCE_ENGLISH.with(|c| c.set(c.get() + 1));
+    let r = f();
+    FORCE_ENGLISH.with(|c| c.set(c.get().saturating_sub(1)));
+    r
+}
+
+/// The catalog in effect on this thread (the English one inside `english`).
+fn active() -> &'static Catalog {
+    if FORCE_ENGLISH.with(|c| c.get()) > 0 {
+        return ENGLISH.get_or_init(|| {
+            let po = built_in("en").unwrap_or_default();
+            Catalog {
+                lang: "en".into(),
+                map: parse_po(po).into_iter().filter(|(i, s)| !i.is_empty() && !s.is_empty()).collect(),
+                plurals: parse_po_plurals(po),
+            }
+        });
+    }
+    catalog()
+}
 
 /// Paket I: the languages of the interface – code and name in the language itself.
 pub const LANGUAGES: &[(&str, &str)] = &[
@@ -386,7 +418,7 @@ pub fn plural_index(lang: &str, n: u64) -> usize {
 /// (9) `trn!`: the German text for `n` was formatted already (singular for 1,
 /// plural else); its values go into the translation's form for `n`.
 pub fn trn_formatted(one: &str, many: &str, n: u64, formatted: String) -> String {
-    let c = catalog();
+    let c = active();
     trn_with(&c.plurals, &c.lang, one, many, n, formatted)
 }
 
@@ -447,7 +479,7 @@ pub fn language() -> &'static str {
 /// The translation of `s` (or `s` itself) – a `&'static str` like the
 /// literal it replaces (the catalog lives as long as the program).
 pub fn t(s: &'static str) -> &'static str {
-    match catalog().map.get(s) {
+    match active().map.get(s) {
         Some(x) => x.as_str(),
         None => s,
     }
@@ -455,7 +487,7 @@ pub fn t(s: &'static str) -> &'static str {
 
 /// `t` for a text that is not a literal (labels from tables, names).
 pub fn t_owned(s: &str) -> String {
-    match catalog().map.get(s) {
+    match active().map.get(s) {
         Some(x) => x.clone(),
         None => s.to_string(),
     }
@@ -524,7 +556,7 @@ thread_local! {
 /// `tr!`: `formatted` is `template` filled in (German); the values are taken
 /// out again and put into the translated template.
 pub fn tr_formatted(template: &str, formatted: String) -> String {
-    let Some(target) = catalog().map.get(template) else { return formatted };
+    let Some(target) = active().map.get(template) else { return formatted };
     map_values(template, target, formatted)
 }
 

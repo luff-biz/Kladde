@@ -105,6 +105,7 @@ pub fn round37_checks(ed: &Rc<Editor>) {
         "deleted" => deleted(),
         "readonly" => readonly(),
         "badutf8" => badutf8(),
+        "mcperr" => mcperr(),
         _ => VecDeque::new(),
     };
     go(
@@ -564,4 +565,95 @@ fn badutf8() -> VecDeque<S> {
         W::Ms(100)
     }));
     s
+}
+
+// ------------------------------------------------------------------ #19 MCP errors in English
+
+thread_local! {
+    static REPLIES: std::cell::RefCell<Vec<(String, Result<String, String>)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// German in an MCP answer: umlauts, German quotes or common German words.
+fn german(s: &str) -> bool {
+    s.chars().any(|c| "äöüßÄÖÜ„“".contains(c))
+        || [" nicht", "Datei", "Pfad", "gesperrt", "Bitte", "Ordner", "Verknüpfung", "Ungültig", "ungültig", "Zeitüberschreitung", "keine ", "Nicht ", "Ziel", "erlaubt"]
+            .iter()
+            .any(|w| s.contains(w))
+}
+
+fn mcperr() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        // a visible folder (the isolated data folder lies below the hidden ~/.cache)
+        let d = mcp_dir();
+        let _ = std::fs::create_dir_all(&d);
+        std::fs::write(d.join("nul.bin"), b"a\0b\0c\0d").unwrap();
+        std::fs::write(d.join("ziel.txt"), "x").unwrap();
+        let _ = std::fs::create_dir_all(d.join("unterordner"));
+        let _ = std::fs::remove_file(d.join("verweis.txt"));
+        let _ = std::os::unix::fs::symlink(d.join("ziel.txt"), d.join("verweis.txt"));
+        std::fs::write(d.join(".versteckt.txt"), "x").unwrap();
+        ed.set_mcp_mode(2);
+        ed.settings.borrow_mut().mcp_folders = vec![d.display().to_string()];
+        let dd = d.display().to_string();
+        let ro = doc(ed, "nur lesen\n", Eol::Lf);
+        ro.user_readonly.set(true);
+        ro.sync_editable();
+        put("ro", &ro);
+        let calls: Vec<(&str, serde_json::Value)> = vec![
+            ("open_file", serde_json::json!({ "path": "relativ/x.txt" })),
+            ("open_file", serde_json::json!({ "path": format!("{dd}/../x.txt") })),
+            ("open_file", serde_json::json!({ "path": format!("{dd}/.versteckt.txt") })),
+            ("open_file", serde_json::json!({ "path": "/proc/self/status" })),
+            ("open_file", serde_json::json!({ "path": format!("{dd}/fehlt.txt") })),
+            ("open_file", serde_json::json!({ "path": format!("{dd}/verweis.txt") })),
+            ("open_file", serde_json::json!({ "path": format!("{dd}/unterordner") })),
+            ("open_file", serde_json::json!({ "path": format!("{dd}/nul.bin") })),
+            ("list_directory", serde_json::json!({ "path": "/etc" })),
+            ("save_document", serde_json::json!({ "document_id": ro.id, "path": format!("{dd}/neu.txt") })),
+            ("compare_documents", serde_json::json!({ "document_id": ro.id, "other_path": "/etc/hostname" })),
+            ("read_document", serde_json::json!({ "document_id": 99999 })),
+            ("set_language", serde_json::json!({ "language": "gibt-es-nicht" })),
+            ("run_command", serde_json::json!({ "command": "quit" })),
+            ("find", serde_json::json!({ "document_id": ro.id, "query": "(1", "regex": true })),
+        ];
+        REPLIES.with(|r| r.borrow_mut().clear());
+        for (name, args) in calls {
+            let label = format!("{name} {}", args.get("path").or(args.get("other_path")).or(args.get("command")).map(|v| v.to_string()).unwrap_or_default());
+            ed.mcp_call_for_checks(name, &args, move |r| {
+                REPLIES.with(|x| x.borrow_mut().push((label, r.map(|v| v.to_string()))));
+            });
+        }
+        W::Until(Box::new(|| REPLIES.with(|r| r.borrow().len()) >= 15), 20_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let replies = REPLIES.with(|r| r.borrow().clone());
+        let mut bad = Vec::new();
+        let mut errors = 0;
+        for (label, r) in &replies {
+            match r {
+                Err(e) => {
+                    errors += 1;
+                    eprintln!("kladde-r37: (mcp {label}: {e})");
+                    if german(e) {
+                        bad.push(format!("{label}: {e}"));
+                    }
+                }
+                Ok(v) => eprintln!("kladde-r37: (mcp {label}: ok {})", v.chars().take(80).collect::<String>()),
+            }
+        }
+        check("19-mcp-errors-are-english", bad.is_empty() && errors >= 14, format!("{errors} errors of {}; German: {bad:?}", replies.len()));
+        close_dialogs(ed);
+        let d = get("ro");
+        d.user_readonly.set(false);
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        let _ = std::fs::remove_dir_all(mcp_dir());
+        W::Ms(100)
+    }));
+    s
+}
+
+fn mcp_dir() -> PathBuf {
+    PathBuf::from(format!("/var/tmp/kladde-r37mcp-{}", std::process::id()))
 }

@@ -505,6 +505,16 @@ impl std::fmt::Display for DecodeError {
     }
 }
 
+impl DecodeError {
+    /// Issue #19: the error in English (for MCP answers).
+    pub fn en(&self) -> &'static str {
+        match self {
+            DecodeError::Binary { nul: true } => "The file contains NUL bytes and is apparently not a text file (binary).",
+            DecodeError::Binary { nul: false } => "The file contains many control characters and is apparently not a text file (binary).",
+        }
+    }
+}
+
 /// "Trotzdem öffnen" of a file that looks binary: decoded as text anyway (UTF-8
 /// when valid, else guessed), NUL bytes shown as U+FFFD; always lossy (saving asks).
 pub fn decode_lenient(bytes: &[u8]) -> Decoded {

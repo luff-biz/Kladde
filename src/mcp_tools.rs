@@ -146,7 +146,10 @@ fn debug_env(name: &str) -> Option<String> {
 /// The answer of compare_documents (runs in a worker thread).
 fn compare_reply(a: &str, b: &str, name_a: &str, name_b: &str, o: crate::compare::Options, context: usize) -> Result<Value, String> {
     let deadline = Some(Instant::now() + std::time::Duration::from_secs(8));
-    let diff = crate::compare::diff(a, b, o, &|| false, deadline)?.ok_or("the comparison was cancelled")?;
+    // issue #19: the comparison's own limits come localised – MCP answers in English
+    let diff = crate::compare::diff(a, b, o, &|| false, deadline)
+        .map_err(|_| format!("Too large to compare (more than {} MB or {} lines)", crate::compare::MAX_BYTES / 1024 / 1024, crate::compare::MAX_LINES))?
+        .ok_or("the comparison was cancelled")?;
     let (add, del, chg) = diff.counts();
     let text = crate::compare::unified(a, b, &diff, name_a, name_b, context);
     let (text, truncated) = cut_bytes(&text, MAX_TEXT_BYTES);
@@ -532,8 +535,9 @@ impl Editor {
         settings.set_search_text(Some(&query));
         let ctx = sourceview5::SearchContext::new(&d.buffer, Some(&settings));
         ctx.set_highlight(false);
-        if let Some(err) = ctx.regex_error() {
-            return Err(format!("Invalid regular expression: {}", err.message()));
+        if ctx.regex_error().is_some() {
+            // issue #19: GLib's message follows the interface language – MCP answers in English
+            return Err(format!("Invalid regular expression: {query:?} could not be compiled (check brackets, quantifiers and escapes; PCRE syntax)"));
         }
         Ok(ctx)
     }
@@ -795,7 +799,7 @@ impl Editor {
         let (ta, name_a) = (a.text(), a.title());
         if let Some(raw) = arg_str(args, "other_path") {
             if self.mcp_access() != Access::Files {
-                return Outcome::Done(Err(crate::i18n::t("other_path needs the access mode 'Dateien' (the user sets it in Kladde++'s preferences); use other_document_id instead.").into()));
+                return Outcome::Done(Err("other_path needs the access mode 'Dateien' (the user sets it in Kladde++'s preferences); use other_document_id instead.".into()));
             }
             let folders = self.settings.borrow().mcp_folders.clone();
             return in_background(move || {
@@ -804,7 +808,7 @@ impl Editor {
                     return Err("Refused: other_path must be inside a shared folder".into());
                 }
                 let read = path_policy::read_checked(&c)?;
-                let tb = crate::textio::decode(&read.bytes, None).map_err(|e| e.to_string())?.text;
+                let tb = crate::textio::decode(&read.bytes, None).map_err(|e| e.en().to_string())?.text;
                 compare_reply(&ta, &tb, &name_a, &c.path.display().to_string(), opts, context)
             });
         }
@@ -1020,7 +1024,8 @@ impl Editor {
                     whole_word: arg_b(args, "whole_word"),
                     dot_all: false,
                 };
-                let n = crate::docreplace::replace_all(&d, &q, &r, None, Origin::Program)?;
+                // issue #19: its errors (limits, NUL, a blocked document) in English
+                let n = crate::i18n::english(|| crate::docreplace::replace_all(&d, &q, &r, None, Origin::Program))?;
                 Ok(json!({ "document_id": d.id, "replacements": n }))
             }
             "goto_line" => {

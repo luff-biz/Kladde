@@ -226,3 +226,38 @@ fn regex_lite_home() -> impl Fn(&str) -> Vec<String> {
         out
     }
 }
+
+/// Issue #19 (builds with v0.1.0 too): the refusals of the MCP path policy are
+/// English whatever the interface language is.
+#[test]
+fn i19_path_policy_errors_are_english() {
+    use crate::path_policy::{check, Kind};
+    let folders = vec!["/var/tmp".to_string()];
+    for raw in ["relativ/x.txt", "/var/tmp/../etc/passwd", "/var/tmp/.versteckt", "/proc/self/status", "/var/tmp/kladde-missing-37.txt"] {
+        let e = check(raw, Kind::Open, &folders).err().unwrap_or_default();
+        assert!(!e.is_empty(), "{raw} must be refused");
+        assert!(e.is_ascii() && !["nicht", "Datei", "Pfad", "gesperrt", "Bitte"].iter().any(|w| e.contains(w)), "{raw}: {e}");
+    }
+}
+
+/// Issue #19: texts the interface shares with MCP come in English inside
+/// `i18n::english` – also with plural forms – and in the interface language
+/// outside it.
+#[test]
+fn i19_english_override() {
+    let inside = crate::i18n::english(|| crate::document::EditBlock::ReadOnly.de().to_string());
+    assert_eq!(inside, "The document is read-only.");
+    let n = 3;
+    let pl = crate::i18n::english(|| {
+        crate::trn!(
+            n,
+            "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu.",
+            "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu.",
+            n
+        )
+    });
+    assert!(pl.starts_with("Opened as UTF-8 although 3 bytes are not valid UTF-8"), "{pl}");
+    // outside: the language of the tests (German, or what KLADDE_LANG says)
+    let outside = crate::document::EditBlock::ReadOnly.de();
+    assert_eq!(outside, crate::i18n::t("Das Dokument ist schreibgeschützt."));
+}

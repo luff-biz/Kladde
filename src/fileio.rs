@@ -725,6 +725,7 @@ impl Editor {
     /// Opens a file whose bytes were already read (MCP reads through a
     /// symlink-proof file descriptor).
     /// `stamp` comes from `fstat` on the descriptor the bytes were read from.
+    /// Issue #19: only MCP calls it – its errors are English.
     pub fn open_bytes(self: &Rc<Self>, file: gio::File, bytes: Vec<u8>, stamp: Stamp) -> Result<Rc<Document>, String> {
         let existing = self
             .docs
@@ -736,13 +737,13 @@ impl Editor {
             self.select_doc(&d);
             return Ok(d);
         }
-        let decoded = textio::decode(&bytes, None).map_err(|e| e.to_string())?;
+        let decoded = textio::decode(&bytes, None).map_err(|e| e.en().to_string())?;
         let doc = self.add_document(self.make_doc(String::new()));
         doc.set_file(Some(file));
-        if let Err(e) = doc.apply_decoded(&decoded, false) {
+        if doc.apply_decoded(&decoded, false).is_err() {
             doc.buffer.set_modified(false);
             self.close_doc(&doc);
-            return Err(e);
+            return Err("The content of the file could not be taken over completely into the editor.".into());
         }
         doc.guess_language();
         self.update_tab(&doc);

@@ -1315,6 +1315,10 @@ may do:
   speichern“, through the same path checks as `open_file`); options: context lines,
   ignore whitespace, ignore case. Both only read: MCP can't start, change or end a
   comparison in the editor, and no tab opens.
+- Issue #19: every MCP answer – also an error – is **English**, whatever the interface
+  language: the path checks of `open_file`, `save_document`, `list_directory` and
+  `compare_documents`, decoding errors, the limits of `replace_all` and the comparison,
+  invalid regular expressions. The dialogs the person sees stay in the person's language.
 - `kladde --mcp` only bridges stdio to a running Kladde++; it never starts the editor (no
   window appears when MCP is off).
 - Socket `$XDG_RUNTIME_DIR/app/app.kladde.Kladde/mcp.sock` (folder 0700, socket 0600); no

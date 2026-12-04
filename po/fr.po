@@ -48,7 +48,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Aucun bloc repliable ne commence ici"
 
 #: src/actions.rs:505
-#: src/fileio.rs:913
+#: src/fileio.rs:914
 msgid "Neu laden nicht möglich"
 msgstr "Rechargement impossible"
 
@@ -1218,7 +1218,7 @@ msgid "Allgemein"
 msgstr "Général"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1744
+#: src/fileio.rs:1745
 msgid "Sitzung"
 msgstr "Session"
 
@@ -1887,7 +1887,7 @@ msgid "Zwischenablage"
 msgstr "Presse-papiers"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1699
+#: src/fileio.rs:1700
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "La session n'a pas pu être enregistrée"
 
@@ -2073,7 +2073,7 @@ msgid "Keine Textdatei?"
 msgstr "Pas un fichier texte ?"
 
 #: src/fileio.rs:662
-#: src/fileio.rs:837
+#: src/fileio.rs:838
 msgid "Als _Hex öffnen"
 msgstr "Ouvrir en _hexadécimal"
 
@@ -2088,204 +2088,204 @@ msgstr "Ouvrir en _texte"
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "Le fichier n'a pas pu être ouvert"
 
-#: src/fileio.rs:767
+#: src/fileio.rs:768
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "Le document est en cours de chargement ; veuillez patienter un instant."
 
-#: src/fileio.rs:801
+#: src/fileio.rs:802
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "Le fichier n'existe pas (ou plus)."
 
-#: src/fileio.rs:828
+#: src/fileio.rs:829
 msgid "Sehr lange Zeile"
 msgstr "Ligne très longue"
 
-#: src/fileio.rs:838
+#: src/fileio.rs:839
 msgid "_Trotzdem normal öffnen"
 msgstr "Ouvrir _normalement quand même"
 
-#: src/fileio.rs:839
+#: src/fileio.rs:840
 msgid "_Eingeschränkt öffnen"
 msgstr "Ouvrir en mode _restreint"
 
-#: src/fileio.rs:882
+#: src/fileio.rs:883
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Ouvert en mode restreint : lecture seule, sans retour à la ligne"
 
-#: src/fileio.rs:913
+#: src/fileio.rs:914
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Ce document n'a jamais été enregistré."
 
-#: src/fileio.rs:1337
-#: src/fileio.rs:932
+#: src/fileio.rs:1338
+#: src/fileio.rs:933
 msgid "Neu laden fehlgeschlagen"
 msgstr "Le rechargement a échoué"
 
-#: src/fileio.rs:939
-#: src/mcp_tools.rs:768
+#: src/fileio.rs:940
+#: src/mcp_tools.rs:772
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Abandonner les modifications non enregistrées ?"
 
-#: src/fileio.rs:1327
-#: src/fileio.rs:944
+#: src/fileio.rs:1328
+#: src/fileio.rs:945
 msgid "_Neu laden"
 msgstr "_Recharger"
 
-#: src/fileio.rs:987
+#: src/fileio.rs:988
 msgid "gelöscht oder verschoben"
 msgstr "supprimé ou déplacé"
 
-#: src/fileio.rs:987
+#: src/fileio.rs:988
 msgid "geändert"
 msgstr "modifié"
 
-#: src/fileio.rs:1048
+#: src/fileio.rs:1049
 msgid "Speichern nicht möglich"
 msgstr "Enregistrement impossible"
 
-#: src/fileio.rs:1048
+#: src/fileio.rs:1049
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Ce fichier était injoignable ; son contenu n'a jamais été chargé."
 
-#: src/fileio.rs:1053
+#: src/fileio.rs:1054
 msgid "Speichern unter"
 msgstr "Enregistrer sous"
 
-#: src/fileio.rs:1113
+#: src/fileio.rs:1114
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "Le fichier est ouvert dans un autre onglet"
 
-#: src/fileio.rs:1117
+#: src/fileio.rs:1118
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – avec des modifications non enregistrées"
 
-#: src/fileio.rs:1119
-#: src/fileio.rs:1191
-#: src/fileio.rs:1328
+#: src/fileio.rs:1120
+#: src/fileio.rs:1192
+#: src/fileio.rs:1329
 #: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "É_craser"
 
-#: src/fileio.rs:1165
-#: src/fileio.rs:1172
-#: src/fileio.rs:1363
+#: src/fileio.rs:1166
+#: src/fileio.rs:1173
+#: src/fileio.rs:1364
 #: src/tabs.rs:694
 msgid "Nicht gespeichert"
 msgstr "Non enregistré"
 
-#: src/fileio.rs:1186
+#: src/fileio.rs:1187
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Écraser le contenu d'origine ?"
 
-#: src/fileio.rs:1216
+#: src/fileio.rs:1217
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Des caractères ne tiennent pas dans l'encodage"
 
-#: src/fileio.rs:1230
-#: src/fileio.rs:1237
+#: src/fileio.rs:1231
+#: src/fileio.rs:1238
 msgid "Als _UTF-8 speichern"
 msgstr "Enregistrer en _UTF-8"
 
-#: src/fileio.rs:1231
+#: src/fileio.rs:1232
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Recharger avec un autre _encodage"
 
-#: src/fileio.rs:1248
+#: src/fileio.rs:1249
 #: src/tabs.rs:267
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Barre d'état → Encodage → groupe → « Recharger avec l'encodage »"
 
-#: src/fileio.rs:1283
+#: src/fileio.rs:1284
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "Le fichier n'a pas été lu sans perte"
 
-#: src/fileio.rs:1285
+#: src/fileio.rs:1286
 msgid "_Trotzdem speichern"
 msgstr "_Enregistrer quand même"
 
-#: src/fileio.rs:1305
+#: src/fileio.rs:1306
 msgid "Speicherort nicht erreichbar"
 msgstr "L'emplacement est injoignable"
 
-#: src/fileio.rs:1320
+#: src/fileio.rs:1321
 #: src/hexview.rs:1408
 #: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "Le fichier a été modifié à l'extérieur"
 
-#: src/fileio.rs:1381
-#: src/fileio.rs:1465
+#: src/fileio.rs:1382
+#: src/fileio.rs:1466
 msgid "Speichern fehlgeschlagen"
 msgstr "L'enregistrement a échoué"
 
-#: src/fileio.rs:1398
+#: src/fileio.rs:1399
 #: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Délai dépassé lors de la sauvegarde"
 
-#: src/fileio.rs:1403
+#: src/fileio.rs:1404
 #: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "Sauvegarde impossible"
 
-#: src/fileio.rs:1405
+#: src/fileio.rs:1406
 #: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "_Enregistrer sans sauvegarde"
 
-#: src/fileio.rs:1467
+#: src/fileio.rs:1468
 #: src/projects.rs:544
 msgid "_OK"
 msgstr "_OK"
 
-#: src/fileio.rs:1467
+#: src/fileio.rs:1468
 msgid "Speichern _unter …"
 msgstr "Enregistrer _sous…"
 
-#: src/fileio.rs:1483
+#: src/fileio.rs:1484
 msgid "Änderungen speichern?"
 msgstr "Enregistrer les modifications ?"
 
-#: src/fileio.rs:1483
+#: src/fileio.rs:1484
 msgid "Alle Änderungen speichern?"
 msgstr "Enregistrer toutes les modifications ?"
 
-#: src/fileio.rs:1493
+#: src/fileio.rs:1494
 #: src/hexview.rs:1638
 #: src/macros.rs:400
-#: src/mcp_tools.rs:743
+#: src/mcp_tools.rs:747
 msgid "_Speichern"
 msgstr "_Enregistrer"
 
-#: src/fileio.rs:1642
+#: src/fileio.rs:1643
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "La liste des onglets est en cours de modification"
 
-#: src/fileio.rs:1657
+#: src/fileio.rs:1658
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "La liste des onglets était verrouillée"
 
-#: src/fileio.rs:1688
+#: src/fileio.rs:1689
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Délai dépassé lors de l'enregistrement de la session (20 s)"
 
-#: src/fileio.rs:1785
+#: src/fileio.rs:1786
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Onglets non enregistrés récupérés"
 
-#: src/fileio.rs:1786
+#: src/fileio.rs:1787
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Kladde++ a été fermé la dernière fois sans demander. Les onglets non enregistrés ont été restaurés."
 
-#: src/fileio.rs:1839
+#: src/fileio.rs:1840
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Le fichier a été modifié en dehors de Kladde++ depuis la dernière session. Votre texte non enregistré est conservé ; Kladde++ demande avant d'enregistrer."
 
-#: src/fileio.rs:1847
+#: src/fileio.rs:1848
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Ce fichier n'a pas été lu sans perte ; enregistrement seulement après demande."
 
-#: src/fileio.rs:1991
+#: src/fileio.rs:1992
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Aucun onglet fermé à restaurer"
 
@@ -2355,107 +2355,107 @@ msgstr "« {} » est déjà ouvert (le même fichier)"
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\n« Ouvrir en hexadécimal » affiche et modifie les octets eux-mêmes – l'enregistrement réécrit exactement ceux-ci. « Ouvrir en texte » les affiche comme texte (octets NUL en �), en lecture seule – modification seulement après avoir désactivé « Édition → Lecture seule »."
 
-#: src/fileio.rs:805
+#: src/fileio.rs:806
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "L'emplacement est injoignable : {e}"
 
-#: src/fileio.rs:829
+#: src/fileio.rs:830
 #, rust-format
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "« {} » contient une ligne de {} Ko (limite : {} Ko, réglable dans Préférences → Fichiers). Les lignes très longues demandent beaucoup de mémoire à l'éditeur et le ralentissent.\n\n« Restreint » l'ouvre en lecture seule et sans retour à la ligne, « En hexadécimal » n'affiche que les octets."
 
-#: src/fileio.rs:894
+#: src/fileio.rs:895
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
 msgstr "« {} » est en lecture seule (pas de droit d’écriture) et a été ouvert en lecture seule. Vous pouvez quand même le modifier ; il pourra alors être enregistré avec « Enregistrer sous… »."
 
-#: src/fileio.rs:940
+#: src/fileio.rs:941
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "« {} » est rechargé depuis le disque. Vous pouvez récupérer vos modifications ensuite avec Ctrl+Z."
 
-#: src/fileio.rs:970
+#: src/fileio.rs:971
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "« {} » a été supprimé ou déplacé en dehors de Kladde++. Le texte n’existe plus que dans l’éditeur ; l’enregistrement recrée le fichier."
 
-#: src/fileio.rs:988
+#: src/fileio.rs:989
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "Le fichier a été {what} en dehors de Kladde++."
 
-#: src/fileio.rs:1114
+#: src/fileio.rs:1115
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "« {} » est déjà ouvert dans un autre onglet{}. Si vous enregistrez ici, ce fichier est écrasé, et l'autre onglet affiche alors un état périmé."
 
-#: src/fileio.rs:1166
+#: src/fileio.rs:1167
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "« {} » était injoignable ; son contenu n'a jamais été chargé et n'est donc pas écrasé."
 
-#: src/fileio.rs:1187
+#: src/fileio.rs:1188
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "« {} » a été affiché comme texte avec « Ouvrir quand même », bien que ce ne soit pas un fichier texte. L'enregistrement écrit le texte affiché en UTF-8 (avec � à la place des octets illisibles) par-dessus le fichier – son contenu d'origine est perdu et ne peut pas être restauré."
 
-#: src/fileio.rs:1219
+#: src/fileio.rs:1220
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nL'encodage n'a été que deviné – veuillez vérifier. Si {} est faux, rechargez le fichier avec le bon encodage. Rien n'a été enregistré."
 
-#: src/fileio.rs:1224
+#: src/fileio.rs:1225
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nRien n'a été enregistré. En UTF-8, tous les caractères sont conservés."
 
-#: src/fileio.rs:1278
+#: src/fileio.rs:1279
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "À l'ouverture de « {} », certains caractères n'ont pas pu être convertis (ils apparaissent comme �). L'enregistrement remplace définitivement les octets d'origine à ces endroits – ils sont perdus.\n\nAstuce : « Recharger avec l'encodage » dans la barre d'état essaie un autre encodage."
 
-#: src/fileio.rs:1306
+#: src/fileio.rs:1307
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nRien n'a été enregistré ; votre texte est toujours dans l'éditeur."
 
-#: src/fileio.rs:1321
+#: src/fileio.rs:1322
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "« {} » a été modifié depuis que Kladde++ l'a ouvert ou enregistré – peut-être par un autre programme.\n\nÉcraser remplace ces autres modifications. Recharger les amène dans l'éditeur (votre version reste accessible avec Ctrl+Z)."
 
-#: src/fileio.rs:1382
+#: src/fileio.rs:1383
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nLe fichier sur le disque est inchangé ; votre texte est toujours dans l'éditeur."
 
-#: src/fileio.rs:1404
+#: src/fileio.rs:1405
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Avant l'enregistrement, « {} » devait être sauvegardé, ce qui a échoué :\n\n{e}\n\nEnregistrer sans sauvegarde ?"
 
-#: src/fileio.rs:1481
+#: src/fileio.rs:1482
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (fichier supprimé ou déplacé)"
 
-#: src/fileio.rs:1484
+#: src/fileio.rs:1485
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Sinon, les modifications non enregistrées sont perdues.\n\n{}"
 
-#: src/fileio.rs:1700
+#: src/fileio.rs:1701
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nLes onglets non enregistrés n'existent pour l'instant que dans l'éditeur. Veuillez enregistrer les documents importants."
 
-#: src/fileio.rs:1825
+#: src/fileio.rs:1826
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "« {} » n'existe pas pour le moment. Le texte non enregistré a été restauré depuis la session ; l'enregistrement recrée le fichier à cet endroit."
 
-#: src/fileio.rs:1832
+#: src/fileio.rs:1833
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "« {} » est inaccessible pour le moment ({e}). Le texte non enregistré a été restauré depuis la session."
@@ -4007,7 +4007,7 @@ msgstr[0] "{n} macro importée – tout n'a pas été repris"
 msgstr[1] "{n} macros importées – tout n'a pas été repris"
 
 #: src/main.rs:455
-#: src/mcp_tools.rs:639
+#: src/mcp_tools.rs:643
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Ouvrir"
@@ -4180,66 +4180,62 @@ msgstr "La connexion n'a pas été autorisée dans l'éditeur."
 msgid "{p} (über {me})"
 msgstr "{p} (via {me})"
 
-#: src/mcp_tools.rs:225
+#: src/mcp_tools.rs:228
 msgid "KI-Schnittstelle nicht gestartet"
 msgstr "Interface IA non démarrée"
 
-#: src/mcp_tools.rs:300
+#: src/mcp_tools.rs:303
 msgid "KI-Assistent getrennt"
 msgstr "Assistant IA déconnecté"
 
-#: src/mcp_tools.rs:634
+#: src/mcp_tools.rs:638
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Ouvrir le fichier pour l'assistant IA ?"
 
-#: src/mcp_tools.rs:681
+#: src/mcp_tools.rs:685
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "L'emplacement n'est pas dans un dossier partagé."
 
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:688
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Le document est enregistré sous un nouveau nom."
 
-#: src/mcp_tools.rs:686
+#: src/mcp_tools.rs:690
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Un fichier existant sera écrasé."
 
-#: src/mcp_tools.rs:736
+#: src/mcp_tools.rs:740
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Autoriser l'assistant IA à enregistrer ?"
 
-#: src/mcp_tools.rs:798
-msgid "other_path needs the access mode 'Dateien' (the user sets it in Kladde++'s preferences); use other_document_id instead."
-msgstr "other_path nécessite le mode d'accès 'Dateien' (l'utilisateur le règle dans les préférences de Kladde++) ; utilisez plutôt other_document_id."
-
-#: src/mcp_tools.rs:1135
+#: src/mcp_tools.rs:1140
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Partager ce dossier avec l'assistant IA ?"
 
-#: src/mcp_tools.rs:1136
+#: src/mcp_tools.rs:1141
 msgid "Freigeben"
 msgstr "Autoriser"
 
-#: src/mcp_tools.rs:1143
+#: src/mcp_tools.rs:1148
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Dossier partagé avec l'assistant IA (Préférences → Général)"
 
-#: src/mcp_tools.rs:399
+#: src/mcp_tools.rs:402
 #, rust-format
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Un programme veut accéder à Kladde++ par l'interface MCP.\n\nProgramme : {} (PID {})\nMode : {}\n\nN'autorisez ceci que si vous venez de lancer vous-même l'assistant IA. L'autorisation ne vaut que pour ce programme tant qu'il tourne. Avec « Déconnecter » dans le bandeau, vous pouvez mettre fin à la connexion à tout moment."
 
-#: src/mcp_tools.rs:635
+#: src/mcp_tools.rs:639
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "L'assistant IA veut ouvrir et lire ce fichier :\n\n{}\n\nIl n'est pas dans un dossier partagé."
 
-#: src/mcp_tools.rs:737
+#: src/mcp_tools.rs:741
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "L'assistant IA veut enregistrer « {} » sur le disque :\n\n{}\n\n{}\n\nCela ne peut pas être annulé avec Ctrl+Z."
 
-#: src/mcp_tools.rs:769
+#: src/mcp_tools.rs:773
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "L'assistant IA veut fermer « {} » et abandonner les modifications non enregistrées."
@@ -5787,96 +5783,6 @@ msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
 msgstr[0] "{total} correspondance remplacée"
 msgstr[1] "{total} correspondances remplacées"
-
-#: src/path_policy.rs:46
-msgid "Pfade mit „..“ oder „.“ sind nicht erlaubt"
-msgstr "Les chemins avec « .. » ou « . » ne sont pas autorisés"
-
-#: src/path_policy.rs:48
-msgid "Versteckte Dateien und Ordner (Name beginnt mit „.“) sind gesperrt"
-msgstr "Les fichiers et dossiers cachés (nom commençant par « . ») sont bloqués"
-
-#: src/path_policy.rs:54
-msgid "/proc, /sys und /dev sind gesperrt"
-msgstr "/proc, /sys et /dev sont bloqués"
-
-#: src/path_policy.rs:132
-#: src/path_policy.rs:340
-msgid "Bitte einen absoluten Pfad angeben"
-msgstr "Veuillez indiquer un chemin absolu"
-
-#: src/path_policy.rs:144
-msgid "Symbolische Verknüpfungen werden nicht geöffnet oder überschrieben"
-msgstr "Les liens symboliques ne sont ni ouverts ni écrasés"
-
-#: src/path_policy.rs:147
-#: src/path_policy.rs:261
-msgid "Das ist keine normale Datei"
-msgstr "Ce n'est pas un fichier ordinaire"
-
-#: src/path_policy.rs:156
-#: src/path_policy.rs:157
-msgid "Ungültiger Pfad"
-msgstr "Chemin invalide"
-
-#: src/path_policy.rs:158
-#: src/path_policy.rs:160
-msgid "Der Zielordner existiert nicht"
-msgstr "Le dossier cible n'existe pas"
-
-#: src/path_policy.rs:186
-msgid "NUL im Pfad"
-msgstr "NUL dans le chemin"
-
-#: src/path_policy.rs:225
-msgid "ungültiger Pfadteil"
-msgstr "partie de chemin invalide"
-
-#: src/path_policy.rs:277
-msgid "Die Datei ist zu groß"
-msgstr "Le fichier est trop gros"
-
-#: src/path_policy.rs:283
-msgid "Die Datei wurde während des Lesens verändert; bitte erneut versuchen"
-msgstr "Le fichier a été modifié pendant sa lecture ; veuillez réessayer"
-
-#: src/path_policy.rs:292
-#: src/path_policy.rs:314
-msgid "Pfad liegt nicht im freigegebenen Ordner"
-msgstr "Le chemin n'est pas dans le dossier autorisé"
-
-#: src/path_policy.rs:322
-msgid "Das Ziel ist keine normale Datei"
-msgstr "La cible n'est pas un fichier ordinaire"
-
-#: src/path_policy.rs:328
-msgid "Das Ziel ist eine symbolische Verknüpfung"
-msgstr "La cible est un lien symbolique"
-
-#: src/path_policy.rs:349
-msgid "Nur Ordner innerhalb freigegebener Ordner können aufgelistet werden"
-msgstr "Seuls les dossiers à l'intérieur de dossiers partagés peuvent être listés"
-
-#: src/path_policy.rs:150
-#: src/path_policy.rs:272
-#, rust-format
-msgid "Die Datei ist größer als {} MB"
-msgstr "Le fichier dépasse {} Mo"
-
-#: src/path_policy.rs:154
-#, rust-format
-msgid "Datei nicht gefunden: {raw}"
-msgstr "Fichier introuvable : {raw}"
-
-#: src/path_policy.rs:293
-#, rust-format
-msgid "Nicht geöffnet: {e}"
-msgstr "Non ouvert : {e}"
-
-#: src/path_policy.rs:300
-#, rust-format
-msgid "Nicht geöffnet: {}"
-msgstr "Non ouvert : {}"
 
 #: src/prefs24.rs:169
 msgid "Bearbeiten (wie Notepad++)"
@@ -8074,28 +7980,28 @@ msgstr "Thaï"
 msgid "UTF-8 mit BOM"
 msgstr "UTF-8 avec BOM"
 
-#: src/textio.rs:809
+#: src/textio.rs:819
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "trop de liens à la suite"
 
-#: src/textio.rs:874
+#: src/textio.rs:884
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "est un lien symbolique – non écrit"
 
-#: src/textio.rs:924
+#: src/textio.rs:934
 msgid "keine normale Datei"
 msgstr "pas un fichier ordinaire"
 
-#: src/textio.rs:1129
+#: src/textio.rs:1139
 msgid "ungültiger Ordnername"
 msgstr "nom de dossier invalide"
 
-#: src/textio.rs:1305
+#: src/textio.rs:1315
 msgid "kein Dateiname"
 msgstr "aucun nom de fichier"
 
-#: src/textio.rs:1327
-#: src/textio.rs:1373
+#: src/textio.rs:1337
+#: src/textio.rs:1383
 msgid "keine temporäre Datei möglich"
 msgstr "aucun fichier temporaire possible"
 
@@ -8107,49 +8013,49 @@ msgstr "Le fichier contient des octets nuls et n'est apparemment pas un fichier 
 msgid "Die Datei enthält viele Steuerzeichen und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Le fichier contient beaucoup de caractères de contrôle et n'est apparemment pas un fichier texte (fichier binaire)."
 
-#: src/textio.rs:653
+#: src/textio.rs:663
 #, rust-format
 msgid "Das Zeichen „{}“ (U+{:04X}) in Zeile {}, Spalte {} lässt sich in {} nicht speichern"
 msgstr "Le caractère « {} » (U+{:04X}) à la ligne {}, colonne {} ne peut pas être enregistré en {}"
 
-#: src/textio.rs:656
+#: src/textio.rs:666
 #, rust-format
 msgid " – insgesamt {} solche Zeichen"
 msgstr " – {} caractères de ce type au total"
 
-#: src/textio.rs:759
+#: src/textio.rs:769
 #, rust-format
 msgid "der Weg zum Ziel führt durch „{}“, in den auch andere schreiben dürfen"
 msgstr "le chemin vers la cible passe par « {} », où d'autres peuvent aussi écrire"
 
-#: src/textio.rs:795
-#: src/textio.rs:829
+#: src/textio.rs:805
+#: src/textio.rs:839
 #, rust-format
 msgid "der Ordner des Ziels „{}“ fehlt"
 msgstr "le dossier de la cible « {} » manque"
 
-#: src/textio.rs:799
+#: src/textio.rs:809
 #, rust-format
 msgid "das Ziel „{}“ liegt in einem Ordner, in den auch andere schreiben dürfen"
 msgstr "la cible « {} » est dans un dossier où d'autres peuvent aussi écrire"
 
-#: src/textio.rs:805
+#: src/textio.rs:815
 #, rust-format
 msgid "die Verknüpfung „{}“ gehört nicht Ihnen"
 msgstr "le lien « {} » ne vous appartient pas"
 
-#: src/textio.rs:824
-#: src/textio.rs:833
+#: src/textio.rs:834
+#: src/textio.rs:843
 #, rust-format
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "la cible « {} » n'est pas un fichier ordinaire vous appartenant"
 
-#: src/textio.rs:841
+#: src/textio.rs:851
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "« {} » est un lien – non écrit, il reste tel quel : {e}"
 
-#: src/textio.rs:1147
+#: src/textio.rs:1157
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "« {} » est un lien ou n'est pas un dossier – non suivi"

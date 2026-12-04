@@ -43,15 +43,15 @@ pub struct Checked {
 fn check_parts(p: &Path) -> Result<(), String> {
     for c in p.components() {
         match c {
-            Component::ParentDir | Component::CurDir => return Err(crate::i18n::t("Pfade mit „..“ oder „.“ sind nicht erlaubt").into()),
+            Component::ParentDir | Component::CurDir => return Err("Paths with \"..\" or \".\" are not allowed".into()),
             Component::Normal(n) if n.to_string_lossy().starts_with('.') => {
-                return Err(crate::i18n::t("Versteckte Dateien und Ordner (Name beginnt mit „.“) sind gesperrt").into())
+                return Err("Hidden files and folders (name starting with \".\") are blocked".into())
             }
             _ => {}
         }
     }
     if FORBIDDEN.iter().any(|f| p.starts_with(f)) {
-        return Err(crate::i18n::t("/proc, /sys und /dev sind gesperrt").into());
+        return Err("/proc, /sys and /dev are blocked".into());
     }
     Ok(())
 }
@@ -129,7 +129,7 @@ pub fn map_host_path(raw: &Path, pairs: &[(PathBuf, PathBuf)]) -> Option<PathBuf
 pub fn check(raw: &str, kind: Kind, shared: &[String]) -> Result<Checked, String> {
     let given = PathBuf::from(raw);
     if !given.is_absolute() {
-        return Err(crate::i18n::t("Bitte einen absoluten Pfad angeben").into());
+        return Err("Please give an absolute path".into());
     }
     check_parts(&given)?;
     let folders = canonical_folders(shared);
@@ -141,23 +141,23 @@ pub fn check(raw: &str, kind: Kind, shared: &[String]) -> Result<Checked, String
     let (canonical, exists) = match std::fs::symlink_metadata(&p) {
         Ok(m) => {
             if m.file_type().is_symlink() {
-                return Err(crate::i18n::t("Symbolische Verknüpfungen werden nicht geöffnet oder überschrieben").into());
+                return Err("Symbolic links are never opened or overwritten".into());
             }
             if !m.is_file() {
-                return Err(crate::i18n::t("Das ist keine normale Datei").into());
+                return Err("Not a regular file".into());
             }
             if kind == Kind::Open && m.len() > MAX_OPEN_BYTES {
-                return Err(crate::tr!("Die Datei ist größer als {} MB", MAX_OPEN_BYTES / 1024 / 1024));
+                return Err(format!("The file is larger than {} MB", MAX_OPEN_BYTES / 1024 / 1024));
             }
-            (std::fs::canonicalize(&p).map_err(|e| e.to_string())?, true)
+            (std::fs::canonicalize(&p).map_err(|e| io_en(&e))?, true)
         }
-        Err(_) if kind == Kind::Open => return Err(crate::tr!("Datei nicht gefunden: {raw}")),
+        Err(_) if kind == Kind::Open => return Err(format!("File not found: {raw}")),
         Err(_) => {
-            let parent = p.parent().ok_or(crate::i18n::t("Ungültiger Pfad"))?;
-            let name = p.file_name().ok_or(crate::i18n::t("Ungültiger Pfad"))?;
-            let cp = std::fs::canonicalize(parent).map_err(|_| crate::i18n::t("Der Zielordner existiert nicht").to_string())?;
+            let parent = p.parent().ok_or("Invalid path")?;
+            let name = p.file_name().ok_or("Invalid path")?;
+            let cp = std::fs::canonicalize(parent).map_err(|_| "The target folder does not exist".to_string())?;
             if !cp.is_dir() {
-                return Err(crate::i18n::t("Der Zielordner existiert nicht").into());
+                return Err("The target folder does not exist".into());
             }
             (cp.join(name), false)
         }
@@ -183,7 +183,7 @@ struct OpenHow {
 }
 
 fn cstr(p: &Path) -> std::io::Result<CString> {
-    CString::new(p.as_os_str().as_bytes()).map_err(|_| std::io::Error::new(std::io::ErrorKind::InvalidInput, crate::i18n::t("NUL im Pfad")))
+    CString::new(p.as_os_str().as_bytes()).map_err(|_| std::io::Error::new(std::io::ErrorKind::InvalidInput, "NUL in the path"))
 }
 
 fn open_dir(path: &Path) -> std::io::Result<OwnedFd> {
@@ -222,7 +222,7 @@ pub fn open_beneath(base: &Path, rel: &Path, flags: i32) -> std::io::Result<Owne
     let parts: Vec<_> = rel.components().collect();
     for (i, comp) in parts.iter().enumerate() {
         let Component::Normal(name) = comp else {
-            return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, crate::i18n::t("ungültiger Pfadteil")));
+            return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, "invalid part of the path"));
         };
         let last = i + 1 == parts.len();
         let c = cstr(Path::new(name))?;
@@ -256,9 +256,9 @@ fn stamp_of(meta: &std::fs::Metadata) -> (i64, i64) {
 
 fn read_regular(fd: OwnedFd) -> Result<ReadFile, String> {
     let mut file = File::from(fd);
-    let meta = file.metadata().map_err(|e| e.to_string())?;
+    let meta = file.metadata().map_err(|e| io_en(&e))?;
     if !meta.is_file() {
-        return Err(crate::i18n::t("Das ist keine normale Datei").into());
+        return Err("Not a regular file".into());
     }
     // a regular file: back to normal (blocking) reads
     // SAFETY: valid descriptor owned by `file`.
@@ -269,18 +269,18 @@ fn read_regular(fd: OwnedFd) -> Result<ReadFile, String> {
         }
     }
     if meta.len() > MAX_OPEN_BYTES {
-        return Err(crate::tr!("Die Datei ist größer als {} MB", MAX_OPEN_BYTES / 1024 / 1024));
+        return Err(format!("The file is larger than {} MB", MAX_OPEN_BYTES / 1024 / 1024));
     }
     let mut bytes = Vec::with_capacity(meta.len() as usize);
-    file.by_ref().take(MAX_OPEN_BYTES + 1).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
+    file.by_ref().take(MAX_OPEN_BYTES + 1).read_to_end(&mut bytes).map_err(|e| io_en(&e))?;
     if bytes.len() as u64 > MAX_OPEN_BYTES {
-        return Err(crate::i18n::t("Die Datei ist zu groß").into());
+        return Err("The file is too large".into());
     }
     // the stamp belongs to what was read: unchanged before and after reading
-    let after = file.metadata().map_err(|e| e.to_string())?;
+    let after = file.metadata().map_err(|e| io_en(&e))?;
     let (mtime_us, size) = stamp_of(&after);
     if stamp_of(&meta) != (mtime_us, size) || size != bytes.len() as i64 {
-        return Err(crate::i18n::t("Die Datei wurde während des Lesens verändert; bitte erneut versuchen").into());
+        return Err("The file changed while it was read; please try again".into());
     }
     Ok(ReadFile { bytes, mtime_us, size })
 }
@@ -289,15 +289,15 @@ fn read_regular(fd: OwnedFd) -> Result<ReadFile, String> {
 pub fn read_checked(c: &Checked) -> Result<ReadFile, String> {
     let fd = match &c.base {
         Some(base) => {
-            let rel = c.path.strip_prefix(base).map_err(|_| crate::i18n::t("Pfad liegt nicht im freigegebenen Ordner").to_string())?;
-            open_beneath(base, rel, READ_FLAGS).map_err(|e| crate::tr!("Nicht geöffnet: {e}"))?
+            let rel = c.path.strip_prefix(base).map_err(|_| "The path is not inside the shared folder".to_string())?;
+            open_beneath(base, rel, READ_FLAGS).map_err(|e| format!("Not opened: {}", io_en(&e)))?
         }
         None => {
-            let p = cstr(&c.path).map_err(|e| e.to_string())?;
+            let p = cstr(&c.path).map_err(|e| io_en(&e))?;
             // SAFETY: valid C string.
             let fd = unsafe { libc::open(p.as_ptr(), READ_FLAGS | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
             if fd < 0 {
-                return Err(crate::tr!("Nicht geöffnet: {}", std::io::Error::last_os_error()));
+                return Err(format!("Not opened: {}", io_en(&std::io::Error::last_os_error())));
             }
             // SAFETY: fresh descriptor.
             unsafe { OwnedFd::from_raw_fd(fd) }
@@ -311,21 +311,21 @@ pub fn read_checked(c: &Checked) -> Result<ReadFile, String> {
 pub fn verify_save_target(c: &Checked) -> Result<(), String> {
     match &c.base {
         Some(base) => {
-            let rel = c.path.strip_prefix(base).map_err(|_| crate::i18n::t("Pfad liegt nicht im freigegebenen Ordner").to_string())?;
+            let rel = c.path.strip_prefix(base).map_err(|_| "The path is not inside the shared folder".to_string())?;
             if let Some(parent) = rel.parent().filter(|p| !p.as_os_str().is_empty()) {
-                open_beneath(base, parent, libc::O_PATH | libc::O_DIRECTORY).map_err(|e| format!("Zielordner: {e}"))?;
+                open_beneath(base, parent, libc::O_PATH | libc::O_DIRECTORY).map_err(|e| format!("Target folder: {}", io_en(&e)))?;
             }
             if c.exists {
-                let fd = open_beneath(base, rel, libc::O_PATH).map_err(|e| format!("Zieldatei: {e}"))?;
-                let meta = File::from(fd).metadata().map_err(|e| e.to_string())?;
+                let fd = open_beneath(base, rel, libc::O_PATH).map_err(|e| format!("Target file: {}", io_en(&e)))?;
+                let meta = File::from(fd).metadata().map_err(|e| io_en(&e))?;
                 if !meta.is_file() {
-                    return Err(crate::i18n::t("Das Ziel ist keine normale Datei").into());
+                    return Err("The target is not a regular file".into());
                 }
             }
             Ok(())
         }
         None => match std::fs::symlink_metadata(&c.path) {
-            Ok(m) if m.file_type().is_symlink() => Err(crate::i18n::t("Das Ziel ist eine symbolische Verknüpfung").into()),
+            Ok(m) if m.file_type().is_symlink() => Err("The target is a symbolic link".into()),
             _ => Ok(()),
         },
     }
@@ -337,20 +337,20 @@ pub fn verify_save_target(c: &Checked) -> Result<(), String> {
 pub fn list_directory(raw: &str, shared: &[String]) -> Result<Vec<(String, &'static str, u64)>, String> {
     let given = PathBuf::from(raw);
     if !given.is_absolute() {
-        return Err(crate::i18n::t("Bitte einen absoluten Pfad angeben").into());
+        return Err("Please give an absolute path".into());
     }
     check_parts(&given)?;
     let folders = canonical_folders(shared);
-    let canonical = std::fs::canonicalize(&given).map_err(|e| format!("{raw}: {e}"))?;
+    let canonical = std::fs::canonicalize(&given).map_err(|e| format!("{raw}: {}", io_en(&e)))?;
     check_parts(&canonical)?;
     let base = folders
         .iter()
         .find(|f| canonical.starts_with(f))
-        .ok_or(crate::i18n::t("Nur Ordner innerhalb freigegebener Ordner können aufgelistet werden"))?;
+        .ok_or("Only folders inside shared folders can be listed")?;
     let rel = canonical.strip_prefix(base).unwrap_or(Path::new(""));
     let flags = libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NONBLOCK;
     let dir = if rel.as_os_str().is_empty() {
-        let c = cstr(base).map_err(|e| e.to_string())?;
+        let c = cstr(base).map_err(|e| io_en(&e))?;
         // SAFETY: valid C string.
         let fd = unsafe { libc::open(c.as_ptr(), flags | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
         if fd < 0 {
@@ -359,7 +359,7 @@ pub fn list_directory(raw: &str, shared: &[String]) -> Result<Vec<(String, &'sta
         // SAFETY: fresh descriptor.
         unsafe { OwnedFd::from_raw_fd(fd) }
     } else {
-        open_beneath(base, rel, flags).map_err(|e| format!("{raw}: {e}"))?
+        open_beneath(base, rel, flags).map_err(|e| format!("{raw}: {}", io_en(&e)))?
     };
     read_dir_fd(dir)
 }
@@ -409,6 +409,29 @@ fn read_dir_fd(dir: OwnedFd) -> Result<Vec<(String, &'static str, u64)>, String>
     unsafe { libc::closedir(dp) };
     out.sort();
     Ok(out)
+}
+
+/// Issue #19: an OS error in English – MCP answers are read by programs and AI
+/// assistants, never in the language of the interface (strerror would follow
+/// the locale).
+pub fn io_en(e: &std::io::Error) -> String {
+    let what = match e.raw_os_error() {
+        Some(libc::ENOENT) => "No such file or directory",
+        Some(libc::EACCES) | Some(libc::EPERM) => "Permission denied",
+        Some(libc::ELOOP) => "A symbolic link is in the way (not followed)",
+        Some(libc::ENOTDIR) => "Not a directory",
+        Some(libc::EISDIR) => "Is a directory",
+        Some(libc::ENOSPC) => "No space left on device",
+        Some(libc::EROFS) => "Read-only file system",
+        Some(libc::EEXIST) => "File exists",
+        Some(libc::EXDEV) => "The path leaves the shared folder",
+        Some(libc::ENAMETOOLONG) => "File name too long",
+        Some(libc::EIO) => "Input/output error",
+        Some(n) => return format!("OS error {n}"),
+        // an error of Kladde++ itself (its text is English in this module)
+        None => return e.get_ref().map(|i| i.to_string()).unwrap_or_else(|| format!("{:?}", e.kind())),
+    };
+    format!("{what} (os error {})", e.raw_os_error().unwrap_or(0))
 }
 
 #[cfg(test)]
