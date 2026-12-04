@@ -831,7 +831,7 @@ msgstr "Nenhum outro separador para comparar"
 
 #: src/compareui.rs:683
 #: src/docpanel.rs:33
-#: src/shortcuts.rs:781
+#: src/shortcuts.rs:783
 msgid "nicht gespeichert"
 msgstr "não guardado"
 
@@ -1312,7 +1312,7 @@ msgstr "Perfil de atalhos de teclado"
 
 #: src/dialogs.rs:190
 #: src/dialogs.rs:218
-#: src/shortcuts.rs:690
+#: src/shortcuts.rs:692
 msgid "Autovervollständigung"
 msgstr "Preenchimento automático"
 
@@ -1505,7 +1505,7 @@ msgstr "Aumentar em"
 #: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:694
+#: src/shortcuts.rs:696
 msgid "Wiederholen"
 msgstr "Repetir"
 
@@ -2897,22 +2897,22 @@ msgstr "Lista de funções incompleta (demasiado grande ou demasiado lenta)"
 msgid "Zeile {}"
 msgstr "Linha {}"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des Notepad++-Profils zeigen"
 msgstr "Mostrar os atalhos do perfil Notepad++"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des GNOME-Profils zeigen"
 msgstr "Mostrar os atalhos do perfil GNOME"
 
-#: src/help.rs:174
-#: src/help.rs:180
-#: src/help.rs:186
+#: src/help.rs:175
+#: src/help.rs:181
+#: src/help.rs:187
 #: src/menus.rs:658
 msgid "Hilfe"
 msgstr "Ajuda"
 
-#: src/help.rs:181
+#: src/help.rs:182
 msgid "Thema"
 msgstr "Tópico"
 
@@ -2950,6 +2950,10 @@ msgstr "There are two profiles: “Notepad++” (default) and “GNOME” (Prefe
 #: src/help.rs:17
 msgid "Die Übersicht unten zeigt alle Kürzel des gewählten Profils – erzeugt aus derselben Befehlstabelle wie die Befehlspalette."
 msgstr "A vista geral abaixo mostra todos os atalhos do perfil escolhido – gerados a partir da mesma tabela de comandos que a paleta de comandos."
+
+#: src/help.rs:17
+msgid "F1 hängt vom Profil ab: Im Notepad++-Profil öffnet F1 „Über Kladde++“ wie in Notepad++, im GNOME-Profil die Hilfe, wie in GNOME-Programmen. Die Hilfe erreichen Sie in beiden Profilen über „?“ → „Hilfe“."
+msgstr "F1 depende do perfil: no perfil Notepad++, F1 abre «Acerca do Kladde++», como no Notepad++; no perfil GNOME, a ajuda, como nas aplicações GNOME. Em ambos os perfis a ajuda está em «?» → «Ajuda»."
 
 #: src/help.rs:17
 msgid "Spaltenmodus und Mehrfach-Cursor"
@@ -3601,7 +3605,7 @@ msgid "Eigene Kürzel liegen als Schicht über dem gewählten Profil (Notepad++ 
 msgstr "Os atalhos próprios ficam numa camada por cima do perfil escolhido (Notepad++ ou GNOME). As teclas reservadas (área de transferência, barra de separadores, Alt+algarismo, Ctrl+Q, F10 …) não podem ser atribuídas."
 
 #: src/keymapui.rs:159
-#: src/shortcuts.rs:756
+#: src/shortcuts.rs:758
 msgid "Befehl suchen …"
 msgstr "Procurar comando…"
 
@@ -7156,72 +7160,72 @@ msgid_plural "{k} ({dropped} Einträge)"
 msgstr[0] "{k} ({dropped} entrada)"
 msgstr[1] "{k} ({dropped} entradas)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (Notepad++-Profil)"
 msgstr "Atalhos de teclado (perfil Notepad++)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (GNOME-Profil)"
 msgstr "Atalhos de teclado (perfil GNOME)"
 
-#: src/shortcuts.rs:691
+#: src/shortcuts.rs:693
 msgid "Überschreibmodus"
 msgstr "Modo de substituição"
 
-#: src/shortcuts.rs:692
+#: src/shortcuts.rs:694
 msgid "Rechteck auswählen (Spaltenmodus)"
 msgstr "Selecionar um retângulo (modo de coluna)"
 
-#: src/shortcuts.rs:699
+#: src/shortcuts.rs:701
 msgid "Beenden"
 msgstr "Sair"
 
-#: src/shortcuts.rs:718
+#: src/shortcuts.rs:720
 msgid "Gespeicherte Befehle und Makros"
 msgstr "Comandos e macros guardados"
 
-#: src/shortcuts.rs:722
+#: src/shortcuts.rs:724
 msgid "Tabs"
 msgstr "Separadores"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Nächster / vorheriger Tab"
 msgstr "Separador seguinte / anterior"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Tab verschieben"
 msgstr "Mover separador"
 
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:771
+#: src/shortcuts.rs:773
 msgid "Befehlspalette"
 msgstr "Paleta de comandos"
 
-#: src/shortcuts.rs:812
+#: src/shortcuts.rs:814
 msgid "Im Moment nicht verfügbar"
 msgstr "Não disponível de momento"
 
-#: src/shortcuts.rs:542
+#: src/shortcuts.rs:544
 #, rust-format
 msgid "Eigene Tastenkürzel entfernt (doppelt oder reserviert): {}"
 msgstr "Atalhos próprios removidos (duplicados ou reservados): {}"
 
-#: src/shortcuts.rs:711
+#: src/shortcuts.rs:713
 #, rust-format
 msgid "Befehl „{}“"
 msgstr "Comando «{}»"
 
-#: src/shortcuts.rs:715
+#: src/shortcuts.rs:717
 #, rust-format
 msgid "Makro „{}“"
 msgstr "Macro «{}»"
 
-#: src/shortcuts.rs:782
+#: src/shortcuts.rs:784
 #, rust-format
 msgid "Tab · {place}"
 msgstr "Separador · {place}"
 
-#: src/shortcuts.rs:785
+#: src/shortcuts.rs:787
 #, rust-format
 msgid "{} Tab {place}"
 msgstr "{} Separador {place}"

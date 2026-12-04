@@ -824,7 +824,7 @@ msgstr "비교할 다른 탭이 없습니다"
 
 #: src/compareui.rs:683
 #: src/docpanel.rs:33
-#: src/shortcuts.rs:781
+#: src/shortcuts.rs:783
 msgid "nicht gespeichert"
 msgstr "저장 안 됨"
 
@@ -1303,7 +1303,7 @@ msgstr "바로 가기 키 프로필"
 
 #: src/dialogs.rs:190
 #: src/dialogs.rs:218
-#: src/shortcuts.rs:690
+#: src/shortcuts.rs:692
 msgid "Autovervollständigung"
 msgstr "자동 완성"
 
@@ -1496,7 +1496,7 @@ msgstr "증가값"
 #: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:694
+#: src/shortcuts.rs:696
 msgid "Wiederholen"
 msgstr "반복"
 
@@ -2883,22 +2883,22 @@ msgstr "함수 목록이 불완전합니다 (너무 크거나 너무 느림)"
 msgid "Zeile {}"
 msgstr "{}번째 줄"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des Notepad++-Profils zeigen"
 msgstr "Notepad++ 프로필의 바로 가기 키 표시"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des GNOME-Profils zeigen"
 msgstr "GNOME 프로필의 바로 가기 키 표시"
 
-#: src/help.rs:174
-#: src/help.rs:180
-#: src/help.rs:186
+#: src/help.rs:175
+#: src/help.rs:181
+#: src/help.rs:187
 #: src/menus.rs:658
 msgid "Hilfe"
 msgstr "도움말"
 
-#: src/help.rs:181
+#: src/help.rs:182
 msgid "Thema"
 msgstr "주제"
 
@@ -2936,6 +2936,10 @@ msgstr "There are two profiles: “Notepad++” (default) and “GNOME” (Prefe
 #: src/help.rs:17
 msgid "Die Übersicht unten zeigt alle Kürzel des gewählten Profils – erzeugt aus derselben Befehlstabelle wie die Befehlspalette."
 msgstr "아래 개요는 선택한 프로필의 모든 바로 가기 키를 보여 줍니다 – 명령 팔레트와 같은 명령 표로 만들어집니다."
+
+#: src/help.rs:17
+msgid "F1 hängt vom Profil ab: Im Notepad++-Profil öffnet F1 „Über Kladde++“ wie in Notepad++, im GNOME-Profil die Hilfe, wie in GNOME-Programmen. Die Hilfe erreichen Sie in beiden Profilen über „?“ → „Hilfe“."
+msgstr "F1은 프로필에 따라 다릅니다: Notepad++ 프로필에서는 Notepad++처럼 „Kladde++ 정보“를, GNOME 프로필에서는 GNOME 앱처럼 도움말을 엽니다. 두 프로필 모두 도움말은 „?“ → „도움말“에 있습니다."
 
 #: src/help.rs:17
 msgid "Spaltenmodus und Mehrfach-Cursor"
@@ -3584,7 +3588,7 @@ msgid "Eigene Kürzel liegen als Schicht über dem gewählten Profil (Notepad++ 
 msgstr "사용자 바로 가기 키는 선택한 프로필 (Notepad++ 또는 GNOME) 위에 한 겹으로 놓입니다. 예약된 키 (클립보드, 탭 표시줄, Alt+숫자, Ctrl+Q, F10 …)는 지정할 수 없습니다."
 
 #: src/keymapui.rs:159
-#: src/shortcuts.rs:756
+#: src/shortcuts.rs:758
 msgid "Befehl suchen …"
 msgstr "명령 검색…"
 
@@ -7113,72 +7117,72 @@ msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
 msgstr[0] "{k} (항목 {dropped}개)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (Notepad++-Profil)"
 msgstr "바로 가기 키 (Notepad++ 프로필)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (GNOME-Profil)"
 msgstr "바로 가기 키 (GNOME 프로필)"
 
-#: src/shortcuts.rs:691
+#: src/shortcuts.rs:693
 msgid "Überschreibmodus"
 msgstr "덮어쓰기 모드"
 
-#: src/shortcuts.rs:692
+#: src/shortcuts.rs:694
 msgid "Rechteck auswählen (Spaltenmodus)"
 msgstr "사각형 선택 (열 모드)"
 
-#: src/shortcuts.rs:699
+#: src/shortcuts.rs:701
 msgid "Beenden"
 msgstr "끝내기"
 
-#: src/shortcuts.rs:718
+#: src/shortcuts.rs:720
 msgid "Gespeicherte Befehle und Makros"
 msgstr "저장한 명령과 매크로"
 
-#: src/shortcuts.rs:722
+#: src/shortcuts.rs:724
 msgid "Tabs"
 msgstr "탭"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Nächster / vorheriger Tab"
 msgstr "다음 / 이전 탭"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Tab verschieben"
 msgstr "탭 이동"
 
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:771
+#: src/shortcuts.rs:773
 msgid "Befehlspalette"
 msgstr "명령 팔레트"
 
-#: src/shortcuts.rs:812
+#: src/shortcuts.rs:814
 msgid "Im Moment nicht verfügbar"
 msgstr "지금은 사용할 수 없음"
 
-#: src/shortcuts.rs:542
+#: src/shortcuts.rs:544
 #, rust-format
 msgid "Eigene Tastenkürzel entfernt (doppelt oder reserviert): {}"
 msgstr "사용자 바로 가기 키 제거 (중복 또는 예약됨): {}"
 
-#: src/shortcuts.rs:711
+#: src/shortcuts.rs:713
 #, rust-format
 msgid "Befehl „{}“"
 msgstr "명령 \"{}\""
 
-#: src/shortcuts.rs:715
+#: src/shortcuts.rs:717
 #, rust-format
 msgid "Makro „{}“"
 msgstr "매크로 \"{}\""
 
-#: src/shortcuts.rs:782
+#: src/shortcuts.rs:784
 #, rust-format
 msgid "Tab · {place}"
 msgstr "탭 · {place}"
 
-#: src/shortcuts.rs:785
+#: src/shortcuts.rs:787
 #, rust-format
 msgid "{} Tab {place}"
 msgstr "{} 탭 {place}"

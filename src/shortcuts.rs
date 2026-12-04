@@ -371,7 +371,9 @@ const NOTEPADPP: &[(&str, &[&str])] = &[
     ("show-calltip", &["<Ctrl><Shift>space"]),
     ("hide-lines", &["<Alt>h"]),
     ("distraction-free", &["<Shift>F11"]),
-    ("help", &["F1"]),
+    // issue #31: F1 is "About" as in Notepad++ (the help: „?“ → „Hilfe“; in
+    // the GNOME profile F1 stays the help, as in GNOME applications)
+    ("about", &["F1"]),
     ("spell-next", &["<Shift>F7"]),
     ("zoom-in", &["<Ctrl>plus", "<Ctrl>KP_Add"]),
     ("zoom-out", &["<Ctrl>minus", "<Ctrl>KP_Subtract"]),

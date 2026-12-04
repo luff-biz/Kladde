@@ -58,6 +58,7 @@ pub fn round38_checks(ed: &Rc<Editor>) {
         "primary" => primary(),
         "guess" => guess(),
         "raw" => raw(),
+        "f1" => f1(),
         _ => VecDeque::new(),
     };
     go(
@@ -713,6 +714,72 @@ fn raw() -> VecDeque<S> {
             ed.close_doc(&x);
         }
         W::Ms(300)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #31 F1 by profile
+
+fn dialog_kind(ed: &Editor) -> String {
+    match ed.window.visible_dialog() {
+        Some(d) if d.is::<adw::AboutDialog>() => "about".into(),
+        Some(d) => format!("dialog {:?}", d.title()),
+        None => "none".into(),
+    }
+}
+
+fn set_profile(ed: &Rc<Editor>, id: u32) {
+    ed.settings.borrow_mut().shortcut_profile = id;
+    crate::shortcuts::apply(ed);
+}
+
+/// Issue #31 (KLADDE_CHECK_KEYS=1, real keys): F1 opens „Über Kladde++“ in the
+/// Notepad++ profile and the help in the GNOME profile.
+fn f1() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let d = doc(ed, "F1\n", Eol::Lf);
+        put("f", &d);
+        ed.select_doc(&d);
+        set_profile(ed, 0);
+        ed.window.present();
+        focus_click();
+        W::Ms(600)
+    }));
+    s.push_back(Box::new(|_ed| {
+        get("f").view.grab_focus();
+        // warm-up: the first key may be taken for the focus
+        keys(&["shift"]);
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|_ed| {
+        ks(0xffbe, true);
+        ks(0xffbe, false);
+        W::Ms(800)
+    }));
+    s.push_back(Box::new(|ed| {
+        let k = dialog_kind(ed);
+        check("31-f1-in-the-notepad-profile-is-about", k == "about", &k);
+        close_dialogs(ed);
+        set_profile(ed, 1);
+        get("f").view.grab_focus();
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|_ed| {
+        ks(0xffbe, true);
+        ks(0xffbe, false);
+        W::Ms(800)
+    }));
+    s.push_back(Box::new(|ed| {
+        let k = dialog_kind(ed);
+        let want = format!("dialog {:?}", crate::i18n::t("Hilfe"));
+        check("31-f1-in-the-gnome-profile-is-help", k == want, &k);
+        close_dialogs(ed);
+        set_profile(ed, 0);
+        let d = get("f");
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        W::Ms(200)
     }));
     s
 }

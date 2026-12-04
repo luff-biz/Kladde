@@ -831,7 +831,7 @@ msgstr "Ingen annan flik att jämföra med"
 
 #: src/compareui.rs:683
 #: src/docpanel.rs:33
-#: src/shortcuts.rs:781
+#: src/shortcuts.rs:783
 msgid "nicht gespeichert"
 msgstr "inte sparad"
 
@@ -1312,7 +1312,7 @@ msgstr "Profil för kortkommandon"
 
 #: src/dialogs.rs:190
 #: src/dialogs.rs:218
-#: src/shortcuts.rs:690
+#: src/shortcuts.rs:692
 msgid "Autovervollständigung"
 msgstr "Automatisk komplettering"
 
@@ -1505,7 +1505,7 @@ msgstr "Öka med"
 #: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:694
+#: src/shortcuts.rs:696
 msgid "Wiederholen"
 msgstr "Upprepa"
 
@@ -2897,22 +2897,22 @@ msgstr "Funktionslistan är ofullständig (för stor eller för långsam)"
 msgid "Zeile {}"
 msgstr "Rad {}"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des Notepad++-Profils zeigen"
 msgstr "Visa kortkommandona i Notepad++-profilen"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des GNOME-Profils zeigen"
 msgstr "Visa kortkommandona i GNOME-profilen"
 
-#: src/help.rs:174
-#: src/help.rs:180
-#: src/help.rs:186
+#: src/help.rs:175
+#: src/help.rs:181
+#: src/help.rs:187
 #: src/menus.rs:658
 msgid "Hilfe"
 msgstr "Hjälp"
 
-#: src/help.rs:181
+#: src/help.rs:182
 msgid "Thema"
 msgstr "Ämne"
 
@@ -2950,6 +2950,10 @@ msgstr "There are two profiles: “Notepad++” (default) and “GNOME” (Prefe
 #: src/help.rs:17
 msgid "Die Übersicht unten zeigt alle Kürzel des gewählten Profils – erzeugt aus derselben Befehlstabelle wie die Befehlspalette."
 msgstr "Översikten nedan visar alla kortkommandon i den valda profilen – skapade från samma kommandotabell som kommandopaletten."
+
+#: src/help.rs:17
+msgid "F1 hängt vom Profil ab: Im Notepad++-Profil öffnet F1 „Über Kladde++“ wie in Notepad++, im GNOME-Profil die Hilfe, wie in GNOME-Programmen. Die Hilfe erreichen Sie in beiden Profilen über „?“ → „Hilfe“."
+msgstr "F1 beror på profilen: i Notepad++-profilen öppnar F1 ”Om Kladde++” som i Notepad++, i GNOME-profilen hjälpen som i GNOME-program. Hjälpen finns i båda profilerna under ”?” → ”Hjälp”."
 
 #: src/help.rs:17
 msgid "Spaltenmodus und Mehrfach-Cursor"
@@ -3601,7 +3605,7 @@ msgid "Eigene Kürzel liegen als Schicht über dem gewählten Profil (Notepad++ 
 msgstr "Egna kortkommandon ligger som ett lager över den valda profilen (Notepad++ eller GNOME). Reserverade tangenter (urklipp, flikrad, Alt+siffra, Ctrl+Q, F10 …) kan inte tilldelas."
 
 #: src/keymapui.rs:159
-#: src/shortcuts.rs:756
+#: src/shortcuts.rs:758
 msgid "Befehl suchen …"
 msgstr "Sök kommando…"
 
@@ -7156,72 +7160,72 @@ msgid_plural "{k} ({dropped} Einträge)"
 msgstr[0] "{k} ({dropped} post)"
 msgstr[1] "{k} ({dropped} poster)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (Notepad++-Profil)"
 msgstr "Kortkommandon (Notepad++-profil)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (GNOME-Profil)"
 msgstr "Kortkommandon (GNOME-profil)"
 
-#: src/shortcuts.rs:691
+#: src/shortcuts.rs:693
 msgid "Überschreibmodus"
 msgstr "Överskrivningsläge"
 
-#: src/shortcuts.rs:692
+#: src/shortcuts.rs:694
 msgid "Rechteck auswählen (Spaltenmodus)"
 msgstr "Markera en rektangel (kolumnläge)"
 
-#: src/shortcuts.rs:699
+#: src/shortcuts.rs:701
 msgid "Beenden"
 msgstr "Avsluta"
 
-#: src/shortcuts.rs:718
+#: src/shortcuts.rs:720
 msgid "Gespeicherte Befehle und Makros"
 msgstr "Sparade kommandon och makron"
 
-#: src/shortcuts.rs:722
+#: src/shortcuts.rs:724
 msgid "Tabs"
 msgstr "Flikar"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Nächster / vorheriger Tab"
 msgstr "Nästa / föregående flik"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Tab verschieben"
 msgstr "Flytta flik"
 
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:771
+#: src/shortcuts.rs:773
 msgid "Befehlspalette"
 msgstr "Kommandopalett"
 
-#: src/shortcuts.rs:812
+#: src/shortcuts.rs:814
 msgid "Im Moment nicht verfügbar"
 msgstr "Inte tillgängligt just nu"
 
-#: src/shortcuts.rs:542
+#: src/shortcuts.rs:544
 #, rust-format
 msgid "Eigene Tastenkürzel entfernt (doppelt oder reserviert): {}"
 msgstr "Egna kortkommandon borttagna (dubbla eller reserverade): {}"
 
-#: src/shortcuts.rs:711
+#: src/shortcuts.rs:713
 #, rust-format
 msgid "Befehl „{}“"
 msgstr "Kommando ”{}”"
 
-#: src/shortcuts.rs:715
+#: src/shortcuts.rs:717
 #, rust-format
 msgid "Makro „{}“"
 msgstr "Makro ”{}”"
 
-#: src/shortcuts.rs:782
+#: src/shortcuts.rs:784
 #, rust-format
 msgid "Tab · {place}"
 msgstr "Flik · {place}"
 
-#: src/shortcuts.rs:785
+#: src/shortcuts.rs:787
 #, rust-format
 msgid "{} Tab {place}"
 msgstr "{} Flik {place}"

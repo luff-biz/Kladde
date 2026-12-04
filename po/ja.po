@@ -824,7 +824,7 @@ msgstr "比較できる他のタブがありません"
 
 #: src/compareui.rs:683
 #: src/docpanel.rs:33
-#: src/shortcuts.rs:781
+#: src/shortcuts.rs:783
 msgid "nicht gespeichert"
 msgstr "未保存"
 
@@ -1303,7 +1303,7 @@ msgstr "キーボードショートカットのプロファイル"
 
 #: src/dialogs.rs:190
 #: src/dialogs.rs:218
-#: src/shortcuts.rs:690
+#: src/shortcuts.rs:692
 msgid "Autovervollständigung"
 msgstr "自動補完"
 
@@ -1496,7 +1496,7 @@ msgstr "増分"
 #: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:694
+#: src/shortcuts.rs:696
 msgid "Wiederholen"
 msgstr "繰り返し"
 
@@ -2883,22 +2883,22 @@ msgstr "関数一覧が不完全です (大きすぎるか遅すぎます)"
 msgid "Zeile {}"
 msgstr "{} 行目"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des Notepad++-Profils zeigen"
 msgstr "Notepad++ プロファイルのショートカットを表示"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des GNOME-Profils zeigen"
 msgstr "GNOME プロファイルのショートカットを表示"
 
-#: src/help.rs:174
-#: src/help.rs:180
-#: src/help.rs:186
+#: src/help.rs:175
+#: src/help.rs:181
+#: src/help.rs:187
 #: src/menus.rs:658
 msgid "Hilfe"
 msgstr "ヘルプ"
 
-#: src/help.rs:181
+#: src/help.rs:182
 msgid "Thema"
 msgstr "トピック"
 
@@ -2936,6 +2936,10 @@ msgstr "There are two profiles: “Notepad++” (default) and “GNOME” (Prefe
 #: src/help.rs:17
 msgid "Die Übersicht unten zeigt alle Kürzel des gewählten Profils – erzeugt aus derselben Befehlstabelle wie die Befehlspalette."
 msgstr "下の一覧は選択したプロファイルのすべてのショートカットを表示します。コマンドパレットと同じコマンド表から作られています。"
+
+#: src/help.rs:17
+msgid "F1 hängt vom Profil ab: Im Notepad++-Profil öffnet F1 „Über Kladde++“ wie in Notepad++, im GNOME-Profil die Hilfe, wie in GNOME-Programmen. Die Hilfe erreichen Sie in beiden Profilen über „?“ → „Hilfe“."
+msgstr "F1 はプロファイルによって異なります: Notepad++ プロファイルでは Notepad++ と同じく「Kladde++ について」を開き、GNOME プロファイルでは GNOME アプリと同じくヘルプを開きます。どちらのプロファイルでも、ヘルプは「?」→「ヘルプ」にあります。"
 
 #: src/help.rs:17
 msgid "Spaltenmodus und Mehrfach-Cursor"
@@ -3584,7 +3588,7 @@ msgid "Eigene Kürzel liegen als Schicht über dem gewählten Profil (Notepad++ 
 msgstr "独自のショートカットは選択したプロファイル (Notepad++ または GNOME) の上に重ねて適用されます。予約済みのキー (クリップボード、タブバー、Alt+数字、Ctrl+Q、F10 …) は割り当てできません。"
 
 #: src/keymapui.rs:159
-#: src/shortcuts.rs:756
+#: src/shortcuts.rs:758
 msgid "Befehl suchen …"
 msgstr "コマンドを検索…"
 
@@ -7113,72 +7117,72 @@ msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
 msgstr[0] "{k} ({dropped} 件)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (Notepad++-Profil)"
 msgstr "キーボードショートカット (Notepad++ プロファイル)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (GNOME-Profil)"
 msgstr "キーボードショートカット (GNOME プロファイル)"
 
-#: src/shortcuts.rs:691
+#: src/shortcuts.rs:693
 msgid "Überschreibmodus"
 msgstr "上書きモード"
 
-#: src/shortcuts.rs:692
+#: src/shortcuts.rs:694
 msgid "Rechteck auswählen (Spaltenmodus)"
 msgstr "矩形を選択 (矩形選択モード)"
 
-#: src/shortcuts.rs:699
+#: src/shortcuts.rs:701
 msgid "Beenden"
 msgstr "終了"
 
-#: src/shortcuts.rs:718
+#: src/shortcuts.rs:720
 msgid "Gespeicherte Befehle und Makros"
 msgstr "保存したコマンドとマクロ"
 
-#: src/shortcuts.rs:722
+#: src/shortcuts.rs:724
 msgid "Tabs"
 msgstr "タブ"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Nächster / vorheriger Tab"
 msgstr "次 / 前のタブ"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Tab verschieben"
 msgstr "タブを移動"
 
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:771
+#: src/shortcuts.rs:773
 msgid "Befehlspalette"
 msgstr "コマンドパレット"
 
-#: src/shortcuts.rs:812
+#: src/shortcuts.rs:814
 msgid "Im Moment nicht verfügbar"
 msgstr "現在は使用できません"
 
-#: src/shortcuts.rs:542
+#: src/shortcuts.rs:544
 #, rust-format
 msgid "Eigene Tastenkürzel entfernt (doppelt oder reserviert): {}"
 msgstr "独自のショートカットを削除しました (重複または予約済み): {}"
 
-#: src/shortcuts.rs:711
+#: src/shortcuts.rs:713
 #, rust-format
 msgid "Befehl „{}“"
 msgstr "コマンド「{}」"
 
-#: src/shortcuts.rs:715
+#: src/shortcuts.rs:717
 #, rust-format
 msgid "Makro „{}“"
 msgstr "マクロ「{}」"
 
-#: src/shortcuts.rs:782
+#: src/shortcuts.rs:784
 #, rust-format
 msgid "Tab · {place}"
 msgstr "タブ · {place}"
 
-#: src/shortcuts.rs:785
+#: src/shortcuts.rs:787
 #, rust-format
 msgid "{} Tab {place}"
 msgstr "{} タブ {place}"

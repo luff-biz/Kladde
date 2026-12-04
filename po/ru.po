@@ -838,7 +838,7 @@ msgstr "Нет другой вкладки для сравнения"
 
 #: src/compareui.rs:683
 #: src/docpanel.rs:33
-#: src/shortcuts.rs:781
+#: src/shortcuts.rs:783
 msgid "nicht gespeichert"
 msgstr "не сохранено"
 
@@ -1321,7 +1321,7 @@ msgstr "Профиль сочетаний клавиш"
 
 #: src/dialogs.rs:190
 #: src/dialogs.rs:218
-#: src/shortcuts.rs:690
+#: src/shortcuts.rs:692
 msgid "Autovervollständigung"
 msgstr "Автодополнение"
 
@@ -1514,7 +1514,7 @@ msgstr "Увеличивать на"
 #: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:694
+#: src/shortcuts.rs:696
 msgid "Wiederholen"
 msgstr "Повторять"
 
@@ -2911,22 +2911,22 @@ msgstr "Список функций неполон (слишком большо�
 msgid "Zeile {}"
 msgstr "Строка {}"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des Notepad++-Profils zeigen"
 msgstr "Показать сочетания клавиш профиля Notepad++"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des GNOME-Profils zeigen"
 msgstr "Показать сочетания клавиш профиля GNOME"
 
-#: src/help.rs:174
-#: src/help.rs:180
-#: src/help.rs:186
+#: src/help.rs:175
+#: src/help.rs:181
+#: src/help.rs:187
 #: src/menus.rs:658
 msgid "Hilfe"
 msgstr "Справка"
 
-#: src/help.rs:181
+#: src/help.rs:182
 msgid "Thema"
 msgstr "Тема"
 
@@ -2964,6 +2964,10 @@ msgstr "There are two profiles: “Notepad++” (default) and “GNOME” (Prefe
 #: src/help.rs:17
 msgid "Die Übersicht unten zeigt alle Kürzel des gewählten Profils – erzeugt aus derselben Befehlstabelle wie die Befehlspalette."
 msgstr "Обзор ниже показывает все сочетания выбранного профиля – из той же таблицы команд, что и палитра команд."
+
+#: src/help.rs:17
+msgid "F1 hängt vom Profil ab: Im Notepad++-Profil öffnet F1 „Über Kladde++“ wie in Notepad++, im GNOME-Profil die Hilfe, wie in GNOME-Programmen. Die Hilfe erreichen Sie in beiden Profilen über „?“ → „Hilfe“."
+msgstr "F1 зависит от профиля: в профиле Notepad++ F1 открывает «О Kladde++», как в Notepad++, в профиле GNOME — справку, как в программах GNOME. В обоих профилях справка находится в «?» → «Справка»."
 
 #: src/help.rs:17
 msgid "Spaltenmodus und Mehrfach-Cursor"
@@ -3618,7 +3622,7 @@ msgid "Eigene Kürzel liegen als Schicht über dem gewählten Profil (Notepad++ 
 msgstr "Собственные сочетания лежат слоем поверх выбранного профиля (Notepad++ или GNOME). Зарезервированные клавиши (буфер обмена, панель вкладок, Alt+цифра, Ctrl+Q, F10 …) назначить нельзя."
 
 #: src/keymapui.rs:159
-#: src/shortcuts.rs:756
+#: src/shortcuts.rs:758
 msgid "Befehl suchen …"
 msgstr "Искать команду…"
 
@@ -7199,72 +7203,72 @@ msgstr[0] "{k} (записей: {dropped})"
 msgstr[1] "{k} (записей: {dropped})"
 msgstr[2] "{k} (записей: {dropped})"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (Notepad++-Profil)"
 msgstr "Сочетания клавиш (профиль Notepad++)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (GNOME-Profil)"
 msgstr "Сочетания клавиш (профиль GNOME)"
 
-#: src/shortcuts.rs:691
+#: src/shortcuts.rs:693
 msgid "Überschreibmodus"
 msgstr "Режим замены"
 
-#: src/shortcuts.rs:692
+#: src/shortcuts.rs:694
 msgid "Rechteck auswählen (Spaltenmodus)"
 msgstr "Выделить прямоугольник (режим столбцов)"
 
-#: src/shortcuts.rs:699
+#: src/shortcuts.rs:701
 msgid "Beenden"
 msgstr "Выход"
 
-#: src/shortcuts.rs:718
+#: src/shortcuts.rs:720
 msgid "Gespeicherte Befehle und Makros"
 msgstr "Сохранённые команды и макросы"
 
-#: src/shortcuts.rs:722
+#: src/shortcuts.rs:724
 msgid "Tabs"
 msgstr "Вкладки"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Nächster / vorheriger Tab"
 msgstr "Следующая / предыдущая вкладка"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Tab verschieben"
 msgstr "Переместить вкладку"
 
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:771
+#: src/shortcuts.rs:773
 msgid "Befehlspalette"
 msgstr "Палитра команд"
 
-#: src/shortcuts.rs:812
+#: src/shortcuts.rs:814
 msgid "Im Moment nicht verfügbar"
 msgstr "Сейчас недоступно"
 
-#: src/shortcuts.rs:542
+#: src/shortcuts.rs:544
 #, rust-format
 msgid "Eigene Tastenkürzel entfernt (doppelt oder reserviert): {}"
 msgstr "Собственные сочетания удалены (повторяющиеся или зарезервированные): {}"
 
-#: src/shortcuts.rs:711
+#: src/shortcuts.rs:713
 #, rust-format
 msgid "Befehl „{}“"
 msgstr "Команда «{}»"
 
-#: src/shortcuts.rs:715
+#: src/shortcuts.rs:717
 #, rust-format
 msgid "Makro „{}“"
 msgstr "Макрос «{}»"
 
-#: src/shortcuts.rs:782
+#: src/shortcuts.rs:784
 #, rust-format
 msgid "Tab · {place}"
 msgstr "Вкладка · {place}"
 
-#: src/shortcuts.rs:785
+#: src/shortcuts.rs:787
 #, rust-format
 msgid "{} Tab {place}"
 msgstr "{} Вкладка {place}"

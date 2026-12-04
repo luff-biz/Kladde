@@ -820,12 +820,14 @@ invalid input leaves the text unchanged and shows why.
   keep their meaning), **F10** opens the first menu while the bar is shown (otherwise F10
   opens the main menu, as in GNOME). Switching it on or off works at once; the main menu
   stays; full screen and the distraction free mode hide it.
-- **Hilfe** („?“ → Hilfe, **F1**): a built-in help with pages for getting started,
+- **Hilfe** („?“ → Hilfe; **F1** in the GNOME profile): a built-in help with pages for getting started,
   keyboard shortcuts (with buttons for the shortcut window of the Notepad++ and of the
   GNOME profile – both built from the action table; round 23: exactly the keys that work –
   „Beenden“ Strg+Q in the GNOME profile, „Ausführen“ only while it is switched on, the keys
   of saved commands and macros; a check compares it with the real accelerators of both
-  profiles), column mode and several cursors,
+  profiles; issue #31: the page says that **F1 differs by profile** – „Über Kladde++“ in the
+  Notepad++ profile, as in Notepad++, the help in the GNOME profile, as in GNOME
+  applications), column mode and several cursors,
   comparing, replacing in files, „Ausführen“ (safety rules) and the MCP interface.
 - **Translations**: every visible text of the program is marked in the source
   (`crate::i18n::t("…")`, `crate::tr!("…", …)` for format strings; menu entries, the

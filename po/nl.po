@@ -831,7 +831,7 @@ msgstr "Geen ander tabblad om mee te vergelijken"
 
 #: src/compareui.rs:683
 #: src/docpanel.rs:33
-#: src/shortcuts.rs:781
+#: src/shortcuts.rs:783
 msgid "nicht gespeichert"
 msgstr "niet opgeslagen"
 
@@ -1312,7 +1312,7 @@ msgstr "Sneltoetsprofiel"
 
 #: src/dialogs.rs:190
 #: src/dialogs.rs:218
-#: src/shortcuts.rs:690
+#: src/shortcuts.rs:692
 msgid "Autovervollständigung"
 msgstr "Automatisch aanvullen"
 
@@ -1505,7 +1505,7 @@ msgstr "Verhogen met"
 #: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:694
+#: src/shortcuts.rs:696
 msgid "Wiederholen"
 msgstr "Herhalen"
 
@@ -2897,22 +2897,22 @@ msgstr "Functielijst onvolledig (te groot of te traag)"
 msgid "Zeile {}"
 msgstr "Regel {}"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des Notepad++-Profils zeigen"
 msgstr "De sneltoetsen van het Notepad++-profiel tonen"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des GNOME-Profils zeigen"
 msgstr "De sneltoetsen van het GNOME-profiel tonen"
 
-#: src/help.rs:174
-#: src/help.rs:180
-#: src/help.rs:186
+#: src/help.rs:175
+#: src/help.rs:181
+#: src/help.rs:187
 #: src/menus.rs:658
 msgid "Hilfe"
 msgstr "Help"
 
-#: src/help.rs:181
+#: src/help.rs:182
 msgid "Thema"
 msgstr "Onderwerp"
 
@@ -2950,6 +2950,10 @@ msgstr "There are two profiles: “Notepad++” (default) and “GNOME” (Prefe
 #: src/help.rs:17
 msgid "Die Übersicht unten zeigt alle Kürzel des gewählten Profils – erzeugt aus derselben Befehlstabelle wie die Befehlspalette."
 msgstr "Het overzicht hieronder toont alle sneltoetsen van het gekozen profiel – gemaakt uit dezelfde opdrachtentabel als het opdrachtenpalet."
+
+#: src/help.rs:17
+msgid "F1 hängt vom Profil ab: Im Notepad++-Profil öffnet F1 „Über Kladde++“ wie in Notepad++, im GNOME-Profil die Hilfe, wie in GNOME-Programmen. Die Hilfe erreichen Sie in beiden Profilen über „?“ → „Hilfe“."
+msgstr "F1 hangt af van het profiel: in het Notepad++-profiel opent F1 ‘Over Kladde++’, zoals in Notepad++; in het GNOME-profiel de hulp, zoals in GNOME-programma’s. In beide profielen staat de hulp onder ‘?’ → ‘Hulp’."
 
 #: src/help.rs:17
 msgid "Spaltenmodus und Mehrfach-Cursor"
@@ -3601,7 +3605,7 @@ msgid "Eigene Kürzel liegen als Schicht über dem gewählten Profil (Notepad++ 
 msgstr "Eigen sneltoetsen liggen als laag over het gekozen profiel (Notepad++ of GNOME). Gereserveerde toetsen (klembord, tabbalk, Alt+cijfer, Ctrl+Q, F10 …) kunnen niet worden toegewezen."
 
 #: src/keymapui.rs:159
-#: src/shortcuts.rs:756
+#: src/shortcuts.rs:758
 msgid "Befehl suchen …"
 msgstr "Opdracht zoeken…"
 
@@ -7156,72 +7160,72 @@ msgid_plural "{k} ({dropped} Einträge)"
 msgstr[0] "{k} ({dropped} item)"
 msgstr[1] "{k} ({dropped} items)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (Notepad++-Profil)"
 msgstr "Sneltoetsen (Notepad++-profiel)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (GNOME-Profil)"
 msgstr "Sneltoetsen (GNOME-profiel)"
 
-#: src/shortcuts.rs:691
+#: src/shortcuts.rs:693
 msgid "Überschreibmodus"
 msgstr "Overschrijfmodus"
 
-#: src/shortcuts.rs:692
+#: src/shortcuts.rs:694
 msgid "Rechteck auswählen (Spaltenmodus)"
 msgstr "Een rechthoek selecteren (kolommodus)"
 
-#: src/shortcuts.rs:699
+#: src/shortcuts.rs:701
 msgid "Beenden"
 msgstr "Afsluiten"
 
-#: src/shortcuts.rs:718
+#: src/shortcuts.rs:720
 msgid "Gespeicherte Befehle und Makros"
 msgstr "Opgeslagen opdrachten en macro's"
 
-#: src/shortcuts.rs:722
+#: src/shortcuts.rs:724
 msgid "Tabs"
 msgstr "Tabbladen"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Nächster / vorheriger Tab"
 msgstr "Volgend / vorig tabblad"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Tab verschieben"
 msgstr "Tabblad verplaatsen"
 
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:771
+#: src/shortcuts.rs:773
 msgid "Befehlspalette"
 msgstr "Opdrachtenpalet"
 
-#: src/shortcuts.rs:812
+#: src/shortcuts.rs:814
 msgid "Im Moment nicht verfügbar"
 msgstr "Op dit moment niet beschikbaar"
 
-#: src/shortcuts.rs:542
+#: src/shortcuts.rs:544
 #, rust-format
 msgid "Eigene Tastenkürzel entfernt (doppelt oder reserviert): {}"
 msgstr "Eigen sneltoetsen verwijderd (dubbel of gereserveerd): {}"
 
-#: src/shortcuts.rs:711
+#: src/shortcuts.rs:713
 #, rust-format
 msgid "Befehl „{}“"
 msgstr "Opdracht ‘{}’"
 
-#: src/shortcuts.rs:715
+#: src/shortcuts.rs:717
 #, rust-format
 msgid "Makro „{}“"
 msgstr "Macro ‘{}’"
 
-#: src/shortcuts.rs:782
+#: src/shortcuts.rs:784
 #, rust-format
 msgid "Tab · {place}"
 msgstr "Tabblad · {place}"
 
-#: src/shortcuts.rs:785
+#: src/shortcuts.rs:787
 #, rust-format
 msgid "{} Tab {place}"
 msgstr "{} Tabblad {place}"

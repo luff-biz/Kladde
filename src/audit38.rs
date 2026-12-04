@@ -36,3 +36,15 @@ fn i28_threshold_and_guess() {
     let d = crate::textio::decode(&c, None).unwrap();
     assert!(d.enc != crate::textio::Enc::Utf8 && d.guessed && d.raw_bytes == 0, "{:?}", d.enc);
 }
+
+/// Issue #31: F1 is „Über Kladde++“ in the Notepad++ profile (as in Notepad++)
+/// and the help in the GNOME profile; the help page says so.
+#[test]
+fn i31_f1_by_profile() {
+    assert_eq!(crate::shortcuts::accels_for(0, "about"), &["F1"]);
+    assert!(!crate::shortcuts::accels_for(0, "help").contains(&"F1"));
+    assert_eq!(crate::shortcuts::accels_for(1, "help"), &["F1"]);
+    assert!(!crate::shortcuts::accels_for(1, "about").contains(&"F1"));
+    let help = include_str!("help.rs");
+    assert!(help.contains("F1 hängt vom Profil ab"), "the help page names the difference");
+}

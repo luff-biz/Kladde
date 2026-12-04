@@ -31,6 +31,7 @@ pub const TOPICS: &[(&str, &str, &[&str])] = &[
         &[
             "Es gibt zwei Profile: „Notepad++“ (Standard) und „GNOME“ (Einstellungen → Allgemein). Jedes Kürzel lässt sich unter Einstellungen → Tastenkürzel ändern; doppelte Belegungen werden abgelehnt.",
             "Die Übersicht unten zeigt alle Kürzel des gewählten Profils – erzeugt aus derselben Befehlstabelle wie die Befehlspalette.",
+            "F1 hängt vom Profil ab: Im Notepad++-Profil öffnet F1 „Über Kladde++“ wie in Notepad++, im GNOME-Profil die Hilfe, wie in GNOME-Programmen. Die Hilfe erreichen Sie in beiden Profilen über „?“ → „Hilfe“.",
         ],
     ),
     (

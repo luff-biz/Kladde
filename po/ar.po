@@ -859,7 +859,7 @@ msgstr "لا يوجد لسان آخر للمقارنة"
 
 #: src/compareui.rs:683
 #: src/docpanel.rs:33
-#: src/shortcuts.rs:781
+#: src/shortcuts.rs:783
 msgid "nicht gespeichert"
 msgstr "غير محفوظ"
 
@@ -1348,7 +1348,7 @@ msgstr "ملف تعريف اختصارات لوحة المفاتيح"
 
 #: src/dialogs.rs:190
 #: src/dialogs.rs:218
-#: src/shortcuts.rs:690
+#: src/shortcuts.rs:692
 msgid "Autovervollständigung"
 msgstr "الإكمال التلقائي"
 
@@ -1541,7 +1541,7 @@ msgstr "الزيادة بمقدار"
 #: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:694
+#: src/shortcuts.rs:696
 msgid "Wiederholen"
 msgstr "التكرار"
 
@@ -2953,22 +2953,22 @@ msgstr "قائمة الدوال غير مكتملة (كبيرة جدًا أو ب
 msgid "Zeile {}"
 msgstr "السطر {}"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des Notepad++-Profils zeigen"
 msgstr "إظهار اختصارات ملف تعريف Notepad++"
 
-#: src/help.rs:135
+#: src/help.rs:136
 msgid "Kürzel des GNOME-Profils zeigen"
 msgstr "إظهار اختصارات ملف تعريف GNOME"
 
-#: src/help.rs:174
-#: src/help.rs:180
-#: src/help.rs:186
+#: src/help.rs:175
+#: src/help.rs:181
+#: src/help.rs:187
 #: src/menus.rs:658
 msgid "Hilfe"
 msgstr "المساعدة"
 
-#: src/help.rs:181
+#: src/help.rs:182
 msgid "Thema"
 msgstr "الموضوع"
 
@@ -3006,6 +3006,10 @@ msgstr "يوجد ملفا تعريف: “Notepad++” (الافتراضي) و“
 #: src/help.rs:17
 msgid "Die Übersicht unten zeigt alle Kürzel des gewählten Profils – erzeugt aus derselben Befehlstabelle wie die Befehlspalette."
 msgstr "يعرض الملخص أدناه كل اختصارات ملف التعريف المختار – مأخوذة من جدول الأوامر نفسه الذي تستخدمه لوحة الأوامر."
+
+#: src/help.rs:17
+msgid "F1 hängt vom Profil ab: Im Notepad++-Profil öffnet F1 „Über Kladde++“ wie in Notepad++, im GNOME-Profil die Hilfe, wie in GNOME-Programmen. Die Hilfe erreichen Sie in beiden Profilen über „?“ → „Hilfe“."
+msgstr "يعتمد F1 على الملف الشخصي: في ملف Notepad++ يفتح F1 «حول Kladde++» كما في Notepad++، وفي ملف GNOME يفتح المساعدة كما في برامج GNOME. في الملفين تجد المساعدة عبر «؟» ← «مساعدة»."
 
 #: src/help.rs:17
 msgid "Spaltenmodus und Mehrfach-Cursor"
@@ -3669,7 +3673,7 @@ msgid "Eigene Kürzel liegen als Schicht über dem gewählten Profil (Notepad++ 
 msgstr "الاختصارات الخاصة طبقة فوق ملف التعريف المختار (Notepad++ أو GNOME). المفاتيح المحجوزة (الحافظة، شريط الألسنة، Alt+رقم، Ctrl+Q، F10 …) لا يمكن تعيينها."
 
 #: src/keymapui.rs:159
-#: src/shortcuts.rs:756
+#: src/shortcuts.rs:758
 msgid "Befehl suchen …"
 msgstr "ابحث عن أمر…"
 
@@ -7328,72 +7332,72 @@ msgstr[3] "{k} ({dropped} إدخالات)"
 msgstr[4] "{k} ({dropped} إدخالًا)"
 msgstr[5] "{k} ({dropped} إدخال)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (Notepad++-Profil)"
 msgstr "اختصارات لوحة المفاتيح (ملف تعريف Notepad++)"
 
-#: src/shortcuts.rs:637
+#: src/shortcuts.rs:639
 msgid "Tastenkürzel (GNOME-Profil)"
 msgstr "اختصارات لوحة المفاتيح (ملف تعريف GNOME)"
 
-#: src/shortcuts.rs:691
+#: src/shortcuts.rs:693
 msgid "Überschreibmodus"
 msgstr "وضع الكتابة فوق"
 
-#: src/shortcuts.rs:692
+#: src/shortcuts.rs:694
 msgid "Rechteck auswählen (Spaltenmodus)"
 msgstr "تحديد مستطيل (وضع الأعمدة)"
 
-#: src/shortcuts.rs:699
+#: src/shortcuts.rs:701
 msgid "Beenden"
 msgstr "خروج"
 
-#: src/shortcuts.rs:718
+#: src/shortcuts.rs:720
 msgid "Gespeicherte Befehle und Makros"
 msgstr "الأوامر المحفوظة والماكرو"
 
-#: src/shortcuts.rs:722
+#: src/shortcuts.rs:724
 msgid "Tabs"
 msgstr "الألسنة"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Nächster / vorheriger Tab"
 msgstr "اللسان التالي / السابق"
 
-#: src/shortcuts.rs:723
+#: src/shortcuts.rs:725
 msgid "Tab verschieben"
 msgstr "نقل اللسان"
 
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:771
+#: src/shortcuts.rs:773
 msgid "Befehlspalette"
 msgstr "لوحة الأوامر"
 
-#: src/shortcuts.rs:812
+#: src/shortcuts.rs:814
 msgid "Im Moment nicht verfügbar"
 msgstr "غير متاح حاليًا"
 
-#: src/shortcuts.rs:542
+#: src/shortcuts.rs:544
 #, rust-format
 msgid "Eigene Tastenkürzel entfernt (doppelt oder reserviert): {}"
 msgstr "أُزيلت اختصارات لوحة المفاتيح الخاصة (مكررة أو محجوزة): {}"
 
-#: src/shortcuts.rs:711
+#: src/shortcuts.rs:713
 #, rust-format
 msgid "Befehl „{}“"
 msgstr "الأمر “{}”"
 
-#: src/shortcuts.rs:715
+#: src/shortcuts.rs:717
 #, rust-format
 msgid "Makro „{}“"
 msgstr "الماكرو “{}”"
 
-#: src/shortcuts.rs:782
+#: src/shortcuts.rs:784
 #, rust-format
 msgid "Tab · {place}"
 msgstr "لسان · {place}"
 
-#: src/shortcuts.rs:785
+#: src/shortcuts.rs:787
 #, rust-format
 msgid "{} Tab {place}"
 msgstr "{} لسان {place}"
