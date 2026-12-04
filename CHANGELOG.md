@@ -4,6 +4,36 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
+## Unreleased
+
+Since the project is on GitHub, every change goes through an issue
+(<https://github.com/luff-biz/Kladde/issues>), one commit per issue ("Fix #N: …").
+
+- #1 Reload and "Reload with encoding" work again for open files (the hard-link check found
+  the tab itself); internal markers never reach the person.
+- #2 Bytes typed in a hex window while its file is being saved stay "modified".
+- #3 A background "Übernehmen" of the hex view is discarded when the bytes changed meanwhile
+  (a change counter instead of the length of the undo list).
+- #4 Quitting with "Save" during a hex "Übernehmen" waits for it and then quits; closing the
+  tab with "Discard" cancels the running job.
+- #5 "Trotzdem übernehmen" after a change of the line ending gives the bytes the document's
+  line ending (no CRLF under an LF state).
+- #6 MCP `close_document` answers only after the tab really closed (the hex question comes
+  first); "modified" is cleared only right before closing.
+- #7 A file with a very long line (default above 1024 KB, Preferences → Files) asks before it
+  opens: restricted (read-only, no line wrapping), as hex only, or normally.
+- #8 UDL comment codes 01 (continuation) and 02 (end of the line comment) are read, used and
+  written back.
+- #9 Interrupted runs leave nothing behind (SIGTERM to the tests, SIGKILL to
+  tools/isolated.sh); exports never contain the highlighted bracket pair at the cursor (the
+  cause of the flaky ROUND30 colour comparison).
+- #10 The static write check finds OpenOptions, rename, remove_file and more, and accepts only
+  typed, verified exceptions; two session writes refuse in further instances themselves.
+- Limits: a hex change in a 2 MB line opened "normally" still pauses the window about 460 ms
+  (the text view lays the line out again) – the question of #7 is the protection. A 3 MB
+  CRLF document with the hex view open, switched to LF and then "Trotzdem übernehmen", made
+  the test compositor drop the connection (also before these changes; not solved).
+
 ## Korrekturrunde N – temporary files, and the audit of Paket I
 
 - Temporary and build files never in the project (it may lie in a synced folder such as
