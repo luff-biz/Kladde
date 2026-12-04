@@ -69,7 +69,8 @@ gespeicherten Befehlen (das Wesentliche von NppExec, ab Werk aus).
 
 **Dateien** – Kodierungen mit Erkennung und Umwandlung, Zeilenenden, sicheres Speichern mit
 Prüfung von Kodierung und fremden Änderungen, Sicherung beim Speichern, `.editorconfig`,
-Schutz vor Binärdateien, Grenzen für große Dateien, eine Rückfrage vor dem Öffnen einer Datei mit
+Schutz vor Binärdateien, schreibgeschützte Dateien öffnen
+schreibgeschützt (mit „Trotzdem bearbeiten“), Grenzen für große Dateien, eine Rückfrage vor dem Öffnen einer Datei mit
 sehr langer Zeile (eingeschränkt, als Hex oder normal), die Kommandozeilen-Optionen von
 Notepad++ (`-n`, `-c`, `-l`, `-ro`, `-multiInst`, `-openSession`, …).
 

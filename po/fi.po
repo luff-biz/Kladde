@@ -48,7 +48,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Tästä ei ala laskostettavaa lohkoa"
 
 #: src/actions.rs:505
-#: src/fileio.rs:903
+#: src/fileio.rs:913
 msgid "Neu laden nicht möglich"
 msgstr "Uudelleenlataus ei ole mahdollista"
 
@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Ei enempää esiintymiä"
 
 #: src/actions.rs:740
-#: src/document.rs:498
+#: src/document.rs:500
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -471,7 +471,7 @@ msgid "Vorschläge"
 msgstr "Ehdotukset"
 
 #: src/acui.rs:597
-#: src/tabs.rs:569
+#: src/tabs.rs:575
 msgid "Wörter im Dokument"
 msgstr "Asiakirjan sanat"
 
@@ -1218,7 +1218,7 @@ msgid "Allgemein"
 msgstr "Yleiset"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1721
+#: src/fileio.rs:1743
 msgid "Sitzung"
 msgstr "Istunto"
 
@@ -1608,66 +1608,70 @@ msgstr "Asiakirja on vain luku -tilassa."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Asiakirjaa lajitellaan."
 
-#: src/document.rs:307
+#: src/document.rs:309
 msgid "Texteditor"
 msgstr "Tekstieditori"
 
-#: src/document.rs:333
-#: src/document.rs:861
+#: src/document.rs:335
+#: src/document.rs:864
 msgid "Ausblenden"
 msgstr "Piilota"
 
-#: src/document.rs:795
+#: src/document.rs:797
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Koko sisältöä ei voitu vastaanottaa – asiakirja on vain luku -tilassa, jotta mitään ei katoa."
 
-#: src/document.rs:797
+#: src/document.rs:799
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Tiedoston sisältöä ei voitu siirtää kokonaan editoriin."
 
-#: src/document.rs:858
+#: src/document.rs:860
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "Lataa uudelleen"
 
-#: src/document.rs:859
+#: src/document.rs:861
 msgid "Erneut versuchen"
 msgstr "Yritä uudelleen"
 
-#: src/document.rs:541
+#: src/document.rs:862
+msgid "Trotzdem bearbeiten"
+msgstr "Muokkaa silti"
+
+#: src/document.rs:543
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Rivillä on yli 100 000 merkkiä: kieltä ”{}” ei käytetä tähän asiakirjaan (muuten ikkuna jumittuisi)"
 
-#: src/document.rs:807
+#: src/document.rs:809
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Jotkin tämän tiedoston tavujonot kirjoitettaisiin tallennettaessa eri tavalla koodauksessa {} (moniselitteiset merkit). Tallennus muuttaa tiedostoa – vain kysyttäessä."
 
-#: src/document.rs:815
+#: src/document.rs:817
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Luettaessa koodauksella {} joitakin merkkejä ei voitu muuntaa (korvattu merkillä �). Tallennus muuttaisi tiedostoa – vain kysyttäessä."
 
-#: src/document.rs:823
+#: src/document.rs:825
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Sekalaiset rivinvaihdot ({}). Ne säilytetään tallennettaessa; uudet rivit saavat {}. Yhtenäistäminen: tilarivi → rivinvaihto."
 
-#: src/document.rs:840
+#: src/document.rs:842
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Varoitus: tiedostossa on {n} näkymätöntä merkkiä, jotka muuttavat kirjoitussuuntaa (ensimmäinen rivillä {line}). Ne voivat saada tekstin ja koodin näyttämään erilaisilta kuin ne ovat (”Trojan Source”). Näyttäminen: Näytä → Näytä symbolit → Tulostumattomat merkit."
 
-#: src/document.rs:946
+#: src/document.rs:949
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "”{}” ei ole juuri nyt tavoitettavissa ({why}). Välilehti säilyy; mitään ei korvata."
 
 #: src/editor.rs:216
-#: src/tabs.rs:688
+#: src/tabs.rs:694
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1872,7 +1876,7 @@ msgid "Zwischenablage"
 msgstr "Leikepöytä"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1676
+#: src/fileio.rs:1698
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Istuntoa ei voitu tallentaa"
 
@@ -2097,170 +2101,179 @@ msgstr "Avaa _rajoitetusti"
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Avattu rajoitetusti: vain luku, ilman rivitystä"
 
-#: src/fileio.rs:903
+#: src/fileio.rs:913
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Tätä asiakirjaa ei ole koskaan tallennettu."
 
-#: src/fileio.rs:1327
-#: src/fileio.rs:922
+#: src/fileio.rs:1337
+#: src/fileio.rs:932
 msgid "Neu laden fehlgeschlagen"
 msgstr "Uudelleenlataus epäonnistui"
 
-#: src/fileio.rs:929
+#: src/fileio.rs:939
 #: src/mcp_tools.rs:768
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Hylätäänkö tallentamattomat muutokset?"
 
-#: src/fileio.rs:1317
-#: src/fileio.rs:934
+#: src/fileio.rs:1327
+#: src/fileio.rs:944
 msgid "_Neu laden"
 msgstr "_Lataa uudelleen"
 
-#: src/fileio.rs:977
+#: src/fileio.rs:987
 msgid "gelöscht oder verschoben"
 msgstr "poistettu tai siirretty"
 
-#: src/fileio.rs:977
+#: src/fileio.rs:987
 msgid "geändert"
 msgstr "muutettu"
 
-#: src/fileio.rs:1038
+#: src/fileio.rs:1048
 msgid "Speichern nicht möglich"
 msgstr "Tallennus ei ole mahdollista"
 
-#: src/fileio.rs:1038
+#: src/fileio.rs:1048
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Tähän tiedostoon ei päästy; sen sisältöä ei koskaan ladattu."
 
-#: src/fileio.rs:1043
+#: src/fileio.rs:1053
 msgid "Speichern unter"
 msgstr "Tallenna nimellä"
 
-#: src/fileio.rs:1103
+#: src/fileio.rs:1113
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "Tiedosto on auki toisessa välilehdessä"
 
-#: src/fileio.rs:1107
+#: src/fileio.rs:1117
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – tallentamattomia muutoksia"
 
-#: src/fileio.rs:1109
-#: src/fileio.rs:1181
-#: src/fileio.rs:1318
+#: src/fileio.rs:1119
+#: src/fileio.rs:1191
+#: src/fileio.rs:1328
 #: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "_Korvaa"
 
-#: src/fileio.rs:1155
-#: src/fileio.rs:1162
-#: src/fileio.rs:1353
-#: src/tabs.rs:681
+#: src/fileio.rs:1165
+#: src/fileio.rs:1172
+#: src/fileio.rs:1363
+#: src/tabs.rs:687
 msgid "Nicht gespeichert"
 msgstr "Ei tallennettu"
 
-#: src/fileio.rs:1176
+#: src/fileio.rs:1186
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Korvataanko alkuperäinen sisältö?"
 
-#: src/fileio.rs:1206
+#: src/fileio.rs:1216
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Merkit eivät mahdu koodaukseen"
 
-#: src/fileio.rs:1220
-#: src/fileio.rs:1227
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
 msgid "Als _UTF-8 speichern"
 msgstr "Tallenna _UTF-8-muodossa"
 
-#: src/fileio.rs:1221
+#: src/fileio.rs:1231
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Lataa uudelleen toisella _koodauksella"
 
-#: src/fileio.rs:1238
+#: src/fileio.rs:1248
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Tilarivi → Koodaus → ryhmä → ”Lataa uudelleen koodauksella”"
 
-#: src/fileio.rs:1273
+#: src/fileio.rs:1283
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "Tiedostoa ei luettu häviöttömästi"
 
-#: src/fileio.rs:1275
+#: src/fileio.rs:1285
 msgid "_Trotzdem speichern"
 msgstr "_Tallenna silti"
 
-#: src/fileio.rs:1295
+#: src/fileio.rs:1305
 msgid "Speicherort nicht erreichbar"
 msgstr "Sijaintiin ei päästä"
 
-#: src/fileio.rs:1310
+#: src/fileio.rs:1320
 #: src/hexview.rs:1408
 #: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "Tiedostoa on muutettu ulkopuolelta"
 
-#: src/fileio.rs:1371
-#: src/fileio.rs:1451
+#: src/fileio.rs:1381
+#: src/fileio.rs:1465
 msgid "Speichern fehlgeschlagen"
 msgstr "Tallennus epäonnistui"
 
-#: src/fileio.rs:1388
+#: src/fileio.rs:1398
 #: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Aikakatkaisu varmuuskopioitaessa"
 
-#: src/fileio.rs:1393
+#: src/fileio.rs:1403
 #: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "Varmuuskopio ei ole mahdollinen"
 
-#: src/fileio.rs:1395
+#: src/fileio.rs:1405
 #: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "_Tallenna ilman varmuuskopiota"
 
-#: src/fileio.rs:1461
+#: src/fileio.rs:1467
+#: src/projects.rs:544
+msgid "_OK"
+msgstr "_OK"
+
+#: src/fileio.rs:1467
+msgid "Speichern _unter …"
+msgstr "Tallenna _nimellä…"
+
+#: src/fileio.rs:1483
 msgid "Änderungen speichern?"
 msgstr "Tallennetaanko muutokset?"
 
-#: src/fileio.rs:1461
+#: src/fileio.rs:1483
 msgid "Alle Änderungen speichern?"
 msgstr "Tallennetaanko kaikki muutokset?"
 
-#: src/fileio.rs:1471
+#: src/fileio.rs:1493
 #: src/hexview.rs:1638
 #: src/macros.rs:400
 #: src/mcp_tools.rs:743
 msgid "_Speichern"
 msgstr "_Tallenna"
 
-#: src/fileio.rs:1619
+#: src/fileio.rs:1641
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "Välilehtiluetteloa muutetaan parhaillaan"
 
-#: src/fileio.rs:1634
+#: src/fileio.rs:1656
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "Välilehtiluettelo oli lukittu"
 
-#: src/fileio.rs:1665
+#: src/fileio.rs:1687
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Aikakatkaisu istuntoa tallennettaessa (20 s)"
 
-#: src/fileio.rs:1762
+#: src/fileio.rs:1784
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Tallentamattomat välilehdet pelastettu"
 
-#: src/fileio.rs:1763
+#: src/fileio.rs:1785
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Viime kerralla Kladde++ suljettiin kysymättä. Tallentamattomat välilehdet on palautettu."
 
-#: src/fileio.rs:1815
+#: src/fileio.rs:1837
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Tiedostoa on muutettu Kladde++:n ulkopuolella edellisen istunnon jälkeen. Tallentamaton tekstisi säilyy; Kladde++ kysyy ennen tallentamista."
 
-#: src/fileio.rs:1823
+#: src/fileio.rs:1845
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Tätä tiedostoa ei luettu häviöttömästi; tallennus vain kysyttäessä."
 
-#: src/fileio.rs:1966
+#: src/fileio.rs:1988
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Ei suljettua välilehteä palautettavaksi"
 
@@ -2340,92 +2353,97 @@ msgstr "Sijaintiin ei päästä: {e}"
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "Tiedostossa ”{}” on {} kt:n rivi (raja: {} kt, säädettävissä kohdassa Asetukset → Tiedostot). Hyvin pitkät rivit vievät editorissa paljon muistia ja hidastavat sitä.\n\n”Rajoitetusti” avaa sen vain luku -tilassa ilman rivitystä, ”Heksana” näyttää vain tavut."
 
-#: src/fileio.rs:930
+#: src/fileio.rs:894
+#, rust-format
+msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
+msgstr "”{}” on kirjoitussuojattu (ei kirjoitusoikeutta) ja avattiin kirjoitussuojattuna. Voit silti muokata sitä; tallentaminen onnistuu silloin komennolla ”Tallenna nimellä…”."
+
+#: src/fileio.rs:940
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "”{}” ladataan uudelleen levyltä. Voit sen jälkeen palauttaa muutoksesi näppäimillä Ctrl+Z."
 
-#: src/fileio.rs:960
+#: src/fileio.rs:970
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "”{}” poistettiin tai siirrettiin Kladde++:n ulkopuolella. Teksti on nyt vain editorissa; tallentaminen luo tiedoston uudelleen."
 
-#: src/fileio.rs:978
+#: src/fileio.rs:988
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "Tiedosto on {what} Kladde++:n ulkopuolella."
 
-#: src/fileio.rs:1104
+#: src/fileio.rs:1114
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "”{}” on jo auki toisessa välilehdessä{}. Jos tallennat tässä, tiedosto korvataan, ja toinen välilehti näyttää sen jälkeen vanhentuneen tilan."
 
-#: src/fileio.rs:1156
+#: src/fileio.rs:1166
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "”{}” ei ollut tavoitettavissa; sen sisältöä ei koskaan ladattu, joten sitä ei korvata."
 
-#: src/fileio.rs:1177
+#: src/fileio.rs:1187
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "”{}” näytettiin tekstinä toiminnolla ”Avaa silti”, vaikka se ei ole tekstitiedosto. Tallennus kirjoittaa näytetyn tekstin UTF-8-muodossa (lukukelvottomien tavujen tilalla �) tiedoston päälle – sen alkuperäinen sisältö menetetään eikä sitä voi palauttaa."
 
-#: src/fileio.rs:1209
+#: src/fileio.rs:1219
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nKoodaus vain arvattiin – tarkista se. Jos {} on väärä, lataa tiedosto uudelleen oikealla koodauksella. Mitään ei tallennettu."
 
-#: src/fileio.rs:1214
+#: src/fileio.rs:1224
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nMitään ei tallennettu. UTF-8:ssa kaikki merkit säilyvät."
 
-#: src/fileio.rs:1268
+#: src/fileio.rs:1278
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "Tiedostoa ”{}” avattaessa joitakin merkkejä ei voitu muuntaa (ne näkyvät merkkinä �). Tallennus korvaa näiden kohtien alkuperäiset tavut lopullisesti – ne menetetään.\n\nVihje: tilarivin ”Lataa uudelleen koodauksella” kokeilee toista koodausta."
 
-#: src/fileio.rs:1296
+#: src/fileio.rs:1306
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nMitään ei tallennettu; tekstisi on yhä editorissa."
 
-#: src/fileio.rs:1311
+#: src/fileio.rs:1321
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "Tiedostoa ”{}” on muutettu sen jälkeen, kun Kladde++ avasi tai tallensi sen – ehkä toisella ohjelmalla.\n\nKorvaa ohittaa nämä muut muutokset. Lataa uudelleen tuo ne editoriin (oma versiosi on yhä saatavilla Ctrl+Z:lla)."
 
-#: src/fileio.rs:1372
+#: src/fileio.rs:1382
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nLevyllä oleva tiedosto on ennallaan; tekstisi on yhä editorissa."
 
-#: src/fileio.rs:1394
+#: src/fileio.rs:1404
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Ennen tallennusta tiedostosta ”{}” piti tehdä varmuuskopio, mikä epäonnistui:\n\n{e}\n\nTallennetaanko ilman varmuuskopiota?"
 
-#: src/fileio.rs:1459
+#: src/fileio.rs:1481
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (tiedosto poistettu tai siirretty)"
 
-#: src/fileio.rs:1462
+#: src/fileio.rs:1484
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Muuten tallentamattomat muutokset menetetään.\n\n{}"
 
-#: src/fileio.rs:1677
+#: src/fileio.rs:1699
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nTallentamattomat välilehdet ovat tällä hetkellä vain editorissa. Tallenna tärkeät asiakirjat."
 
-#: src/fileio.rs:1801
+#: src/fileio.rs:1823
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "Tiedostoa ”{}” ei tällä hetkellä ole. Tallentamaton teksti palautettiin istunnosta; tallennus luo tiedoston sinne uudelleen."
 
-#: src/fileio.rs:1808
+#: src/fileio.rs:1830
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "Tiedostoa ”{}” ei tavoiteta juuri nyt ({e}). Tallentamaton teksti palautettiin istunnosta."
@@ -6147,10 +6165,6 @@ msgstr "_Tallenna nimellä…"
 msgid "Arbeitsbereich speichern"
 msgstr "Tallenna työtila"
 
-#: src/projects.rs:544
-msgid "_OK"
-msgstr "_OK"
-
 #: src/projects.rs:682
 msgid "Arbeitsbereiche (*.workspace, *.xml)"
 msgstr "Työtilat (*.workspace, *.xml)"
@@ -7946,51 +7960,51 @@ msgstr "Oranssi"
 msgid "Rosa"
 msgstr "Vaaleanpunainen"
 
-#: src/tabs.rs:623
+#: src/tabs.rs:629
 msgid "Datei nicht erreichbar"
 msgstr "Tiedostoon ei päästä"
 
-#: src/tabs.rs:625
+#: src/tabs.rs:631
 msgid "Ungespeicherte Änderungen"
 msgstr "Tallentamattomia muutoksia"
 
-#: src/tabs.rs:628
+#: src/tabs.rs:634
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Tiedosto poistettu tai siirretty – teksti on nyt vain editorissa"
 
-#: src/tabs.rs:641
+#: src/tabs.rs:647
 msgid "Wird überwacht (tail -f)"
 msgstr "Seurannassa (tail -f)"
 
-#: src/tabs.rs:643
+#: src/tabs.rs:649
 msgid "Schreibgeschützt"
 msgstr "Vain luku"
 
-#: src/tabs.rs:667
+#: src/tabs.rs:673
 msgid "Noch nicht gespeichert"
 msgstr "Ei vielä tallennettu"
 
-#: src/tabs.rs:656
+#: src/tabs.rs:662
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:657
+#: src/tabs.rs:663
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:669
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Tekstieditori – {label}"
 
-#: src/tabs.rs:684
+#: src/tabs.rs:690
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:720
+#: src/tabs.rs:726
 #, rust-format
 msgid "Neu {n}"
 msgstr "Uusi {n}"
@@ -8060,16 +8074,16 @@ msgstr "on symbolinen linkki – ei kirjoitettu"
 msgid "keine normale Datei"
 msgstr "ei tavallinen tiedosto"
 
-#: src/textio.rs:1040
+#: src/textio.rs:1045
 msgid "ungültiger Ordnername"
 msgstr "virheellinen kansion nimi"
 
-#: src/textio.rs:1208
+#: src/textio.rs:1221
 msgid "kein Dateiname"
 msgstr "ei tiedostonimeä"
 
-#: src/textio.rs:1230
-#: src/textio.rs:1276
+#: src/textio.rs:1243
+#: src/textio.rs:1289
 msgid "keine temporäre Datei möglich"
 msgstr "väliaikainen tiedosto ei mahdollinen"
 
@@ -8123,7 +8137,7 @@ msgstr "kohde ”{}” ei ole oma tavallinen tiedostosi"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "”{}” on linkki – ei kirjoitettu, se pysyy ennallaan: {e}"
 
-#: src/textio.rs:1058
+#: src/textio.rs:1063
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "”{}” on linkki tai ei kansio – ei seurattu"

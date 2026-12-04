@@ -109,3 +109,21 @@ fn i12_mcp_commands_have_no_clipboard_command() {
         }
     }
 }
+
+/// Issue #14: a file without write permission is never replaced – not even by
+/// a rename in a writable folder; the file stays as it was.
+#[test]
+fn i14_save_bytes_refuses_a_write_protected_file() {
+    use std::os::unix::fs::PermissionsExt;
+    let d = folder("ro");
+    let f = d.join("ro.txt");
+    std::fs::write(&f, b"geschuetzt").unwrap();
+    std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o444)).unwrap();
+    let e = crate::textio::save_bytes(&f, b"neu").expect_err("must refuse");
+    assert_eq!(e.kind(), std::io::ErrorKind::PermissionDenied);
+    assert!(!crate::textio::left_damaged(&e));
+    assert_eq!(std::fs::read(&f).unwrap(), b"geschuetzt");
+    assert!(!crate::textio::file_writable(&f));
+    std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o644)).unwrap();
+    let _ = std::fs::remove_dir_all(&d);
+}

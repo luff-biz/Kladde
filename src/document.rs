@@ -97,6 +97,8 @@ pub enum Notice {
     ReadOnly,
     /// the file could not be reached; the tab is kept – button "Erneut versuchen"
     Unreachable,
+    /// issue #14: no write permission – opened read-only, button "Trotzdem bearbeiten"
+    NoWrite,
 }
 
 pub struct Document {
@@ -857,6 +859,7 @@ impl Document {
         self.banner.set_button_label(match kind {
             Notice::ChangedOnDisk => Some(crate::i18n::t("Neu laden")),
             Notice::Unreachable => Some(crate::i18n::t("Erneut versuchen")),
+            Notice::NoWrite => Some(crate::i18n::t("Trotzdem bearbeiten")),
             Notice::ReadOnly => None,
             _ => Some(crate::i18n::t("Ausblenden")),
         });

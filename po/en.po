@@ -47,7 +47,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "No foldable block starts here"
 
 #: src/actions.rs:505
-#: src/fileio.rs:903
+#: src/fileio.rs:913
 msgid "Neu laden nicht möglich"
 msgstr "Reload not possible"
 
@@ -64,7 +64,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "No further occurrence"
 
 #: src/actions.rs:740
-#: src/document.rs:498
+#: src/document.rs:500
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -470,7 +470,7 @@ msgid "Vorschläge"
 msgstr "Suggestions"
 
 #: src/acui.rs:597
-#: src/tabs.rs:569
+#: src/tabs.rs:575
 msgid "Wörter im Dokument"
 msgstr "Words in the document"
 
@@ -1217,7 +1217,7 @@ msgid "Allgemein"
 msgstr "General"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1721
+#: src/fileio.rs:1743
 msgid "Sitzung"
 msgstr "Session"
 
@@ -1607,66 +1607,70 @@ msgstr "The document is read-only."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "The document is being sorted."
 
-#: src/document.rs:307
+#: src/document.rs:309
 msgid "Texteditor"
 msgstr "Text editor"
 
-#: src/document.rs:333
-#: src/document.rs:861
+#: src/document.rs:335
+#: src/document.rs:864
 msgid "Ausblenden"
 msgstr "Hide"
 
-#: src/document.rs:795
+#: src/document.rs:797
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "The content could not be taken over completely – the document is read-only so that nothing gets lost."
 
-#: src/document.rs:797
+#: src/document.rs:799
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "The content of the file could not be taken over into the editor completely."
 
-#: src/document.rs:858
+#: src/document.rs:860
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "Reload"
 
-#: src/document.rs:859
+#: src/document.rs:861
 msgid "Erneut versuchen"
 msgstr "Try again"
 
-#: src/document.rs:541
+#: src/document.rs:862
+msgid "Trotzdem bearbeiten"
+msgstr "Edit Anyway"
+
+#: src/document.rs:543
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "A line has more than 100 000 characters: the language “{}” is not applied to this document (the window would stall otherwise)"
 
-#: src/document.rs:807
+#: src/document.rs:809
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Some byte sequences of this file would be written differently in {} when saving (ambiguous characters). Saving changes the file – only after asking."
 
-#: src/document.rs:815
+#: src/document.rs:817
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "When reading as {} some characters could not be converted (replaced by �). Saving would change the file – only after asking."
 
-#: src/document.rs:823
+#: src/document.rs:825
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Mixed line endings ({}). They are kept when saving; new lines get {}. Unify them: status bar → line ending."
 
-#: src/document.rs:840
+#: src/document.rs:842
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Warning: the file contains {n} invisible characters that change the writing direction (the first in line {line}). They can make text and code look different from what it is (“Trojan Source”). To see them: View → Show Symbol → Non-printing characters."
 
-#: src/document.rs:946
+#: src/document.rs:949
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "“{}” can't be reached at the moment ({why}). The tab stays; nothing is overwritten."
 
 #: src/editor.rs:216
-#: src/tabs.rs:688
+#: src/tabs.rs:694
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1871,7 +1875,7 @@ msgid "Zwischenablage"
 msgstr "Clipboard"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1676
+#: src/fileio.rs:1698
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Session could not be saved"
 
@@ -2096,170 +2100,179 @@ msgstr "Open _restricted"
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Opened restricted: read-only, without line wrapping"
 
-#: src/fileio.rs:903
+#: src/fileio.rs:913
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "This document has never been saved."
 
-#: src/fileio.rs:1327
-#: src/fileio.rs:922
+#: src/fileio.rs:1337
+#: src/fileio.rs:932
 msgid "Neu laden fehlgeschlagen"
 msgstr "Reload failed"
 
-#: src/fileio.rs:929
+#: src/fileio.rs:939
 #: src/mcp_tools.rs:768
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Discard unsaved changes?"
 
-#: src/fileio.rs:1317
-#: src/fileio.rs:934
+#: src/fileio.rs:1327
+#: src/fileio.rs:944
 msgid "_Neu laden"
 msgstr "_Reload"
 
-#: src/fileio.rs:977
+#: src/fileio.rs:987
 msgid "gelöscht oder verschoben"
 msgstr "deleted or moved"
 
-#: src/fileio.rs:977
+#: src/fileio.rs:987
 msgid "geändert"
 msgstr "changed"
 
-#: src/fileio.rs:1038
+#: src/fileio.rs:1048
 msgid "Speichern nicht möglich"
 msgstr "Saving not possible"
 
-#: src/fileio.rs:1038
+#: src/fileio.rs:1048
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "This file could not be reached; its content was never loaded."
 
-#: src/fileio.rs:1043
+#: src/fileio.rs:1053
 msgid "Speichern unter"
 msgstr "Save As"
 
-#: src/fileio.rs:1103
+#: src/fileio.rs:1113
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "File is open in another tab"
 
-#: src/fileio.rs:1107
+#: src/fileio.rs:1117
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – with unsaved changes"
 
-#: src/fileio.rs:1109
-#: src/fileio.rs:1181
-#: src/fileio.rs:1318
+#: src/fileio.rs:1119
+#: src/fileio.rs:1191
+#: src/fileio.rs:1328
 #: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "_Overwrite"
 
-#: src/fileio.rs:1155
-#: src/fileio.rs:1162
-#: src/fileio.rs:1353
-#: src/tabs.rs:681
+#: src/fileio.rs:1165
+#: src/fileio.rs:1172
+#: src/fileio.rs:1363
+#: src/tabs.rs:687
 msgid "Nicht gespeichert"
 msgstr "Not saved"
 
-#: src/fileio.rs:1176
+#: src/fileio.rs:1186
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Overwrite the original content?"
 
-#: src/fileio.rs:1206
+#: src/fileio.rs:1216
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Characters don't fit the encoding"
 
-#: src/fileio.rs:1220
-#: src/fileio.rs:1227
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
 msgid "Als _UTF-8 speichern"
 msgstr "Save as _UTF-8"
 
-#: src/fileio.rs:1221
+#: src/fileio.rs:1231
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Reload with Another _Encoding"
 
-#: src/fileio.rs:1238
+#: src/fileio.rs:1248
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Status bar → Encoding → group → “Reload with encoding”"
 
-#: src/fileio.rs:1273
+#: src/fileio.rs:1283
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "File was not read without loss"
 
-#: src/fileio.rs:1275
+#: src/fileio.rs:1285
 msgid "_Trotzdem speichern"
 msgstr "_Save Anyway"
 
-#: src/fileio.rs:1295
+#: src/fileio.rs:1305
 msgid "Speicherort nicht erreichbar"
 msgstr "Location can't be reached"
 
-#: src/fileio.rs:1310
+#: src/fileio.rs:1320
 #: src/hexview.rs:1408
 #: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "File was changed outside"
 
-#: src/fileio.rs:1371
-#: src/fileio.rs:1451
+#: src/fileio.rs:1381
+#: src/fileio.rs:1465
 msgid "Speichern fehlgeschlagen"
 msgstr "Saving failed"
 
-#: src/fileio.rs:1388
+#: src/fileio.rs:1398
 #: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Time-out while making the backup"
 
-#: src/fileio.rs:1393
+#: src/fileio.rs:1403
 #: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "Backup not possible"
 
-#: src/fileio.rs:1395
+#: src/fileio.rs:1405
 #: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "_Save without backup"
 
-#: src/fileio.rs:1461
+#: src/fileio.rs:1467
+#: src/projects.rs:544
+msgid "_OK"
+msgstr "_OK"
+
+#: src/fileio.rs:1467
+msgid "Speichern _unter …"
+msgstr "Save _As…"
+
+#: src/fileio.rs:1483
 msgid "Änderungen speichern?"
 msgstr "Save changes?"
 
-#: src/fileio.rs:1461
+#: src/fileio.rs:1483
 msgid "Alle Änderungen speichern?"
 msgstr "Save all changes?"
 
-#: src/fileio.rs:1471
+#: src/fileio.rs:1493
 #: src/hexview.rs:1638
 #: src/macros.rs:400
 #: src/mcp_tools.rs:743
 msgid "_Speichern"
 msgstr "_Save"
 
-#: src/fileio.rs:1619
+#: src/fileio.rs:1641
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "The tab list is being changed"
 
-#: src/fileio.rs:1634
+#: src/fileio.rs:1656
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "The tab list was locked"
 
-#: src/fileio.rs:1665
+#: src/fileio.rs:1687
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Timeout while saving the session (20 s)"
 
-#: src/fileio.rs:1762
+#: src/fileio.rs:1784
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Unsaved tabs rescued"
 
-#: src/fileio.rs:1763
+#: src/fileio.rs:1785
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Kladde++ was last closed without asking. The unsaved tabs were restored."
 
-#: src/fileio.rs:1815
+#: src/fileio.rs:1837
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "The file was changed outside Kladde++ since the last session. Your unsaved text is kept; Kladde++ asks before saving."
 
-#: src/fileio.rs:1823
+#: src/fileio.rs:1845
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "This file was not read without loss; saving only after asking."
 
-#: src/fileio.rs:1966
+#: src/fileio.rs:1988
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "No closed tab to restore"
 
@@ -2339,92 +2352,97 @@ msgstr "The location can't be reached: {e}"
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "“{}” has a line of {} KB (limit: {} KB, set in Preferences → Files). Very long lines need a lot of memory in the editor and make it slow.\n\n“Restricted” opens it read-only and without line wrapping, “As hex” shows only the bytes."
 
-#: src/fileio.rs:930
+#: src/fileio.rs:894
+#, rust-format
+msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
+msgstr "“{}” is read-only (no write permission) and was opened read-only. You can edit it anyway; it can then be saved with “Save As…”."
+
+#: src/fileio.rs:940
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "“{}” is reloaded from disk. You can get your changes back afterwards with Ctrl+Z."
 
-#: src/fileio.rs:960
+#: src/fileio.rs:970
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "“{}” was deleted or moved outside Kladde++. The text is now only in the editor; saving creates the file again."
 
-#: src/fileio.rs:978
+#: src/fileio.rs:988
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "The file was {what} outside Kladde++."
 
-#: src/fileio.rs:1104
+#: src/fileio.rs:1114
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "“{}” is already open in another tab{}. If you save here, this file is overwritten, and the other tab then shows an outdated state."
 
-#: src/fileio.rs:1156
+#: src/fileio.rs:1166
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "“{}” could not be reached; its content was never loaded and is therefore not overwritten."
 
-#: src/fileio.rs:1177
+#: src/fileio.rs:1187
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "“{}” was shown as text with “Open Anyway”, although it is not a text file. Saving writes the shown text as UTF-8 (with � instead of the unreadable bytes) over the file – its original content is lost and can't be restored."
 
-#: src/fileio.rs:1209
+#: src/fileio.rs:1219
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nThe encoding was only guessed – please check. If {} is wrong, reload the file with the right encoding. Nothing was saved."
 
-#: src/fileio.rs:1214
+#: src/fileio.rs:1224
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nNothing was saved. As UTF-8 all characters are kept."
 
-#: src/fileio.rs:1268
+#: src/fileio.rs:1278
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "When opening “{}” some characters could not be converted (they appear as �). Saving replaces the original bytes of these places for good – they are lost.\n\nTip: “Reload with encoding” in the status bar tries another encoding."
 
-#: src/fileio.rs:1296
+#: src/fileio.rs:1306
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nNothing was saved; your text is still in the editor."
 
-#: src/fileio.rs:1311
+#: src/fileio.rs:1321
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "“{}” was changed since Kladde++ opened or saved it – perhaps by another program.\n\nOverwrite replaces these other changes. Reload brings them into the editor (your version stays reachable with Ctrl+Z)."
 
-#: src/fileio.rs:1372
+#: src/fileio.rs:1382
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nThe file on disk is unchanged; your text is still in the editor."
 
-#: src/fileio.rs:1394
+#: src/fileio.rs:1404
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Before saving, “{}” should be backed up, which failed:\n\n{e}\n\nSave without a backup?"
 
-#: src/fileio.rs:1459
+#: src/fileio.rs:1481
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (file deleted or moved)"
 
-#: src/fileio.rs:1462
+#: src/fileio.rs:1484
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Unsaved changes are lost otherwise.\n\n{}"
 
-#: src/fileio.rs:1677
+#: src/fileio.rs:1699
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nUnsaved tabs exist only in the editor at the moment. Please save important documents."
 
-#: src/fileio.rs:1801
+#: src/fileio.rs:1823
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "“{}” does not exist at the moment. The unsaved text was restored from the session; saving creates the file there again."
 
-#: src/fileio.rs:1808
+#: src/fileio.rs:1830
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "“{}” can't be reached at the moment ({e}). The unsaved text was restored from the session."
@@ -6146,10 +6164,6 @@ msgstr "_Save As…"
 msgid "Arbeitsbereich speichern"
 msgstr "Save the workspace"
 
-#: src/projects.rs:544
-msgid "_OK"
-msgstr "_OK"
-
 #: src/projects.rs:682
 msgid "Arbeitsbereiche (*.workspace, *.xml)"
 msgstr "Workspaces (*.workspace, *.xml)"
@@ -7945,51 +7959,51 @@ msgstr "Orange"
 msgid "Rosa"
 msgstr "Pink"
 
-#: src/tabs.rs:623
+#: src/tabs.rs:629
 msgid "Datei nicht erreichbar"
 msgstr "File not reachable"
 
-#: src/tabs.rs:625
+#: src/tabs.rs:631
 msgid "Ungespeicherte Änderungen"
 msgstr "Unsaved changes"
 
-#: src/tabs.rs:628
+#: src/tabs.rs:634
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "File deleted or moved – the text is only in the editor now"
 
-#: src/tabs.rs:641
+#: src/tabs.rs:647
 msgid "Wird überwacht (tail -f)"
 msgstr "Being monitored (tail -f)"
 
-#: src/tabs.rs:643
+#: src/tabs.rs:649
 msgid "Schreibgeschützt"
 msgstr "Read-only"
 
-#: src/tabs.rs:667
+#: src/tabs.rs:673
 msgid "Noch nicht gespeichert"
 msgstr "Not saved yet"
 
-#: src/tabs.rs:656
+#: src/tabs.rs:662
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:657
+#: src/tabs.rs:663
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:669
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Text editor – {label}"
 
-#: src/tabs.rs:684
+#: src/tabs.rs:690
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:720
+#: src/tabs.rs:726
 #, rust-format
 msgid "Neu {n}"
 msgstr "New {n}"
@@ -8059,16 +8073,16 @@ msgstr "is a symbolic link – not written"
 msgid "keine normale Datei"
 msgstr "not a regular file"
 
-#: src/textio.rs:1040
+#: src/textio.rs:1045
 msgid "ungültiger Ordnername"
 msgstr "invalid folder name"
 
-#: src/textio.rs:1208
+#: src/textio.rs:1221
 msgid "kein Dateiname"
 msgstr "no file name"
 
-#: src/textio.rs:1230
-#: src/textio.rs:1276
+#: src/textio.rs:1243
+#: src/textio.rs:1289
 msgid "keine temporäre Datei möglich"
 msgstr "no temporary file possible"
 
@@ -8122,7 +8136,7 @@ msgstr "the target “{}” is not a regular file of your own"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "“{}” is a link – not written, it stays as it is: {e}"
 
-#: src/textio.rs:1058
+#: src/textio.rs:1063
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "“{}” is a link or not a folder – not followed"

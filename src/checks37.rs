@@ -103,6 +103,7 @@ pub fn round37_checks(ed: &Rc<Editor>) {
         "fulldisk" => fulldisk(),
         "clipboard" => clipboard(),
         "deleted" => deleted(),
+        "readonly" => readonly(),
         _ => VecDeque::new(),
     };
     go(
@@ -447,6 +448,55 @@ fn deleted() -> VecDeque<S> {
             ed.close_doc(d);
         }
         close_dialogs(ed);
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #14 read-only file
+
+fn readonly() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        use std::os::unix::fs::PermissionsExt;
+        let p = dir().join("nur-lesen.txt");
+        let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o644));
+        std::fs::write(&p, "geschuetzt\n").unwrap();
+        std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o444)).unwrap();
+        open(ed, "ro", &p);
+        W::Until(Box::new(|| try_get("ro").is_some()), 8000)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let d = get("ro");
+        let notice = format!("{:?}", d.notice.get());
+        check(
+            "14-read-only-file-opens-read-only-with-a-notice",
+            d.user_readonly.get() && notice == "NoWrite" && d.banner.is_revealed() && !d.view.is_editable(),
+            format!("readonly={} notice={notice} banner={:?} editable={}", d.user_readonly.get(), d.banner.title(), d.view.is_editable()),
+        );
+        // "Trotzdem bearbeiten"
+        d.banner.emit_by_name::<()>("button-clicked", &[]);
+        W::Ms(200)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("ro");
+        check("14-edit-anyway-unlocks", !d.user_readonly.get() && d.view.is_editable() && !d.banner.is_revealed(), format!("readonly={} editable={}", d.user_readonly.get(), d.view.is_editable()));
+        append(&d, "X");
+        set_flag(0);
+        ed.save_doc(&d, |ok| set_flag(if ok { 1 } else { 2 }));
+        W::Until(Box::new(|| flag() != 0), 8000)
+    }));
+    s.push_back(Box::new(|_| W::Ms(300)));
+    s.push_back(Box::new(|ed| {
+        let q = dialog(ed);
+        check("14-save-error-offers-save-as", flag() == 2 && q.as_ref().is_some_and(|(_, _, ids)| ids.iter().any(|i| i == "save-as")), format!("{q:?}"));
+        answer(ed, "ok");
+        close_dialogs(ed);
+        let d = get("ro");
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        use std::os::unix::fs::PermissionsExt;
+        let _ = std::fs::set_permissions(dir().join("nur-lesen.txt"), std::fs::Permissions::from_mode(0o644));
         W::Ms(100)
     }));
     s

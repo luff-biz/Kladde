@@ -48,7 +48,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Aquí no empieza ningún bloque plegable"
 
 #: src/actions.rs:505
-#: src/fileio.rs:903
+#: src/fileio.rs:913
 msgid "Neu laden nicht möglich"
 msgstr "No se puede recargar"
 
@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "No hay más apariciones"
 
 #: src/actions.rs:740
-#: src/document.rs:498
+#: src/document.rs:500
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -471,7 +471,7 @@ msgid "Vorschläge"
 msgstr "Sugerencias"
 
 #: src/acui.rs:597
-#: src/tabs.rs:569
+#: src/tabs.rs:575
 msgid "Wörter im Dokument"
 msgstr "Palabras del documento"
 
@@ -1218,7 +1218,7 @@ msgid "Allgemein"
 msgstr "General"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1721
+#: src/fileio.rs:1743
 msgid "Sitzung"
 msgstr "Sesión"
 
@@ -1608,66 +1608,70 @@ msgstr "El documento es de solo lectura."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "El documento se está ordenando."
 
-#: src/document.rs:307
+#: src/document.rs:309
 msgid "Texteditor"
 msgstr "Editor de texto"
 
-#: src/document.rs:333
-#: src/document.rs:861
+#: src/document.rs:335
+#: src/document.rs:864
 msgid "Ausblenden"
 msgstr "Ocultar"
 
-#: src/document.rs:795
+#: src/document.rs:797
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "No se pudo tomar todo el contenido: el documento es de solo lectura para que no se pierda nada."
 
-#: src/document.rs:797
+#: src/document.rs:799
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "No se pudo pasar todo el contenido del archivo al editor."
 
-#: src/document.rs:858
+#: src/document.rs:860
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "Recargar"
 
-#: src/document.rs:859
+#: src/document.rs:861
 msgid "Erneut versuchen"
 msgstr "Reintentar"
 
-#: src/document.rs:541
+#: src/document.rs:862
+msgid "Trotzdem bearbeiten"
+msgstr "Editar de todos modos"
+
+#: src/document.rs:543
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Una línea tiene más de 100 000 caracteres: el lenguaje «{}» no se aplica a este documento (si no, la ventana se bloquearía)"
 
-#: src/document.rs:807
+#: src/document.rs:809
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Algunas secuencias de bytes de este archivo se escribirían de otra forma en {} al guardar (caracteres ambiguos). Guardar cambia el archivo, solo tras preguntar."
 
-#: src/document.rs:815
+#: src/document.rs:817
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Al leer como {} algunos caracteres no se pudieron convertir (se sustituyeron por �). Guardar cambiaría el archivo, solo tras preguntar."
 
-#: src/document.rs:823
+#: src/document.rs:825
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Finales de línea mezclados ({}). Se conservan al guardar; las líneas nuevas reciben {}. Para unificarlos: barra de estado → fin de línea."
 
-#: src/document.rs:840
+#: src/document.rs:842
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Atención: el archivo contiene {n} caracteres invisibles que cambian la dirección de escritura (el primero en la línea {line}). Pueden hacer que el texto y el código parezcan distintos de lo que son («Trojan Source»). Para verlos: Ver → Mostrar símbolos → Caracteres no imprimibles."
 
-#: src/document.rs:946
+#: src/document.rs:949
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "No se puede acceder a «{}» en este momento ({why}). La pestaña se mantiene; no se sobrescribe nada."
 
 #: src/editor.rs:216
-#: src/tabs.rs:688
+#: src/tabs.rs:694
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1872,7 +1876,7 @@ msgid "Zwischenablage"
 msgstr "Portapapeles"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1676
+#: src/fileio.rs:1698
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "No se pudo guardar la sesión"
 
@@ -2097,170 +2101,179 @@ msgstr "Abrir _restringido"
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Abierto restringido: solo lectura, sin ajuste de línea"
 
-#: src/fileio.rs:903
+#: src/fileio.rs:913
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Este documento nunca se ha guardado."
 
-#: src/fileio.rs:1327
-#: src/fileio.rs:922
+#: src/fileio.rs:1337
+#: src/fileio.rs:932
 msgid "Neu laden fehlgeschlagen"
 msgstr "La recarga falló"
 
-#: src/fileio.rs:929
+#: src/fileio.rs:939
 #: src/mcp_tools.rs:768
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "¿Descartar los cambios no guardados?"
 
-#: src/fileio.rs:1317
-#: src/fileio.rs:934
+#: src/fileio.rs:1327
+#: src/fileio.rs:944
 msgid "_Neu laden"
 msgstr "_Recargar"
 
-#: src/fileio.rs:977
+#: src/fileio.rs:987
 msgid "gelöscht oder verschoben"
 msgstr "eliminado o movido"
 
-#: src/fileio.rs:977
+#: src/fileio.rs:987
 msgid "geändert"
 msgstr "modificado"
 
-#: src/fileio.rs:1038
+#: src/fileio.rs:1048
 msgid "Speichern nicht möglich"
 msgstr "No se puede guardar"
 
-#: src/fileio.rs:1038
+#: src/fileio.rs:1048
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "No se pudo acceder a este archivo; su contenido nunca se cargó."
 
-#: src/fileio.rs:1043
+#: src/fileio.rs:1053
 msgid "Speichern unter"
 msgstr "Guardar como"
 
-#: src/fileio.rs:1103
+#: src/fileio.rs:1113
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "El archivo está abierto en otra pestaña"
 
-#: src/fileio.rs:1107
+#: src/fileio.rs:1117
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – con cambios sin guardar"
 
-#: src/fileio.rs:1109
-#: src/fileio.rs:1181
-#: src/fileio.rs:1318
+#: src/fileio.rs:1119
+#: src/fileio.rs:1191
+#: src/fileio.rs:1328
 #: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "_Sobrescribir"
 
-#: src/fileio.rs:1155
-#: src/fileio.rs:1162
-#: src/fileio.rs:1353
-#: src/tabs.rs:681
+#: src/fileio.rs:1165
+#: src/fileio.rs:1172
+#: src/fileio.rs:1363
+#: src/tabs.rs:687
 msgid "Nicht gespeichert"
 msgstr "No guardado"
 
-#: src/fileio.rs:1176
+#: src/fileio.rs:1186
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "¿Sobrescribir el contenido original?"
 
-#: src/fileio.rs:1206
+#: src/fileio.rs:1216
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Hay caracteres que no caben en la codificación"
 
-#: src/fileio.rs:1220
-#: src/fileio.rs:1227
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
 msgid "Als _UTF-8 speichern"
 msgstr "Guardar como _UTF-8"
 
-#: src/fileio.rs:1221
+#: src/fileio.rs:1231
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Recargar con otra _codificación"
 
-#: src/fileio.rs:1238
+#: src/fileio.rs:1248
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Barra de estado → Codificación → grupo → «Recargar con codificación»"
 
-#: src/fileio.rs:1273
+#: src/fileio.rs:1283
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "El archivo no se leyó sin pérdidas"
 
-#: src/fileio.rs:1275
+#: src/fileio.rs:1285
 msgid "_Trotzdem speichern"
 msgstr "_Guardar de todos modos"
 
-#: src/fileio.rs:1295
+#: src/fileio.rs:1305
 msgid "Speicherort nicht erreichbar"
 msgstr "No se puede acceder a la ubicación"
 
-#: src/fileio.rs:1310
+#: src/fileio.rs:1320
 #: src/hexview.rs:1408
 #: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "El archivo se modificó desde fuera"
 
-#: src/fileio.rs:1371
-#: src/fileio.rs:1451
+#: src/fileio.rs:1381
+#: src/fileio.rs:1465
 msgid "Speichern fehlgeschlagen"
 msgstr "El guardado falló"
 
-#: src/fileio.rs:1388
+#: src/fileio.rs:1398
 #: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Tiempo agotado al hacer la copia de seguridad"
 
-#: src/fileio.rs:1393
+#: src/fileio.rs:1403
 #: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "No se puede hacer la copia de seguridad"
 
-#: src/fileio.rs:1395
+#: src/fileio.rs:1405
 #: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "_Guardar sin copia de seguridad"
 
-#: src/fileio.rs:1461
+#: src/fileio.rs:1467
+#: src/projects.rs:544
+msgid "_OK"
+msgstr "_Aceptar"
+
+#: src/fileio.rs:1467
+msgid "Speichern _unter …"
+msgstr "Guardar _como…"
+
+#: src/fileio.rs:1483
 msgid "Änderungen speichern?"
 msgstr "¿Guardar los cambios?"
 
-#: src/fileio.rs:1461
+#: src/fileio.rs:1483
 msgid "Alle Änderungen speichern?"
 msgstr "¿Guardar todos los cambios?"
 
-#: src/fileio.rs:1471
+#: src/fileio.rs:1493
 #: src/hexview.rs:1638
 #: src/macros.rs:400
 #: src/mcp_tools.rs:743
 msgid "_Speichern"
 msgstr "_Guardar"
 
-#: src/fileio.rs:1619
+#: src/fileio.rs:1641
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "La lista de pestañas se está modificando"
 
-#: src/fileio.rs:1634
+#: src/fileio.rs:1656
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "La lista de pestañas estaba bloqueada"
 
-#: src/fileio.rs:1665
+#: src/fileio.rs:1687
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Tiempo agotado al guardar la sesión (20 s)"
 
-#: src/fileio.rs:1762
+#: src/fileio.rs:1784
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Pestañas no guardadas rescatadas"
 
-#: src/fileio.rs:1763
+#: src/fileio.rs:1785
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Kladde++ se cerró la última vez sin preguntar. Las pestañas no guardadas se han restaurado."
 
-#: src/fileio.rs:1815
+#: src/fileio.rs:1837
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "El archivo se modificó fuera de Kladde++ desde la última sesión. Su texto no guardado se conserva; Kladde++ pregunta antes de guardar."
 
-#: src/fileio.rs:1823
+#: src/fileio.rs:1845
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Este archivo no se leyó sin pérdidas; solo se guarda tras preguntar."
 
-#: src/fileio.rs:1966
+#: src/fileio.rs:1988
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "No hay ninguna pestaña cerrada que restaurar"
 
@@ -2340,92 +2353,97 @@ msgstr "No se puede acceder a la ubicación: {e}"
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "«{}» tiene una línea de {} KB (límite: {} KB, ajustable en Preferencias → Archivos). Las líneas muy largas necesitan mucha memoria en el editor y lo ralentizan.\n\n«Restringido» lo abre en solo lectura y sin ajuste de línea; «Como hexadecimal» muestra solo los bytes."
 
-#: src/fileio.rs:930
+#: src/fileio.rs:894
+#, rust-format
+msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
+msgstr "«{}» es de solo lectura (sin permiso de escritura) y se abrió como solo lectura. Puede editarlo de todos modos; después podrá guardarlo con «Guardar como…»."
+
+#: src/fileio.rs:940
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "«{}» se recarga desde el disco. Después puede recuperar sus cambios con Ctrl+Z."
 
-#: src/fileio.rs:960
+#: src/fileio.rs:970
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "«{}» se eliminó o se movió fuera de Kladde++. El texto ya solo está en el editor; al guardar se vuelve a crear el archivo."
 
-#: src/fileio.rs:978
+#: src/fileio.rs:988
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "El archivo fue {what} fuera de Kladde++."
 
-#: src/fileio.rs:1104
+#: src/fileio.rs:1114
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "«{}» ya está abierto en otra pestaña{}. Si guarda aquí, este archivo se sobrescribe y la otra pestaña mostrará un estado desactualizado."
 
-#: src/fileio.rs:1156
+#: src/fileio.rs:1166
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "No se pudo acceder a «{}»; su contenido nunca se cargó y por eso no se sobrescribe."
 
-#: src/fileio.rs:1177
+#: src/fileio.rs:1187
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "«{}» se mostró como texto con «Abrir de todos modos», aunque no es un archivo de texto. Guardar escribe el texto mostrado como UTF-8 (con � en lugar de los bytes ilegibles) sobre el archivo: su contenido original se pierde y no se puede restaurar."
 
-#: src/fileio.rs:1209
+#: src/fileio.rs:1219
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nLa codificación solo se ha deducido; compruébela. Si {} es incorrecta, recargue el archivo con la codificación correcta. No se ha guardado nada."
 
-#: src/fileio.rs:1214
+#: src/fileio.rs:1224
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nNo se ha guardado nada. En UTF-8 se conservan todos los caracteres."
 
-#: src/fileio.rs:1268
+#: src/fileio.rs:1278
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "Al abrir «{}» algunos caracteres no se pudieron convertir (aparecen como �). Guardar sustituye para siempre los bytes originales de esos lugares: se pierden.\n\nConsejo: «Recargar con codificación» en la barra de estado prueba otra codificación."
 
-#: src/fileio.rs:1296
+#: src/fileio.rs:1306
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nNo se guardó nada; su texto sigue en el editor."
 
-#: src/fileio.rs:1311
+#: src/fileio.rs:1321
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "«{}» se modificó desde que Kladde++ lo abrió o guardó, quizá por otro programa.\n\nSobrescribir reemplaza esos otros cambios. Recargar los trae al editor (su versión sigue accesible con Ctrl+Z)."
 
-#: src/fileio.rs:1372
+#: src/fileio.rs:1382
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nEl archivo en disco no ha cambiado; su texto sigue en el editor."
 
-#: src/fileio.rs:1394
+#: src/fileio.rs:1404
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Antes de guardar se debía hacer una copia de seguridad de «{}», lo cual falló:\n\n{e}\n\n¿Guardar sin copia de seguridad?"
 
-#: src/fileio.rs:1459
+#: src/fileio.rs:1481
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (archivo eliminado o movido)"
 
-#: src/fileio.rs:1462
+#: src/fileio.rs:1484
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "De lo contrario, los cambios sin guardar se pierden.\n\n{}"
 
-#: src/fileio.rs:1677
+#: src/fileio.rs:1699
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nPor ahora, las pestañas sin guardar solo existen en el editor. Guarde los documentos importantes."
 
-#: src/fileio.rs:1801
+#: src/fileio.rs:1823
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "«{}» no existe en este momento. El texto sin guardar se restauró desde la sesión; al guardar se vuelve a crear el archivo allí."
 
-#: src/fileio.rs:1808
+#: src/fileio.rs:1830
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "«{}» no es accesible en este momento ({e}). El texto sin guardar se restauró desde la sesión."
@@ -6147,10 +6165,6 @@ msgstr "_Guardar como…"
 msgid "Arbeitsbereich speichern"
 msgstr "Guardar el área de trabajo"
 
-#: src/projects.rs:544
-msgid "_OK"
-msgstr "_Aceptar"
-
 #: src/projects.rs:682
 msgid "Arbeitsbereiche (*.workspace, *.xml)"
 msgstr "Áreas de trabajo (*.workspace, *.xml)"
@@ -7946,51 +7960,51 @@ msgstr "Naranja"
 msgid "Rosa"
 msgstr "Rosa"
 
-#: src/tabs.rs:623
+#: src/tabs.rs:629
 msgid "Datei nicht erreichbar"
 msgstr "Archivo inaccesible"
 
-#: src/tabs.rs:625
+#: src/tabs.rs:631
 msgid "Ungespeicherte Änderungen"
 msgstr "Cambios sin guardar"
 
-#: src/tabs.rs:628
+#: src/tabs.rs:634
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Archivo eliminado o movido: el texto ya solo está en el editor"
 
-#: src/tabs.rs:641
+#: src/tabs.rs:647
 msgid "Wird überwacht (tail -f)"
 msgstr "Bajo supervisión (tail -f)"
 
-#: src/tabs.rs:643
+#: src/tabs.rs:649
 msgid "Schreibgeschützt"
 msgstr "Solo lectura"
 
-#: src/tabs.rs:667
+#: src/tabs.rs:673
 msgid "Noch nicht gespeichert"
 msgstr "Aún no guardado"
 
-#: src/tabs.rs:656
+#: src/tabs.rs:662
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:657
+#: src/tabs.rs:663
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:663
+#: src/tabs.rs:669
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Editor de texto – {label}"
 
-#: src/tabs.rs:684
+#: src/tabs.rs:690
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:720
+#: src/tabs.rs:726
 #, rust-format
 msgid "Neu {n}"
 msgstr "Nuevo {n}"
@@ -8060,16 +8074,16 @@ msgstr "es un enlace simbólico: no se escribe"
 msgid "keine normale Datei"
 msgstr "no es un archivo normal"
 
-#: src/textio.rs:1040
+#: src/textio.rs:1045
 msgid "ungültiger Ordnername"
 msgstr "nombre de carpeta no válido"
 
-#: src/textio.rs:1208
+#: src/textio.rs:1221
 msgid "kein Dateiname"
 msgstr "sin nombre de archivo"
 
-#: src/textio.rs:1230
-#: src/textio.rs:1276
+#: src/textio.rs:1243
+#: src/textio.rs:1289
 msgid "keine temporäre Datei möglich"
 msgstr "no es posible un archivo temporal"
 
@@ -8123,7 +8137,7 @@ msgstr "el destino «{}» no es un archivo normal suyo"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "«{}» es un enlace: no se escribe, queda igual: {e}"
 
-#: src/textio.rs:1058
+#: src/textio.rs:1063
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "«{}» es un enlace o no es una carpeta: no se sigue"

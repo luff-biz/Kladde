@@ -884,6 +884,16 @@ impl Editor {
                         ed.refresh_editorconfig(&doc);
                         if first {
                             doc.guess_language();
+                            // issue #14: a file without write permission opens read-only
+                            // (like Notepad++), with a notice and "Trotzdem bearbeiten"
+                            if !restricted && !doc.user_readonly.get() && file.path().is_some_and(|p| p.is_file() && !textio::file_writable(&p)) {
+                                doc.user_readonly.set(true);
+                                doc.sync_editable();
+                                doc.show_notice(
+                                    Notice::NoWrite,
+                                    &crate::tr!("„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“.", doc.title()),
+                                );
+                            }
                         }
                         r
                     }
@@ -1446,9 +1456,21 @@ impl Editor {
         });
     }
 
-    /// A save failed: the error with the true state of the file on disk.
-    pub(crate) fn save_failed(self: &Rc<Self>, _doc: &Rc<Document>, body: &str) {
-        self.show_error(crate::i18n::t("Speichern fehlgeschlagen"), body);
+    /// A save failed: the error with the true state of the file on disk, and
+    /// (issue #14) "Speichern unter …" right there – a read-only file, a full
+    /// disk or a missing permission need another place.
+    pub(crate) fn save_failed(self: &Rc<Self>, doc: &Rc<Document>, body: &str) {
+        let (ed, d) = (self.clone(), doc.clone());
+        self.choose(
+            crate::i18n::t("Speichern fehlgeschlagen"),
+            body,
+            &[("ok", crate::i18n::t("_OK"), None), ("save-as", crate::i18n::t("Speichern _unter …"), Some(adw::ResponseAppearance::Suggested))],
+            move |r| {
+                if r == "save-as" {
+                    ed.save_doc_as(&d, |_| {});
+                }
+            },
+        );
     }
 
     /// Asks whether to save the given documents; `then(true)` when it's fine to go on.

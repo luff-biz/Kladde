@@ -63,7 +63,7 @@ NppExec, off by default).
 
 **Files** – encodings with detection and conversion, line endings, safe saving that checks
 encodings and changes by other programs, backups on save, `.editorconfig`, a binary-file
-guard, large-file limits, a question before opening a file with a very long line (restricted,
+guard, write-protected files opened read-only (with "Edit Anyway"), large-file limits, a question before opening a file with a very long line (restricted,
 as hex or normally), the Notepad++ command line options (`-n`, `-c`, `-l`, `-ro`,
 `-multiInst`, `-openSession`, …).
 

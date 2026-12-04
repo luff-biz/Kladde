@@ -259,6 +259,12 @@ impl Editor {
                     // keep the encoding chosen for this document
                     let enc = d.encoding.get();
                     ed.reload(&d, Some(enc));
+                } else if d.notice.get() == crate::document::Notice::NoWrite {
+                    // issue #14: "Trotzdem bearbeiten" – saving will offer "Speichern unter …"
+                    d.show_notice(crate::document::Notice::None, "");
+                    if d.user_readonly.get() {
+                        crate::actions_extra::toggle_readonly(&ed, &d);
+                    }
                 } else {
                     d.show_notice(crate::document::Notice::None, "");
                 }

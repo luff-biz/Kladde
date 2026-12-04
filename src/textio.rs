@@ -921,6 +921,11 @@ pub fn save_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
         }
         _ => false,
     };
+    // a file without write permission is never replaced behind its back (a
+    // rename in a writable folder could; GIO refused it too)
+    if m.as_ref().is_ok_and(|m| m.file_type().is_file()) && !file_writable(path) {
+        return Err(std::io::Error::from_raw_os_error(libc::EACCES));
+    }
     if in_place {
         return write_in_place(path, bytes);
     }
@@ -1125,6 +1130,14 @@ fn sync_dir(dir: &std::os::fd::OwnedFd) -> std::io::Result<()> {
     use std::os::fd::AsRawFd;
     // SAFETY: fsync of an open fd
     if unsafe { libc::fsync(dir.as_raw_fd()) } == 0 { Ok(()) } else { Err(std::io::Error::last_os_error()) }
+}
+
+/// Issue #14: whether this process may write file `p` (access(2) W_OK).
+pub fn file_writable(p: &Path) -> bool {
+    use std::os::unix::ffi::OsStrExt;
+    let Ok(c) = std::ffi::CString::new(p.as_os_str().as_bytes()) else { return false };
+    // SAFETY: access(2) with a valid NUL-terminated path
+    unsafe { libc::access(c.as_ptr(), libc::W_OK) == 0 }
 }
 
 /// Whether this process may create files in folder `p` (access(2) W_OK|X_OK).
