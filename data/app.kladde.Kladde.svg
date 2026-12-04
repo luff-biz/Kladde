@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#deddda"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1c71d8"/>
+      <stop offset="1" stop-color="#3584e4"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="14" width="88" height="104" rx="10" fill="#9a9996"/>
+  <rect x="20" y="10" width="88" height="104" rx="10" fill="url(#paper)"/>
+  <rect x="20" y="10" width="88" height="22" rx="10" fill="url(#band)"/>
+  <rect x="20" y="22" width="88" height="10" fill="#3584e4"/>
+  <circle cx="38" cy="21" r="4" fill="#ffffff" opacity="0.85"/>
+  <circle cx="52" cy="21" r="4" fill="#ffffff" opacity="0.6"/>
+  <g stroke-linecap="round" stroke-width="5">
+    <line x1="34" y1="48" x2="58" y2="48" stroke="#e66100"/>
+    <line x1="64" y1="48" x2="90" y2="48" stroke="#77767b"/>
+    <line x1="44" y1="62" x2="74" y2="62" stroke="#2ec27e"/>
+    <line x1="44" y1="76" x2="84" y2="76" stroke="#77767b"/>
+    <line x1="34" y1="90" x2="54" y2="90" stroke="#9141ac"/>
+    <line x1="34" y1="104" x2="70" y2="104" stroke="#c0bfbc"/>
+  </g>
+</svg>

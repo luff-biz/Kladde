@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Converted by Kladde++ from a Notepad++ theme: notepad-plus-plus/nppThemes @ 925cdd35712fc1e0083caafcf53f3f85266ddb56, themes/Morocco Marrakech (Dark).xml
+  The theme's own notes (author, license), as in the original:
+    Author: Andrzej Piontek
+    Source: https://github.com/heritage-themes/heritage-themes/tree/master/themes/morocco
+    Licence: MIT in the source repository; copies in this Collection are released under its GPL-3.0 LICENSE.
+  See THIRD-PARTY.md and data/npp-themes/SOURCES.md.
+-->
+<style-scheme id="nppt-morocco-marrakech-dark" name="Morocco Marrakech (Dark)" version="1.0">
+  <author>Andrzej Piontek</author>
+  <description>Morocco Marrakech (Dark) – Notepad++-Theme</description>
+  <style name="text" foreground="#F7EDDE" background="#4F1D14"/>
+  <style name="selection" background="#374A50"/>
+  <style name="current-line" background="#5A2218"/>
+  <style name="line-numbers" foreground="#B07C68" background="#4F1D14"/>
+  <style name="current-line-number" foreground="#F7EDDE" background="#4F1D14" bold="true"/>
+  <style name="cursor" foreground="#FFD84D"/>
+  <style name="secondary-cursor" foreground="#8FC6FF"/>
+  <style name="right-margin" foreground="#8A4E3A" background="#4F1D14"/>
+  <style name="draw-spaces" foreground="#B07C68"/>
+  <style name="bracket-match" foreground="#F7EDDE" bold="true"/>
+  <style name="bracket-mismatch" foreground="#FFA0A0"/>
+  <style name="search-match" background="#9E712E"/>
+  <style name="def:identifier" foreground="#F7EDDE"/>
+  <style name="def:function" foreground="#F7EDDE"/>
+  <style name="def:variable" foreground="#F7EDDE"/>
+  <style name="def:comment" foreground="#C79C8A" italic="true"/>
+  <style name="def:shebang" foreground="#C79C8A" italic="true"/>
+  <style name="def:doc-comment" foreground="#D2B49A" italic="true"/>
+  <style name="def:doc-comment-element" foreground="#E0C8AE" bold="true" italic="true"/>
+  <style name="def:keyword" foreground="#5FDDD2"/>
+  <style name="def:statement" foreground="#5FDDD2"/>
+  <style name="def:boolean" foreground="#5FDDD2"/>
+  <style name="def:special-constant" foreground="#5FDDD2"/>
+  <style name="def:heading" foreground="#5FDDD2"/>
+  <style name="def:type" foreground="#5FDDD2"/>
+  <style name="def:builtin" foreground="#5FDDD2"/>
+  <style name="def:number" foreground="#FFA97A"/>
+  <style name="def:floating-point" foreground="#FFA97A"/>
+  <style name="def:decimal" foreground="#FFA97A"/>
+  <style name="def:base-n-integer" foreground="#FFA97A"/>
+  <style name="def:constant" foreground="#FFA97A"/>
+  <style name="def:string" foreground="#A6E6A0"/>
+  <style name="def:inline-code" foreground="#A6E6A0"/>
+  <style name="def:character" foreground="#A6E6A0"/>
+  <style name="def:special-char" foreground="#A6E6A0"/>
+  <style name="def:operator" foreground="#D8BFB0"/>
+  <style name="def:preprocessor" foreground="#5FDDD2"/>
+  <style name="rust:comment" foreground="#C79C8A" italic="true"/>
+  <style name="rust:keyword" foreground="#5FDDD2"/>
+  <style name="rust:boolean" foreground="#5FDDD2"/>
+  <style name="rust:self" foreground="#5FDDD2"/>
+  <style name="rust:type" foreground="#5FDDD2"/>
+  <style name="rust:number" foreground="#FFA97A"/>
+  <style name="rust:string" foreground="#A6E6A0"/>
+  <style name="rust:char" foreground="#A6E6A0"/>
+  <style name="rust:lifetime" foreground="#7FD6F0" italic="true"/>
+  <style name="rust:macro" foreground="#C9B2FF"/>
+  <style name="rust:attribute" foreground="#C9B2FF"/>
+  <style name="rust:identifier" foreground="#F7EDDE"/>
+  <style name="rust:scope" foreground="#F7EDDE"/>
+  <style name="python:keyword" foreground="#5FDDD2"/>
+  <style name="python:boolean" foreground="#5FDDD2"/>
+  <style name="python:decimal" foreground="#FFA97A"/>
+  <style name="python:floating-point" foreground="#FFA97A"/>
+  <style name="python:base-n-integer" foreground="#FFA97A"/>
+  <style name="python:complex" foreground="#FFA97A"/>
+  <style name="python:string" foreground="#A6E6A0"/>
+  <style name="python:multiline-string" foreground="#D2B49A" italic="true"/>
+  <style name="python:function-name" foreground="#F5A3C0" bold="true"/>
+  <style name="python:class-name" foreground="#8FB8FF"/>
+  <style name="python:builtin-function" foreground="#F6BCD0" italic="true"/>
+  <style name="python:builtin-object" foreground="#F6BCD0" italic="true"/>
+  <style name="python:builtin-constant" foreground="#F6BCD0" italic="true"/>
+  <style name="python:decorator" foreground="#C9B2FF"/>
+  <style name="python:operator" foreground="#D8BFB0"/>
+  <style name="xml:element-name" foreground="#5FDDD2"/>
+  <style name="html:tag" foreground="#5FDDD2"/>
+  <style name="xml:attribute-name" foreground="#FFD84D"/>
+  <style name="html:attrib-name" foreground="#FFD84D"/>
+  <style name="xml:attribute-value" foreground="#A6E6A0"/>
+  <style name="html:attrib-value" foreground="#A6E6A0"/>
+  <style name="xml:entity" foreground="#FFD84D"/>
+  <style name="xml:doctype" foreground="#5FDDD2"/>
+  <style name="html:dtd" foreground="#5FDDD2"/>
+  <style name="xml:cdata" foreground="#A6E6A0"/>
+  <style name="css:type-selector" foreground="#5FDDD2"/>
+  <style name="css:class-selector" foreground="#5FDDD2"/>
+  <style name="css:id-selector" foreground="#5FDDD2"/>
+  <style name="css:pseudo-class" foreground="#5FDDD2"/>
+  <style name="css:pseudo-selector" foreground="#5FDDD2"/>
+  <style name="css:pseudo-element" foreground="#5FDDD2"/>
+  <style name="css:property-name" foreground="#FFD84D"/>
+  <style name="css:keyword" foreground="#A6E6A0"/>
+  <style name="css:color" foreground="#A6E6A0"/>
+  <style name="css:number" foreground="#A6E6A0"/>
+  <style name="css:dimension" foreground="#A6E6A0"/>
+  <style name="css:integer" foreground="#A6E6A0"/>
+  <style name="css:at-rule" foreground="#5FDDD2"/>
+  <style name="css:string" foreground="#A6E6A0"/>
+</style-scheme>

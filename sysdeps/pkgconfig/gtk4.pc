@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: gtk4
+Description: runtime stub for gtk4
+Version: 4.24.1
+Requires: gio-2.0 pango cairo
+Libs: -L${libdir} -lgtk-4
+Cflags:

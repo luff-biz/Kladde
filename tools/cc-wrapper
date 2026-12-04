@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Linker front-end: the local C compiler when there is one, otherwise the host's.
+if command -v cc >/dev/null 2>&1; then
+  exec cc "$@"
+fi
+exec flatpak-spawn --host --directory="$(pwd)" cc "$@"

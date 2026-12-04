@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Kladde: self-made API list for PHP in the layout of Notepad++'s autoCompletion files. -->
+<NotepadPlus>
+    <AutoComplete language="PHP">
+        <Environment ignoreCase="yes" startFunc="(" stopFunc=")" paramSeparator="," terminal=";" additionalWordChar="" />
+        <KeyWord name="abstract" />
+        <KeyWord name="array" />
+        <KeyWord name="array_filter" func="yes"><Overload retVal="array" descr="Elemente filtern"><Param name="array $array" /><Param name="?callable $callback = null" /><Param name="int $mode = 0" /></Overload></KeyWord>
+        <KeyWord name="array_key_exists" func="yes"><Overload retVal="bool" descr="Gibt es den Schlüssel?"><Param name="string|int $key" /><Param name="array $array" /></Overload></KeyWord>
+        <KeyWord name="array_keys" func="yes"><Overload retVal="array" descr="Alle Schlüssel"><Param name="array $array" /></Overload></KeyWord>
+        <KeyWord name="array_map" func="yes"><Overload retVal="array" descr="Funktion auf jedes Element anwenden"><Param name="?callable $callback" /><Param name="array $array" /><Param name="array ...$arrays" /></Overload></KeyWord>
+        <KeyWord name="array_merge" func="yes"><Overload retVal="array" descr="Felder zusammenführen"><Param name="array ...$arrays" /></Overload></KeyWord>
+        <KeyWord name="array_pop" func="yes"><Overload retVal="mixed" descr="Letztes Element entnehmen"><Param name="array &amp;$array" /></Overload></KeyWord>
+        <KeyWord name="array_push" func="yes"><Overload retVal="int" descr="Elemente anhängen"><Param name="array &amp;$array" /><Param name="mixed ...$values" /></Overload></KeyWord>
+        <KeyWord name="array_search" func="yes"><Overload retVal="int|string|false" descr="Schlüssel eines Wertes"><Param name="mixed $needle" /><Param name="array $haystack" /><Param name="bool $strict = false" /></Overload></KeyWord>
+        <KeyWord name="array_values" func="yes"><Overload retVal="array" descr="Alle Werte"><Param name="array $array" /></Overload></KeyWord>
+        <KeyWord name="as" />
+        <KeyWord name="break" />
+        <KeyWord name="case" />
+        <KeyWord name="catch" />
+        <KeyWord name="class" />
+        <KeyWord name="const" />
+        <KeyWord name="continue" />
+        <KeyWord name="count" func="yes"><Overload retVal="int" descr="Anzahl der Elemente"><Param name="Countable|array $value" /><Param name="int $mode = COUNT_NORMAL" /></Overload></KeyWord>
+        <KeyWord name="date" func="yes"><Overload retVal="string" descr="Datum formatieren"><Param name="string $format" /><Param name="?int $timestamp = null" /></Overload></KeyWord>
+        <KeyWord name="default" />
+        <KeyWord name="echo" />
+        <KeyWord name="else" />
+        <KeyWord name="elseif" />
+        <KeyWord name="empty" func="yes"><Overload retVal="bool" descr="Ist der Wert leer?"><Param name="mixed $var" /></Overload></KeyWord>
+        <KeyWord name="explode" func="yes"><Overload retVal="array" descr="Text an einem Trenner aufteilen"><Param name="string $separator" /><Param name="string $string" /><Param name="int $limit = PHP_INT_MAX" /></Overload></KeyWord>
+        <KeyWord name="extends" />
+        <KeyWord name="false" />
+        <KeyWord name="file_get_contents" func="yes"><Overload retVal="string|false" descr="Ganze Datei lesen"><Param name="string $filename" /><Param name="bool $use_include_path = false" /><Param name="?resource $context = null" /><Param name="int $offset = 0" /><Param name="?int $length = null" /></Overload></KeyWord>
+        <KeyWord name="file_put_contents" func="yes"><Overload retVal="int|false" descr="Daten in eine Datei schreiben"><Param name="string $filename" /><Param name="mixed $data" /><Param name="int $flags = 0" /><Param name="?resource $context = null" /></Overload></KeyWord>
+        <KeyWord name="final" />
+        <KeyWord name="for" />
+        <KeyWord name="foreach" />
+        <KeyWord name="function" />
+        <KeyWord name="htmlspecialchars" func="yes"><Overload retVal="string" descr="Sonderzeichen für HTML schützen"><Param name="string $string" /><Param name="int $flags = ENT_QUOTES" /><Param name="?string $encoding = null" /><Param name="bool $double_encode = true" /></Overload></KeyWord>
+        <KeyWord name="if" />
+        <KeyWord name="implode" func="yes">
+            <Overload retVal="string" descr="Elemente mit Trenner verbinden"><Param name="string $separator" /><Param name="array $array" /></Overload>
+            <Overload retVal="string" descr="Elemente ohne Trenner verbinden"><Param name="array $array" /></Overload>
+        </KeyWord>
+        <KeyWord name="in_array" func="yes"><Overload retVal="bool" descr="Ist der Wert im Feld?"><Param name="mixed $needle" /><Param name="array $haystack" /><Param name="bool $strict = false" /></Overload></KeyWord>
+        <KeyWord name="interface" />
+        <KeyWord name="is_array" func="yes"><Overload retVal="bool" descr="Ist der Wert ein Feld?"><Param name="mixed $value" /></Overload></KeyWord>
+        <KeyWord name="isset" func="yes"><Overload retVal="bool" descr="Ist die Variable gesetzt?"><Param name="mixed $var" /><Param name="mixed ...$vars" /></Overload></KeyWord>
+        <KeyWord name="json_decode" func="yes"><Overload retVal="mixed" descr="JSON lesen"><Param name="string $json" /><Param name="?bool $associative = null" /><Param name="int $depth = 512" /><Param name="int $flags = 0" /></Overload></KeyWord>
+        <KeyWord name="json_encode" func="yes"><Overload retVal="string|false" descr="Wert als JSON"><Param name="mixed $value" /><Param name="int $flags = 0" /><Param name="int $depth = 512" /></Overload></KeyWord>
+        <KeyWord name="namespace" />
+        <KeyWord name="new" />
+        <KeyWord name="null" />
+        <KeyWord name="preg_match" func="yes"><Overload retVal="int|false" descr="Regulären Ausdruck prüfen"><Param name="string $pattern" /><Param name="string $subject" /><Param name="array &amp;$matches = null" /><Param name="int $flags = 0" /><Param name="int $offset = 0" /></Overload></KeyWord>
+        <KeyWord name="preg_replace" func="yes"><Overload retVal="string|array|null" descr="Mit regulärem Ausdruck ersetzen"><Param name="string|array $pattern" /><Param name="string|array $replacement" /><Param name="string|array $subject" /><Param name="int $limit = -1" /><Param name="int &amp;$count = null" /></Overload></KeyWord>
+        <KeyWord name="print_r" func="yes"><Overload retVal="string|bool" descr="Wert lesbar ausgeben"><Param name="mixed $value" /><Param name="bool $return = false" /></Overload></KeyWord>
+        <KeyWord name="private" />
+        <KeyWord name="protected" />
+        <KeyWord name="public" />
+        <KeyWord name="require_once" />
+        <KeyWord name="return" />
+        <KeyWord name="sprintf" func="yes"><Overload retVal="string" descr="Formatierter Text"><Param name="string $format" /><Param name="mixed ...$values" /></Overload></KeyWord>
+        <KeyWord name="static" />
+        <KeyWord name="str_contains" func="yes"><Overload retVal="bool" descr="Enthält der Text den Teiltext?"><Param name="string $haystack" /><Param name="string $needle" /></Overload></KeyWord>
+        <KeyWord name="str_replace" func="yes"><Overload retVal="string|array" descr="Text ersetzen"><Param name="array|string $search" /><Param name="array|string $replace" /><Param name="string|array $subject" /><Param name="int &amp;$count = null" /></Overload></KeyWord>
+        <KeyWord name="strlen" func="yes"><Overload retVal="int" descr="Länge in Bytes"><Param name="string $string" /></Overload></KeyWord>
+        <KeyWord name="strpos" func="yes"><Overload retVal="int|false" descr="Position eines Teiltextes"><Param name="string $haystack" /><Param name="string $needle" /><Param name="int $offset = 0" /></Overload></KeyWord>
+        <KeyWord name="substr" func="yes"><Overload retVal="string" descr="Teiltext"><Param name="string $string" /><Param name="int $offset" /><Param name="?int $length = null" /></Overload></KeyWord>
+        <KeyWord name="switch" />
+        <KeyWord name="throw" />
+        <KeyWord name="trim" func="yes"><Overload retVal="string" descr="Leerraum an beiden Enden entfernen"><Param name="string $string" /><Param name="string $characters = &quot; \n\r\t\v\x00&quot;" /></Overload></KeyWord>
+        <KeyWord name="true" />
+        <KeyWord name="try" />
+        <KeyWord name="use" />
+        <KeyWord name="var_dump" func="yes"><Overload retVal="void" descr="Werte mit Typ ausgeben"><Param name="mixed $value" /><Param name="mixed ...$values" /></Overload></KeyWord>
+        <KeyWord name="while" />
+    </AutoComplete>
+</NotepadPlus>

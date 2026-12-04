@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE NotepadPlus [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+  <!ENTITY lol "lol">
+  <!ENTITY lol2 "&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;">
+]>
+<!-- A hostile test file: external entity, entity bomb, regex pieces, XML in names. -->
+<NotepadPlus>
+    <UserLang name="Böse &lt;/language&gt; &amp; (.*)" ext="boese" udlVersion="2.1">
+        <Settings>
+            <Global caseIgnored="no" />
+        </Settings>
+        <KeywordLists>
+            <Keywords name="Comments">00&xxe; 03(* 04*)</Keywords>
+            <Keywords name="Keywords1">&lol2; (?{evil}) .* a|b \ [unclosed ]]&gt;</Keywords>
+            <Keywords name="Operators1">\ ^ $ | ? * + ( ) [ ] { }</Keywords>
+            <Keywords name="Delimiters">00\Q 01 02\E</Keywords>
+        </KeywordLists>
+        <Styles>
+            <WordsStyle name="KEYWORDS1" fgColor="zzzzzz&quot; onload=&quot;x" bgColor="FFFFFF" fontStyle="99" />
+        </Styles>
+    </UserLang>
+</NotepadPlus>

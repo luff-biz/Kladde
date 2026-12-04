@@ -1,0 +1,197 @@
+# Kladde++
+
+*Deutsch: [README.de.md](README.de.md)*
+
+Kladde++ is a native GNOME text and code editor inspired by Notepad++ – written in Rust
+with GTK 4, libadwaita and GtkSourceView 5, packaged as a Flatpak.
+
+<!-- Screenshot placeholder: replace data/screenshots/kladde-light.png with a current picture. -->
+![Kladde++ with folding, function list, change history and search results](data/screenshots/kladde-light.png)
+
+Kladde++ is an independent clone of Notepad++ for the GNOME desktop. It is not affiliated
+with, endorsed by or connected to the Notepad++ project (see [Trademark and
+origin](#trademark-and-origin)). The program code was written independently (clean room with
+respect to its model NotepadNext: that code was not read); it contains no Notepad++ program
+code. The default colours (from PowerEditor/src/stylers.model.xml) and some colour schemes
+are converted from Notepad++ and nppThemes – licences in [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Installation
+
+Kladde++ is not on Flathub yet. Build and install the Flatpak from this repository:
+
+```sh
+git clone https://github.com/luff-biz/Kladde.git kladde
+cd kladde/flatpak          # the folder with app.kladde.Kladde.json
+flatpak install flathub org.gnome.Platform//50 org.gnome.Sdk//50 \
+    org.freedesktop.Sdk.Extension.rust-stable//25.08
+flatpak-builder --user --install --force-clean build app.kladde.Kladde.json
+flatpak run app.kladde.Kladde
+```
+
+Open a file from a terminal (the sandbox only sees files that are handed to it):
+
+```sh
+flatpak run --file-forwarding app.kladde.Kladde @@ notes.txt @@
+```
+
+The build downloads the Rust crates (network access while *building* only). The finished
+app has no network access and no access to your files except through the file chooser.
+
+## Features
+
+**Documents and tabs** – tabs with pinning and colours, reopen closed tabs, two views side
+by side or stacked (with clones of a document), a session that keeps every tab including
+unsaved text (also after a crash), named sessions (Notepad++ `session.xml` loads too),
+document list, folders as a workspace, project panels (Notepad++ workspaces).
+
+**Editing** – syntax highlighting for over 150 languages (GtkSourceView), Notepad++ user
+defined languages (UDL import and editor), folding, hide lines, change history, column mode
+and multiple cursors, column editor (number series), line tools (sort in many ways,
+duplicates, trim, join, split), case conversion, comments, autocompletion with API lists
+and parameter hints, closing brackets, smart highlighting, clickable links, bookmarks,
+style marks, macros (record, save, run many times), distraction-free mode, zoom.
+
+**Search** – find and replace with regular expressions and the Notepad++ "extended" mode,
+mark, find in all tabs, find and replace in files with a preview, backups and undo, a
+results panel.
+
+**Tools** – compare two documents, hex view and editing, JSON tree and formatting, XML
+check and formatting, Base64/URL encoding, checksums (MD5, SHA), export as HTML/RTF,
+printing with header and footer, spell checking (libspelling), clipboard history, a
+command palette, monitoring a file (`tail -f`), "Run" with saved commands (the essentials of
+NppExec, off by default).
+
+**Files** – encodings with detection and conversion, line endings, safe saving that checks
+encodings and changes by other programs, backups on save, `.editorconfig`, a binary-file
+guard, large-file limits, the Notepad++ command line options (`-n`, `-c`, `-l`, `-ro`,
+`-multiInst`, `-openSession`, …).
+
+**Look and keys** – Notepad++ or GNOME keyboard shortcuts with your own shortcuts on top,
+an optional classic menu bar (Alt+letter), 85 bundled colour themes from Notepad++ and
+nppThemes plus Notepad++ theme import, a style configurator, light and dark style, built-in
+help, the interface in 22 languages.
+
+**AI interface (MCP)** – an optional Model Context Protocol server for AI assistants, off by
+default, with explicit permission per connection and per access mode (see
+[Security](#security-and-mcp)).
+
+The complete, detailed reference is [docs/FEATURES.md](docs/FEATURES.md); what changed in
+each development round, including its known limits, is in [CHANGELOG.md](CHANGELOG.md).
+
+## Notepad++ coverage
+
+The text-editing core of Notepad++ – tabs and sessions, search and replace in all its
+forms, column mode, macros, folding, user defined languages, encodings, line tools, the
+command line and the keyboard shortcuts – is covered practically completely. Taken as a
+whole, Kladde++ covers **about 90 % of Notepad++** (an estimate, not a measurement). The
+remaining part either cannot be done under GNOME, Wayland and Flatpak, or is solved
+differently on purpose:
+
+- **Plugins, DLLs, PythonScript** – Kladde++ has no plugin interface for native code. The most used plugin functions are built in (compare, JSON/XML tools, hex, checksums, Base64, spell checking), "Run" covers the essentials of NppExec, and the MCP interface lets external tools and AI assistants work with the editor in a controlled way.
+- **Always on top, Post-it mode, window position (**`-x`**/**`-y`**)** – Wayland does not let an application place its own window or keep it above others.
+- **Tray icon** – GNOME has no system tray.
+- **Global clipboard history** – Wayland gives an application the clipboard of other programs only while it has the focus. Kladde++ keeps a history of what is copied in Kladde++ and, if you switch it on, of other programs' copies when Kladde++ gets the focus.
+- **Toolbar, vertical tabs, multi-line tabs** – Kladde++ follows the GNOME Human Interface Guidelines: a header bar, the main menu, an optional classic menu bar, a command palette and the AdwTabBar with its tab overview.
+- **Windows specifics** – file associations through the registry, the auto-updater, DirectWrite rendering, pasting binary data or RTF, the Windows read-only file attribute. On Linux the desktop file, Flatpak updates and GTK's text rendering take their place; Kladde++ has its own read-only mode.
+- **New instances** – Kladde++ keeps one window and opens files in it; `-multiInst` and a separate settings folder (`-settingsDir`) give an independent window when you need one.
+- **Run is off by default** – for the safety of the sandbox and because AI assistants can reach Kladde++ through MCP, Kladde++ may not start programs outside the sandbox until you allow it yourself: `flatpak override --user --talk-name=org.freedesktop.Flatpak app.kladde.Kladde` (take it back with `--no-talk-name=…`). Neither macros nor MCP can ever start a program.
+- **A font per style** – colours and styles come from GtkSourceView style schemes, which have one editor font; bold, italic and underline per style are kept, a font family or size per style is not.
+
+### Why another clone?
+
+For years Linux had no steadily developed native alternative to Notepad++. Notepadqq
+published no new version between its 2.0 beta (October 2019) and version 2.1.0 (July
+2026); NotepadNext (Qt, cross-platform) is actively developed – version 0.15 came out in
+September 2026 – and is still before version 1.0. Both did a lot of good work. (As of
+4 December 2026, from the projects' GitHub release pages.) Kladde++ is a modern, native
+GNOME rebuild on a current base – Rust, GTK 4,
+libadwaita, GtkSourceView 5, Flatpak – that keeps the Notepad++ way of working and adds
+things of its own, such as the MCP interface for AI assistants and a session that never
+loses unsaved text.
+
+## Security and MCP
+
+- **MCP is off by default.** When you switch it on (Preferences → General), every first connection of a program in a session has to be confirmed in a dialog, a banner shows while an assistant is connected, and "Disconnect" ends it at any time.
+- **Access modes**: read only, edit open tabs, or open and save files. Outside the folders you share, opening and saving always asks. Hidden files, links, `/proc`, `/sys` and `/dev` are always blocked.
+- **MCP can never trigger, change or read "Run"**, and macros never record or play run steps. Nothing runs without an explicit action of yours.
+- The Flatpak has no network access, no filesystem permission and no access to the host (`org.freedesktop.Flatpak`) unless you grant it for "Run".
+
+Please report security problems privately – see [SECURITY.md](SECURITY.md).
+
+## Privacy
+
+- Kladde++ sends nothing anywhere: no telemetry, no update check, no network access.
+- The clipboard history is kept **only in memory** – never in the session or a file – and skips content that a password manager marks as secret.
+- The debug information (? → Debug info) contains versions, permissions and settings, but no document content, no file or folder names, no user name and no computer name.
+- The session (open tabs, unsaved text) is stored in your own data folder of the Flatpak.
+
+## Languages
+
+The interface is available in English, German, French, Spanish, Italian, Dutch, Polish,
+Portuguese (Portugal and Brazil), Czech, Swedish, Danish, Norwegian Bokmål, Finnish,
+Turkish, Russian, Ukrainian, Japanese, Chinese (Simplified), Korean, Hindi and – as a
+non-canonical fan translation – Klingon. It follows the system language; "Interface language" in the preferences chooses
+another one (after a restart).
+
+The first version of every translation except German and English was made by machine;
+corrections by native speakers are very welcome – see [TRANSLATING.md](TRANSLATING.md).
+The longer help pages are English in those languages.
+
+## Building and testing
+
+`tools/cargo.sh` runs cargo with its build folder in `$XDG_CACHE_HOME/kladde-target` and the
+temporary files of the tests in `$XDG_CACHE_HOME/kladde-tmp` (default `~/.cache/…`: the local
+disk – not the RAM-backed `/tmp`, and not the project folder, which may lie in a synced folder
+such as Nextcloud). `target/debug/kladde` and `kladde-gtk` in the project point at the built
+programs. `tools/flatpak-install.sh` builds and installs the Flatpak with flatpak-builder's
+folders in `$XDG_CACHE_HOME/kladde-flatpak`.
+
+```sh
+tools/cargo.sh build                 # debug build (cargo with the folders below)
+tools/cargo.sh test                  # unit tests of every target (no display needed)
+python3 tools/check-translations.py  # catalogs: msgfmt, placeholders, mnemonics, markup
+python3 tools/check-urls.py          # project addresses in one place
+sh tools/regress.sh                  # all GUI checks (on the host, see below)
+```
+
+The GUI checks run through `tools/isolated.sh`: each check gets its own headless
+compositor, its own D-Bus without services, its own XDG folders and a time limit, so it
+touches neither your desktop nor your files. Needs `mutter`, `dbus-run-session` and the GTK
+development packages; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Temporary files of the unit tests and the checks never stay behind: the unit tests write
+below one folder of the test process (deleted when it ends), every isolated run gets its
+own `TMPDIR` inside its folder (deleted with it), and `tools/regress.sh` fails when a new
+`/tmp/kladde-*` appears. A guard stops a run that creates a new entry in the folders above
+the project. Its limits: it only sees new names (not changes to existing files), it never
+watches `/tmp`, `/var/tmp`, `/dev/shm` or the runtime folder, and it ignores the temporary
+and log files of sync clients such as Nextcloud (`.~*`, `*.part`, `.sync_*`, `._sync_*`,
+`.owncloudsync.log*`).
+
+## Trademark and origin
+
+"Notepad++" is a trademark of its owner. It is used here only to describe what Kladde++ is
+inspired by. Kladde++ is not affiliated with, endorsed by or connected to the Notepad++
+project, and it uses no Notepad++ logo or artwork.
+
+The program code was written independently (clean room with respect to its model
+NotepadNext: that code was not read); it contains no Notepad++ program code. The default
+colours (from PowerEditor/src/stylers.model.xml) and some colour schemes are converted from
+Notepad++ and nppThemes – licences in [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Contributing and reporting bugs
+
+Bugs and ideas: <https://github.com/luff-biz/Kladde/issues>. How to contribute, and how
+the code was made (with AI help), is described in [CONTRIBUTING.md](CONTRIBUTING.md);
+please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Project page: <https://github.com/luff-biz/Kladde>
+
+Security problems: privately through GitHub's private vulnerability reporting (see
+[SECURITY.md](SECURITY.md)) – the maintainers must have switched it on in the repository
+(release checklist in [CONTRIBUTING.md](CONTRIBUTING.md#release-checklist-maintainers)).
+
+## License
+
+Kladde++ is free software under the [GNU General Public License, version 3 or later](LICENSE)
+(GPL-3.0-or-later). Third-party parts and their licences: [THIRD-PARTY.md](THIRD-PARTY.md).

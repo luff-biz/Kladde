@@ -1,0 +1,13 @@
+# Build helpers so `cargo build` works even without the GTK -devel packages
+# and from inside a Flatpak sandbox. Variables that are already set in the
+# environment (for example by flatpak-builder) win over these defaults.
+[env]
+PKG_CONFIG = { value = "tools/pkg-config-wrapper", relative = true }
+PKG_CONFIG_PATH = { value = "sysdeps/pkgconfig", relative = true }
+# Korrekturrunde N (Teil 0): no TMPDIR inside the project any more (it may lie in a
+# synced folder) – tools/cargo.sh sets TMPDIR and CARGO_TARGET_DIR below
+# $XDG_CACHE_HOME (default ~/.cache); the unit tests write below
+# ~/.cache/kladde-tmp by themselves (src/testdir.rs)
+
+[target.x86_64-unknown-linux-gnu]
+linker = "tools/cc-wrapper"

@@ -1,0 +1,50 @@
+[package]
+name = "kladde"
+version = "0.1.0"
+edition = "2021"
+description = "Kladde++ – a native GNOME text and code editor inspired by Notepad++ (Rust, GTK 4, libadwaita, GtkSourceView 5)"
+license = "GPL-3.0-or-later"
+# Paket I: the one place of the project's address (the program reads it with
+# env!("CARGO_PKG_REPOSITORY"); tools/check-urls.py checks metainfo and README)
+repository = "https://github.com/luff-biz/Kladde"
+# only these files belong to the crate (keeps cargo out of flatpak/build etc.)
+include = ["src/**", "data/**", "po/**", "Cargo.toml", "Cargo.lock", "COPYING", "LICENSE", "README.md"]
+
+default-run = "kladde"
+
+# small starter without GTK: picks the right way to start the editor, serves `--mcp`
+[[bin]]
+name = "kladde"
+path = "src/launcher.rs"
+
+# the editor itself (GTK 4 + libadwaita + GtkSourceView 5)
+[[bin]]
+name = "kladde-gtk"
+path = "src/main.rs"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_8"] }
+sourceview5 = { version = "0.11", features = ["v5_12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+async-channel = "2"
+encoding_rs = "0.8"
+libc = "0.2"
+ignore = "0.4"
+regex = "1"
+chardetng = "0.1"
+md-5 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+similar = "2"
+gix = { version = "0.91", default-features = false, features = ["sha1"] }
+
+[profile.release]
+lto = "thin"
+
+# Round 26: the developer checks with the optimisation of the release build
+# (time limits that hold for the release build are checked with this one)
+[profile.checkopt]
+inherits = "release"
+debug-assertions = true

@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: pangocairo
+Description: runtime stub for pangocairo
+Version: 1.58.2
+Requires: pango cairo
+Libs: -L${libdir} -lpangocairo-1.0
+Cflags:

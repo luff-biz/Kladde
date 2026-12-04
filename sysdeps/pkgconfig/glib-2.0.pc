@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: glib-2.0
+Description: runtime stub for glib-2.0
+Version: 2.90.1
+
+Libs: -L${libdir} -lglib-2.0
+Cflags:

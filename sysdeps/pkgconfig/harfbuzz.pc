@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: harfbuzz
+Description: runtime stub for harfbuzz
+Version: 15.0.0
+
+Libs: -L${libdir} -lharfbuzz
+Cflags:

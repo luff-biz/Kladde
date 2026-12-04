@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: gobject-2.0
+Description: runtime stub for gobject-2.0
+Version: 2.90.1
+Requires: glib-2.0
+Libs: -L${libdir} -lgobject-2.0
+Cflags:

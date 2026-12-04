@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Kladde++ "Klassisch dunkel" – dark code colours.
+  An own palette of Kladde++ (Korrekturrunde N): a dark blue-grey background, every
+  text colour with a contrast of at least 4.5:1 on it (WCAG AA). No colour of the
+  Notepad++ dark mode theme or of Zenburn is used. Written for Kladde++
+  (GPL-3.0-or-later); see THIRD-PARTY.md.
+-->
+<style-scheme id="kladde-classic-dark" name="Kladde++ Klassisch (dunkel)" version="1.0">
+  <author>Kladde++-Mitwirkende</author>
+  <description>Eigene dunkle Syntaxfarben von Kladde++</description>
+
+  <!-- Global styles -->
+  <style name="text" foreground="#CDD5DF" background="#1E2329"/>
+  <style name="selection" background="#283A4F"/>
+  <style name="selection-unfocused" background="#252F3B"/>
+  <style name="cursor" foreground="#FFCC66"/>
+  <style name="secondary-cursor" foreground="#B39DDB"/>
+  <style name="current-line" background="#262C33"/>
+  <style name="line-numbers" foreground="#7A8694" background="#1A1E23"/>
+  <style name="current-line-number" foreground="#CDD5DF" background="#1A1E23" bold="true"/>
+  <style name="right-margin" foreground="#3A4450" background="#1E2329"/>
+  <style name="draw-spaces" foreground="#455364"/>
+  <style name="bracket-match" foreground="#FFCC66" bold="true"/>
+  <style name="bracket-mismatch" foreground="#FF8A80" underline="error"/>
+  <style name="search-match" background="#6B4E16"/>
+  <style name="map-overlay" background="#FFFFFF30"/>
+
+  <!-- Generic styles -->
+  <style name="def:comment"            foreground="#98A8BA" bold="true" italic="true"/>
+  <style name="def:shebang"            foreground="#98A8BA" bold="true"/>
+  <style name="def:doc-comment"        foreground="#98A8BA" italic="true"/>
+  <style name="def:doc-comment-element" foreground="#98A8BA" bold="true" italic="true"/>
+  <style name="def:keyword"            foreground="#6CB6FF" bold="true"/>
+  <style name="def:statement"          foreground="#6CB6FF" bold="true"/>
+  <style name="def:type"               foreground="#4FD1C5" bold="true"/>
+  <style name="def:builtin"            foreground="#4FD1C5" bold="true"/>
+  <style name="def:string"             foreground="#B5E08C"/>
+  <style name="def:character"          foreground="#8FD4B5"/>
+  <style name="def:special-char"       foreground="#8FD4B5" bold="true"/>
+  <style name="def:number"             foreground="#F0A868"/>
+  <style name="def:floating-point"     foreground="#F0A868"/>
+  <style name="def:decimal"            foreground="#F0A868"/>
+  <style name="def:base-n-integer"     foreground="#F0A868"/>
+  <style name="def:boolean"            foreground="#6CB6FF" bold="true"/>
+  <style name="def:constant"           foreground="#F0A868"/>
+  <style name="def:special-constant"   foreground="#6CB6FF" bold="true"/>
+  <style name="def:operator"           foreground="#C8D3DE" bold="true"/>
+  <style name="def:preprocessor"       foreground="#D7A0FF"/>
+  <style name="def:identifier"         foreground="#CDD5DF"/>
+  <style name="def:function"           foreground="#CDD5DF"/>
+  <style name="def:variable"           foreground="#CDD5DF"/>
+  <style name="def:net-address"        foreground="#7EC8E3" underline="single"/>
+  <style name="def:link-destination"   foreground="#7EC8E3" underline="single"/>
+  <style name="def:error"              foreground="#FF8A80" underline="error"/>
+  <style name="def:warning"            underline="error" underline-color="#FFB454"/>
+  <style name="def:note"               foreground="#7EC8E3" bold="true"/>
+  <style name="def:heading"            foreground="#6CB6FF" bold="true"/>
+  <style name="def:emphasis"           italic="true"/>
+  <style name="def:strong-emphasis"    bold="true"/>
+  <style name="def:inline-code"        foreground="#B5E08C"/>
+  <style name="def:insertion"          foreground="#B5E08C"/>
+  <style name="def:deletion"           foreground="#FF8A80"/>
+  <style name="def:underlined"         underline="single"/>
+
+  <!-- Rust lexer -->
+  <style name="rust:comment"           foreground="#98A8BA"/>
+  <style name="rust:doc-comment"       foreground="#98A8BA"/>
+  <style name="rust:keyword"           foreground="#6CB6FF" bold="true"/>
+  <style name="rust:type"              foreground="#4FD1C5"/>
+  <style name="rust:self"              foreground="#6CB6FF" bold="true"/>
+  <style name="rust:number"            foreground="#F0A868"/>
+  <style name="rust:string"            foreground="#B5E08C"/>
+  <style name="rust:char"              foreground="#8FD4B5"/>
+  <style name="rust:lifetime"          foreground="#4FD1C5"/>
+  <style name="rust:macro"             foreground="#D7A0FF"/>
+  <style name="rust:attribute"         foreground="#D7A0FF"/>
+  <style name="rust:identifier"        foreground="#CDD5DF"/>
+  <style name="rust:scope"             foreground="#CDD5DF"/>
+
+  <!-- Python lexer -->
+  <style name="python:decimal"           foreground="#F0A868"/>
+  <style name="python:floating-point"    foreground="#F0A868"/>
+  <style name="python:base-n-integer"    foreground="#F0A868"/>
+  <style name="python:complex"           foreground="#F0A868"/>
+  <style name="python:keyword"        foreground="#6CB6FF" bold="true"/>
+  <style name="python:builtin-object" foreground="#CDD5DF"/>
+  <style name="python:builtin-function" foreground="#CDD5DF"/>
+  <style name="python:builtin-constant" foreground="#F0A868"/>
+  <style name="python:decorator"      foreground="#D7A0FF" italic="true"/>
+  <style name="python:function-name"  foreground="#4FD1C5"/>
+  <style name="python:class-name"     foreground="#CDD5DF"/>
+  <style name="python:multiline-string" foreground="#98A8BA"/>
+
+  <!-- HTML / XML lexer -->
+  <style name="xml:element-name"       foreground="#6CB6FF"/>
+  <style name="xml:attribute-name"     foreground="#F2D479" bold="true"/>
+  <style name="xml:attribute-value"    foreground="#B5E08C" bold="true"/>
+  <style name="xml:entity"             foreground="#F0A868" italic="true"/>
+  <style name="xml:cdata"              foreground="#8FD4B5"/>
+  <style name="xml:doctype"            foreground="#4FD1C5" bold="true"/>
+  <style name="xml:processing-instruction" foreground="#D7A0FF"/>
+  <style name="html:tag"               foreground="#6CB6FF"/>
+  <style name="html:attrib-name"       foreground="#F2D479" bold="true"/>
+  <style name="html:attrib-value"      foreground="#B5E08C" bold="true"/>
+  <style name="html:dtd"               foreground="#D7A0FF" bold="true"/>
+
+  <!-- CSS lexer -->
+  <style name="css:type-selector"         foreground="#6CB6FF"/>
+  <style name="css:class-selector"        foreground="#4FD1C5"/>
+  <style name="css:id-selector"           foreground="#4FD1C5" bold="true"/>
+  <style name="css:pseudo-selector"       foreground="#4FD1C5" bold="true"/>
+  <style name="css:pseudo-class"          foreground="#4FD1C5" bold="true"/>
+  <style name="css:pseudo-element"        foreground="#4FD1C5"/>
+  <style name="css:property-name"         foreground="#6CB6FF" bold="true"/>
+  <style name="css:keyword"               foreground="#6CB6FF" bold="true"/>
+  <style name="css:at-rule"               foreground="#4FD1C5"/>
+  <style name="css:color"                 foreground="#F0A868" bold="true"/>
+  <style name="css:number"                foreground="#F0A868" bold="true"/>
+  <style name="css:dimension"             foreground="#F0A868" bold="true"/>
+  <style name="css:integer"               foreground="#F0A868" bold="true"/>
+  <style name="css:string"                foreground="#B5E08C"/>
+  <style name="css:function"              foreground="#F0A868" bold="true"/>
+  <style name="css:custom-property-name"  foreground="#6CB6FF"/>
+</style-scheme>

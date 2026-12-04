@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: cairo-gobject
+Description: runtime stub for cairo-gobject
+Version: 1.18.6
+Requires: cairo
+Libs: -L${libdir} -lcairo-gobject
+Cflags:

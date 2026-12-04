@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: libadwaita-1
+Description: runtime stub for libadwaita-1
+Version: 1.10.0
+Requires: gtk4
+Libs: -L${libdir} -ladwaita-1
+Cflags:

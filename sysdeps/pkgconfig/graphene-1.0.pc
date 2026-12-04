@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: graphene-1.0
+Description: runtime stub for graphene-1.0
+Version: 1.10.8
+
+Libs: -L${libdir} -lgraphene-1.0
+Cflags:

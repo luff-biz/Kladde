@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Kladde: self-made API list for C in the layout of Notepad++'s autoCompletion files. -->
+<NotepadPlus>
+    <AutoComplete language="C">
+        <Environment ignoreCase="no" startFunc="(" stopFunc=")" paramSeparator="," terminal=";" additionalWordChar="" />
+        <KeyWord name="NULL" />
+        <KeyWord name="abs" func="yes"><Overload retVal="int" descr="Betrag"><Param name="int n" /></Overload></KeyWord>
+        <KeyWord name="atof" func="yes"><Overload retVal="double" descr="Text in Gleitkommazahl"><Param name="const char *s" /></Overload></KeyWord>
+        <KeyWord name="atoi" func="yes"><Overload retVal="int" descr="Text in Ganzzahl"><Param name="const char *s" /></Overload></KeyWord>
+        <KeyWord name="auto" />
+        <KeyWord name="break" />
+        <KeyWord name="calloc" func="yes"><Overload retVal="void *" descr="Speicher für n Elemente, mit Nullen"><Param name="size_t n" /><Param name="size_t size" /></Overload></KeyWord>
+        <KeyWord name="case" />
+        <KeyWord name="char" />
+        <KeyWord name="const" />
+        <KeyWord name="continue" />
+        <KeyWord name="default" />
+        <KeyWord name="do" />
+        <KeyWord name="double" />
+        <KeyWord name="else" />
+        <KeyWord name="enum" />
+        <KeyWord name="exit" func="yes"><Overload retVal="void" descr="Programm beenden"><Param name="int status" /></Overload></KeyWord>
+        <KeyWord name="extern" />
+        <KeyWord name="fclose" func="yes"><Overload retVal="int" descr="Datei schließen"><Param name="FILE *stream" /></Overload></KeyWord>
+        <KeyWord name="fgets" func="yes"><Overload retVal="char *" descr="Eine Zeile lesen"><Param name="char *s" /><Param name="int n" /><Param name="FILE *stream" /></Overload></KeyWord>
+        <KeyWord name="float" />
+        <KeyWord name="fopen" func="yes"><Overload retVal="FILE *" descr="Datei öffnen"><Param name="const char *path" /><Param name="const char *mode" /></Overload></KeyWord>
+        <KeyWord name="for" />
+        <KeyWord name="fprintf" func="yes"><Overload retVal="int" descr="Formatiert in eine Datei schreiben"><Param name="FILE *stream" /><Param name="const char *format" /><Param name="..." /></Overload></KeyWord>
+        <KeyWord name="fread" func="yes"><Overload retVal="size_t" descr="Blöcke lesen"><Param name="void *ptr" /><Param name="size_t size" /><Param name="size_t n" /><Param name="FILE *stream" /></Overload></KeyWord>
+        <KeyWord name="free" func="yes"><Overload retVal="void" descr="Speicher freigeben"><Param name="void *ptr" /></Overload></KeyWord>
+        <KeyWord name="fwrite" func="yes"><Overload retVal="size_t" descr="Blöcke schreiben"><Param name="const void *ptr" /><Param name="size_t size" /><Param name="size_t n" /><Param name="FILE *stream" /></Overload></KeyWord>
+        <KeyWord name="getchar" func="yes"><Overload retVal="int" descr="Ein Zeichen von stdin"></Overload></KeyWord>
+        <KeyWord name="goto" />
+        <KeyWord name="if" />
+        <KeyWord name="inline" />
+        <KeyWord name="int" />
+        <KeyWord name="long" />
+        <KeyWord name="malloc" func="yes"><Overload retVal="void *" descr="Speicher anfordern"><Param name="size_t size" /></Overload></KeyWord>
+        <KeyWord name="memcmp" func="yes"><Overload retVal="int" descr="Speicherbereiche vergleichen"><Param name="const void *a" /><Param name="const void *b" /><Param name="size_t n" /></Overload></KeyWord>
+        <KeyWord name="memcpy" func="yes"><Overload retVal="void *" descr="Speicher kopieren"><Param name="void *dest" /><Param name="const void *src" /><Param name="size_t n" /></Overload></KeyWord>
+        <KeyWord name="memset" func="yes"><Overload retVal="void *" descr="Speicher füllen"><Param name="void *s" /><Param name="int c" /><Param name="size_t n" /></Overload></KeyWord>
+        <KeyWord name="printf" func="yes"><Overload retVal="int" descr="Formatiert ausgeben"><Param name="const char *format" /><Param name="..." /></Overload></KeyWord>
+        <KeyWord name="putchar" func="yes"><Overload retVal="int" descr="Ein Zeichen ausgeben"><Param name="int c" /></Overload></KeyWord>
+        <KeyWord name="puts" func="yes"><Overload retVal="int" descr="Text und Zeilenumbruch ausgeben"><Param name="const char *s" /></Overload></KeyWord>
+        <KeyWord name="qsort" func="yes"><Overload retVal="void" descr="Feld sortieren"><Param name="void *base" /><Param name="size_t n" /><Param name="size_t size" /><Param name="int (*cmp)(const void *, const void *)" /></Overload></KeyWord>
+        <KeyWord name="realloc" func="yes"><Overload retVal="void *" descr="Speicher vergrößern/verkleinern"><Param name="void *ptr" /><Param name="size_t size" /></Overload></KeyWord>
+        <KeyWord name="register" />
+        <KeyWord name="return" />
+        <KeyWord name="scanf" func="yes"><Overload retVal="int" descr="Formatiert lesen"><Param name="const char *format" /><Param name="..." /></Overload></KeyWord>
+        <KeyWord name="short" />
+        <KeyWord name="signed" />
+        <KeyWord name="sizeof" />
+        <KeyWord name="snprintf" func="yes"><Overload retVal="int" descr="Formatiert in einen Puffer begrenzter Größe"><Param name="char *s" /><Param name="size_t n" /><Param name="const char *format" /><Param name="..." /></Overload></KeyWord>
+        <KeyWord name="sprintf" func="yes"><Overload retVal="int" descr="Formatiert in einen Puffer"><Param name="char *s" /><Param name="const char *format" /><Param name="..." /></Overload></KeyWord>
+        <KeyWord name="static" />
+        <KeyWord name="strcat" func="yes"><Overload retVal="char *" descr="Text anhängen"><Param name="char *dest" /><Param name="const char *src" /></Overload></KeyWord>
+        <KeyWord name="strchr" func="yes"><Overload retVal="char *" descr="Zeichen suchen"><Param name="const char *s" /><Param name="int c" /></Overload></KeyWord>
+        <KeyWord name="strcmp" func="yes"><Overload retVal="int" descr="Texte vergleichen"><Param name="const char *a" /><Param name="const char *b" /></Overload></KeyWord>
+        <KeyWord name="strcpy" func="yes"><Overload retVal="char *" descr="Text kopieren"><Param name="char *dest" /><Param name="const char *src" /></Overload></KeyWord>
+        <KeyWord name="strlen" func="yes"><Overload retVal="size_t" descr="Länge eines Textes"><Param name="const char *s" /></Overload></KeyWord>
+        <KeyWord name="strncmp" func="yes"><Overload retVal="int" descr="Höchstens n Zeichen vergleichen"><Param name="const char *a" /><Param name="const char *b" /><Param name="size_t n" /></Overload></KeyWord>
+        <KeyWord name="strncpy" func="yes"><Overload retVal="char *" descr="Höchstens n Zeichen kopieren"><Param name="char *dest" /><Param name="const char *src" /><Param name="size_t n" /></Overload></KeyWord>
+        <KeyWord name="strstr" func="yes"><Overload retVal="char *" descr="Teiltext suchen"><Param name="const char *haystack" /><Param name="const char *needle" /></Overload></KeyWord>
+        <KeyWord name="strtol" func="yes"><Overload retVal="long" descr="Text in long (mit Basis)"><Param name="const char *s" /><Param name="char **end" /><Param name="int base" /></Overload></KeyWord>
+        <KeyWord name="struct" />
+        <KeyWord name="switch" />
+        <KeyWord name="typedef" />
+        <KeyWord name="union" />
+        <KeyWord name="unsigned" />
+        <KeyWord name="void" />
+        <KeyWord name="volatile" />
+        <KeyWord name="while" />
+    </AutoComplete>
+</NotepadPlus>

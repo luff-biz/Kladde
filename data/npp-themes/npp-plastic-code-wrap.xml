@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Converted by Kladde++ from a Notepad++ theme: notepad-plus-plus/notepad-plus-plus @ 373b4e9aa038f2167270e5fb3edec0b568f770c9, PowerEditor/installer/themes/Plastic Code Wrap.xml
+  The theme's own notes (author, license), as in the original:
+    PlasticCodeWrap
+    Copyright (c) 2008 Fabio Zendhi Nagao <http://zend.lojcomm.com.br/>
+    Permission is hereby granted, free of charge, to any person
+    obtaining a copy of this software and associated documentation
+    files (the "Software"), to deal in the Software without
+    restriction, including without limitation the rights to use,
+    copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following
+    conditions:
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+    OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+    HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+    WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+    OTHER DEALINGS IN THE SOFTWARE.
+    Requirements:
+    * This style is based on DejaVu fonts <http://dejavu.sourceforge.net/wiki/index.php/Main_Page>.
+    * Notepad++, of course.
+    Installation:
+    Copy this file to C:\Documents and Settings\%%USERNAME%%\Application Data\Notepad++\
+    About:
+    This styler has been built by Textmate theme to Notepad++ styler <http://framework.lojcomm.com.br/tmTheme2nppStyler/>
+    Credits:
+    Thanks for the original Textmate theme author.
+    Thanks for Fabio Zendhi Nagao for the tmTheme2nppStyler.
+    Thanks for the user for the tmTheme source.
+    2023-09-30: update Perl support.
+  See THIRD-PARTY.md and data/npp-themes/SOURCES.md.
+-->
+<style-scheme id="npp-plastic-code-wrap" name="Plastic Code Wrap" version="1.0">
+  <author>2008 Fabio Zendhi Nagao &lt;http://zend.lojcomm.com.br/&gt;</author>
+  <description>Plastic Code Wrap – Notepad++-Theme</description>
+  <style name="text" foreground="#F8F8F8" background="#0B161D"/>
+  <style name="selection" background="#162E3D"/>
+  <style name="current-line" background="#11222D"/>
+  <style name="line-numbers" foreground="#EEEEEC" background="#2E3436"/>
+  <style name="current-line-number" foreground="#F8F8F8" background="#2E3436" bold="true"/>
+  <style name="cursor" foreground="#8BA7A7"/>
+  <style name="secondary-cursor" foreground="#8BA7A7"/>
+  <style name="right-margin" foreground="#EEEEEC" background="#0B161D"/>
+  <style name="draw-spaces" foreground="#FCAF3E"/>
+  <style name="bracket-match" foreground="#FCE94F" bold="true"/>
+  <style name="bracket-mismatch" foreground="#EF2929"/>
+  <style name="search-match" background="#790C10"/>
+  <style name="def:identifier" foreground="#F8F8F8"/>
+  <style name="def:function" foreground="#F8F8F8"/>
+  <style name="def:variable" foreground="#F8F8F8"/>
+  <style name="def:comment" foreground="#1E9AE0"/>
+  <style name="def:shebang" foreground="#1E9AE0"/>
+  <style name="def:doc-comment" foreground="#1E9AE0"/>
+  <style name="def:doc-comment-element" foreground="#1E9AE0"/>
+  <style name="def:keyword" foreground="#F6F080"/>
+  <style name="def:statement" foreground="#F6F080"/>
+  <style name="def:boolean" foreground="#F6F080"/>
+  <style name="def:special-constant" foreground="#F6F080"/>
+  <style name="def:heading" foreground="#F6F080"/>
+  <style name="def:type" foreground="#FFAA00"/>
+  <style name="def:builtin" foreground="#FFAA00"/>
+  <style name="def:number" foreground="#FF3A83"/>
+  <style name="def:floating-point" foreground="#FF3A83"/>
+  <style name="def:decimal" foreground="#FF3A83"/>
+  <style name="def:base-n-integer" foreground="#FF3A83"/>
+  <style name="def:constant" foreground="#FF3A83"/>
+  <style name="def:string" foreground="#55E439"/>
+  <style name="def:inline-code" foreground="#55E439"/>
+  <style name="def:character" foreground="#55E439"/>
+  <style name="def:special-char" foreground="#55E439"/>
+  <style name="def:operator" foreground="#FFAA00"/>
+  <style name="def:preprocessor" foreground="#FFAA00"/>
+  <style name="rust:comment" foreground="#F8F8F8"/>
+  <style name="rust:keyword" foreground="#F8F8F8" bold="true"/>
+  <style name="rust:boolean" foreground="#F8F8F8" bold="true"/>
+  <style name="rust:self" foreground="#F8F8F8" bold="true"/>
+  <style name="rust:type" foreground="#F8F8F8" bold="true"/>
+  <style name="rust:number" foreground="#F8F8F8"/>
+  <style name="rust:string" foreground="#F8F8F8"/>
+  <style name="rust:char" foreground="#F8F8F8"/>
+  <style name="rust:lifetime" foreground="#F8F8F8"/>
+  <style name="rust:macro" foreground="#F8F8F8"/>
+  <style name="rust:attribute" foreground="#F8F8F8"/>
+  <style name="rust:identifier" foreground="#F8F8F8"/>
+  <style name="rust:scope" foreground="#F8F8F8"/>
+  <style name="python:keyword" foreground="#FFAA00"/>
+  <style name="python:boolean" foreground="#FFAA00"/>
+  <style name="python:decimal" foreground="#FF3A83"/>
+  <style name="python:floating-point" foreground="#FF3A83"/>
+  <style name="python:base-n-integer" foreground="#FF3A83"/>
+  <style name="python:complex" foreground="#FF3A83"/>
+  <style name="python:string" foreground="#55E439"/>
+  <style name="python:multiline-string" foreground="#1E9AE0"/>
+  <style name="python:builtin-function" foreground="#F8F8F8"/>
+  <style name="python:builtin-object" foreground="#F8F8F8"/>
+  <style name="python:builtin-constant" foreground="#F8F8F8"/>
+  <style name="python:decorator" foreground="#F8F8F8" italic="true"/>
+  <style name="python:operator" foreground="#FFAA00"/>
+  <style name="xml:element-name" foreground="#EFE900"/>
+  <style name="html:tag" foreground="#EFE900"/>
+  <style name="xml:attribute-name" foreground="#EFE900"/>
+  <style name="html:attrib-name" foreground="#EFE900"/>
+  <style name="xml:entity" foreground="#FF3A83"/>
+  <style name="xml:doctype" foreground="#FFFF00" background="#333333" bold="true"/>
+  <style name="html:dtd" foreground="#FFFF00" background="#333333" bold="true"/>
+  <style name="xml:cdata" foreground="#FF3A83"/>
+  <style name="css:type-selector" foreground="#EFE900"/>
+  <style name="css:class-selector" foreground="#EFE900"/>
+  <style name="css:id-selector" foreground="#EFE900"/>
+  <style name="css:pseudo-class" foreground="#EFE900"/>
+  <style name="css:pseudo-selector" foreground="#EFE900"/>
+  <style name="css:pseudo-element" foreground="#F8F8F8"/>
+  <style name="css:property-name" foreground="#EB939A"/>
+  <style name="css:keyword" foreground="#FF3A83"/>
+  <style name="css:color" foreground="#FF3A83"/>
+  <style name="css:number" foreground="#FF3A83"/>
+  <style name="css:dimension" foreground="#FF3A83"/>
+  <style name="css:integer" foreground="#FF3A83"/>
+  <style name="css:at-rule" foreground="#FFAA00"/>
+  <style name="css:string" foreground="#F8F8F8"/>
+</style-scheme>

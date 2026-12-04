@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: gtksourceview-5
+Description: runtime stub for gtksourceview-5
+Version: 5.22.0
+Requires: gtk4
+Libs: -L${libdir} -lgtksourceview-5
+Cflags:

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Kladde: self-made API list for the shell (bash/sh) in the layout of Notepad++'s autoCompletion files. -->
+<NotepadPlus>
+    <AutoComplete language="Shell">
+        <Environment ignoreCase="no" startFunc=" " stopFunc=";" paramSeparator=" " terminal="" additionalWordChar="-" />
+        <KeyWord name="alias" func="yes"><Overload retVal="" descr="Kurznamen für einen Befehl"><Param name="name=wert" /></Overload></KeyWord>
+        <KeyWord name="awk" func="yes"><Overload retVal="" descr="Textzeilen auswerten"><Param name="'programm'" /><Param name="datei…" /></Overload></KeyWord>
+        <KeyWord name="basename" func="yes"><Overload retVal="" descr="Dateiname ohne Verzeichnis"><Param name="pfad" /><Param name="[endung]" /></Overload></KeyWord>
+        <KeyWord name="break" />
+        <KeyWord name="case" />
+        <KeyWord name="cat" func="yes"><Overload retVal="" descr="Dateien ausgeben"><Param name="datei…" /></Overload></KeyWord>
+        <KeyWord name="cd" func="yes"><Overload retVal="" descr="Verzeichnis wechseln"><Param name="[verzeichnis]" /></Overload></KeyWord>
+        <KeyWord name="chmod" func="yes"><Overload retVal="" descr="Rechte ändern"><Param name="modus" /><Param name="datei…" /></Overload></KeyWord>
+        <KeyWord name="continue" />
+        <KeyWord name="cp" func="yes"><Overload retVal="" descr="Kopieren"><Param name="[-r]" /><Param name="quelle…" /><Param name="ziel" /></Overload></KeyWord>
+        <KeyWord name="cut" func="yes"><Overload retVal="" descr="Spalten ausschneiden"><Param name="-d trenner" /><Param name="-f felder" /><Param name="[datei]" /></Overload></KeyWord>
+        <KeyWord name="date" func="yes"><Overload retVal="" descr="Datum und Uhrzeit"><Param name="[+format]" /></Overload></KeyWord>
+        <KeyWord name="declare" func="yes"><Overload retVal="" descr="Variable mit Eigenschaften"><Param name="[-aAilrx]" /><Param name="name[=wert]" /></Overload></KeyWord>
+        <KeyWord name="dirname" func="yes"><Overload retVal="" descr="Verzeichnis eines Pfades"><Param name="pfad" /></Overload></KeyWord>
+        <KeyWord name="do" />
+        <KeyWord name="done" />
+        <KeyWord name="echo" func="yes"><Overload retVal="" descr="Text ausgeben"><Param name="[-n] [-e]" /><Param name="text…" /></Overload></KeyWord>
+        <KeyWord name="elif" />
+        <KeyWord name="else" />
+        <KeyWord name="esac" />
+        <KeyWord name="eval" />
+        <KeyWord name="exec" />
+        <KeyWord name="exit" func="yes"><Overload retVal="" descr="Skript beenden"><Param name="[status]" /></Overload></KeyWord>
+        <KeyWord name="export" func="yes"><Overload retVal="" descr="Variable an Kindprozesse geben"><Param name="name[=wert]" /></Overload></KeyWord>
+        <KeyWord name="fi" />
+        <KeyWord name="find" func="yes"><Overload retVal="" descr="Dateien suchen"><Param name="verzeichnis" /><Param name="[-name muster]" /><Param name="[-type f|d]" /></Overload></KeyWord>
+        <KeyWord name="for" />
+        <KeyWord name="function" />
+        <KeyWord name="grep" func="yes"><Overload retVal="" descr="Zeilen mit einem Muster"><Param name="[-iEnr]" /><Param name="muster" /><Param name="[datei…]" /></Overload></KeyWord>
+        <KeyWord name="head" func="yes"><Overload retVal="" descr="Erste Zeilen"><Param name="[-n zahl]" /><Param name="[datei]" /></Overload></KeyWord>
+        <KeyWord name="if" />
+        <KeyWord name="in" />
+        <KeyWord name="local" func="yes"><Overload retVal="" descr="Lokale Variable einer Funktion"><Param name="name[=wert]" /></Overload></KeyWord>
+        <KeyWord name="ls" func="yes"><Overload retVal="" descr="Verzeichnisinhalt"><Param name="[-la]" /><Param name="[pfad…]" /></Overload></KeyWord>
+        <KeyWord name="mkdir" func="yes"><Overload retVal="" descr="Verzeichnis anlegen"><Param name="[-p]" /><Param name="verzeichnis…" /></Overload></KeyWord>
+        <KeyWord name="mv" func="yes"><Overload retVal="" descr="Verschieben/umbenennen"><Param name="quelle…" /><Param name="ziel" /></Overload></KeyWord>
+        <KeyWord name="printf" func="yes"><Overload retVal="" descr="Formatiert ausgeben"><Param name="format" /><Param name="argument…" /></Overload></KeyWord>
+        <KeyWord name="read" func="yes"><Overload retVal="" descr="Eine Zeile lesen"><Param name="[-r] [-p eingabeaufforderung]" /><Param name="name…" /></Overload></KeyWord>
+        <KeyWord name="readonly" />
+        <KeyWord name="return" />
+        <KeyWord name="sed" func="yes"><Overload retVal="" descr="Text umformen"><Param name="[-i] [-E]" /><Param name="'skript'" /><Param name="[datei…]" /></Overload></KeyWord>
+        <KeyWord name="select" />
+        <KeyWord name="set" func="yes"><Overload retVal="" descr="Shell-Optionen"><Param name="[-euxo pipefail]" /></Overload></KeyWord>
+        <KeyWord name="shift" func="yes"><Overload retVal="" descr="Argumente verschieben"><Param name="[n]" /></Overload></KeyWord>
+        <KeyWord name="sort" func="yes"><Overload retVal="" descr="Zeilen sortieren"><Param name="[-nru]" /><Param name="[datei…]" /></Overload></KeyWord>
+        <KeyWord name="source" func="yes"><Overload retVal="" descr="Datei in dieser Shell ausführen"><Param name="datei" /><Param name="[argumente]" /></Overload></KeyWord>
+        <KeyWord name="tail" func="yes"><Overload retVal="" descr="Letzte Zeilen"><Param name="[-n zahl] [-f]" /><Param name="[datei]" /></Overload></KeyWord>
+        <KeyWord name="test" func="yes"><Overload retVal="" descr="Bedingung prüfen"><Param name="ausdruck" /></Overload></KeyWord>
+        <KeyWord name="then" />
+        <KeyWord name="tr" func="yes"><Overload retVal="" descr="Zeichen ersetzen"><Param name="menge1" /><Param name="menge2" /></Overload></KeyWord>
+        <KeyWord name="trap" func="yes"><Overload retVal="" descr="Befehl bei einem Signal"><Param name="'befehl'" /><Param name="signal…" /></Overload></KeyWord>
+        <KeyWord name="unset" func="yes"><Overload retVal="" descr="Variable entfernen"><Param name="name…" /></Overload></KeyWord>
+        <KeyWord name="until" />
+        <KeyWord name="wc" func="yes"><Overload retVal="" descr="Zeilen, Wörter, Bytes zählen"><Param name="[-lwc]" /><Param name="[datei…]" /></Overload></KeyWord>
+        <KeyWord name="while" />
+        <KeyWord name="xargs" func="yes"><Overload retVal="" descr="Befehl mit Argumenten aus der Eingabe"><Param name="[-0] [-n zahl]" /><Param name="befehl" /></Overload></KeyWord>
+    </AutoComplete>
+</NotepadPlus>

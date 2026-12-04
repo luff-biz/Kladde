@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Kladde: self-made API list for JavaScript in the layout of Notepad++'s autoCompletion files. -->
+<NotepadPlus>
+    <AutoComplete language="JavaScript">
+        <Environment ignoreCase="no" startFunc="(" stopFunc=")" paramSeparator="," terminal=";" additionalWordChar="." />
+        <KeyWord name="Array.from" func="yes"><Overload retVal="Array" descr="Neues Array aus einem iterierbaren Objekt"><Param name="items" /><Param name="mapFn" /><Param name="thisArg" /></Overload></KeyWord>
+        <KeyWord name="Array.isArray" func="yes"><Overload retVal="boolean" descr="Ist der Wert ein Array?"><Param name="value" /></Overload></KeyWord>
+        <KeyWord name="JSON.parse" func="yes"><Overload retVal="any" descr="JSON-Text lesen"><Param name="text" /><Param name="reviver" /></Overload></KeyWord>
+        <KeyWord name="JSON.stringify" func="yes"><Overload retVal="string" descr="Wert als JSON-Text"><Param name="value" /><Param name="replacer" /><Param name="space" /></Overload></KeyWord>
+        <KeyWord name="Math.abs" func="yes"><Overload retVal="number" descr="Betrag"><Param name="x" /></Overload></KeyWord>
+        <KeyWord name="Math.ceil" func="yes"><Overload retVal="number" descr="Aufrunden"><Param name="x" /></Overload></KeyWord>
+        <KeyWord name="Math.floor" func="yes"><Overload retVal="number" descr="Abrunden"><Param name="x" /></Overload></KeyWord>
+        <KeyWord name="Math.max" func="yes"><Overload retVal="number" descr="Größter Wert"><Param name="...values" /></Overload></KeyWord>
+        <KeyWord name="Math.min" func="yes"><Overload retVal="number" descr="Kleinster Wert"><Param name="...values" /></Overload></KeyWord>
+        <KeyWord name="Math.random" func="yes"><Overload retVal="number" descr="Zufallszahl in [0, 1)"></Overload></KeyWord>
+        <KeyWord name="Math.round" func="yes"><Overload retVal="number" descr="Runden"><Param name="x" /></Overload></KeyWord>
+        <KeyWord name="Number.isInteger" func="yes"><Overload retVal="boolean" descr="Ist der Wert eine Ganzzahl?"><Param name="value" /></Overload></KeyWord>
+        <KeyWord name="Object.assign" func="yes"><Overload retVal="object" descr="Eigenschaften kopieren"><Param name="target" /><Param name="...sources" /></Overload></KeyWord>
+        <KeyWord name="Object.entries" func="yes"><Overload retVal="Array" descr="Paare [Schlüssel, Wert]"><Param name="obj" /></Overload></KeyWord>
+        <KeyWord name="Object.keys" func="yes"><Overload retVal="Array" descr="Eigene Schlüssel"><Param name="obj" /></Overload></KeyWord>
+        <KeyWord name="Object.values" func="yes"><Overload retVal="Array" descr="Eigene Werte"><Param name="obj" /></Overload></KeyWord>
+        <KeyWord name="Promise.all" func="yes"><Overload retVal="Promise" descr="Wartet auf alle Versprechen"><Param name="iterable" /></Overload></KeyWord>
+        <KeyWord name="Promise.resolve" func="yes"><Overload retVal="Promise" descr="Erfülltes Versprechen"><Param name="value" /></Overload></KeyWord>
+        <KeyWord name="async" />
+        <KeyWord name="await" />
+        <KeyWord name="break" />
+        <KeyWord name="case" />
+        <KeyWord name="catch" />
+        <KeyWord name="class" />
+        <KeyWord name="clearInterval" func="yes"><Overload retVal="void" descr="Wiederholung beenden"><Param name="id" /></Overload></KeyWord>
+        <KeyWord name="clearTimeout" func="yes"><Overload retVal="void" descr="Zeitgeber beenden"><Param name="id" /></Overload></KeyWord>
+        <KeyWord name="console.error" func="yes"><Overload retVal="void" descr="Fehler in die Konsole schreiben"><Param name="...data" /></Overload></KeyWord>
+        <KeyWord name="console.log" func="yes"><Overload retVal="void" descr="In die Konsole schreiben"><Param name="...data" /></Overload></KeyWord>
+        <KeyWord name="const" />
+        <KeyWord name="continue" />
+        <KeyWord name="debugger" />
+        <KeyWord name="decodeURIComponent" func="yes"><Overload retVal="string" descr="URI-Teil dekodieren"><Param name="encoded" /></Overload></KeyWord>
+        <KeyWord name="default" />
+        <KeyWord name="delete" />
+        <KeyWord name="do" />
+        <KeyWord name="document.createElement" func="yes"><Overload retVal="Element" descr="Neues Element"><Param name="tagName" /><Param name="options" /></Overload></KeyWord>
+        <KeyWord name="document.getElementById" func="yes"><Overload retVal="Element" descr="Element mit dieser id"><Param name="id" /></Overload></KeyWord>
+        <KeyWord name="document.querySelector" func="yes"><Overload retVal="Element" descr="Erstes passendes Element"><Param name="selectors" /></Overload></KeyWord>
+        <KeyWord name="document.querySelectorAll" func="yes"><Overload retVal="NodeList" descr="Alle passenden Elemente"><Param name="selectors" /></Overload></KeyWord>
+        <KeyWord name="else" />
+        <KeyWord name="encodeURIComponent" func="yes"><Overload retVal="string" descr="URI-Teil kodieren"><Param name="text" /></Overload></KeyWord>
+        <KeyWord name="export" />
+        <KeyWord name="extends" />
+        <KeyWord name="false" />
+        <KeyWord name="fetch" func="yes"><Overload retVal="Promise" descr="Netzwerkanfrage"><Param name="resource" /><Param name="options" /></Overload></KeyWord>
+        <KeyWord name="finally" />
+        <KeyWord name="for" />
+        <KeyWord name="function" />
+        <KeyWord name="if" />
+        <KeyWord name="import" />
+        <KeyWord name="in" />
+        <KeyWord name="instanceof" />
+        <KeyWord name="isNaN" func="yes"><Overload retVal="boolean" descr="Ist der Wert NaN?"><Param name="value" /></Overload></KeyWord>
+        <KeyWord name="let" />
+        <KeyWord name="new" />
+        <KeyWord name="null" />
+        <KeyWord name="parseFloat" func="yes"><Overload retVal="number" descr="Gleitkommazahl aus Text"><Param name="string" /></Overload></KeyWord>
+        <KeyWord name="parseInt" func="yes">
+            <Overload retVal="number" descr="Ganzzahl aus Text"><Param name="string" /></Overload>
+            <Overload retVal="number" descr="Ganzzahl aus Text in einer Basis"><Param name="string" /><Param name="radix" /></Overload>
+        </KeyWord>
+        <KeyWord name="return" />
+        <KeyWord name="setInterval" func="yes"><Overload retVal="number" descr="Wiederholt aufrufen"><Param name="handler" /><Param name="delay" /><Param name="...args" /></Overload></KeyWord>
+        <KeyWord name="setTimeout" func="yes"><Overload retVal="number" descr="Später aufrufen"><Param name="handler" /><Param name="delay" /><Param name="...args" /></Overload></KeyWord>
+        <KeyWord name="static" />
+        <KeyWord name="super" />
+        <KeyWord name="switch" />
+        <KeyWord name="this" />
+        <KeyWord name="throw" />
+        <KeyWord name="true" />
+        <KeyWord name="try" />
+        <KeyWord name="typeof" />
+        <KeyWord name="undefined" />
+        <KeyWord name="var" />
+        <KeyWord name="void" />
+        <KeyWord name="while" />
+        <KeyWord name="yield" />
+    </AutoComplete>
+</NotepadPlus>

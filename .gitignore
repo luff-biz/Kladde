@@ -1,0 +1,10 @@
+# Build output and test scratch (builds go to ~/.cache/kladde-target, see tools/cargo.sh)
+/target/
+/.tmp/
+/flatpak/build/
+/flatpak/.flatpak-builder/
+/flatpak/repo/
+*.flatpak
+*.log
+# local development helpers
+/shots/

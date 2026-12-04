@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: gdk-pixbuf-2.0
+Description: runtime stub for gdk-pixbuf-2.0
+Version: 2.44.8
+Requires: gobject-2.0
+Libs: -L${libdir} -lgdk_pixbuf-2.0
+Cflags:

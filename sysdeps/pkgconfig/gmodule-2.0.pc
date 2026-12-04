@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: gmodule-2.0
+Description: runtime stub for gmodule-2.0
+Version: 2.90.1
+Requires: glib-2.0
+Libs: -L${libdir} -lgmodule-2.0
+Cflags:

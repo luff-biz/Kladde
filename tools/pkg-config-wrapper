@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Uses the local pkg-config when there is one; inside a sandbox without it,
+# asks the host system (flatpak-spawn) instead.
+if command -v pkg-config >/dev/null 2>&1; then
+  exec pkg-config "$@"
+fi
+exec flatpak-spawn --host \
+  --env=PKG_CONFIG_PATH="$PKG_CONFIG_PATH" \
+  --env=PKG_CONFIG_ALLOW_SYSTEM_LIBS="$PKG_CONFIG_ALLOW_SYSTEM_LIBS" \
+  --env=PKG_CONFIG_ALLOW_SYSTEM_CFLAGS="$PKG_CONFIG_ALLOW_SYSTEM_CFLAGS" \
+  pkg-config "$@"

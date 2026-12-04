@@ -1,0 +1,443 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Writes data/app.kladde.Kladde.metainfo.xml and data/app.kladde.Kladde.desktop with all
+translations (Paket I). The project address comes from `repository` in Cargo.toml – the one
+place where it is kept. Run from app/: python3 tools/gen_appdata.py
+The first translations were made by machine; corrections are welcome (TRANSLATING.md)."""
+import re
+from xml.sax.saxutils import escape
+
+REPO = re.search(r'^repository\s*=\s*"([^"]+)"', open("Cargo.toml", encoding="utf-8").read(), re.M).group(1)
+RAW = REPO.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main"
+
+# summary, first paragraph, 7 list items, 2 captions, metainfo keywords, desktop GenericName,
+# desktop Comment, desktop Keywords, desktop action name, release note
+T = {
+"en": dict(
+ summary="Text and code editor inspired by Notepad++",
+ p="Kladde++ is a native GNOME text and code editor inspired by Notepad++, written in Rust with GTK 4, libadwaita and GtkSourceView 5. It keeps every tab – also unsaved ones – when you close it, and it never deletes files for good. Kladde++ is an independent project and is not affiliated with or endorsed by Notepad++.",
+ items=["Tabs, two views, a session that keeps unsaved documents (also after a crash), named sessions",
+  "Syntax highlighting for over 150 languages, Notepad++ user defined languages, folding, hidden lines, change history",
+  "Search and replace with regular expressions, find and replace in files with a preview and undo",
+  "Column mode, multiple cursors, macros, line tools, compare, completion with parameter hints",
+  "Notepad++ or GNOME keyboard shortcuts, a command palette and an optional classic menu bar",
+  "Safe saving that checks encodings and changes by other programs",
+  "An optional, off-by-default MCP interface for AI assistants"],
+ cap=["Code with folding, function list, change history and search results", "The same in the dark style"],
+ kw=["text editor", "code editor", "notepad", "syntax highlighting", "regular expressions"],
+ generic="Text Editor", comment="Text and code editor with tabs, syntax highlighting and find in files",
+ dkw="Text;Editor;Code;Notepad;Plaintext;Programming;MCP;", new="New Document",
+ rel="First release: tabs and sessions, syntax highlighting and folding, search and replace (also in files), column mode and multiple cursors, macros, compare, user defined languages, completion, change history, classic menu bar, interface in 22 languages."),
+"de": dict(
+ summary="Text- und Code-Editor nach dem Vorbild von Notepad++",
+ p="Kladde++ ist ein nativer GNOME-Text- und Code-Editor nach dem Vorbild von Notepad++, geschrieben in Rust mit GTK 4, libadwaita und GtkSourceView 5. Beim Schließen bleiben alle Tabs erhalten – auch ungespeicherte –, und Kladde++ löscht nie endgültig. Kladde++ ist ein unabhängiges Projekt und weder mit Notepad++ verbunden noch von Notepad++ unterstützt.",
+ items=["Tabs, zwei Ansichten, eine Sitzung, die ungespeicherte Dokumente behält (auch nach einem Absturz), benannte Sitzungen",
+  "Syntaxhervorhebung für über 150 Sprachen, benutzerdefinierte Sprachen von Notepad++, Falten, Zeilen ausblenden, Änderungsverlauf",
+  "Suchen und Ersetzen mit regulären Ausdrücken, Suchen und Ersetzen in Dateien mit Vorschau und Rückgängig",
+  "Spaltenmodus, Mehrfach-Cursor, Makros, Zeilenwerkzeuge, Vergleichen, Autovervollständigung mit Parameterhinweisen",
+  "Tastenkürzel wie Notepad++ oder GNOME, eine Befehlspalette und eine optionale klassische Menüleiste",
+  "Sicheres Speichern mit Prüfung von Kodierung und fremden Änderungen",
+  "Eine optionale, standardmäßig ausgeschaltete MCP-Schnittstelle für KI-Assistenten"],
+ cap=["Code mit Faltung, Funktionsliste, Änderungsverlauf und Suchergebnissen", "Dasselbe im dunklen Stil"],
+ kw=["Texteditor", "Code-Editor", "Notizblock"],
+ generic="Texteditor", comment="Text- und Code-Editor mit Tabs, Syntaxhervorhebung und Suche in Dateien",
+ dkw="Text;Editor;Code;Notizblock;Programmieren;MCP;", new="Neues Dokument",
+ rel="Erste Fassung: Tabs und Sitzungen, Syntaxhervorhebung und Faltung, Suchen und Ersetzen (auch in Dateien), Spaltenmodus und Mehrfach-Cursor, Makros, Vergleichen, benutzerdefinierte Sprachen, Autovervollständigung, Änderungsverlauf, klassische Menüleiste, Oberfläche in 22 Sprachen."),
+"fr": dict(
+ summary="Éditeur de texte et de code inspiré de Notepad++",
+ p="Kladde++ est un éditeur de texte et de code natif pour GNOME, inspiré de Notepad++, écrit en Rust avec GTK 4, libadwaita et GtkSourceView 5. À la fermeture, il garde tous les onglets – même non enregistrés – et il ne supprime jamais de fichiers définitivement. Kladde++ est un projet indépendant, ni affilié à Notepad++ ni soutenu par lui.",
+ items=["Onglets, deux vues, une session qui garde les documents non enregistrés (même après un plantage), sessions nommées",
+  "Coloration syntaxique pour plus de 150 langages, langages définis par l'utilisateur de Notepad++, repli, lignes masquées, historique des modifications",
+  "Rechercher et remplacer avec expressions régulières, rechercher et remplacer dans les fichiers avec aperçu et annulation",
+  "Mode colonne, curseurs multiples, macros, outils de lignes, comparaison, complétion avec aide des paramètres",
+  "Raccourcis clavier de Notepad++ ou de GNOME, palette de commandes et barre de menus classique optionnelle",
+  "Enregistrement sûr qui vérifie les encodages et les modifications faites par d'autres programmes",
+  "Une interface MCP optionnelle, désactivée par défaut, pour les assistants IA"],
+ cap=["Code avec repli, liste des fonctions, historique des modifications et résultats de recherche", "La même chose en style sombre"],
+ kw=["éditeur de texte", "éditeur de code", "bloc-notes"],
+ generic="Éditeur de texte", comment="Éditeur de texte et de code avec onglets, coloration syntaxique et recherche dans les fichiers",
+ dkw="Texte;Éditeur;Code;Bloc-notes;Programmation;MCP;", new="Nouveau document",
+ rel="Première version, interface en 22 langues."),
+"es": dict(
+ summary="Editor de texto y código inspirado en Notepad++",
+ p="Kladde++ es un editor de texto y código nativo de GNOME inspirado en Notepad++, escrito en Rust con GTK 4, libadwaita y GtkSourceView 5. Al cerrarlo conserva todas las pestañas, también las no guardadas, y nunca borra archivos definitivamente. Kladde++ es un proyecto independiente, no afiliado a Notepad++ ni respaldado por él.",
+ items=["Pestañas, dos vistas, una sesión que conserva los documentos sin guardar (también tras un fallo), sesiones con nombre",
+  "Resaltado de sintaxis para más de 150 lenguajes, lenguajes definidos por el usuario de Notepad++, plegado, líneas ocultas, historial de cambios",
+  "Buscar y reemplazar con expresiones regulares, buscar y reemplazar en archivos con vista previa y deshacer",
+  "Modo columna, varios cursores, macros, herramientas de líneas, comparación, autocompletado con ayuda de parámetros",
+  "Atajos de teclado de Notepad++ o de GNOME, paleta de comandos y barra de menús clásica opcional",
+  "Guardado seguro que comprueba las codificaciones y los cambios de otros programas",
+  "Una interfaz MCP opcional y desactivada por defecto para asistentes de IA"],
+ cap=["Código con plegado, lista de funciones, historial de cambios y resultados de búsqueda", "Lo mismo en estilo oscuro"],
+ kw=["editor de texto", "editor de código", "bloc de notas"],
+ generic="Editor de texto", comment="Editor de texto y código con pestañas, resaltado de sintaxis y búsqueda en archivos",
+ dkw="Texto;Editor;Código;Bloc de notas;Programación;MCP;", new="Documento nuevo",
+ rel="Primera versión, interfaz en 22 idiomas."),
+"it": dict(
+ summary="Editor di testo e codice ispirato a Notepad++",
+ p="Kladde++ è un editor di testo e codice nativo per GNOME ispirato a Notepad++, scritto in Rust con GTK 4, libadwaita e GtkSourceView 5. Alla chiusura mantiene tutte le schede, anche quelle non salvate, e non elimina mai file definitivamente. Kladde++ è un progetto indipendente, non affiliato a Notepad++ né da esso approvato.",
+ items=["Schede, due viste, una sessione che conserva i documenti non salvati (anche dopo un crash), sessioni con nome",
+  "Evidenziazione della sintassi per oltre 150 linguaggi, linguaggi definiti dall'utente di Notepad++, compressione, righe nascoste, cronologia modifiche",
+  "Trova e sostituisci con espressioni regolari, trova e sostituisci nei file con anteprima e annullamento",
+  "Modalità colonna, cursori multipli, macro, strumenti per le righe, confronto, completamento con suggerimenti dei parametri",
+  "Scorciatoie da tastiera di Notepad++ o di GNOME, tavolozza dei comandi e barra dei menu classica opzionale",
+  "Salvataggio sicuro che controlla le codifiche e le modifiche di altri programmi",
+  "Un'interfaccia MCP opzionale e disattivata per impostazione predefinita per gli assistenti IA"],
+ cap=["Codice con compressione, elenco funzioni, cronologia modifiche e risultati di ricerca", "Lo stesso nello stile scuro"],
+ kw=["editor di testo", "editor di codice", "blocco note"],
+ generic="Editor di testo", comment="Editor di testo e codice con schede, evidenziazione della sintassi e ricerca nei file",
+ dkw="Testo;Editor;Codice;Blocco note;Programmazione;MCP;", new="Nuovo documento",
+ rel="Prima versione, interfaccia in 22 lingue."),
+"nl": dict(
+ summary="Tekst- en code-editor naar het voorbeeld van Notepad++",
+ p="Kladde++ is een native GNOME-tekst- en code-editor naar het voorbeeld van Notepad++, geschreven in Rust met GTK 4, libadwaita en GtkSourceView 5. Bij het sluiten blijven alle tabbladen bewaard – ook niet-opgeslagen – en Kladde++ verwijdert nooit definitief. Kladde++ is een onafhankelijk project, niet verbonden met of goedgekeurd door Notepad++.",
+ items=["Tabbladen, twee weergaven, een sessie die niet-opgeslagen documenten bewaart (ook na een crash), benoemde sessies",
+  "Syntaxiskleuring voor meer dan 150 talen, gebruikergedefinieerde talen van Notepad++, invouwen, verborgen regels, wijzigingsgeschiedenis",
+  "Zoeken en vervangen met reguliere expressies, zoeken en vervangen in bestanden met voorbeeld en ongedaan maken",
+  "Kolommodus, meerdere cursors, macro's, regelhulpmiddelen, vergelijken, aanvullen met parameterhints",
+  "Sneltoetsen van Notepad++ of GNOME, een opdrachtenpalet en een optionele klassieke menubalk",
+  "Veilig opslaan dat coderingen en wijzigingen door andere programma's controleert",
+  "Een optionele, standaard uitgeschakelde MCP-interface voor AI-assistenten"],
+ cap=["Code met invouwen, functielijst, wijzigingsgeschiedenis en zoekresultaten", "Hetzelfde in de donkere stijl"],
+ kw=["teksteditor", "code-editor", "kladblok"],
+ generic="Teksteditor", comment="Tekst- en code-editor met tabbladen, syntaxiskleuring en zoeken in bestanden",
+ dkw="Tekst;Editor;Code;Kladblok;Programmeren;MCP;", new="Nieuw document",
+ rel="Eerste versie, interface in 22 talen."),
+"pl": dict(
+ summary="Edytor tekstu i kodu wzorowany na Notepad++",
+ p="Kladde++ to natywny edytor tekstu i kodu dla GNOME wzorowany na Notepad++, napisany w Rust z użyciem GTK 4, libadwaita i GtkSourceView 5. Przy zamykaniu zachowuje wszystkie karty – także niezapisane – i nigdy nie usuwa plików na stałe. Kladde++ to niezależny projekt, niepowiązany z Notepad++ i niewspierany przez niego.",
+ items=["Karty, dwa widoki, sesja zachowująca niezapisane dokumenty (także po awarii), nazwane sesje",
+  "Podświetlanie składni dla ponad 150 języków, języki użytkownika z Notepad++, zwijanie, ukryte wiersze, historia zmian",
+  "Wyszukiwanie i zastępowanie z wyrażeniami regularnymi, wyszukiwanie i zastępowanie w plikach z podglądem i cofaniem",
+  "Tryb kolumnowy, wiele kursorów, makra, narzędzia do wierszy, porównywanie, uzupełnianie z podpowiedziami parametrów",
+  "Skróty klawiszowe Notepad++ lub GNOME, paleta poleceń i opcjonalny klasyczny pasek menu",
+  "Bezpieczny zapis sprawdzający kodowania i zmiany wprowadzone przez inne programy",
+  "Opcjonalny, domyślnie wyłączony interfejs MCP dla asystentów AI"],
+ cap=["Kod ze zwijaniem, listą funkcji, historią zmian i wynikami wyszukiwania", "To samo w ciemnym stylu"],
+ kw=["edytor tekstu", "edytor kodu", "notatnik"],
+ generic="Edytor tekstu", comment="Edytor tekstu i kodu z kartami, podświetlaniem składni i wyszukiwaniem w plikach",
+ dkw="Tekst;Edytor;Kod;Notatnik;Programowanie;MCP;", new="Nowy dokument",
+ rel="Pierwsze wydanie, interfejs w 22 językach."),
+"pt": dict(
+ summary="Editor de texto e código inspirado no Notepad++",
+ p="O Kladde++ é um editor de texto e código nativo do GNOME inspirado no Notepad++, escrito em Rust com GTK 4, libadwaita e GtkSourceView 5. Ao fechar mantém todos os separadores – também os não guardados – e nunca elimina ficheiros definitivamente. O Kladde++ é um projeto independente, não afiliado ao Notepad++ nem apoiado por ele.",
+ items=["Separadores, duas vistas, uma sessão que mantém documentos não guardados (também após uma falha), sessões com nome",
+  "Realce de sintaxe para mais de 150 linguagens, linguagens definidas pelo utilizador do Notepad++, recolha, linhas ocultas, histórico de alterações",
+  "Localizar e substituir com expressões regulares, localizar e substituir em ficheiros com pré-visualização e anulação",
+  "Modo de coluna, múltiplos cursores, macros, ferramentas de linhas, comparação, preenchimento com dicas de parâmetros",
+  "Atalhos de teclado do Notepad++ ou do GNOME, paleta de comandos e barra de menus clássica opcional",
+  "Gravação segura que verifica codificações e alterações feitas por outros programas",
+  "Uma interface MCP opcional, desligada por predefinição, para assistentes de IA"],
+ cap=["Código com recolha, lista de funções, histórico de alterações e resultados de pesquisa", "O mesmo no estilo escuro"],
+ kw=["editor de texto", "editor de código", "bloco de notas"],
+ generic="Editor de texto", comment="Editor de texto e código com separadores, realce de sintaxe e pesquisa em ficheiros",
+ dkw="Texto;Editor;Código;Bloco de notas;Programação;MCP;", new="Novo documento",
+ rel="Primeira versão, interface em 22 idiomas."),
+"pt_BR": dict(
+ summary="Editor de texto e código inspirado no Notepad++",
+ p="O Kladde++ é um editor de texto e código nativo do GNOME inspirado no Notepad++, escrito em Rust com GTK 4, libadwaita e GtkSourceView 5. Ao fechar, ele mantém todas as abas – também as não salvas – e nunca exclui arquivos definitivamente. O Kladde++ é um projeto independente, não afiliado ao Notepad++ nem endossado por ele.",
+ items=["Abas, duas visualizações, uma sessão que mantém documentos não salvos (também após uma falha), sessões nomeadas",
+  "Realce de sintaxe para mais de 150 linguagens, linguagens definidas pelo usuário do Notepad++, recolhimento, linhas ocultas, histórico de alterações",
+  "Localizar e substituir com expressões regulares, localizar e substituir em arquivos com prévia e desfazer",
+  "Modo de coluna, múltiplos cursores, macros, ferramentas de linha, comparação, autocompletar com dicas de parâmetros",
+  "Atalhos de teclado do Notepad++ ou do GNOME, paleta de comandos e barra de menus clássica opcional",
+  "Gravação segura que verifica codificações e alterações feitas por outros programas",
+  "Uma interface MCP opcional, desativada por padrão, para assistentes de IA"],
+ cap=["Código com recolhimento, lista de funções, histórico de alterações e resultados de pesquisa", "O mesmo no estilo escuro"],
+ kw=["editor de texto", "editor de código", "bloco de notas"],
+ generic="Editor de texto", comment="Editor de texto e código com abas, realce de sintaxe e pesquisa em arquivos",
+ dkw="Texto;Editor;Código;Bloco de notas;Programação;MCP;", new="Novo documento",
+ rel="Primeira versão, interface em 22 idiomas."),
+"cs": dict(
+ summary="Textový editor a editor kódu inspirovaný Notepad++",
+ p="Kladde++ je nativní textový editor a editor kódu pro GNOME inspirovaný Notepad++, napsaný v Rustu s GTK 4, libadwaita a GtkSourceView 5. Při zavření zachová všechny karty – i neuložené – a nikdy nemaže soubory natrvalo. Kladde++ je nezávislý projekt, není spojen s Notepad++ ani jím podporován.",
+ items=["Karty, dvě zobrazení, relace, která uchová neuložené dokumenty (i po pádu), pojmenované relace",
+  "Zvýraznění syntaxe pro více než 150 jazyků, uživatelsky definované jazyky Notepad++, sbalování, skryté řádky, historie změn",
+  "Hledání a nahrazování s regulárními výrazy, hledání a nahrazování v souborech s náhledem a vrácením",
+  "Sloupcový režim, více kurzorů, makra, nástroje pro řádky, porovnání, doplňování s nápovědou k parametrům",
+  "Klávesové zkratky Notepad++ nebo GNOME, paleta příkazů a volitelný klasický panel nabídek",
+  "Bezpečné ukládání, které kontroluje kódování a změny jinými programy",
+  "Volitelné, ve výchozím stavu vypnuté rozhraní MCP pro asistenty AI"],
+ cap=["Kód se sbalováním, seznamem funkcí, historií změn a výsledky hledání", "Totéž v tmavém stylu"],
+ kw=["textový editor", "editor kódu", "poznámkový blok"],
+ generic="Textový editor", comment="Textový editor a editor kódu s kartami, zvýrazněním syntaxe a hledáním v souborech",
+ dkw="Text;Editor;Kód;Poznámkový blok;Programování;MCP;", new="Nový dokument",
+ rel="První vydání, rozhraní ve 22 jazycích."),
+"sv": dict(
+ summary="Text- och kodredigerare inspirerad av Notepad++",
+ p="Kladde++ är en inbyggd text- och kodredigerare för GNOME inspirerad av Notepad++, skriven i Rust med GTK 4, libadwaita och GtkSourceView 5. När den stängs behålls alla flikar – även osparade – och den raderar aldrig filer för gott. Kladde++ är ett fristående projekt, inte knutet till eller godkänt av Notepad++.",
+ items=["Flikar, två vyer, en session som behåller osparade dokument (även efter en krasch), namngivna sessioner",
+  "Syntaxfärgning för över 150 språk, användardefinierade språk från Notepad++, vikning, dolda rader, ändringshistorik",
+  "Sök och ersätt med reguljära uttryck, sök och ersätt i filer med förhandsvisning och ångra",
+  "Kolumnläge, flera markörer, makron, radverktyg, jämförelse, komplettering med parametertips",
+  "Kortkommandon från Notepad++ eller GNOME, en kommandopalett och en valfri klassisk menyrad",
+  "Säker sparning som kontrollerar kodningar och ändringar från andra program",
+  "Ett valfritt MCP-gränssnitt för AI-assistenter, avstängt som standard"],
+ cap=["Kod med vikning, funktionslista, ändringshistorik och sökresultat", "Samma sak i den mörka stilen"],
+ kw=["textredigerare", "kodredigerare", "anteckningar"],
+ generic="Textredigerare", comment="Text- och kodredigerare med flikar, syntaxfärgning och sökning i filer",
+ dkw="Text;Redigerare;Kod;Anteckningar;Programmering;MCP;", new="Nytt dokument",
+ rel="Första versionen, gränssnitt på 22 språk."),
+"da": dict(
+ summary="Tekst- og kodeeditor inspireret af Notepad++",
+ p="Kladde++ er en indbygget tekst- og kodeeditor til GNOME inspireret af Notepad++, skrevet i Rust med GTK 4, libadwaita og GtkSourceView 5. Når den lukkes, beholdes alle faneblade – også dem, der ikke er gemt – og den sletter aldrig filer for altid. Kladde++ er et uafhængigt projekt, hverken tilknyttet eller godkendt af Notepad++.",
+ items=["Faneblade, to visninger, en session, der beholder dokumenter, som ikke er gemt (også efter et nedbrud), navngivne sessioner",
+  "Syntaksfremhævning for over 150 sprog, brugerdefinerede sprog fra Notepad++, foldning, skjulte linjer, ændringshistorik",
+  "Søg og erstat med regulære udtryk, søg og erstat i filer med forhåndsvisning og fortryd",
+  "Kolonnetilstand, flere markører, makroer, linjeværktøjer, sammenligning, fuldførelse med parametertip",
+  "Tastaturgenveje fra Notepad++ eller GNOME, en kommandopalet og en valgfri klassisk menulinje",
+  "Sikker gemning, der kontrollerer kodninger og ændringer fra andre programmer",
+  "En valgfri MCP-grænseflade til AI-assistenter, slået fra som standard"],
+ cap=["Kode med foldning, funktionsliste, ændringshistorik og søgeresultater", "Det samme i den mørke stil"],
+ kw=["teksteditor", "kodeeditor", "notesblok"],
+ generic="Teksteditor", comment="Tekst- og kodeeditor med faneblade, syntaksfremhævning og søgning i filer",
+ dkw="Tekst;Editor;Kode;Notesblok;Programmering;MCP;", new="Nyt dokument",
+ rel="Første udgivelse, brugerflade på 22 sprog."),
+"nb": dict(
+ summary="Tekst- og koderedigering inspirert av Notepad++",
+ p="Kladde++ er en innebygd tekst- og kodebehandler for GNOME inspirert av Notepad++, skrevet i Rust med GTK 4, libadwaita og GtkSourceView 5. Når den lukkes, beholdes alle faner – også de som ikke er lagret – og den sletter aldri filer for godt. Kladde++ er et uavhengig prosjekt, verken tilknyttet eller godkjent av Notepad++.",
+ items=["Faner, to visninger, en økt som beholder dokumenter som ikke er lagret (også etter et krasj), navngitte økter",
+  "Syntaksutheving for over 150 språk, brukerdefinerte språk fra Notepad++, bretting, skjulte linjer, endringshistorikk",
+  "Søk og erstatt med regulære uttrykk, søk og erstatt i filer med forhåndsvisning og angre",
+  "Kolonnemodus, flere markører, makroer, linjeverktøy, sammenligning, fullføring med parametertips",
+  "Hurtigtaster fra Notepad++ eller GNOME, en kommandopalett og en valgfri klassisk menylinje",
+  "Trygg lagring som kontrollerer kodinger og endringer fra andre programmer",
+  "Et valgfritt MCP-grensesnitt for KI-assistenter, slått av som standard"],
+ cap=["Kode med bretting, funksjonsliste, endringshistorikk og søkeresultater", "Det samme i den mørke stilen"],
+ kw=["tekstbehandler", "koderedigering", "notisblokk"],
+ generic="Tekstbehandler", comment="Tekst- og koderedigering med faner, syntaksutheving og søk i filer",
+ dkw="Tekst;Redigering;Kode;Notisblokk;Programmering;MCP;", new="Nytt dokument",
+ rel="Første utgave, grensesnitt på 22 språk."),
+"fi": dict(
+ summary="Notepad++:n innoittama teksti- ja koodieditori",
+ p="Kladde++ on Notepad++:n innoittama GNOMEn natiivi teksti- ja koodieditori, kirjoitettu Rustilla käyttäen GTK 4:ää, libadwaitaa ja GtkSourceView 5:tä. Suljettaessa se säilyttää kaikki välilehdet – myös tallentamattomat – eikä koskaan poista tiedostoja lopullisesti. Kladde++ on itsenäinen projekti, joka ei ole Notepad++:aan sidoksissa eikä sen tukema.",
+ items=["Välilehdet, kaksi näkymää, istunto, joka säilyttää tallentamattomat asiakirjat (myös kaatumisen jälkeen), nimetyt istunnot",
+  "Syntaksikorostus yli 150 kielelle, Notepad++:n käyttäjän määrittämät kielet, laskostus, piilotetut rivit, muutoshistoria",
+  "Etsi ja korvaa säännöllisillä lausekkeilla, etsi ja korvaa tiedostoissa esikatselun ja kumoamisen kanssa",
+  "Saraketila, useita kohdistimia, makrot, rivityökalut, vertailu, täydennys parametrivihjeineen",
+  "Notepad++:n tai GNOMEn pikanäppäimet, komentopaletti ja valinnainen perinteinen valikkorivi",
+  "Turvallinen tallennus, joka tarkistaa koodaukset ja muiden ohjelmien tekemät muutokset",
+  "Valinnainen, oletuksena pois päältä oleva MCP-liittymä tekoälyavustajille"],
+ cap=["Koodi laskostuksen, funktioluettelon, muutoshistorian ja hakutulosten kanssa", "Sama tummalla tyylillä"],
+ kw=["tekstieditori", "koodieditori", "muistio"],
+ generic="Tekstieditori", comment="Teksti- ja koodieditori välilehdillä, syntaksikorostuksella ja tiedostohaulla",
+ dkw="Teksti;Editori;Koodi;Muistio;Ohjelmointi;MCP;", new="Uusi asiakirja",
+ rel="Ensimmäinen julkaisu, käyttöliittymä 22 kielellä."),
+"tr": dict(
+ summary="Notepad++'tan esinlenen metin ve kod düzenleyici",
+ p="Kladde++, Notepad++'tan esinlenen, Rust ile GTK 4, libadwaita ve GtkSourceView 5 kullanılarak yazılmış yerel bir GNOME metin ve kod düzenleyicisidir. Kapatıldığında tüm sekmeleri – kaydedilmemiş olanları da – korur ve dosyaları asla kalıcı olarak silmez. Kladde++ bağımsız bir projedir; Notepad++ ile bağlantılı değildir ve onun tarafından desteklenmez.",
+ items=["Sekmeler, iki görünüm, kaydedilmemiş belgeleri koruyan bir oturum (çökmeden sonra da), adlandırılmış oturumlar",
+  "150'den fazla dil için sözdizimi vurgulama, Notepad++ kullanıcı tanımlı dilleri, daraltma, gizli satırlar, değişiklik geçmişi",
+  "Düzenli ifadelerle bul ve değiştir, önizleme ve geri alma ile dosyalarda bul ve değiştir",
+  "Sütun modu, çoklu imleç, makrolar, satır araçları, karşılaştırma, parametre ipuçlu otomatik tamamlama",
+  "Notepad++ veya GNOME klavye kısayolları, komut paleti ve isteğe bağlı klasik menü çubuğu",
+  "Kodlamaları ve başka programların yaptığı değişiklikleri denetleyen güvenli kaydetme",
+  "Yapay zekâ asistanları için isteğe bağlı, varsayılan olarak kapalı bir MCP arayüzü"],
+ cap=["Daraltma, işlev listesi, değişiklik geçmişi ve arama sonuçlarıyla kod", "Aynısı koyu stilde"],
+ kw=["metin düzenleyici", "kod düzenleyici", "not defteri"],
+ generic="Metin Düzenleyici", comment="Sekmeli, sözdizimi vurgulamalı ve dosyalarda aramalı metin ve kod düzenleyici",
+ dkw="Metin;Düzenleyici;Kod;Not defteri;Programlama;MCP;", new="Yeni Belge",
+ rel="İlk sürüm, 22 dilde arayüz."),
+"ru": dict(
+ summary="Редактор текста и кода по мотивам Notepad++",
+ p="Kladde++ – нативный редактор текста и кода для GNOME по мотивам Notepad++, написанный на Rust с GTK 4, libadwaita и GtkSourceView 5. При закрытии он сохраняет все вкладки – в том числе несохранённые – и никогда не удаляет файлы безвозвратно. Kladde++ – независимый проект, не связанный с Notepad++ и не одобренный им.",
+ items=["Вкладки, два вида, сеанс, сохраняющий несохранённые документы (и после сбоя), именованные сеансы",
+  "Подсветка синтаксиса для более чем 150 языков, пользовательские языки Notepad++, сворачивание, скрытые строки, история изменений",
+  "Поиск и замена с регулярными выражениями, поиск и замена в файлах с предпросмотром и отменой",
+  "Режим столбцов, несколько курсоров, макросы, инструменты для строк, сравнение, автодополнение с подсказками параметров",
+  "Сочетания клавиш Notepad++ или GNOME, палитра команд и необязательная классическая строка меню",
+  "Безопасное сохранение с проверкой кодировок и изменений другими программами",
+  "Необязательный, по умолчанию выключенный интерфейс MCP для ИИ-ассистентов"],
+ cap=["Код со сворачиванием, списком функций, историей изменений и результатами поиска", "То же в тёмном стиле"],
+ kw=["текстовый редактор", "редактор кода", "блокнот"],
+ generic="Текстовый редактор", comment="Редактор текста и кода с вкладками, подсветкой синтаксиса и поиском в файлах",
+ dkw="Текст;Редактор;Код;Блокнот;Программирование;MCP;", new="Новый документ",
+ rel="Первый выпуск, интерфейс на 22 языках."),
+"uk": dict(
+ summary="Редактор тексту й коду за мотивами Notepad++",
+ p="Kladde++ – нативний редактор тексту й коду для GNOME за мотивами Notepad++, написаний на Rust з GTK 4, libadwaita і GtkSourceView 5. Під час закриття він зберігає всі вкладки – також незбережені – і ніколи не видаляє файли остаточно. Kladde++ – незалежний проєкт, не пов'язаний із Notepad++ і не схвалений ним.",
+ items=["Вкладки, два вигляди, сеанс, що зберігає незбережені документи (і після збою), іменовані сеанси",
+  "Підсвічування синтаксису для понад 150 мов, мови користувача Notepad++, згортання, приховані рядки, історія змін",
+  "Пошук і заміна з регулярними виразами, пошук і заміна у файлах з попереднім переглядом і скасуванням",
+  "Режим стовпців, кілька курсорів, макроси, інструменти для рядків, порівняння, автодоповнення з підказками параметрів",
+  "Клавіатурні скорочення Notepad++ або GNOME, палітра команд і необов'язковий класичний рядок меню",
+  "Безпечне збереження з перевіркою кодувань і змін іншими програмами",
+  "Необов'язковий, типово вимкнений інтерфейс MCP для ШІ-асистентів"],
+ cap=["Код зі згортанням, списком функцій, історією змін і результатами пошуку", "Те саме в темному стилі"],
+ kw=["текстовий редактор", "редактор коду", "блокнот"],
+ generic="Текстовий редактор", comment="Редактор тексту й коду з вкладками, підсвічуванням синтаксису та пошуком у файлах",
+ dkw="Текст;Редактор;Код;Блокнот;Програмування;MCP;", new="Новий документ",
+ rel="Перший випуск, інтерфейс 22 мовами."),
+"ja": dict(
+ summary="Notepad++ に着想を得たテキスト・コードエディター",
+ p="Kladde++ は Notepad++ に着想を得た GNOME ネイティブのテキスト・コードエディターで、Rust と GTK 4、libadwaita、GtkSourceView 5 で書かれています。閉じるときにすべてのタブ (未保存のものも含む) を保持し、ファイルを完全に削除することはありません。Kladde++ は独立したプロジェクトであり、Notepad++ と提携も承認もされていません。",
+ items=["タブ、2 つのビュー、未保存のドキュメントを (クラッシュ後も) 保持するセッション、名前付きセッション",
+  "150 以上の言語の構文ハイライト、Notepad++ のユーザー定義言語、折りたたみ、行の非表示、変更履歴",
+  "正規表現による検索と置換、プレビューと取り消しに対応したファイル内検索・置換",
+  "矩形選択モード、マルチカーソル、マクロ、行ツール、比較、引数のヒント付き自動補完",
+  "Notepad++ または GNOME のキーボードショートカット、コマンドパレット、オプションのクラシックメニューバー",
+  "エンコーディングと他のプログラムによる変更を確認する安全な保存",
+  "AI アシスタント用の MCP インターフェース (オプション、既定ではオフ)"],
+ cap=["折りたたみ、関数一覧、変更履歴、検索結果を表示したコード", "同じ画面のダークスタイル"],
+ kw=["テキストエディター", "コードエディター", "メモ帳"],
+ generic="テキストエディター", comment="タブ、構文ハイライト、ファイル内検索を備えたテキスト・コードエディター",
+ dkw="テキスト;エディター;コード;メモ帳;プログラミング;MCP;", new="新しいドキュメント",
+ rel="最初のリリース。インターフェースは 22 言語に対応。"),
+"zh_CN": dict(
+ summary="受 Notepad++ 启发的文本和代码编辑器",
+ p="Kladde++ 是一个受 Notepad++ 启发的 GNOME 原生文本和代码编辑器，使用 Rust 及 GTK 4、libadwaita 和 GtkSourceView 5 编写。关闭时它会保留所有标签页（包括未保存的），并且从不永久删除文件。Kladde++ 是一个独立项目，与 Notepad++ 无关联，也未获其认可。",
+ items=["标签页、两个视图、保留未保存文档的会话（崩溃后也是）、命名会话",
+  "150 多种语言的语法高亮、Notepad++ 用户自定义语言、折叠、隐藏行、更改历史",
+  "使用正则表达式查找和替换，带预览和撤销的在文件中查找和替换",
+  "列模式、多光标、宏、行工具、比较、带参数提示的自动补全",
+  "Notepad++ 或 GNOME 键盘快捷键、命令面板和可选的经典菜单栏",
+  "检查编码和其他程序所做更改的安全保存",
+  "可选的、默认关闭的面向 AI 助手的 MCP 接口"],
+ cap=["带折叠、函数列表、更改历史和搜索结果的代码", "深色风格下的同一画面"],
+ kw=["文本编辑器", "代码编辑器", "记事本"],
+ generic="文本编辑器", comment="带标签页、语法高亮和文件内搜索的文本和代码编辑器",
+ dkw="文本;编辑器;代码;记事本;编程;MCP;", new="新建文档",
+ rel="首个版本，界面支持 22 种语言。"),
+"ko": dict(
+ summary="Notepad++에서 영감을 받은 텍스트 및 코드 편집기",
+ p="Kladde++는 Notepad++에서 영감을 받은 GNOME 네이티브 텍스트 및 코드 편집기로, Rust와 GTK 4, libadwaita, GtkSourceView 5로 작성되었습니다. 닫을 때 모든 탭 (저장하지 않은 탭 포함)을 유지하며, 파일을 영구 삭제하지 않습니다. Kladde++는 독립 프로젝트이며 Notepad++와 제휴하거나 보증받지 않았습니다.",
+ items=["탭, 두 개의 보기, 저장하지 않은 문서를 유지하는 세션 (충돌 후에도), 이름 있는 세션",
+  "150개 이상의 언어 구문 강조, Notepad++ 사용자 정의 언어, 접기, 줄 숨기기, 변경 기록",
+  "정규 표현식 찾기 및 바꾸기, 미리 보기와 실행 취소가 있는 파일에서 찾기 및 바꾸기",
+  "열 모드, 다중 커서, 매크로, 줄 도구, 비교, 매개변수 힌트가 있는 자동 완성",
+  "Notepad++ 또는 GNOME 바로 가기 키, 명령 팔레트, 선택 사항인 클래식 메뉴 표시줄",
+  "인코딩과 다른 프로그램의 변경을 확인하는 안전한 저장",
+  "AI 도우미를 위한 선택 사항 MCP 인터페이스 (기본값은 꺼짐)"],
+ cap=["접기, 함수 목록, 변경 기록, 검색 결과가 있는 코드", "어두운 스타일의 같은 화면"],
+ kw=["텍스트 편집기", "코드 편집기", "메모장"],
+ generic="텍스트 편집기", comment="탭, 구문 강조, 파일에서 찾기를 갖춘 텍스트 및 코드 편집기",
+ dkw="텍스트;편집기;코드;메모장;프로그래밍;MCP;", new="새 문서",
+ rel="첫 릴리스, 22개 언어 인터페이스."),
+"hi": dict(
+ summary="Notepad++ से प्रेरित टेक्स्ट और कोड एडिटर",
+ p="Kladde++ Notepad++ से प्रेरित एक नेटिव GNOME टेक्स्ट और कोड एडिटर है, जो Rust में GTK 4, libadwaita और GtkSourceView 5 के साथ लिखा गया है। बंद करने पर यह सभी टैब रखता है – बिना सहेजे भी – और फ़ाइलें कभी स्थायी रूप से नहीं हटाता। Kladde++ एक स्वतंत्र प्रोजेक्ट है, न Notepad++ से संबद्ध, न उसके द्वारा समर्थित।",
+ items=["टैब, दो दृश्य, बिना सहेजे दस्तावेज़ों को रखने वाला सत्र (क्रैश के बाद भी), नामित सत्र",
+  "150 से अधिक भाषाओं के लिए सिंटैक्स हाइलाइटिंग, Notepad++ की उपयोगकर्ता परिभाषित भाषाएँ, संक्षिप्त करना, छिपी पंक्तियाँ, परिवर्तन इतिहास",
+  "रेगुलर एक्सप्रेशन के साथ खोजें और बदलें, पूर्वावलोकन और पूर्ववत के साथ फ़ाइलों में खोजें और बदलें",
+  "कॉलम मोड, एकाधिक कर्सर, मैक्रो, पंक्ति उपकरण, तुलना, पैरामीटर संकेत के साथ स्वतः पूर्ण",
+  "Notepad++ या GNOME कीबोर्ड शॉर्टकट, कमांड पैलेट और वैकल्पिक क्लासिक मेनू बार",
+  "एन्कोडिंग और दूसरे प्रोग्रामों के बदलावों की जाँच करने वाला सुरक्षित सहेजना",
+  "एआई सहायकों के लिए वैकल्पिक, डिफ़ॉल्ट रूप से बंद MCP इंटरफ़ेस"],
+ cap=["संक्षिप्त करना, फ़ंक्शन सूची, परिवर्तन इतिहास और खोज परिणामों के साथ कोड", "गहरी शैली में वही"],
+ kw=["टेक्स्ट एडिटर", "कोड एडिटर", "नोटपैड"],
+ generic="टेक्स्ट एडिटर", comment="टैब, सिंटैक्स हाइलाइटिंग और फ़ाइलों में खोज वाला टेक्स्ट और कोड एडिटर",
+ dkw="टेक्स्ट;एडिटर;कोड;नोटपैड;प्रोग्रामिंग;MCP;", new="नया दस्तावेज़",
+ rel="पहली रिलीज़, 22 भाषाओं में इंटरफ़ेस।"),
+"tlh": dict(
+ summary="ghItlh ngoq je choHwI' (Notepad++ ruchmoH)",
+ p="Kladde++ ghaH GNOME ghItlh ngoq je choHwI', Notepad++ ruchmoH; Rust, GTK 4, libadwaita, GtkSourceView 5 je lo'DI' ghItlhlu'. SoQmoHlu'DI' QIn mI'mey Hoch pol – pollu'be'bogh je – 'ej not reH De'wI' teywI' Qaw'. Kladde++ jInmol nIH ghaH; Notepad++ rarbe' 'ej Notepad++ QaHbe'. (tlhIngan Hol mughmeH mu'mey: fan mughghach, ngo'be'.)",
+ items=["QIn mI'mey, cha' legh, poH ghItlhmey pollu'be'bogh polbogh (Qaw'pu'DI' je), poHmey pong ghajbogh",
+  "150 law' Holmey mu'tlhegh wovmoH, Notepad++ lo'wI' Holmey, lup, tlheghmey So'lu'bogh, choH qun",
+  "mu'tlhegh mIw lo'DI' nej tam je, De'wI' teywI'mey Daq nej tam je ('ang chel je)",
+  "tut lo', ghItlhwI' law', ra'wI' tlheghmey, tlhegh janmey, qel, rIn'eghmoH",
+  "Notepad++ pagh GNOME leQmey, ra' nav, HIDjolev ngo' (DaneHchugh)",
+  "pol Hung: ngoq choHmey latlh ghun choHmey je nuD",
+  "De'wI' boQ MCP HIDjolev (DaneHchugh; motlh Qapbe')"],
+ cap=["ngoq: lup, Qap tetlh, choH qun, nej ghotvam je", "rap, Hurgh mIw"],
+ kw=["ghItlh choHwI'", "ngoq choHwI'"],
+ generic="ghItlh choHwI'", comment="ghItlh ngoq je choHwI': QIn mI'mey, mu'tlhegh wovmoH, De'wI' teywI'mey Daq nej",
+ dkw="ghItlh;choHwI';ngoq;MCP;", new="ghItlh chu'",
+ rel="wa'DIch lI'; 22 Holmey HIDjolev."),
+}
+
+LANGS = [l.strip() for l in open("po/LINGUAS", encoding="utf-8") if l.strip() and not l.startswith("#")]
+assert set(LANGS) == set(T), set(LANGS) ^ set(T)
+ORDER = ["en"] + [l for l in LANGS if l != "en"]
+
+
+def x(s):
+    return escape(s, {'"': "&quot;"})
+
+
+def attr(l):
+    return "" if l == "en" else f' xml:lang="{l}"'
+
+
+def metainfo():
+    o = ['<?xml version="1.0" encoding="UTF-8"?>',
+         "<!-- Generated by tools/gen_appdata.py (translations: po/ and TRANSLATING.md); edit the script, not this file. -->",
+         '<component type="desktop-application">',
+         "  <id>app.kladde.Kladde</id>",
+         "  <metadata_license>CC0-1.0</metadata_license>",
+         "  <project_license>GPL-3.0-or-later</project_license>",
+         "  <name>Kladde++</name>"]
+    for l in ORDER:
+        o.append(f"  <summary{attr(l)}>{x(T[l]['summary'])}</summary>")
+    o.append("  <description>")
+    for l in ORDER:
+        o.append(f"    <p{attr(l)}>{x(T[l]['p'])}</p>")
+    o.append("    <ul>")
+    for i in range(7):
+        for l in ORDER:
+            o.append(f"      <li{attr(l)}>{x(T[l]['items'][i])}</li>")
+    o.append("    </ul>")
+    o.append("  </description>")
+    o += ['  <launchable type="desktop-id">app.kladde.Kladde.desktop</launchable>',
+          f'  <url type="homepage">{REPO}</url>',
+          f'  <url type="bugtracker">{REPO}/issues</url>',
+          f'  <url type="vcs-browser">{REPO}</url>',
+          f'  <url type="help">{REPO}#readme</url>',
+          f'  <url type="translate">{REPO}/blob/main/TRANSLATING.md</url>',
+          f'  <url type="contribute">{REPO}/blob/main/CONTRIBUTING.md</url>',
+          '  <translation type="gettext">kladde</translation>',
+          '  <content_rating type="oars-1.1"/>',
+          '  <developer id="io.github.luff-biz">',
+          "    <name>Kladde++ contributors</name>",
+          '    <name xml:lang="de">Kladde++-Mitwirkende</name>',
+          "  </developer>",
+          "  <categories>", "    <category>Utility</category>", "    <category>TextEditor</category>",
+          "    <category>Development</category>", "  </categories>", "  <keywords>"]
+    for l in ORDER:
+        for k in T[l]["kw"]:
+            o.append(f"    <keyword{attr(l)}>{x(k)}</keyword>")
+    o.append("  </keywords>")
+    o.append("  <screenshots>")
+    for n, (img, default) in enumerate([("kladde-light.png", True), ("kladde-dark.png", False)]):
+        o.append('    <screenshot type="default">' if default else "    <screenshot>")
+        for l in ORDER:
+            o.append(f"      <caption{attr(l)}>{x(T[l]['cap'][n])}</caption>")
+        o.append(f'      <image type="source" width="1100" height="720">{RAW}/data/screenshots/{img}</image>')
+        o.append("    </screenshot>")
+    o.append("  </screenshots>")
+    o += ["  <branding>", '    <color type="primary" scheme_preference="light">#99c1f1</color>',
+          '    <color type="primary" scheme_preference="dark">#1a5fb4</color>', "  </branding>",
+          "  <requires>", '    <display_length compare="ge">360</display_length>', "  </requires>",
+          "  <supports>", "    <control>keyboard</control>", "    <control>pointing</control>", "  </supports>",
+          "  <provides>", "    <binary>kladde</binary>", "  </provides>",
+          "  <releases>", '    <release version="0.1.0" date="2026-12-03">', "      <description>"]
+    for l in ORDER:
+        o.append(f"        <p{attr(l)}>{x(T[l]['rel'])}</p>")
+    o += ["      </description>", "    </release>", "  </releases>", "</component>"]
+    return "\n".join(o) + "\n"
+
+
+def desktop():
+    def loc(key, field):
+        r = [f"{key}={T['en'][field]}"]
+        r += [f"{key}[{l}]={T[l][field]}" for l in ORDER if l != "en"]
+        return r
+    o = ["[Desktop Entry]", "Name=Kladde++"] + loc("GenericName", "generic") + loc("Comment", "comment") + [
+        "Exec=kladde %F", "Icon=app.kladde.Kladde", "Terminal=false", "Type=Application", "StartupNotify=true",
+        "DBusActivatable=false", "Categories=GTK;GNOME;Utility;TextEditor;"] + loc("Keywords", "dkw") + [
+        "MimeType=text/plain;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-python;text/x-rust;text/x-java;text/x-go;text/x-csharp;text/x-sql;text/x-php;text/x-ruby;text/x-perl;text/x-lua;text/x-makefile;text/x-patch;text/x-diff;text/markdown;text/html;text/css;text/csv;text/xml;text/x-log;text/x-ini;application/json;application/xml;application/x-shellscript;application/javascript;application/typescript;application/x-yaml;application/toml;application/x-desktop;",
+        '# (one window with tabs: "New Window" would only show the same window – so only "New Document")',
+        "Actions=new-document;", "", "[Desktop Action new-document]"] + loc("Name", "new") + ["Exec=kladde --new"]
+    return "\n".join(o) + "\n"
+
+
+if __name__ == "__main__":
+    import sys
+    m, d = metainfo(), desktop()
+    if "--check" in sys.argv:
+        ok = open("data/app.kladde.Kladde.metainfo.xml", encoding="utf-8").read() == m and \
+             open("data/app.kladde.Kladde.desktop", encoding="utf-8").read() == d
+        print("gen_appdata: up to date" if ok else "gen_appdata: OUT OF DATE – run python3 tools/gen_appdata.py")
+        sys.exit(0 if ok else 1)
+    open("data/app.kladde.Kladde.metainfo.xml", "w", encoding="utf-8").write(m)
+    open("data/app.kladde.Kladde.desktop", "w", encoding="utf-8").write(d)
+    print(f"gen_appdata: {len(ORDER)} languages written ({REPO})")

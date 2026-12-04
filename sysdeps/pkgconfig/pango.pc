@@ -1,0 +1,8 @@
+prefix=/usr
+libdir=${pcfiledir}/../lib
+Name: pango
+Description: runtime stub for pango
+Version: 1.58.2
+Requires: gobject-2.0
+Libs: -L${libdir} -lpango-1.0
+Cflags:
