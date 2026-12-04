@@ -52,6 +52,7 @@ pub enum Lock {
 
 /// Opens (or makes) the lock file of `dir` and takes its lock without waiting.
 pub fn lock_file(dir: &std::path::Path) -> (Lock, Option<std::fs::File>) {
+    // write-path(own): the lock file of the configuration folder
     // write-check(own-process): the lock of the settings folder that tells which Kladde++ is the main one
     use std::os::fd::AsRawFd;
     use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};

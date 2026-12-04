@@ -478,6 +478,7 @@ fn now_secs() -> u64 {
 
 /// Appends a line to manifest.jsonl (written through before it returns).
 fn append(dir: &Path, line: &Line) -> std::io::Result<()> {
+    // write-path(own): the manifest of a backup folder of Kladde++
     // write-check(caller: apply, undo_last): the manifest of the backup of a replacement
     use std::io::Write;
     use std::os::unix::fs::OpenOptionsExt;
@@ -575,23 +576,17 @@ fn new_backup_dir(root: &Path) -> std::io::Result<PathBuf> {
     Err(std::io::Error::other(crate::i18n::t("kein freier Name für die Sicherung")))
 }
 
-/// Writes `new` over `path`: in place for a file with several hard links (all
-/// names see it), else atomically – never through a symbolic link.
+/// Writes `new` over `path` – never through a symbolic link. Issue #32: the
+/// one write path of the person's files (owner and group of another user's
+/// file stay, hard links stay, a full disk leaves the file intact).
 fn write_file(path: &Path, new: &[u8], still: &dyn Fn() -> bool) -> std::io::Result<bool> {
     // write-check(caller: apply, undo_last): one file of a replacement or of its undo
-    use std::os::unix::fs::MetadataExt;
+    use std::io::Write;
     let m = std::fs::symlink_metadata(path)?;
     if m.file_type().is_symlink() {
         return Err(std::io::Error::other(crate::i18n::t("ist eine symbolische Verknüpfung")));
     }
-    if m.nlink() > 1 {
-        if !still() {
-            return Ok(false);
-        }
-        textio::write_in_place(path, new)?;
-        return Ok(true);
-    }
-    textio::atomic_write_if_nofollow(path, new, still)
+    textio::write_user_file(path, &mut |f| f.write_all(new), still, None, textio::UserWrite { nofollow: true, anonymous: false })
 }
 
 /// Writes the chosen changes of the files on disk (not those open in Kladde++).

@@ -599,6 +599,7 @@ impl Editor {
 
 /// Makes the built-in code colour schemes ("Klassisch" light/dark) known to GtkSourceView.
 pub fn install_style_schemes() {
+    // write-path(own): Kladde++'s style schemes in its data folder
     // write-check(cache): the built-in schemes (the same bytes for every Kladde++)
     const SCHEMES: &[(&str, &str)] = &[
         ("kladde-classic.xml", include_str!("../data/styles/kladde-classic.xml")),

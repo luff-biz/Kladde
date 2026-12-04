@@ -187,6 +187,47 @@ free = [f"{p}:{i}" for p in glob.glob("src/*.rs") for i, l in enumerate(open(p, 
 if free:
     problems.append(f"free-text write-check: {free}")
     print(f"  FAIL free-text exceptions left: {free}")
+# issue #32: the person's files go through ONE write path, textio::write_user_file
+# (owner and group of another user's file, hard links, a full disk – #11, #24).
+# Any function outside textio.rs that writes a file directly – the low routines
+# atomic_write*/write_in_place*, fs::write, File::create, OpenOptions with
+# write/create/append, GIO's replace – must say why that is not a file of the
+# person, with ONE typed marker:
+#   // write-path(own): <why>      Kladde++'s own files (settings, caches, backups,
+#                                  styles, locks, temporary files)
+#   // write-path(remote): <why>   a target without a local path (GIO), next to a
+#                                  local one that goes through write_user_file
+#                                  (or its wrapper save_bytes)
+#   // write-path(new): <why>      a new file the person named, made with
+#                                  create_new only (nothing existing is written)
+# and the known writers of the person's files must call write_user_file.
+LOW = re.compile(
+    r"\batomic_write\(|\batomic_write_if\(|\batomic_write_if_nofollow\(|\batomic_write_nofollow\(|\batomic_write_stream\("
+    r"|\bwrite_in_place\(|\bwrite_in_place_from\(|std::fs::write\(|File::create\(|\.write\(true\)|\.create\(true\)"
+    r"|\.create_new\(true\)|\.append\(true\)|replace_contents|\.replace_future\(|\.replace\(None"
+)
+MARK = re.compile(r"write-path\((own|remote|new)\):\s*\S")
+direct = 0
+for p, name, body, line in funcs:
+    if p == "src/textio.rs" or not LOW.search(code(body)):
+        continue
+    direct += 1
+    m = MARK.search(body)
+    if not m:
+        problems.append(f"{p}:{line} fn {name}: writes directly, outside textio::write_user_file")
+        print(f"  FAIL {p}:{line} fn {name}: writes a file directly – the person's files go through textio::write_user_file; Kladde++'s own: // write-path(own): <why>")
+    elif m.group(1) == "new" and sorted(set(x.group(0) for x in LOW.finditer(code(body)))) not in ([".create_new(true)"], [".create_new(true)", ".write(true)"]):
+        problems.append(f"{p}:{line} fn {name}: write-path(new) writes more than a new file")
+        print(f"  FAIL {p}:{line} fn {name}: write-path(new) but it writes more than create_new")
+    elif m.group(1) == "remote" and not (calls(body, "write_user_file") or calls(body, "save_bytes")):
+        problems.append(f"{p}:{line} fn {name}: write-path(remote) without write_user_file for local targets")
+        print(f"  FAIL {p}:{line} fn {name}: write-path(remote) but local targets don't go through write_user_file")
+for p, name in [("src/textio.rs", "save_bytes"), ("src/textio.rs", "atomic_write_config"), ("src/replacefiles.rs", "write_file"), ("src/export.rs", "write_export")]:
+    fs_ = [f for f in by_name.get(name, []) if f[0] == p]
+    if not fs_ or not any(calls(f[2], "write_user_file") for f in fs_):
+        problems.append(f"{p} fn {name} does not use write_user_file")
+        print(f"  FAIL {p} fn {name}: a writer of the person's files that does not use textio::write_user_file")
+print(f"check-writes33: issue #32 – {direct} functions write directly outside textio.rs")
 fio = open("src/fileio.rs", encoding="utf-8").read()
 doc = open("src/document.rs", encoding="utf-8").read()
 inst = open("src/instance.rs", encoding="utf-8").read()

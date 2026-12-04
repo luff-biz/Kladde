@@ -878,7 +878,9 @@ pub fn atomic_write_config(path: &Path, bytes: &[u8], private: bool) -> std::io:
     if private {
         atomic_write_private(&target, bytes)
     } else {
-        atomic_write(&target, bytes)
+        // issue #32: like every file of the person (owner, hard links, full disk)
+        use std::io::Write;
+        write_user_file(&target, &mut |f| f.write_all(bytes), &|| true, None, UserWrite::default()).map(|_| ())
     }
 }
 
@@ -950,10 +952,24 @@ thread_local! {
 /// reserved in the file itself (fallocate), and only then the file is
 /// overwritten. Should that still fail, the old content is written back; an
 /// error after which the file is NOT the old one any more is a `Damaged`.
+#[cfg_attr(not(test), allow(dead_code))]
 pub fn write_in_place(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     // write-check(routine): the shared routine for files with several hard links
-    use std::io::{Read, Seek, Write};
-    use std::os::fd::AsRawFd;
+    use std::io::Write;
+    write_in_place_from(path, &mut |f| f.write_all(bytes))
+}
+
+/// A temporary file of `write_in_place_from` (removed again at its end).
+struct Staged(PathBuf, std::fs::File);
+
+/// `write_in_place` for content that `fill` writes (issue #32: also an export
+/// of hundreds of megabytes). The new content is staged completely first – in
+/// a temporary file next to the target (that proves the room on its file
+/// system), or, where the folder allows no new file, in the temporary folder –
+/// and only then copied into the file.
+pub fn write_in_place_from(path: &Path, fill: &mut dyn FnMut(&mut std::fs::File) -> std::io::Result<()>) -> std::io::Result<()> {
+    // write-check(routine): the shared routine for writing into a file itself
+    use std::io::Read;
     use std::os::unix::fs::OpenOptionsExt;
     let mut f = std::fs::OpenOptions::new().read(true).write(true).custom_flags(libc::O_NOFOLLOW).open(path)?;
     if !f.metadata()?.is_file() {
@@ -961,29 +977,52 @@ pub fn write_in_place(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     }
     let mut old = Vec::new();
     f.read_to_end(&mut old)?;
-    // 1. the whole new content in a temporary file (proves the room; removed again)
+    // 1. the whole new content in a temporary file (removed again at the end)
     let dir = path.parent().filter(|d| !d.as_os_str().is_empty()).map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-    for attempt in 0..100u32 {
-        let t = dir.join(format!(".{name}.kladde-{}-{attempt}.tmp", std::process::id()));
-        match std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&t) {
-            Ok(mut tf) => {
-                let r = tf.write_all(bytes).and_then(|_| tf.sync_all());
-                drop(tf);
-                let _ = std::fs::remove_file(&t);
-                r?;
-                break;
+    let stage_in = |dir: &Path| -> std::io::Result<Option<Staged>> {
+        for attempt in 0..100u32 {
+            let t = dir.join(format!(".{name}.kladde-{}-{attempt}.tmp", std::process::id()));
+            match std::fs::OpenOptions::new().read(true).write(true).create_new(true).mode(0o600).open(&t) {
+                Ok(tf) => return Ok(Some(Staged(t, tf))),
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                // a folder without write permission (the file itself is writable)
+                Err(e) if matches!(e.raw_os_error(), Some(libc::EACCES) | Some(libc::EPERM) | Some(libc::EROFS)) => return Ok(None),
+                Err(e) => return Err(e),
             }
-            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
-            // a folder without write permission (the file itself is writable): step 2 only
-            Err(e) if matches!(e.raw_os_error(), Some(libc::EACCES) | Some(libc::EPERM) | Some(libc::EROFS)) => break,
-            Err(e) => return Err(e),
         }
-    }
+        Err(std::io::Error::new(std::io::ErrorKind::AlreadyExists, crate::i18n::t("keine temporäre Datei möglich")))
+    };
+    let mut staged = match stage_in(&dir)? {
+        Some(s) => s,
+        None => stage_in(&std::env::temp_dir())?.ok_or_else(|| std::io::Error::from_raw_os_error(libc::EACCES))?,
+    };
+    let stage_path = staged.0.clone();
+    let r = in_place_staged(path, &mut f, &old, &mut staged.1, fill);
+    drop(staged);
+    let _ = std::fs::remove_file(&stage_path);
+    r
+}
+
+/// Steps 1–4 of `write_in_place_from` with the staging file open.
+fn in_place_staged(
+    path: &Path,
+    f: &mut std::fs::File,
+    old: &[u8],
+    stage: &mut std::fs::File,
+    fill: &mut dyn FnMut(&mut std::fs::File) -> std::io::Result<()>,
+) -> std::io::Result<()> {
+    // write-check(caller: write_in_place_from): writes only into the file it was given
+    use std::io::{Read, Seek, Write};
+    use std::os::fd::AsRawFd;
+    let staged = (PathBuf::new(), stage);
+    fill(staged.1)?;
+    staged.1.sync_all()?;
+    let new_len = staged.1.metadata()?.len();
     // 2. the room in the file itself (where the file system can reserve it)
-    if bytes.len() > old.len() {
+    if new_len > old.len() as u64 {
         // SAFETY: fallocate on an open fd
-        let r = unsafe { libc::fallocate(f.as_raw_fd(), libc::FALLOC_FL_KEEP_SIZE, 0, bytes.len() as libc::off_t) };
+        let r = unsafe { libc::fallocate(f.as_raw_fd(), libc::FALLOC_FL_KEEP_SIZE, 0, new_len as libc::off_t) };
         if r != 0 {
             let e = std::io::Error::last_os_error();
             if !matches!(e.raw_os_error(), Some(libc::EOPNOTSUPP) | Some(libc::ENOSYS) | Some(libc::EINVAL)) {
@@ -992,31 +1031,45 @@ pub fn write_in_place(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
         }
     }
     // 3. overwrite: the whole new content first, then cut to its length, then synced
-    let write = |f: &mut std::fs::File, b: &[u8], fail_after: Option<usize>| -> std::io::Result<()> {
-        f.seek(std::io::SeekFrom::Start(0))?;
-        match fail_after {
-            Some(n) if n < b.len() => {
-                f.write_all(&b[..n])?;
-                return Err(std::io::Error::from_raw_os_error(libc::ENOSPC));
-            }
-            _ => f.write_all(b)?,
-        }
-        f.set_len(b.len() as u64)?;
-        f.sync_all()
-    };
     #[cfg(test)]
     let fail_after = FAIL_IN_PLACE_AFTER.with(|c| c.get());
     #[cfg(not(test))]
     let fail_after: Option<usize> = None;
-    let Err(e) = write(&mut f, bytes, fail_after) else { return Ok(()) };
+    let copy_new = |f: &mut std::fs::File, src: &mut std::fs::File| -> std::io::Result<()> {
+        f.seek(std::io::SeekFrom::Start(0))?;
+        src.seek(std::io::SeekFrom::Start(0))?;
+        let mut buf = vec![0u8; 1 << 20];
+        let mut done = 0usize;
+        loop {
+            let k = src.read(&mut buf)?;
+            if k == 0 {
+                break;
+            }
+            if let Some(n) = fail_after {
+                if done + k > n {
+                    f.write_all(&buf[..n - done])?;
+                    return Err(std::io::Error::from_raw_os_error(libc::ENOSPC));
+                }
+            }
+            f.write_all(&buf[..k])?;
+            done += k;
+        }
+        f.set_len(new_len)?;
+        f.sync_all()
+    };
+    let Err(e) = copy_new(f, staged.1) else { return Ok(()) };
     // 4. it failed in the middle: the old content back, checked by reading it again
     #[cfg(test)]
     let restore_fails = FAIL_RESTORE.with(|c| c.get());
     #[cfg(not(test))]
     let restore_fails = false;
-    let restored = !restore_fails
-        && write(&mut f, &old, None).is_ok()
-        && std::fs::read(path).is_ok_and(|now| now == old);
+    let put_back = |f: &mut std::fs::File| -> std::io::Result<()> {
+        f.seek(std::io::SeekFrom::Start(0))?;
+        f.write_all(old)?;
+        f.set_len(old.len() as u64)?;
+        f.sync_all()
+    };
+    let restored = !restore_fails && put_back(f).is_ok() && std::fs::read(path).is_ok_and(|now| now == old);
     if restored {
         Err(e)
     } else {
@@ -1033,26 +1086,72 @@ pub fn write_in_place(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 /// file is unchanged unless `left_damaged(&e)`.
 pub fn save_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     // write-check(routine): the shared routine for saving documents
+    use std::io::Write;
+    write_user_file(path, &mut |f| f.write_all(bytes), &|| true, None, UserWrite::default()).map(|_| ())
+}
+
+/// How `write_user_file` treats the path.
+#[derive(Clone, Copy, Default)]
+pub struct UserWrite {
+    /// a symbolic link at the path is refused (never followed or replaced)
+    pub nofollow: bool,
+    /// the temporary file of an atomic write has no name until it is complete
+    pub anonymous: bool,
+}
+
+/// Issue #32: the ONE way of writing a file of the person – saving, "Save a
+/// Copy", the hex view, "In Dateien ersetzen" and its undo, export, session
+/// and project files the person names. `fill` writes the content.
+///
+/// - #24: a file whose owner or group a new file of this process could not get
+///   (another user's file, a group we are not in), a file with several hard
+///   links and a writable file in a folder where no new file may be made are
+///   written in place like GIO does – a replacement would make them ours or
+///   cut the other names off; every other file atomically (temporary file,
+///   fsync, owner/permissions/ACLs/xattrs, rename).
+/// - #11: in place, the whole new content is written to a temporary file
+///   first, so a full disk leaves the file intact (`write_in_place_from`).
+/// - A file without write permission is never replaced behind its back.
+///
+/// Ok(false): `still_wanted()` said no right before the write (with `lock`
+/// held for that check), the file is unchanged.
+pub fn write_user_file(
+    path: &Path,
+    fill: &mut dyn FnMut(&mut std::fs::File) -> std::io::Result<()>,
+    still_wanted: &dyn Fn() -> bool,
+    lock: Option<&std::sync::Mutex<()>>,
+    opts: UserWrite,
+) -> std::io::Result<bool> {
+    // write-check(routine): the one write routine for the person's files (issue #32)
     use std::os::unix::fs::MetadataExt;
     let m = std::fs::symlink_metadata(path);
-    // issue #24: a file whose owner or group a new file of this process could not
-    // get (another user's file, a group we are not in) is written in place like
-    // GIO does – a replacement would make it ours
-    let in_place = match &m {
-        Ok(m) if m.file_type().is_file() => {
-            m.nlink() > 1 || path.parent().is_some_and(|d| !d.as_os_str().is_empty() && !dir_writable(d)) || !owner_keepable(m)
-        }
-        _ => false,
-    };
+    if opts.nofollow && m.as_ref().is_ok_and(|m| m.file_type().is_symlink()) {
+        return Err(std::io::Error::other(crate::i18n::t("ist eine symbolische Verknüpfung – nicht geschrieben")));
+    }
+    let is_file = m.as_ref().is_ok_and(|m| m.file_type().is_file());
     // a file without write permission is never replaced behind its back (a
     // rename in a writable folder could; GIO refused it too)
-    if m.as_ref().is_ok_and(|m| m.file_type().is_file()) && !file_writable(path) {
+    if is_file && !file_writable(path) {
         return Err(std::io::Error::from_raw_os_error(libc::EACCES));
     }
+    let in_place = match &m {
+        Ok(m) if is_file => m.nlink() > 1 || path.parent().is_some_and(|d| !d.as_os_str().is_empty() && !dir_writable(d)) || !owner_keepable(m),
+        _ => false,
+    };
     if in_place {
-        return write_in_place(path, bytes);
+        {
+            let _guard = lock.map(|l| l.lock().unwrap_or_else(|e| e.into_inner()));
+            if !still_wanted() {
+                return Ok(false);
+            }
+        }
+        return write_in_place_from(path, fill).map(|_| true);
     }
-    atomic_write_if(path, bytes, &|| true, None).map(|_| ())
+    let p = path.to_path_buf();
+    let nofollow = opts.nofollow;
+    // (a link put there meanwhile: checked again right before the rename)
+    let check = move || (!nofollow || !std::fs::symlink_metadata(&p).is_ok_and(|m| m.file_type().is_symlink())) && still_wanted();
+    atomic_write_stream(path, fill, &check, lock, opts.anonymous)
 }
 
 /// Issue #24: whether a new file of this process can get the owner and group of

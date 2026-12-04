@@ -98,6 +98,7 @@ mod checks35;
 mod checks36;
 mod checks37;
 mod checks38;
+mod checks39;
 mod primary;
 mod rawbytes;
 mod testdir;
@@ -228,6 +229,8 @@ pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 fn main() -> glib::ExitCode {
     // (debug builds, issue #24) the save of tools/check-owner38.sh
     checks38::cli_hook();
+    // (debug builds, issue #32) the writes of tools/check-owner39.sh
+    checks39::cli_hook();
     // write-check(cli): the folder given with -settingsDir on the command line
     // a library looping on a warning must not fill the disk with log output
     loglimit::install();
@@ -618,6 +621,8 @@ fn show(ed: &Rc<Editor>) {
 }
 
 fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>, screenshot: Option<PathBuf>, nosession: bool) -> Rc<Editor> {
+
+    // write-path(own): demo files of the picture mode in the isolated check folder (debug builds)
     // write-check(debug): demo files of the picture mode in the isolated check folder
     if let Some(ed) = state.borrow().as_ref() {
         return ed.clone();
@@ -1493,6 +1498,12 @@ fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>
                             e3.apply_settings_to_all();
                         }
                     });
+                });
+            }
+            if dev_env("KLADDE_SCREENSHOT_ROUND39").is_ok() {
+                let ed2 = ed.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+                    checks39::round39_checks(&ed2);
                 });
             }
             if dev_env("KLADDE_SCREENSHOT_ROUND38").is_ok() {

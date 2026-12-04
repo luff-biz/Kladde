@@ -485,7 +485,14 @@ invalid input leaves the text unchanged and shows why.
   - Each file is written **atomically** (temporary file in the same folder, fsync,
     rename; permissions, owner/group where the system allows, ACLs and other extended
     attributes kept). A file with several **hard links** is written in place (same
-    inode, after its backup), so every name sees the new text. Round 22: such a file is
+    inode, after its backup), so every name sees the new text. Issue #32: this goes
+    through the one write path of the person's files, `textio::write_user_file`, like
+    saving, „Kopie speichern“, the hex view, export and session/project files: a
+    group-writable file of another user (whose owner or group a new file could not
+    get) is written in place too and keeps owner and group, and in place the whole new
+    content is written to a temporary file first, so a full disk leaves the file intact.
+    `tools/check-writes33.py` finds any other function that writes a file directly; it
+    must say why it writes Kladde++'s own file (`// write-path(own|remote|new): …`). Round 22: such a file is
     written with the whole new content first and then cut to its length, then synced; the
     new content is kept next to the backup, and „Rückgängig“ recognises a write that
     Kladde++ itself left half done (the entry is still „in Arbeit“ – no „done“ line – and the

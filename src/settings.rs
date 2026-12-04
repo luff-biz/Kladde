@@ -864,6 +864,7 @@ pub fn save_session_to(dir: &Path, session: &Session) -> std::io::Result<()> {
 /// `save_session_to`, asking `still_wanted()` before rotating and before the
 /// final rename (a newer save may have started meanwhile).
 fn save_session_if(dir: &Path, session: &Session, still_wanted: &dyn Fn() -> bool) -> std::io::Result<bool> {
+    // write-path(own): the session file in the configuration folder
     // write-check(settings): the session of the main instance – never by a further instance
     // (issue #10) the session belongs to the main instance (its callers decide too)
     if crate::instance::is_further() {

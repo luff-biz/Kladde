@@ -828,7 +828,8 @@ fn start_export(ed: &Rc<Editor>, d: &Rc<Document>, f: &gio::File, rtf_format: bo
 /// (round 30: complete or not at all, a link followed like saving, permissions
 /// kept), a remote one through GIO's replace: head, body, foot. Nothing is
 /// written to the target when cancelled.
-fn write_export(rx: std::sync::mpsc::Receiver<Chunk>, uri: &str, rtf: bool, o: Opts, lines: usize, cancel: &AtomicBool) -> Result<(), String> {
+pub(crate) fn write_export(rx: std::sync::mpsc::Receiver<Chunk>, uri: &str, rtf: bool, o: Opts, lines: usize, cancel: &AtomicBool) -> Result<(), String> {
+    // write-path(remote): the body goes to a private temporary file in the cache; a target without a local path through GIO's replace, a local one through textio::write_user_file
     // write-check(caller: start_export): the export of a file the person chose
     use std::io::{Read, Seek};
     let dir = glib::user_cache_dir().join("kladde");
@@ -893,7 +894,8 @@ fn write_export(rx: std::sync::mpsc::Receiver<Chunk>, uri: &str, rtf: bool, o: O
             out.write_all(w.footer(false).as_bytes())?;
             out.flush()
         };
-        let r = crate::textio::atomic_write_stream(&path, &mut copy, &|| !cancel.load(Ordering::SeqCst), None, true);
+        // issue #32: the one write path of the person's files
+        let r = crate::textio::write_user_file(&path, &mut copy, &|| !cancel.load(Ordering::SeqCst), None, crate::textio::UserWrite { nofollow: false, anonymous: true });
         return match r {
             Ok(true) => Ok(()),
             Ok(false) => Err(String::new()),

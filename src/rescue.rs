@@ -104,6 +104,7 @@ fn file_of(me: &str, id: u32) -> PathBuf {
 
 /// Starts it for this run (normal runs only).
 pub fn start(ed: &Rc<Editor>) {
+    // write-path(own): the emergency copies of this process
     // write-check(own-process): the emergency copies of this process's own unsaved tabs
     let d = dir();
     {

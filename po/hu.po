@@ -52,7 +52,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Itt nem kezdődik összecsukható blokk"
 
 #: src/actions.rs:515
-#: src/fileio.rs:914
+#: src/fileio.rs:915
 msgid "Neu laden nicht möglich"
 msgstr "Az újratöltés nem lehetséges"
 
@@ -477,9 +477,9 @@ msgid "Autovervollständigung von Notepad++ (XML)"
 msgstr "Notepad++ automatikus kiegészítés (XML)"
 
 #: src/acui.rs:552
-#: src/udlui.rs:135
-#: src/udlui.rs:313
-#: src/udlui.rs:92
+#: src/udlui.rs:136
+#: src/udlui.rs:314
+#: src/udlui.rs:93
 msgid "Keine UTF-8-Textdatei"
 msgstr "Nem UTF-8 szövegfájl"
 
@@ -493,7 +493,7 @@ msgid "API-Liste wird importiert …"
 msgstr "Az API-lista importálása …"
 
 #: src/acui.rs:565
-#: src/udl.rs:1395
+#: src/udl.rs:1396
 msgid "Import abgebrochen"
 msgstr "Importálás megszakítva"
 
@@ -931,7 +931,7 @@ msgid "Trenner einfügen"
 msgstr "Elválasztó hozzáadása"
 
 #: src/ctxmenu.rs:374
-#: src/udlui.rs:203
+#: src/udlui.rs:204
 msgid "Entfernen"
 msgstr "Eltávolítás"
 
@@ -1270,7 +1270,7 @@ msgid "Allgemein"
 msgstr "Általános"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1745
+#: src/fileio.rs:1746
 msgid "Sitzung"
 msgstr "Munkamenet"
 
@@ -1978,7 +1978,7 @@ msgid "Zwischenablage"
 msgstr "Vágólap"
 
 #: src/editor.rs:964
-#: src/fileio.rs:1700
+#: src/fileio.rs:1701
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "A munkamenet nem menthető"
 
@@ -2075,19 +2075,19 @@ msgstr "Exportálás s_zínekkel"
 msgid "Export fehlgeschlagen"
 msgstr "Az exportálás sikertelen"
 
-#: src/export.rs:962
+#: src/export.rs:964
 msgid "Zu groß für die Zwischenablage"
 msgstr "Túl nagy a vágólaphoz"
 
-#: src/export.rs:963
+#: src/export.rs:965
 msgid "Mehr als 20 Millionen Zeichen lassen sich nicht formatiert kopieren – bitte „Exportieren als HTML/RTF“ verwenden."
 msgstr "Több mint 20 millió karakter nem másolható formázással – használja az „Exportálás HTML/RTF-ként” parancsot."
 
-#: src/export.rs:1005
+#: src/export.rs:1007
 msgid "Als RTF kopiert"
 msgstr "RTF-ként másolva"
 
-#: src/export.rs:1005
+#: src/export.rs:1007
 msgid "Als HTML kopiert"
 msgstr "HTML-ként másolva"
 
@@ -2116,280 +2116,280 @@ msgstr "Exportálva: {}"
 msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde nichts geschrieben."
 msgstr "A hely nem válaszolt 5 másodpercen belül; semmi nem íródott."
 
-#: src/fileio.rs:158
+#: src/fileio.rs:159
 #: src/hexview.rs:1533
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "Időtúllépés írás közben – a hely nem válaszol"
 
-#: src/fileio.rs:163
+#: src/fileio.rs:164
 msgid "Interner Fehler beim Schreiben"
 msgstr "Belső hiba írás közben"
 
-#: src/fileio.rs:292
+#: src/fileio.rs:293
 msgid "In diesem Lauf werden keine Dateien geschrieben (-fullReadOnlySavingForbidden)"
 msgstr "Ebben a futtatásban nem íródnak fájlok (-fullReadOnlySavingForbidden)"
 
-#: src/fileio.rs:294
+#: src/fileio.rs:295
 msgid "In diesem Lauf werden keine Dateien verändert (-fullReadOnly)"
 msgstr "Ebben a futtatásban nem változnak fájlok (-fullReadOnly)"
 
-#: src/fileio.rs:309
+#: src/fileio.rs:310
 msgid "Dies ist ein weiteres Fenster: Sprachen, Farbschemata und Einstellungen des Hauptfensters werden hier nicht geändert."
 msgstr "Ez egy további ablak: a főablak nyelvei, színsémái és beállításai itt nem változnak."
 
-#: src/fileio.rs:510
+#: src/fileio.rs:511
 #: src/namedsession.rs:564
 msgid "Alle _öffnen"
 msgstr "Összes _megnyitása"
 
-#: src/fileio.rs:559
+#: src/fileio.rs:560
 msgid "Speicherort antwortet nicht"
 msgstr "A hely nem válaszol"
 
-#: src/fileio.rs:588
+#: src/fileio.rs:589
 msgid "Datei nicht zugänglich"
 msgstr "A fájl nem érhető el"
 
-#: src/fileio.rs:596
+#: src/fileio.rs:597
 msgid "Datei nicht gefunden"
 msgstr "A fájl nem található"
 
-#: src/fileio.rs:656
+#: src/fileio.rs:657
 #: src/replacefiles.rs:337
 msgid "Binärdatei"
 msgstr "bináris fájl"
 
-#: src/fileio.rs:660
+#: src/fileio.rs:661
 msgid "Keine Textdatei?"
 msgstr "Nem szövegfájl?"
 
-#: src/fileio.rs:662
-#: src/fileio.rs:838
+#: src/fileio.rs:663
+#: src/fileio.rs:839
 msgid "Als _Hex öffnen"
 msgstr "Megnyitás _hexaként"
 
-#: src/fileio.rs:662
+#: src/fileio.rs:663
 msgid "Als _Text öffnen"
 msgstr "Megnyitás _szövegként"
 
-#: src/fileio.rs:670
-#: src/fileio.rs:677
-#: src/fileio.rs:703
+#: src/fileio.rs:671
+#: src/fileio.rs:678
+#: src/fileio.rs:704
 #: src/hexview.rs:1155
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "A fájl nem nyitható meg"
 
-#: src/fileio.rs:768
+#: src/fileio.rs:769
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "A dokumentum betöltése folyamatban; várjon egy pillanatot."
 
-#: src/fileio.rs:802
+#: src/fileio.rs:803
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "A fájl nem létezik (már)."
 
-#: src/fileio.rs:829
+#: src/fileio.rs:830
 msgid "Sehr lange Zeile"
 msgstr "Nagyon hosszú sor"
 
-#: src/fileio.rs:839
+#: src/fileio.rs:840
 msgid "_Trotzdem normal öffnen"
 msgstr "Megnyitás _normálisan mégis"
 
-#: src/fileio.rs:840
+#: src/fileio.rs:841
 msgid "_Eingeschränkt öffnen"
 msgstr "Megnyitás _korlátozottan"
 
-#: src/fileio.rs:883
+#: src/fileio.rs:884
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Korlátozottan megnyitva: írásvédett, sortörés nélkül"
 
-#: src/fileio.rs:914
+#: src/fileio.rs:915
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Ez a dokumentum még sosem volt mentve."
 
-#: src/fileio.rs:1338
-#: src/fileio.rs:933
+#: src/fileio.rs:1339
+#: src/fileio.rs:934
 msgid "Neu laden fehlgeschlagen"
 msgstr "Az újratöltés sikertelen"
 
-#: src/fileio.rs:940
+#: src/fileio.rs:941
 #: src/mcp_tools.rs:783
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Elveti a nem mentett módosításokat?"
 
-#: src/fileio.rs:1328
-#: src/fileio.rs:945
+#: src/fileio.rs:1329
+#: src/fileio.rs:946
 msgid "_Neu laden"
 msgstr "Ú_jratöltés"
 
-#: src/fileio.rs:988
+#: src/fileio.rs:989
 msgid "gelöscht oder verschoben"
 msgstr "törölve vagy áthelyezve"
 
-#: src/fileio.rs:988
+#: src/fileio.rs:989
 msgid "geändert"
 msgstr "módosult"
 
-#: src/fileio.rs:1049
+#: src/fileio.rs:1050
 msgid "Speichern nicht möglich"
 msgstr "A mentés nem lehetséges"
 
-#: src/fileio.rs:1049
+#: src/fileio.rs:1050
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Ez a fájl nem volt elérhető; a tartalma sosem töltődött be."
 
-#: src/fileio.rs:1054
+#: src/fileio.rs:1055
 msgid "Speichern unter"
 msgstr "Mentés másként"
 
-#: src/fileio.rs:1114
+#: src/fileio.rs:1115
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "A fájl egy másik lapon nyitva van"
 
-#: src/fileio.rs:1118
+#: src/fileio.rs:1119
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – nem mentett módosításokkal"
 
-#: src/fileio.rs:1120
-#: src/fileio.rs:1192
-#: src/fileio.rs:1329
+#: src/fileio.rs:1121
+#: src/fileio.rs:1193
+#: src/fileio.rs:1330
 #: src/hexview.rs:1418
 msgid "_Überschreiben"
 msgstr "_Felülírás"
 
-#: src/fileio.rs:1166
-#: src/fileio.rs:1173
-#: src/fileio.rs:1364
+#: src/fileio.rs:1167
+#: src/fileio.rs:1174
+#: src/fileio.rs:1365
 #: src/tabs.rs:710
 msgid "Nicht gespeichert"
 msgstr "Nincs mentve"
 
-#: src/fileio.rs:1187
+#: src/fileio.rs:1188
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Felülírja az eredeti tartalmat?"
 
-#: src/fileio.rs:1217
+#: src/fileio.rs:1218
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "A karakterek nem férnek bele a kódolásba"
 
-#: src/fileio.rs:1230
-#: src/fileio.rs:1237
+#: src/fileio.rs:1231
+#: src/fileio.rs:1238
 #: src/tools_ui.rs:186
 msgid "_Zur Stelle springen"
 msgstr "_Odaugrás"
 
-#: src/fileio.rs:1231
-#: src/fileio.rs:1238
+#: src/fileio.rs:1232
+#: src/fileio.rs:1239
 msgid "Als _UTF-8 speichern"
 msgstr "Mentés _UTF-8-ként"
 
-#: src/fileio.rs:1232
+#: src/fileio.rs:1233
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Újratöltés más _kódolással"
 
-#: src/fileio.rs:1249
+#: src/fileio.rs:1250
 #: src/tabs.rs:281
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Állapotsor → Kódolás → csoport → „Újratöltés kódolással”"
 
-#: src/fileio.rs:1284
+#: src/fileio.rs:1285
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "A fájl nem veszteségmentesen lett beolvasva"
 
-#: src/fileio.rs:1286
+#: src/fileio.rs:1287
 msgid "_Trotzdem speichern"
 msgstr "Mentés _mégis"
 
-#: src/fileio.rs:1306
+#: src/fileio.rs:1307
 msgid "Speicherort nicht erreichbar"
 msgstr "A hely nem érhető el"
 
-#: src/fileio.rs:1321
+#: src/fileio.rs:1322
 #: src/hexview.rs:1414
 #: src/hexview.rs:1427
 msgid "Datei wurde außerhalb geändert"
 msgstr "A fájl kívülről módosult"
 
-#: src/fileio.rs:1382
-#: src/fileio.rs:1466
+#: src/fileio.rs:1383
+#: src/fileio.rs:1467
 msgid "Speichern fehlgeschlagen"
 msgstr "A mentés sikertelen"
 
-#: src/fileio.rs:1399
+#: src/fileio.rs:1400
 #: src/hexview.rs:1547
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Időtúllépés a biztonsági másolat készítésekor"
 
-#: src/fileio.rs:1404
+#: src/fileio.rs:1405
 #: src/hexview.rs:1435
 msgid "Sicherung nicht möglich"
 msgstr "A biztonsági másolat nem lehetséges"
 
-#: src/fileio.rs:1406
+#: src/fileio.rs:1407
 #: src/hexview.rs:1436
 msgid "_Ohne Sicherung speichern"
 msgstr "Mentés biztonsági másolat _nélkül"
 
-#: src/fileio.rs:1468
+#: src/fileio.rs:1469
 #: src/projects.rs:544
 msgid "_OK"
 msgstr "_OK"
 
-#: src/fileio.rs:1468
+#: src/fileio.rs:1469
 msgid "Speichern _unter …"
 msgstr "Mentés _másként…"
 
-#: src/fileio.rs:1484
+#: src/fileio.rs:1485
 msgid "Änderungen speichern?"
 msgstr "Menti a módosításokat?"
 
-#: src/fileio.rs:1484
+#: src/fileio.rs:1485
 msgid "Alle Änderungen speichern?"
 msgstr "Menti az összes módosítást?"
 
-#: src/fileio.rs:1493
+#: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
 #: src/mcp_tools.rs:788
 msgid "_Verwerfen"
 msgstr "_Elvetés"
 
-#: src/fileio.rs:1494
+#: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
 #: src/mcp_tools.rs:758
 msgid "_Speichern"
 msgstr "_Mentés"
 
-#: src/fileio.rs:1643
+#: src/fileio.rs:1644
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "A laplista éppen változik"
 
-#: src/fileio.rs:1658
+#: src/fileio.rs:1659
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "A laplista zárolva volt"
 
-#: src/fileio.rs:1689
+#: src/fileio.rs:1690
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Időtúllépés a munkamenet mentésekor (20 mp)"
 
-#: src/fileio.rs:1786
+#: src/fileio.rs:1787
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "A nem mentett lapok megmentve"
 
-#: src/fileio.rs:1787
+#: src/fileio.rs:1788
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "A Kladde++ legutóbb kérdés nélkül zárult be. A nem mentett lapok visszaállítva."
 
-#: src/fileio.rs:1840
+#: src/fileio.rs:1841
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "A fájl a legutóbbi munkamenet óta a Kladde++-on kívül módosult. A nem mentett szövege megmarad; a Kladde++ mentés előtt rákérdez."
 
-#: src/fileio.rs:1848
+#: src/fileio.rs:1849
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Ez a fájl nem veszteségmentesen lett beolvasva; mentés csak kérdés után."
 
-#: src/fileio.rs:1992
+#: src/fileio.rs:1993
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Nincs visszaállítható bezárt lap"
 
@@ -2413,153 +2413,153 @@ msgstr "{}\n\n{}\n\nA lemezen lévő fájl most hiányos – a régi tartalma ne
 msgid "{}\n\n{}\n\nOb die Datei auf der Festplatte ersetzt wurde, ist unklar (der Speicherort antwortet nicht). Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{}\n\nNem világos, hogy a lemezen lévő fájl lecserélődött-e (a hely nem válaszol). A szövege továbbra is a szerkesztőben van."
 
-#: src/fileio.rs:332
+#: src/fileio.rs:333
 #, rust-format
 msgid "Sprache „{lang}“ ist unbekannt"
 msgstr "A(z) „{lang}” nyelv ismeretlen"
 
-#: src/fileio.rs:368
+#: src/fileio.rs:369
 #, rust-format
 msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}” betöltve {ms} ms alatt"
 
-#: src/fileio.rs:508
-#: src/main.rs:459
+#: src/fileio.rs:509
+#: src/main.rs:462
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Megnyit {n} fájlt?"
 
-#: src/fileio.rs:509
+#: src/fileio.rs:510
 #, rust-format
 msgid "Es sollen {n} Dateien auf einmal geöffnet werden (z. B. von einem anderen Programm übergeben). Das kann viel Arbeitsspeicher brauchen."
 msgstr "{n} fájlt kellene egyszerre megnyitni (pl. egy másik program adta át). Ez sok memóriát igényelhet."
 
-#: src/fileio.rs:560
+#: src/fileio.rs:561
 #, rust-format
 msgid "{}\n\nDer Ort hat nicht innerhalb von 5 Sekunden geantwortet (Netzlaufwerk?)."
 msgstr "{}\n\nA hely nem válaszolt 5 másodpercen belül (hálózati meghajtó?)."
 
-#: src/fileio.rs:589
+#: src/fileio.rs:590
 #, rust-format
 msgid "{}\n\nKladde++ läuft als Flatpak und sieht nur Dateien, die ihm übergeben werden. Öffnen Sie die Datei über „Öffnen …“, per Doppelklick im Dateimanager oder so:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ datei.txt @@"
 msgstr "{}\n\nA Kladde++ Flatpakként fut, és csak a neki átadott fájlokat látja. Nyissa meg a fájlt a „Megnyitás…” paranccsal, dupla kattintással a fájlkezelőben, vagy így:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ file.txt @@"
 
-#: src/fileio.rs:596
+#: src/fileio.rs:597
 #, rust-format
 msgid "{}\n\nDer Ordner existiert nicht."
 msgstr "{}\n\nA mappa nem létezik."
 
-#: src/fileio.rs:650
+#: src/fileio.rs:651
 #, rust-format
 msgid "„{}“ ist schon offen (dieselbe Datei)"
 msgstr "„{}” már meg van nyitva (ugyanaz a fájl)"
 
-#: src/fileio.rs:661
+#: src/fileio.rs:662
 #, rust-format
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\nA „Megnyitás hexaként” magukat a bájtokat mutatja és szerkeszti – a mentés pontosan ezeket írja vissza. A „Megnyitás szövegként” szövegként mutatja őket (a NUL bájtokat �-ként), írásvédetten – szerkesztés csak a „Szerkesztés → Írásvédett” kikapcsolása után."
 
-#: src/fileio.rs:806
+#: src/fileio.rs:807
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "A hely nem érhető el: {e}"
 
-#: src/fileio.rs:830
+#: src/fileio.rs:831
 #, rust-format
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "„{}” egyik sora {} KB (határ: {} KB, beállítás: Beállítások → Fájlok). A nagyon hosszú sorok sok memóriát igényelnek a szerkesztőben, és lassítják.\n\nA „Korlátozottan” írásvédetten és sortörés nélkül nyitja meg, a „Hexaként” csak a bájtokat mutatja."
 
-#: src/fileio.rs:895
+#: src/fileio.rs:896
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
 msgstr "„{}” írásvédett (nincs írási jog), ezért írásvédetten nyílt meg. Mégis szerkesztheti; ekkor a „Mentés másként…” paranccsal menthető."
 
-#: src/fileio.rs:941
+#: src/fileio.rs:942
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "„{}” újratöltődik a lemezről. Módosításait utána a Ctrl+Z billentyűvel kaphatja vissza."
 
-#: src/fileio.rs:971
+#: src/fileio.rs:972
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "„{}” a Kladde++-on kívül törölve vagy áthelyezve lett. A szöveg most csak a szerkesztőben van; a mentés újra létrehozza a fájlt."
 
-#: src/fileio.rs:989
+#: src/fileio.rs:990
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "A fájl a Kladde++-on kívül {what}."
 
-#: src/fileio.rs:1115
+#: src/fileio.rs:1116
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "„{}” már meg van nyitva egy másik lapon{}. Ha itt ment, ez a fájl felülíródik, és a másik lap ezután elavult állapotot mutat."
 
-#: src/fileio.rs:1167
+#: src/fileio.rs:1168
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "„{}” nem volt elérhető; a tartalma sosem töltődött be, ezért nem íródik felül."
 
-#: src/fileio.rs:1188
+#: src/fileio.rs:1189
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "„{}” a „Megnyitás mégis” paranccsal szövegként jelent meg, pedig nem szövegfájl. A mentés a megjelenített szöveget UTF-8-ként írja a fájlra (az olvashatatlan bájtok helyén �) – az eredeti tartalma elvész, és nem állítható vissza."
 
-#: src/fileio.rs:1220
+#: src/fileio.rs:1221
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nA kódolás csak becsült – ellenőrizze. Ha a(z) {} hibás, töltse újra a fájlt a helyes kódolással. Semmi nem lett mentve."
 
-#: src/fileio.rs:1225
+#: src/fileio.rs:1226
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nSemmi nem lett mentve. UTF-8-ként minden karakter megmarad."
 
-#: src/fileio.rs:1279
+#: src/fileio.rs:1280
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "„{}” megnyitásakor egyes karakterek nem alakíthatók át (�-ként jelennek meg). A mentés ezeken a helyeken véglegesen lecseréli az eredeti bájtokat – elvesznek.\n\nTipp: az állapotsor „Újratöltés kódolással” parancsa más kódolást próbál."
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1308
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nSemmi nem lett mentve; a szövege továbbra is a szerkesztőben van."
 
-#: src/fileio.rs:1322
+#: src/fileio.rs:1323
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "„{}” módosult, mióta a Kladde++ megnyitotta vagy mentette – talán egy másik program által.\n\nA felülírás lecseréli ezeket az idegen módosításokat. Az újratöltés behozza őket a szerkesztőbe (a saját változata Ctrl+Z-vel elérhető marad)."
 
-#: src/fileio.rs:1383
+#: src/fileio.rs:1384
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nA lemezen lévő fájl változatlan; a szövege továbbra is a szerkesztőben van."
 
-#: src/fileio.rs:1405
+#: src/fileio.rs:1406
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Mentés előtt biztonsági másolatot kellett volna készíteni erről: „{}”, de ez nem sikerült:\n\n{e}\n\nMenti biztonsági másolat nélkül?"
 
-#: src/fileio.rs:1482
+#: src/fileio.rs:1483
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (a fájl törölve vagy áthelyezve)"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1486
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Különben a nem mentett módosítások elvesznek.\n\n{}"
 
-#: src/fileio.rs:1701
+#: src/fileio.rs:1702
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nA nem mentett lapok jelenleg csak a szerkesztőben léteznek. Mentse a fontos dokumentumokat."
 
-#: src/fileio.rs:1826
+#: src/fileio.rs:1827
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "„{}” jelenleg nem létezik. A nem mentett szöveg a munkamenetből lett visszaállítva; a mentés ott újra létrehozza a fájlt."
 
-#: src/fileio.rs:1833
+#: src/fileio.rs:1834
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "„{}” jelenleg nem érhető el ({e}). A nem mentett szöveg a munkamenetből lett visszaállítva."
@@ -4142,65 +4142,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makró importálva – nem minden került át"
 msgstr[1] "{n} makró importálva – nem minden került át"
 
-#: src/main.rs:461
+#: src/main.rs:464
 #: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Megnyitás"
 
-#: src/main.rs:592
+#: src/main.rs:595
 msgid "Einstellungen teilweise ungültig"
 msgstr "A beállítások részben érvénytelenek"
 
-#: src/main.rs:595
+#: src/main.rs:598
 msgid "Einstellungen beschädigt"
 msgstr "A beállítások sérültek"
 
-#: src/main.rs:596
+#: src/main.rs:599
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Ne írja felül”: ennek a munkamenetnek a módosításai saját fájlba kerülnek (settings.json.ungespeichert), és nem vesznek el."
 
-#: src/main.rs:597
+#: src/main.rs:600
 msgid "_Nicht überschreiben"
 msgstr "_Ne írja felül"
 
-#: src/main.rs:597
+#: src/main.rs:600
 msgid "Einstellungen neu _speichern"
 msgstr "Beállítások mentése _újra"
 
-#: src/main.rs:1314
+#: src/main.rs:1319
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1674
+#: src/main.rs:1685
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "A Kladde++ már fut ezzel a beállítási mappával: ez egy további ablak – a munkamenet, a legutóbbi lista és a beállítások változatlanok maradnak"
 
-#: src/main.rs:1676
+#: src/main.rs:1687
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "További Kladde++ ablak: a főablak munkamenete, legutóbbi listája és beállításai változatlanok maradnak"
 
-#: src/main.rs:388
+#: src/main.rs:391
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "A(z) „{n}” felhasználói nyelv nincs importálva"
 
-#: src/main.rs:460
+#: src/main.rs:463
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "A „-r” {n} egyező fájlt talált{note}."
 
-#: src/main.rs:470
+#: src/main.rs:473
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r”: a keresés megszakítva{note}"
 
-#: src/main.rs:474
+#: src/main.rs:477
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r”: nincsenek egyező fájlok{note}"
 
-#: src/main.rs:610
+#: src/main.rs:613
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Ennek a munkamenetnek a módosításai itt maradnak: „{}” – a settings.json érintetlen marad."
@@ -5676,7 +5676,7 @@ msgid "Sitzungen (Kladde++, Notepad++)"
 msgstr "Munkamenetek (Kladde++, Notepad++)"
 
 #: src/namedsession.rs:502
-#: src/udlui.rs:112
+#: src/udlui.rs:113
 msgid "Alle Dateien"
 msgstr "Minden fájl"
 
@@ -5875,7 +5875,7 @@ msgstr "Nincsenek legutóbb megnyitott fájlok"
 msgid "Liste leeren"
 msgstr "Lista ürítése"
 
-#: src/panels.rs:645
+#: src/panels.rs:646
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "A „Kijelölésben” beállításhoz előbb jelöljön ki szöveget"
 
@@ -6139,82 +6139,82 @@ msgstr "Saját cím (https://…%s…)"
 msgid "Die Adresse muss mit https:// beginnen und %s enthalten"
 msgstr "A címnek https:// előtaggal kell kezdődnie, és %s-t kell tartalmaznia"
 
-#: src/printing.rs:175
+#: src/printing.rs:176
 msgid "Drucken fehlgeschlagen"
 msgstr "A nyomtatás sikertelen"
 
-#: src/printing.rs:181
+#: src/printing.rs:182
 msgid "Drucken"
 msgstr "Nyomtatás"
 
-#: src/printing.rs:184
+#: src/printing.rs:185
 msgid "Kopf- und Fußzeile"
 msgstr "Fejléc és lábléc"
 
-#: src/printing.rs:188
+#: src/printing.rs:189
 msgid "links"
 msgstr "bal"
 
-#: src/printing.rs:188
+#: src/printing.rs:189
 msgid "Mitte"
 msgstr "közép"
 
-#: src/printing.rs:188
+#: src/printing.rs:189
 msgid "rechts"
 msgstr "jobb"
 
 #: src/printing.rs:18
-#: src/printing.rs:210
+#: src/printing.rs:211
 msgid "Seite"
 msgstr "Oldal"
 
-#: src/printing.rs:211
+#: src/printing.rs:212
 msgid "Rand oben (mm)"
 msgstr "Felső margó (mm)"
 
-#: src/printing.rs:211
+#: src/printing.rs:212
 msgid "Rand unten (mm)"
 msgstr "Alsó margó (mm)"
 
-#: src/printing.rs:211
+#: src/printing.rs:212
 msgid "Rand links (mm)"
 msgstr "Bal margó (mm)"
 
-#: src/printing.rs:211
+#: src/printing.rs:212
 msgid "Rand rechts (mm)"
 msgstr "Jobb margó (mm)"
 
-#: src/printing.rs:223
+#: src/printing.rs:224
 msgid "Wie auf dem Bildschirm"
 msgstr "Mint a képernyőn"
 
-#: src/printing.rs:223
+#: src/printing.rs:224
 msgid "Schwarz auf Weiß"
 msgstr "Fekete a fehéren"
 
-#: src/printing.rs:223
+#: src/printing.rs:224
 msgid "Ohne Hintergrundfarben"
 msgstr "Háttérszínek nélkül"
 
-#: src/printing.rs:224
+#: src/printing.rs:225
 msgid "Farben"
 msgstr "Színek"
 
-#: src/printing.rs:232
+#: src/printing.rs:233
 msgid "Zeilennummern drucken"
 msgstr "Sorszámok nyomtatása"
 
-#: src/printing.rs:185
+#: src/printing.rs:186
 #, rust-format
 msgid "Links, Mitte, rechts. Variablen: {}"
 msgstr "Bal, közép, jobb. Változók: {}"
 
-#: src/printing.rs:191
+#: src/printing.rs:192
 #, rust-format
 msgid "Fußzeile {pos}"
 msgstr "Lábléc {pos}"
 
-#: src/printing.rs:191
+#: src/printing.rs:192
 #, rust-format
 msgid "Kopfzeile {pos}"
 msgstr "Fejléc {pos}"
@@ -6419,41 +6419,41 @@ msgstr "írásvédett"
 msgid "Ordner schreibgeschützt"
 msgstr "a mappa írásvédett"
 
-#: src/replacefiles.rs:575
+#: src/replacefiles.rs:576
 msgid "kein freier Name für die Sicherung"
 msgstr "nincs szabad név a biztonsági másolatnak"
 
-#: src/replacefiles.rs:585
+#: src/replacefiles.rs:587
 msgid "ist eine symbolische Verknüpfung"
 msgstr "szimbolikus hivatkozás"
 
-#: src/replacefiles.rs:642
+#: src/replacefiles.rs:637
 msgid "ist jetzt eine symbolische Verknüpfung – übersprungen"
 msgstr "most szimbolikus hivatkozás – kihagyva"
 
-#: src/replacefiles.rs:645
-#: src/replacefiles.rs:652
-#: src/replacefiles.rs:691
+#: src/replacefiles.rs:640
+#: src/replacefiles.rs:647
+#: src/replacefiles.rs:686
 msgid "seit der Vorschau geändert – übersprungen"
 msgstr "módosult az előnézet óta – kihagyva"
 
-#: src/replacefiles.rs:648
+#: src/replacefiles.rs:643
 msgid "Rechte seit der Vorschau geändert – übersprungen"
 msgstr "a jogosultságok módosultak az előnézet óta – kihagyva"
 
-#: src/replacefiles.rs:739
+#: src/replacefiles.rs:734
 msgid "Es gibt kein Ersetzen in Dateien, das rückgängig gemacht werden kann."
 msgstr "Nincs visszavonható csere fájlokban."
 
-#: src/replacefiles.rs:751
+#: src/replacefiles.rs:746
 msgid "ist jetzt eine symbolische Verknüpfung – nicht zurückgesetzt"
 msgstr "most szimbolikus hivatkozás – nincs visszaállítva"
 
-#: src/replacefiles.rs:755
+#: src/replacefiles.rs:750
 msgid "durch eine andere Datei ersetzt – nicht zurückgesetzt"
 msgstr "egy másik fájlra cserélődött – nincs visszaállítva"
 
-#: src/replacefiles.rs:783
+#: src/replacefiles.rs:778
 msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "azóta módosult – nincs visszaállítva"
 
@@ -6473,45 +6473,45 @@ msgstr "ugyanaz a fájl, mint „{first}” (merev hivatkozás) – egyszer cser
 msgid "ließe sich in {} nicht Byte für Byte zurückschreiben"
 msgstr "nem írható vissza bájtról bájtra {} kódolásban"
 
-#: src/replacefiles.rs:627
+#: src/replacefiles.rs:622
 #, rust-format
 msgid "keine Sicherungskopie möglich ({e}) – nichts geändert"
 msgstr "nem lehetséges biztonsági másolat ({e}) – semmi nem változott"
 
-#: src/replacefiles.rs:656
+#: src/replacefiles.rs:651
 #, rust-format
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "a csere nem ábrázolható {} kódolásban ({e}) – kihagyva"
 
-#: src/replacefiles.rs:660
-#: src/replacefiles.rs:666
+#: src/replacefiles.rs:655
+#: src/replacefiles.rs:661
 #, rust-format
 msgid "Sicherungskopie: {e}"
 msgstr "Biztonsági másolat: {e}"
 
-#: src/replacefiles.rs:685
+#: src/replacefiles.rs:680
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
 msgstr "a biztonsági mentési lista nem íródott ki ({e}) – semmi nem változott"
 
-#: src/replacefiles.rs:692
+#: src/replacefiles.rs:687
 #, rust-format
 msgid "nicht geschrieben: {e}"
 msgstr "nem íródott ki: {e}"
 
-#: src/replacefiles.rs:746
-#: src/replacefiles.rs:784
+#: src/replacefiles.rs:741
+#: src/replacefiles.rs:779
 #, rust-format
 msgid "nicht lesbar: {e}"
 msgstr "nem olvasható: {e}"
 
-#: src/replacefiles.rs:769
-#: src/replacefiles.rs:779
+#: src/replacefiles.rs:764
+#: src/replacefiles.rs:774
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "nem íródott vissza: {e}"
 
-#: src/replacefiles.rs:781
+#: src/replacefiles.rs:776
 #, rust-format
 msgid "Sicherungskopie fehlt: {e}"
 msgstr "Hiányzik a biztonsági másolat: {e}"
@@ -8021,7 +8021,7 @@ msgid "; seine ungespeicherten Änderungen bleiben über „Zuletzt geschlossene
 msgstr "; a nem mentett módosításai a „Bezárt lap újranyitása” (Ctrl+Shift+T) paranccsal elérhetők maradnak"
 
 #: src/tabmenu.rs:119
-#: src/workspace.rs:781
+#: src/workspace.rs:783
 msgid "In den _Papierkorb"
 msgstr "Áthelyezés a _kukába"
 
@@ -8030,7 +8030,7 @@ msgid "In den Papierkorb verschoben"
 msgstr "Áthelyezve a kukába"
 
 #: src/tabmenu.rs:132
-#: src/workspace.rs:786
+#: src/workspace.rs:788
 msgid "Nicht verschoben"
 msgstr "Nincs áthelyezve"
 
@@ -8232,26 +8232,28 @@ msgstr "UTF-8 BOM-mal"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "túl sok hivatkozás egymás után"
 
-#: src/textio.rs:910
+#: src/textio.rs:1129
+#: src/textio.rs:912
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "szimbolikus hivatkozás – nem íródott ki"
 
-#: src/textio.rs:960
+#: src/textio.rs:976
 msgid "keine normale Datei"
 msgstr "nem szabályos fájl"
 
-#: src/textio.rs:1198
+#: src/textio.rs:1495
+#: src/textio.rs:1541
+#: src/textio.rs:994
+msgid "keine temporäre Datei möglich"
+msgstr "nem lehetséges ideiglenes fájl"
+
+#: src/textio.rs:1297
 msgid "ungültiger Ordnername"
 msgstr "érvénytelen mappanév"
 
-#: src/textio.rs:1374
+#: src/textio.rs:1473
 msgid "kein Dateiname"
 msgstr "nincs fájlnév"
-
-#: src/textio.rs:1396
-#: src/textio.rs:1442
-msgid "keine temporäre Datei möglich"
-msgstr "nem lehetséges ideiglenes fájl"
 
 #: src/textio.rs:505
 msgid "Die Datei enthält Nullbytes und ist offenbar keine Textdatei (Binärdatei)."
@@ -8303,7 +8305,7 @@ msgstr "a cél („{}”) nem az Ön saját szabályos fájlja"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "„{}” egy hivatkozás – nem íródott ki, változatlan marad: {e}"
 
-#: src/textio.rs:1216
+#: src/textio.rs:1315
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "„{}” hivatkozás vagy nem mappa – nincs követve"
@@ -8692,19 +8694,19 @@ msgstr "Nem Notepad++ felhasználói nyelv (hiányzik a <UserLang>)."
 msgid "Eine Sprache hat keinen Namen."
 msgstr "Egy nyelvnek nincs neve."
 
-#: src/udl.rs:1020
+#: src/udl.rs:1021
 msgid "Keine importierte Sprache"
 msgstr "Nem importált nyelv"
 
-#: src/udl.rs:1186
+#: src/udl.rs:1187
 msgid "Vor Paket H importiert: nur Schlüsselwörter (in Liste 1), Kommentare, Farben, Endungen und Faltwörter sind erhalten."
 msgstr "A Paket H előtt importálva: csak a kulcsszavak (az 1. listában), a megjegyzések, a színek, a kiterjesztések és az összecsukó szavak maradnak meg."
 
-#: src/udl.rs:1198
+#: src/udl.rs:1199
 msgid "Die Sprache braucht einen Namen."
 msgstr "A nyelvnek név kell."
 
-#: src/udl.rs:1222
+#: src/udl.rs:1223
 msgid "Sprache nicht gefunden"
 msgstr "A nyelv nem található"
 
@@ -8738,32 +8740,32 @@ msgstr "Összecsukó szavak: {} darabra rövidítve ({} nem került át)."
 msgid "Muster „{}…“ ({} KB): {}"
 msgstr "Minta: „{}…” ({} KB): {}"
 
-#: src/udl.rs:1202
+#: src/udl.rs:1203
 #, rust-format
 msgid "Zu viele Wörter ({words}; höchstens {MAX_WORDS})."
 msgstr "Túl sok szó ({words}; legfeljebb {MAX_WORDS})."
 
-#: src/udl.rs:1206
+#: src/udl.rs:1207
 #, rust-format
 msgid "Zu viele Faltwörter ({folds}; höchstens {MAX_FOLD_WORDS})."
 msgstr "Túl sok összecsukó szó ({folds}; legfeljebb {MAX_FOLD_WORDS})."
 
-#: src/udl.rs:1210
+#: src/udl.rs:1211
 #, rust-format
 msgid "Zu viele Kommentar- und Begrenzer-Anfänge ({coded})."
 msgstr "Túl sok megjegyzés- és határolókezdet ({coded})."
 
-#: src/udl.rs:1214
+#: src/udl.rs:1215
 #, rust-format
 msgid "Ein Ausdruck der erzeugten Sprache ist ungültig: {b}"
 msgstr "A létrehozott nyelv egyik kifejezése érvénytelen: {b}"
 
-#: src/udl.rs:1225
+#: src/udl.rs:1226
 #, rust-format
 msgid "Eine Sprache „{new_name}“ gibt es schon."
 msgstr "Már létezik „{new_name}” nevű nyelv."
 
-#: src/udl.rs:1407
+#: src/udl.rs:1408
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "„{}” nem színezhető:\n{}"
@@ -9033,7 +9035,7 @@ msgid "Sprache entfernen?"
 msgstr "Eltávolítja a nyelvet?"
 
 #: src/udleditor.rs:427
-#: src/udlui.rs:213
+#: src/udlui.rs:214
 msgid "_Entfernen"
 msgstr "_Eltávolítás"
 
@@ -9063,92 +9065,92 @@ msgstr "Új nyelv {n}"
 msgid "„{}“ wird aus Kladde++ entfernt (Tabs mit dieser Sprache zeigen dann normalen Text)."
 msgstr "„{}” eltávolításra kerül a Kladde++-ból (az ilyen nyelvű lapok ekkor egyszerű szöveget mutatnak)."
 
-#: src/udlui.rs:108
+#: src/udlui.rs:109
 msgid "Notepad++-Sprachen (UDL, XML)"
 msgstr "Notepad++ nyelvek (UDL, XML)"
 
-#: src/udlui.rs:117
+#: src/udlui.rs:118
 msgid "Benutzerdefinierte Sprache importieren"
 msgstr "Felhasználói nyelv importálása"
 
-#: src/udlui.rs:147
-#: src/udlui.rs:310
+#: src/udlui.rs:148
+#: src/udlui.rs:311
 msgid "Sprache wird importiert …"
 msgstr "A nyelv importálása …"
 
-#: src/udlui.rs:170
+#: src/udlui.rs:171
 msgid "Importierte Sprachen"
 msgstr "Importált nyelvek"
 
-#: src/udlui.rs:171
+#: src/udlui.rs:172
 msgid "Benutzerdefinierte Sprachen von Notepad++ (userDefineLang.xml oder einzelne UDL-Dateien). Sie erscheinen in der Sprachauswahl und werden für ihre Dateiendungen automatisch gewählt."
 msgstr "A Notepad++ felhasználói nyelvei (userDefineLang.xml vagy egyes UDL-fájlok). Megjelennek a nyelvválasztóban, és a fájlkiterjesztéseikhez automatikusan kiválasztódnak."
 
-#: src/udlui.rs:177
+#: src/udlui.rs:178
 msgid "_Importieren …"
 msgstr "_Importálás…"
 
-#: src/udlui.rs:183
+#: src/udlui.rs:184
 msgid "Benutzerdefinierte Sprachen"
 msgstr "Felhasználói nyelvek"
 
-#: src/udlui.rs:192
+#: src/udlui.rs:193
 msgid "Noch keine Sprache importiert"
 msgstr "Még nincs importált nyelv"
 
-#: src/udlui.rs:192
+#: src/udlui.rs:193
 msgid "„Importieren …“ liest eine UDL-Datei von Notepad++"
 msgstr "Az „Importálás…” a Notepad++ egy UDL-fájlját olvassa be"
 
-#: src/udlui.rs:199
+#: src/udlui.rs:200
 msgid "keine Dateiendungen"
 msgstr "nincsenek fájlkiterjesztések"
 
-#: src/udlui.rs:212
+#: src/udlui.rs:213
 msgid "Die Sprache verschwindet aus der Sprachauswahl; offene Tabs mit dieser Sprache werden zu normalem Text. Die importierte Datei selbst bleibt unberührt."
 msgstr "A nyelv eltűnik a nyelvválasztóból; az ilyen nyelvű nyitott lapok egyszerű szöveggé válnak. Maga az importált fájl érintetlen marad."
 
-#: src/udlui.rs:217
+#: src/udlui.rs:218
 msgid "Sprache entfernt"
 msgstr "Nyelv eltávolítva"
 
-#: src/udlui.rs:218
+#: src/udlui.rs:219
 msgid "Nicht entfernt"
 msgstr "Nincs eltávolítva"
 
-#: src/udlui.rs:265
+#: src/udlui.rs:266
 msgid "Das Fenster bleibt bedienbar."
 msgstr "Az ablak használható marad."
 
-#: src/udlui.rs:292
+#: src/udlui.rs:293
 msgid "Interner Fehler beim Import"
 msgstr "Belső hiba az importálás közben"
 
-#: src/udlui.rs:336
+#: src/udlui.rs:337
 msgid "Nicht alles wurde übernommen:"
 msgstr "Nem minden került át:"
 
-#: src/udlui.rs:337
+#: src/udlui.rs:338
 msgid "Sprache nicht importiert"
 msgstr "A nyelv nincs importálva"
 
-#: src/udlui.rs:200
+#: src/udlui.rs:201
 #, rust-format
 msgid " · aus {}"
 msgstr " · innen: {}"
 
-#: src/udlui.rs:204
+#: src/udlui.rs:205
 #, rust-format
 msgid "{} entfernen"
 msgstr "{} eltávolítása"
 
-#: src/udlui.rs:211
+#: src/udlui.rs:212
 #, rust-format
 msgid "„{name}“ entfernen?"
 msgstr "Eltávolítja: „{name}”?"
 
-#: src/udlui.rs:335
 #: src/udlui.rs:336
+#: src/udlui.rs:337
 #, rust-format
 msgid "Importiert: {}"
 msgstr "Importálva: {}"
@@ -9211,41 +9213,41 @@ msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Eltávolítás a munkaterületről"
 
 #: src/workspace.rs:596
-#: src/workspace.rs:650
-#: src/workspace.rs:664
-#: src/workspace.rs:677
+#: src/workspace.rs:652
+#: src/workspace.rs:666
+#: src/workspace.rs:679
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Csak a munkaterület mappáin belül"
 
-#: src/workspace.rs:702
+#: src/workspace.rs:704
 msgid "An_legen"
 msgstr "_Létrehozás"
 
-#: src/workspace.rs:742
+#: src/workspace.rs:744
 msgid "Neue Datei"
 msgstr "Új fájl"
 
-#: src/workspace.rs:742
+#: src/workspace.rs:744
 msgid "neu.txt"
 msgstr "uj.txt"
 
-#: src/workspace.rs:746
+#: src/workspace.rs:748
 msgid "Datei nicht angelegt"
 msgstr "A fájl nincs létrehozva"
 
-#: src/workspace.rs:753
+#: src/workspace.rs:755
 msgid "Neuer Ordner"
 msgstr "Új mappa"
 
-#: src/workspace.rs:757
+#: src/workspace.rs:759
 msgid "Ordner nicht angelegt"
 msgstr "A mappa nincs létrehozva"
 
-#: src/workspace.rs:795
+#: src/workspace.rs:797
 msgid "Pfad kopiert"
 msgstr "Útvonal másolva"
 
-#: src/workspace.rs:799
+#: src/workspace.rs:801
 msgid "Name kopiert"
 msgstr "Név másolva"
 
@@ -9269,27 +9271,27 @@ msgstr "„{shown}” láthatatlan írásirány-karaktereket tartalmaz (a � je
 msgid "Der Name „{raw}“ beginnt oder endet mit Leerzeichen. Solche Namen sind leicht zu übersehen."
 msgstr "A(z) „{raw}” név szóközzel kezdődik vagy végződik. Az ilyen nevek könnyen elkerülik a figyelmet."
 
-#: src/workspace.rs:681
+#: src/workspace.rs:683
 #, rust-format
 msgid "Nicht in den Papierkorb verschoben (es wird nie endgültig gelöscht): {}"
 msgstr "Nincs áthelyezve a kukába (soha semmi nem törlődik véglegesen): {}"
 
-#: src/workspace.rs:775
+#: src/workspace.rs:777
 #, rust-format
 msgid "„{name}“ in den Papierkorb verschieben?"
 msgstr "Áthelyezi a kukába ezt: „{name}”?"
 
-#: src/workspace.rs:776
+#: src/workspace.rs:778
 #, rust-format
 msgid "{}\n\nSie lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig.{}"
 msgstr "{}\n\nA kukából visszaállítható – a Kladde++ soha nem töröl véglegesen.{}"
 
-#: src/workspace.rs:779
+#: src/workspace.rs:781
 #, rust-format
 msgid "\n\nOffene Tabs bleiben offen (mit ihrem Text): {}"
 msgstr "\n\nA nyitott lapok nyitva maradnak (a szövegükkel): {}"
 
-#: src/workspace.rs:785
+#: src/workspace.rs:787
 #, rust-format
 msgid "„{name}“ ist im Papierkorb"
 msgstr "„{name}” a kukában van"

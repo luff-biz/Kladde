@@ -51,6 +51,7 @@ pub fn print(ed: &Rc<Editor>) {
 
 /// A copy of `scheme` without any background (colour mode "ohne Hintergrund").
 fn scheme_without_backgrounds(scheme: &sourceview5::StyleScheme) -> Option<sourceview5::StyleScheme> {
+    // write-path(own): a printing colour scheme in Kladde++'s data folder
     // write-check(cache): a temporary scheme for printing
     let id = format!("{}-kladde-print", scheme.id());
     let mut xml = format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<style-scheme id=\"{id}\" name=\"{id}\" version=\"1.0\">\n");

@@ -642,6 +642,8 @@ pub fn follow_tabs(ed: &Rc<Editor>, moving: Vec<(Rc<crate::document::Document>, 
 }
 
 pub fn new_file(ed: &Rc<Editor>, dir: &Path, name: &str) -> Result<PathBuf, String> {
+
+    // write-path(new): a new, empty file the person named – create_new, nothing existing is overwritten
     if let Some(why) = crate::fileio::fs_writes_blocked() {
         return Err(why.into());
     }

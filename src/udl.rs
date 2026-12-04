@@ -976,6 +976,7 @@ pub fn list_in(dir: &Path) -> Vec<Stored> {
 
 /// Writes the language files of `u` into `dir`. Ok(id).
 pub fn store_in(dir: &Path, u: &Udl, source: &str) -> Result<String, String> {
+    // write-path(own): the language folder of Kladde++
     // write-check(guard: own_dir_writable): the own language folder
     own_dir_writable(dir)?;
     let id = id_for(&u.name);

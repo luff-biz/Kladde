@@ -30,6 +30,7 @@ fn hex(c: &str) -> Option<String> {
 /// colours – a generated scheme with `id` as parent and those colours (only
 /// the readable ones on its background).
 pub fn scheme_with_udl(id: &str) -> String {
+    // write-path(own): a colour scheme in Kladde++'s data folder
     // write-check(cache): a scheme made from the stored languages
     let sm = sourceview5::StyleSchemeManager::default();
     let Some(scheme) = sm.scheme(id) else { return id.to_string() };

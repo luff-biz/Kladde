@@ -154,6 +154,7 @@ impl WriteFailure {
 /// cancellable on any error (GIO then leaves the target as it was).
 /// `real` is the file itself (links resolved by the caller).
 pub(crate) async fn write_bytes(real: &gio::File, bytes: Vec<u8>) -> Result<(), WriteFailure> {
+    // write-path(remote): a file without a local path through GIO's replace; local files through textio::save_bytes
     // write-check(caller: write_inner, write_copy, write_file): saving a document, a copy, a hex file
     let timeout = || WriteFailure { message: crate::i18n::t("Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht").to_string(), unchanged: None };
     if let Some(p) = real.path() {
