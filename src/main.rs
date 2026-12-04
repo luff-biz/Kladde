@@ -228,6 +228,8 @@ fn early_ui_language() -> Option<String> {
 pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 
 fn main() -> glib::ExitCode {
+    // issue #38: HOME, XDG_*_HOME and TMPDIR without "." and ".."
+    textio::normalize_base_env();
     // (debug builds, issue #24) the save of tools/check-owner38.sh
     checks38::cli_hook();
     // (debug builds, issue #32) the writes of tools/check-owner39.sh

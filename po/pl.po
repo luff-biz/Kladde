@@ -943,7 +943,7 @@ msgid "Entfernen"
 msgstr "Usuń"
 
 #: src/ctxmenu.rs:376
-#: src/stylecfg.rs:637
+#: src/stylecfg.rs:639
 msgid "Zurücksetzen"
 msgstr "Przywróć domyślne"
 
@@ -975,12 +975,12 @@ msgid "hell"
 msgstr "jasny"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "ja"
 msgstr "tak"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "nein"
 msgstr "nie"
 
@@ -2454,7 +2454,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}” wczytano w {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:463
+#: src/main.rs:465
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Otworzyć {n} plików?"
@@ -3688,7 +3688,7 @@ msgstr "Importuj skróty"
 
 #: src/keymapui.rs:327
 #: src/macros.rs:629
-#: src/stylecfg.rs:763
+#: src/stylecfg.rs:765
 msgid "Keine Textdatei"
 msgstr "To nie jest plik tekstowy"
 
@@ -4185,65 +4185,65 @@ msgstr[0] "Zaimportowane makra: {n} – nie wszystko przejęto"
 msgstr[1] "Zaimportowane makra: {n} – nie wszystko przejęto"
 msgstr[2] "Zaimportowane makra: {n} – nie wszystko przejęto"
 
-#: src/main.rs:465
+#: src/main.rs:467
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Otwórz"
 
-#: src/main.rs:596
+#: src/main.rs:598
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferencje częściowo nieprawidłowe"
 
-#: src/main.rs:599
+#: src/main.rs:601
 msgid "Einstellungen beschädigt"
 msgstr "Preferencje uszkodzone"
 
-#: src/main.rs:600
+#: src/main.rs:602
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Nie zastępuj”: zmiany z tej sesji trafiają do osobnego pliku (settings.json.ungespeichert) i nie przepadają."
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "_Nicht überschreiben"
 msgstr "_Nie zastępuj"
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "Einstellungen neu _speichern"
 msgstr "Zapisz preferencje _ponownie"
 
-#: src/main.rs:1320
+#: src/main.rs:1322
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1686
+#: src/main.rs:1688
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ już działa z tym folderem ustawień: to jest dodatkowe okno – sesja, lista ostatnich i ustawienia pozostają bez zmian"
 
-#: src/main.rs:1688
+#: src/main.rs:1690
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Dodatkowe okno Kladde++: sesja, lista ostatnich i ustawienia głównego okna pozostają bez zmian"
 
-#: src/main.rs:392
+#: src/main.rs:394
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Język zdefiniowany przez użytkownika „{n}” nie zostanie zaimportowany"
 
-#: src/main.rs:464
+#: src/main.rs:466
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "„-r” znalazł pasujące pliki: {n}{note}."
 
-#: src/main.rs:474
+#: src/main.rs:476
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r”: wyszukiwanie skrócone{note}"
 
-#: src/main.rs:478
+#: src/main.rs:480
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r”: brak pasujących plików{note}"
 
-#: src/main.rs:614
+#: src/main.rs:616
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Zmiany z tej sesji są przechowywane w „{}” – settings.json pozostaje nietknięty."
@@ -5336,7 +5336,7 @@ msgstr "Preferencje…"
 
 #: src/menus.rs:638
 #: src/shortcuts.rs:15
-#: src/stylecfg.rs:639
+#: src/stylecfg.rs:641
 msgid "Notepad++-Theme importieren …"
 msgstr "Importuj motyw Notepad++…"
 
@@ -7778,177 +7778,177 @@ msgstr "Dokument i jego klon są zawsze w różnych widokach"
 msgid "Die andere Ansicht ist leer"
 msgstr "Drugi widok jest pusty"
 
-#: src/stylecfg.rs:293
+#: src/stylecfg.rs:295
 msgid "Der Name braucht Buchstaben oder Ziffern."
 msgstr "Nazwa wymaga liter lub cyfr."
 
-#: src/stylecfg.rs:305
+#: src/stylecfg.rs:307
 msgid "Zu viele Schemata dieses Namens."
 msgstr "Zbyt wiele schematów o tej nazwie."
 
-#: src/stylecfg.rs:313
+#: src/stylecfg.rs:315
 msgid "Das Schema ließ sich nicht laden."
 msgstr "Nie udało się wczytać schematu."
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigener Hintergrund"
 msgstr "Własne tło"
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigene Schriftfarbe"
 msgstr "Własny kolor tekstu"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Fett"
 msgstr "Pogrubienie"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Kursiv"
 msgstr "Kursywa"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Unterstrichen"
 msgstr "Podkreślenie"
 
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "wie im Schema"
 msgstr "jak w schemacie"
 
-#: src/stylecfg.rs:455
+#: src/stylecfg.rs:457
 msgid "Größe in % (0: wie die Schrift)"
 msgstr "Rozmiar w % (0: jak czcionka)"
 
-#: src/stylecfg.rs:543
+#: src/stylecfg.rs:545
 msgid "Leere Felder: wie im Original-Schema. Dunkles und helles Schema werden getrennt angepasst (gerade aktiv: das, was die Tabs zeigen)."
 msgstr "Puste pola: jak w oryginalnym schemacie. Ciemne i jasne schematy dostosowuje się osobno (teraz aktywny: ten, który pokazują karty)."
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Vordergrundfarbe verwenden"
 msgstr "Użyj globalnego koloru pierwszego planu"
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Hintergrundfarbe verwenden"
 msgstr "Użyj globalnego koloru tła"
 
-#: src/stylecfg.rs:554
+#: src/stylecfg.rs:556
 msgid "Alle Stile zeigen die Farbe von „Standard“"
 msgstr "Każdy styl pokazuje kolor „Domyślnego”"
 
-#: src/stylecfg.rs:577
+#: src/stylecfg.rs:579
 msgid "Zusätzliche Dateiendungen (mit Leerzeichen getrennt)"
 msgstr "Dodatkowe rozszerzenia plików (oddzielone spacjami)"
 
-#: src/stylecfg.rs:615
-#: src/stylecfg.rs:616
+#: src/stylecfg.rs:617
+#: src/stylecfg.rs:618
 msgid "Farbschema"
 msgstr "Schemat kolorów"
 
-#: src/stylecfg.rs:619
+#: src/stylecfg.rs:621
 msgid "Globale Stile"
 msgstr "Style globalne"
 
-#: src/stylecfg.rs:638
+#: src/stylecfg.rs:640
 msgid "Als eigenes Schema kopieren …"
 msgstr "Kopiuj jako własny schemat …"
 
-#: src/stylecfg.rs:641
+#: src/stylecfg.rs:643
 msgid "Fertig"
 msgstr "Gotowe"
 
-#: src/stylecfg.rs:662
-#: src/stylecfg.rs:733
+#: src/stylecfg.rs:664
+#: src/stylecfg.rs:735
 msgid "Stil-Konfigurator"
 msgstr "Konfigurator stylów"
 
-#: src/stylecfg.rs:709
+#: src/stylecfg.rs:711
 msgid "Farbschema zurückgesetzt"
 msgstr "Przywrócono schemat kolorów"
 
-#: src/stylecfg.rs:719
+#: src/stylecfg.rs:721
 msgid "Als eigenes Schema kopieren"
 msgstr "Kopiuj jako własny schemat"
 
-#: src/stylecfg.rs:721
+#: src/stylecfg.rs:723
 #: src/tools_ui.rs:235
 #: src/tools_ui.rs:286
 msgid "_Kopieren"
 msgstr "_Kopiuj"
 
-#: src/stylecfg.rs:730
+#: src/stylecfg.rs:732
 msgid "Eigenes Schema angelegt und gewählt"
 msgstr "Utworzono i wybrano własny schemat"
 
-#: src/stylecfg.rs:753
+#: src/stylecfg.rs:755
 msgid "Notepad++-Theme importieren"
 msgstr "Importuj motyw Notepad++"
 
-#: src/stylecfg.rs:762
+#: src/stylecfg.rs:764
 msgid "Theme"
 msgstr "Motyw"
 
-#: src/stylecfg.rs:766
-#: src/stylecfg.rs:787
+#: src/stylecfg.rs:768
+#: src/stylecfg.rs:789
 msgid "Theme nicht importiert"
 msgstr "Nie zaimportowano motywu"
 
-#: src/stylecfg.rs:797
+#: src/stylecfg.rs:799
 msgid "Ein Theme mit diesem Namen wurde bereits importiert. Soll es ersetzt werden, oder sollen beide bleiben?"
 msgstr "Motyw o tej nazwie został już zaimportowany. Zastąpić go czy zachować oba?"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Beide behalten"
 msgstr "Zachowaj _oba"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Ersetzen"
 msgstr "_Zastąp"
 
-#: src/stylecfg.rs:121
+#: src/stylecfg.rs:123
 #, rust-format
 msgid "Ungültiger Name eines Farbschemas: „{id}“"
 msgstr "Nieprawidłowa nazwa schematu kolorów: „{id}”"
 
-#: src/stylecfg.rs:257
+#: src/stylecfg.rs:259
 #, rust-format
 msgid "{} (angepasst)"
 msgstr "{} (dostosowany)"
 
-#: src/stylecfg.rs:528
+#: src/stylecfg.rs:530
 #, rust-format
 msgid "Nicht gespeichert: {e}"
 msgstr "Nie zapisano: {e}"
 
-#: src/stylecfg.rs:540
+#: src/stylecfg.rs:542
 #, rust-format
 msgid "Schema: {base_name} · Sprache: {}"
 msgstr "Schemat: {base_name} · Język: {}"
 
-#: src/stylecfg.rs:541
+#: src/stylecfg.rs:543
 #, rust-format
 msgid "Schema: {base_name} · Globale Stile"
 msgstr "Schemat: {base_name} · Style globalne"
 
-#: src/stylecfg.rs:718
+#: src/stylecfg.rs:720
 #, rust-format
 msgid "{} (eigenes)"
 msgstr "{} (własny)"
 
-#: src/stylecfg.rs:785
+#: src/stylecfg.rs:787
 #, rust-format
 msgid "Theme „{name}“ importiert und gewählt"
 msgstr "Zaimportowano i wybrano motyw „{name}”"
 
-#: src/stylecfg.rs:796
+#: src/stylecfg.rs:798
 #, rust-format
 msgid "Theme „{name}“ gibt es schon"
 msgstr "Motyw „{name}” już istnieje"
 
-#: src/stylecfg.rs:834
+#: src/stylecfg.rs:836
 #, rust-format
 msgid "{name} (importiert)"
 msgstr "{name} (zaimportowano)"
@@ -8327,26 +8327,26 @@ msgstr "UTF-8 z BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "zbyt wiele dowiązań z rzędu"
 
-#: src/textio.rs:1129
-#: src/textio.rs:912
+#: src/textio.rs:1169
+#: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "jest dowiązaniem symbolicznym – nie zapisano"
 
-#: src/textio.rs:976
+#: src/textio.rs:1016
 msgid "keine normale Datei"
 msgstr "to nie jest zwykły plik"
 
-#: src/textio.rs:1495
-#: src/textio.rs:1541
-#: src/textio.rs:994
+#: src/textio.rs:1034
+#: src/textio.rs:1535
+#: src/textio.rs:1581
 msgid "keine temporäre Datei möglich"
 msgstr "plik tymczasowy niemożliwy"
 
-#: src/textio.rs:1297
+#: src/textio.rs:1337
 msgid "ungültiger Ordnername"
 msgstr "nieprawidłowa nazwa folderu"
 
-#: src/textio.rs:1473
+#: src/textio.rs:1513
 msgid "kein Dateiname"
 msgstr "brak nazwy pliku"
 
@@ -8395,12 +8395,12 @@ msgstr "dowiązanie „{}” nie należy do Ciebie"
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "cel „{}” nie jest Twoim zwykłym plikiem"
 
-#: src/textio.rs:877
+#: src/textio.rs:917
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "„{}” jest dowiązaniem – nie zapisano, pozostaje bez zmian: {e}"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1355
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "„{}” jest dowiązaniem lub nie jest folderem – nie podążono"

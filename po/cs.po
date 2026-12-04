@@ -943,7 +943,7 @@ msgid "Entfernen"
 msgstr "Odebrat"
 
 #: src/ctxmenu.rs:376
-#: src/stylecfg.rs:637
+#: src/stylecfg.rs:639
 msgid "Zurücksetzen"
 msgstr "Obnovit výchozí"
 
@@ -975,12 +975,12 @@ msgid "hell"
 msgstr "světlý"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "ja"
 msgstr "ano"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "nein"
 msgstr "ne"
 
@@ -2454,7 +2454,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}“ načten za {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:463
+#: src/main.rs:465
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Otevřít {n} souborů?"
@@ -3688,7 +3688,7 @@ msgstr "Importovat zkratky"
 
 #: src/keymapui.rs:327
 #: src/macros.rs:629
-#: src/stylecfg.rs:763
+#: src/stylecfg.rs:765
 msgid "Keine Textdatei"
 msgstr "Není to textový soubor"
 
@@ -4185,65 +4185,65 @@ msgstr[0] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[1] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[2] "Importovaná makra: {n} – nepřevzato vše"
 
-#: src/main.rs:465
+#: src/main.rs:467
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Otevřít"
 
-#: src/main.rs:596
+#: src/main.rs:598
 msgid "Einstellungen teilweise ungültig"
 msgstr "Předvolby částečně neplatné"
 
-#: src/main.rs:599
+#: src/main.rs:601
 msgid "Einstellungen beschädigt"
 msgstr "Předvolby poškozeny"
 
-#: src/main.rs:600
+#: src/main.rs:602
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Nepřepisovat“: změny z této relace jdou do vlastního souboru (settings.json.ungespeichert) a neztratí se."
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "_Nicht überschreiben"
 msgstr "_Nepřepisovat"
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "Einstellungen neu _speichern"
 msgstr "Uložit předvolby _znovu"
 
-#: src/main.rs:1320
+#: src/main.rs:1322
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1686
+#: src/main.rs:1688
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ už běží s touto složkou nastavení: toto je další okno – relace, seznam nedávných a nastavení zůstávají beze změny"
 
-#: src/main.rs:1688
+#: src/main.rs:1690
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Další okno Kladde++: relace, seznam nedávných a nastavení hlavního okna zůstávají beze změny"
 
-#: src/main.rs:392
+#: src/main.rs:394
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Uživatelsky definovaný jazyk „{n}“ se neimportuje"
 
-#: src/main.rs:464
+#: src/main.rs:466
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "„-r“ našel odpovídající soubory: {n}{note}."
 
-#: src/main.rs:474
+#: src/main.rs:476
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r“: hledání zkráceno{note}"
 
-#: src/main.rs:478
+#: src/main.rs:480
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r“: žádné odpovídající soubory{note}"
 
-#: src/main.rs:614
+#: src/main.rs:616
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Změny z této relace se uchovávají v „{}“ – settings.json zůstává nedotčen."
@@ -5336,7 +5336,7 @@ msgstr "Předvolby…"
 
 #: src/menus.rs:638
 #: src/shortcuts.rs:15
-#: src/stylecfg.rs:639
+#: src/stylecfg.rs:641
 msgid "Notepad++-Theme importieren …"
 msgstr "Importovat motiv Notepad++…"
 
@@ -7778,177 +7778,177 @@ msgstr "Dokument a jeho klon jsou vždy v různých zobrazeních"
 msgid "Die andere Ansicht ist leer"
 msgstr "Druhé zobrazení je prázdné"
 
-#: src/stylecfg.rs:293
+#: src/stylecfg.rs:295
 msgid "Der Name braucht Buchstaben oder Ziffern."
 msgstr "Název potřebuje písmena nebo číslice."
 
-#: src/stylecfg.rs:305
+#: src/stylecfg.rs:307
 msgid "Zu viele Schemata dieses Namens."
 msgstr "Příliš mnoho schémat s tímto názvem."
 
-#: src/stylecfg.rs:313
+#: src/stylecfg.rs:315
 msgid "Das Schema ließ sich nicht laden."
 msgstr "Schéma se nepodařilo načíst."
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigener Hintergrund"
 msgstr "Vlastní pozadí"
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigene Schriftfarbe"
 msgstr "Vlastní barva textu"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Fett"
 msgstr "Tučné"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Kursiv"
 msgstr "Kurzíva"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Unterstrichen"
 msgstr "Podtržené"
 
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "wie im Schema"
 msgstr "jako ve schématu"
 
-#: src/stylecfg.rs:455
+#: src/stylecfg.rs:457
 msgid "Größe in % (0: wie die Schrift)"
 msgstr "Velikost v % (0: jako písmo)"
 
-#: src/stylecfg.rs:543
+#: src/stylecfg.rs:545
 msgid "Leere Felder: wie im Original-Schema. Dunkles und helles Schema werden getrennt angepasst (gerade aktiv: das, was die Tabs zeigen)."
 msgstr "Prázdná pole: jako v původním schématu. Tmavá a světlá schémata se upravují zvlášť (nyní aktivní: to, které ukazují karty)."
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Vordergrundfarbe verwenden"
 msgstr "Použít globální barvu popředí"
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Hintergrundfarbe verwenden"
 msgstr "Použít globální barvu pozadí"
 
-#: src/stylecfg.rs:554
+#: src/stylecfg.rs:556
 msgid "Alle Stile zeigen die Farbe von „Standard“"
 msgstr "Každý styl ukazuje barvu „Výchozí“"
 
-#: src/stylecfg.rs:577
+#: src/stylecfg.rs:579
 msgid "Zusätzliche Dateiendungen (mit Leerzeichen getrennt)"
 msgstr "Další přípony souborů (oddělené mezerami)"
 
-#: src/stylecfg.rs:615
-#: src/stylecfg.rs:616
+#: src/stylecfg.rs:617
+#: src/stylecfg.rs:618
 msgid "Farbschema"
 msgstr "Barevné schéma"
 
-#: src/stylecfg.rs:619
+#: src/stylecfg.rs:621
 msgid "Globale Stile"
 msgstr "Globální styly"
 
-#: src/stylecfg.rs:638
+#: src/stylecfg.rs:640
 msgid "Als eigenes Schema kopieren …"
 msgstr "Kopírovat jako vlastní schéma …"
 
-#: src/stylecfg.rs:641
+#: src/stylecfg.rs:643
 msgid "Fertig"
 msgstr "Hotovo"
 
-#: src/stylecfg.rs:662
-#: src/stylecfg.rs:733
+#: src/stylecfg.rs:664
+#: src/stylecfg.rs:735
 msgid "Stil-Konfigurator"
 msgstr "Konfigurátor stylů"
 
-#: src/stylecfg.rs:709
+#: src/stylecfg.rs:711
 msgid "Farbschema zurückgesetzt"
 msgstr "Barevné schéma obnoveno"
 
-#: src/stylecfg.rs:719
+#: src/stylecfg.rs:721
 msgid "Als eigenes Schema kopieren"
 msgstr "Kopírovat jako vlastní schéma"
 
-#: src/stylecfg.rs:721
+#: src/stylecfg.rs:723
 #: src/tools_ui.rs:235
 #: src/tools_ui.rs:286
 msgid "_Kopieren"
 msgstr "_Kopírovat"
 
-#: src/stylecfg.rs:730
+#: src/stylecfg.rs:732
 msgid "Eigenes Schema angelegt und gewählt"
 msgstr "Vlastní schéma vytvořeno a zvoleno"
 
-#: src/stylecfg.rs:753
+#: src/stylecfg.rs:755
 msgid "Notepad++-Theme importieren"
 msgstr "Importovat motiv Notepad++"
 
-#: src/stylecfg.rs:762
+#: src/stylecfg.rs:764
 msgid "Theme"
 msgstr "Motiv"
 
-#: src/stylecfg.rs:766
-#: src/stylecfg.rs:787
+#: src/stylecfg.rs:768
+#: src/stylecfg.rs:789
 msgid "Theme nicht importiert"
 msgstr "Motiv neimportován"
 
-#: src/stylecfg.rs:797
+#: src/stylecfg.rs:799
 msgid "Ein Theme mit diesem Namen wurde bereits importiert. Soll es ersetzt werden, oder sollen beide bleiben?"
 msgstr "Motiv s tímto názvem už byl importován. Má se nahradit, nebo mají zůstat oba?"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Beide behalten"
 msgstr "_Ponechat oba"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Ersetzen"
 msgstr "_Nahradit"
 
-#: src/stylecfg.rs:121
+#: src/stylecfg.rs:123
 #, rust-format
 msgid "Ungültiger Name eines Farbschemas: „{id}“"
 msgstr "Neplatný název barevného schématu: „{id}“"
 
-#: src/stylecfg.rs:257
+#: src/stylecfg.rs:259
 #, rust-format
 msgid "{} (angepasst)"
 msgstr "{} (upravené)"
 
-#: src/stylecfg.rs:528
+#: src/stylecfg.rs:530
 #, rust-format
 msgid "Nicht gespeichert: {e}"
 msgstr "Neuloženo: {e}"
 
-#: src/stylecfg.rs:540
+#: src/stylecfg.rs:542
 #, rust-format
 msgid "Schema: {base_name} · Sprache: {}"
 msgstr "Schéma: {base_name} · Jazyk: {}"
 
-#: src/stylecfg.rs:541
+#: src/stylecfg.rs:543
 #, rust-format
 msgid "Schema: {base_name} · Globale Stile"
 msgstr "Schéma: {base_name} · Globální styly"
 
-#: src/stylecfg.rs:718
+#: src/stylecfg.rs:720
 #, rust-format
 msgid "{} (eigenes)"
 msgstr "{} (vlastní)"
 
-#: src/stylecfg.rs:785
+#: src/stylecfg.rs:787
 #, rust-format
 msgid "Theme „{name}“ importiert und gewählt"
 msgstr "Motiv „{name}“ importován a zvolen"
 
-#: src/stylecfg.rs:796
+#: src/stylecfg.rs:798
 #, rust-format
 msgid "Theme „{name}“ gibt es schon"
 msgstr "Motiv „{name}“ už existuje"
 
-#: src/stylecfg.rs:834
+#: src/stylecfg.rs:836
 #, rust-format
 msgid "{name} (importiert)"
 msgstr "{name} (importováno)"
@@ -8327,26 +8327,26 @@ msgstr "UTF-8 s BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "příliš mnoho odkazů za sebou"
 
-#: src/textio.rs:1129
-#: src/textio.rs:912
+#: src/textio.rs:1169
+#: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "je symbolický odkaz – nezapsáno"
 
-#: src/textio.rs:976
+#: src/textio.rs:1016
 msgid "keine normale Datei"
 msgstr "není běžný soubor"
 
-#: src/textio.rs:1495
-#: src/textio.rs:1541
-#: src/textio.rs:994
+#: src/textio.rs:1034
+#: src/textio.rs:1535
+#: src/textio.rs:1581
 msgid "keine temporäre Datei möglich"
 msgstr "dočasný soubor není možný"
 
-#: src/textio.rs:1297
+#: src/textio.rs:1337
 msgid "ungültiger Ordnername"
 msgstr "neplatný název složky"
 
-#: src/textio.rs:1473
+#: src/textio.rs:1513
 msgid "kein Dateiname"
 msgstr "bez názvu souboru"
 
@@ -8395,12 +8395,12 @@ msgstr "odkaz „{}“ vám nepatří"
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "cíl „{}“ není váš běžný soubor"
 
-#: src/textio.rs:877
+#: src/textio.rs:917
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "„{}“ je odkaz – nezapsáno, zůstává, jak je: {e}"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1355
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "„{}“ je odkaz nebo to není složka – nenásledováno"

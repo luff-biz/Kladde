@@ -935,7 +935,7 @@ msgid "Entfernen"
 msgstr "Remove"
 
 #: src/ctxmenu.rs:376
-#: src/stylecfg.rs:637
+#: src/stylecfg.rs:639
 msgid "Zurücksetzen"
 msgstr "Reset"
 
@@ -967,12 +967,12 @@ msgid "hell"
 msgstr "light"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "ja"
 msgstr "yes"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "nein"
 msgstr "no"
 
@@ -2443,7 +2443,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "“{}” loaded in {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:463
+#: src/main.rs:465
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Open {n} files?"
@@ -3670,7 +3670,7 @@ msgstr "Import Shortcuts"
 
 #: src/keymapui.rs:327
 #: src/macros.rs:629
-#: src/stylecfg.rs:763
+#: src/stylecfg.rs:765
 msgid "Keine Textdatei"
 msgstr "Not a text file"
 
@@ -4164,65 +4164,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro imported – not everything taken over"
 msgstr[1] "{n} macros imported – not everything taken over"
 
-#: src/main.rs:465
+#: src/main.rs:467
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Open"
 
-#: src/main.rs:596
+#: src/main.rs:598
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferences partly invalid"
 
-#: src/main.rs:599
+#: src/main.rs:601
 msgid "Einstellungen beschädigt"
 msgstr "Preferences damaged"
 
-#: src/main.rs:600
+#: src/main.rs:602
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“Don't overwrite”: the changes of this session go to a file of their own (settings.json.ungespeichert) and are not lost."
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "_Nicht überschreiben"
 msgstr "_Don't Overwrite"
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "Einstellungen neu _speichern"
 msgstr "Save the Preferences _Again"
 
-#: src/main.rs:1320
+#: src/main.rs:1322
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1686
+#: src/main.rs:1688
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ is already running with this settings folder: this is a further window – session, recent list and settings stay unchanged"
 
-#: src/main.rs:1688
+#: src/main.rs:1690
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Further Kladde++ window: the session, the recent list and the settings of the main window stay unchanged"
 
-#: src/main.rs:392
+#: src/main.rs:394
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "User defined language “{n}” is not imported"
 
-#: src/main.rs:464
+#: src/main.rs:466
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "“-r” found {n} matching files{note}."
 
-#: src/main.rs:474
+#: src/main.rs:476
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: search cut short{note}"
 
-#: src/main.rs:478
+#: src/main.rs:480
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: no matching files{note}"
 
-#: src/main.rs:614
+#: src/main.rs:616
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Changes of this session are kept in “{}” – settings.json stays untouched."
@@ -5314,7 +5314,7 @@ msgstr "Preferences…"
 
 #: src/menus.rs:638
 #: src/shortcuts.rs:15
-#: src/stylecfg.rs:639
+#: src/stylecfg.rs:641
 msgid "Notepad++-Theme importieren …"
 msgstr "Import Notepad++ Theme…"
 
@@ -7734,177 +7734,177 @@ msgstr "A document and its clone are always in different views"
 msgid "Die andere Ansicht ist leer"
 msgstr "The other view is empty"
 
-#: src/stylecfg.rs:293
+#: src/stylecfg.rs:295
 msgid "Der Name braucht Buchstaben oder Ziffern."
 msgstr "The name needs letters or digits."
 
-#: src/stylecfg.rs:305
+#: src/stylecfg.rs:307
 msgid "Zu viele Schemata dieses Namens."
 msgstr "Too many schemes of this name."
 
-#: src/stylecfg.rs:313
+#: src/stylecfg.rs:315
 msgid "Das Schema ließ sich nicht laden."
 msgstr "The scheme could not be loaded."
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigener Hintergrund"
 msgstr "Own background"
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigene Schriftfarbe"
 msgstr "Own text colour"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Fett"
 msgstr "Bold"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Kursiv"
 msgstr "Italic"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Unterstrichen"
 msgstr "Underlined"
 
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "wie im Schema"
 msgstr "as in the scheme"
 
-#: src/stylecfg.rs:455
+#: src/stylecfg.rs:457
 msgid "Größe in % (0: wie die Schrift)"
 msgstr "Size in % (0: as the font)"
 
-#: src/stylecfg.rs:543
+#: src/stylecfg.rs:545
 msgid "Leere Felder: wie im Original-Schema. Dunkles und helles Schema werden getrennt angepasst (gerade aktiv: das, was die Tabs zeigen)."
 msgstr "Empty fields: as in the original scheme. Dark and light schemes are customized separately (active now: the one the tabs show)."
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Vordergrundfarbe verwenden"
 msgstr "Use the global foreground colour"
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Hintergrundfarbe verwenden"
 msgstr "Use the global background colour"
 
-#: src/stylecfg.rs:554
+#: src/stylecfg.rs:556
 msgid "Alle Stile zeigen die Farbe von „Standard“"
 msgstr "Every style shows the colour of “Default”"
 
-#: src/stylecfg.rs:577
+#: src/stylecfg.rs:579
 msgid "Zusätzliche Dateiendungen (mit Leerzeichen getrennt)"
 msgstr "Further file extensions (separated by spaces)"
 
-#: src/stylecfg.rs:615
-#: src/stylecfg.rs:616
+#: src/stylecfg.rs:617
+#: src/stylecfg.rs:618
 msgid "Farbschema"
 msgstr "Colour scheme"
 
-#: src/stylecfg.rs:619
+#: src/stylecfg.rs:621
 msgid "Globale Stile"
 msgstr "Global styles"
 
-#: src/stylecfg.rs:638
+#: src/stylecfg.rs:640
 msgid "Als eigenes Schema kopieren …"
 msgstr "Copy as a scheme of your own …"
 
-#: src/stylecfg.rs:641
+#: src/stylecfg.rs:643
 msgid "Fertig"
 msgstr "Done"
 
-#: src/stylecfg.rs:662
-#: src/stylecfg.rs:733
+#: src/stylecfg.rs:664
+#: src/stylecfg.rs:735
 msgid "Stil-Konfigurator"
 msgstr "Style configurator"
 
-#: src/stylecfg.rs:709
+#: src/stylecfg.rs:711
 msgid "Farbschema zurückgesetzt"
 msgstr "Color scheme reset"
 
-#: src/stylecfg.rs:719
+#: src/stylecfg.rs:721
 msgid "Als eigenes Schema kopieren"
 msgstr "Copy as a scheme of your own"
 
-#: src/stylecfg.rs:721
+#: src/stylecfg.rs:723
 #: src/tools_ui.rs:235
 #: src/tools_ui.rs:286
 msgid "_Kopieren"
 msgstr "C_opy"
 
-#: src/stylecfg.rs:730
+#: src/stylecfg.rs:732
 msgid "Eigenes Schema angelegt und gewählt"
 msgstr "Scheme of your own made and chosen"
 
-#: src/stylecfg.rs:753
+#: src/stylecfg.rs:755
 msgid "Notepad++-Theme importieren"
 msgstr "Import Notepad++ Theme"
 
-#: src/stylecfg.rs:762
+#: src/stylecfg.rs:764
 msgid "Theme"
 msgstr "Theme"
 
-#: src/stylecfg.rs:766
-#: src/stylecfg.rs:787
+#: src/stylecfg.rs:768
+#: src/stylecfg.rs:789
 msgid "Theme nicht importiert"
 msgstr "Theme not imported"
 
-#: src/stylecfg.rs:797
+#: src/stylecfg.rs:799
 msgid "Ein Theme mit diesem Namen wurde bereits importiert. Soll es ersetzt werden, oder sollen beide bleiben?"
 msgstr "A theme with this name was imported before. Should it be replaced, or should both stay?"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Beide behalten"
 msgstr "_Keep Both"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Ersetzen"
 msgstr "_Replace"
 
-#: src/stylecfg.rs:121
+#: src/stylecfg.rs:123
 #, rust-format
 msgid "Ungültiger Name eines Farbschemas: „{id}“"
 msgstr "Invalid colour scheme name: “{id}”"
 
-#: src/stylecfg.rs:257
+#: src/stylecfg.rs:259
 #, rust-format
 msgid "{} (angepasst)"
 msgstr "{} (customised)"
 
-#: src/stylecfg.rs:528
+#: src/stylecfg.rs:530
 #, rust-format
 msgid "Nicht gespeichert: {e}"
 msgstr "Not saved: {e}"
 
-#: src/stylecfg.rs:540
+#: src/stylecfg.rs:542
 #, rust-format
 msgid "Schema: {base_name} · Sprache: {}"
 msgstr "Scheme: {base_name} · Language: {}"
 
-#: src/stylecfg.rs:541
+#: src/stylecfg.rs:543
 #, rust-format
 msgid "Schema: {base_name} · Globale Stile"
 msgstr "Scheme: {base_name} · Global styles"
 
-#: src/stylecfg.rs:718
+#: src/stylecfg.rs:720
 #, rust-format
 msgid "{} (eigenes)"
 msgstr "{} (own)"
 
-#: src/stylecfg.rs:785
+#: src/stylecfg.rs:787
 #, rust-format
 msgid "Theme „{name}“ importiert und gewählt"
 msgstr "Theme “{name}” imported and chosen"
 
-#: src/stylecfg.rs:796
+#: src/stylecfg.rs:798
 #, rust-format
 msgid "Theme „{name}“ gibt es schon"
 msgstr "Theme “{name}” already exists"
 
-#: src/stylecfg.rs:834
+#: src/stylecfg.rs:836
 #, rust-format
 msgid "{name} (importiert)"
 msgstr "{name} (imported)"
@@ -8282,26 +8282,26 @@ msgstr "UTF-8 with BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "too many links in a row"
 
-#: src/textio.rs:1129
-#: src/textio.rs:912
+#: src/textio.rs:1169
+#: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "is a symbolic link – not written"
 
-#: src/textio.rs:976
+#: src/textio.rs:1016
 msgid "keine normale Datei"
 msgstr "not a regular file"
 
-#: src/textio.rs:1495
-#: src/textio.rs:1541
-#: src/textio.rs:994
+#: src/textio.rs:1034
+#: src/textio.rs:1535
+#: src/textio.rs:1581
 msgid "keine temporäre Datei möglich"
 msgstr "no temporary file possible"
 
-#: src/textio.rs:1297
+#: src/textio.rs:1337
 msgid "ungültiger Ordnername"
 msgstr "invalid folder name"
 
-#: src/textio.rs:1473
+#: src/textio.rs:1513
 msgid "kein Dateiname"
 msgstr "no file name"
 
@@ -8350,12 +8350,12 @@ msgstr "the link “{}” does not belong to you"
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "the target “{}” is not a regular file of your own"
 
-#: src/textio.rs:877
+#: src/textio.rs:917
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "“{}” is a link – not written, it stays as it is: {e}"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1355
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "“{}” is a link or not a folder – not followed"

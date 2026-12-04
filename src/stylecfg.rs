@@ -116,8 +116,10 @@ pub fn scheme_file(id: &str) -> Result<PathBuf, String> {
     let dir = user_dir();
     let ok = !id.is_empty() && id.len() <= 200 && id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
     let p = dir.join(format!("{id}.xml"));
-    // (checked again after joining: the parent is the style folder itself)
-    if !ok || p.parent() != Some(dir.as_path()) || p.components().any(|c| matches!(c, std::path::Component::ParentDir)) {
+    // (checked again after joining: the parent is the style folder itself).
+    // Issue #38: only the name is the person's – a ".." in the style folder's own
+    // path (XDG_DATA_HOME) made every name "invalid"
+    if !ok || p.parent() != Some(dir.as_path()) {
         return Err(crate::tr!("Ungültiger Name eines Farbschemas: „{id}“"));
     }
     Ok(p)

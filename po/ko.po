@@ -929,7 +929,7 @@ msgid "Entfernen"
 msgstr "제거"
 
 #: src/ctxmenu.rs:376
-#: src/stylecfg.rs:637
+#: src/stylecfg.rs:639
 msgid "Zurücksetzen"
 msgstr "초기화"
 
@@ -961,12 +961,12 @@ msgid "hell"
 msgstr "밝음"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "ja"
 msgstr "예"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "nein"
 msgstr "아니요"
 
@@ -2434,7 +2434,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\"을(를) {ms}ms 만에 불러왔습니다"
 
 #: src/fileio.rs:509
-#: src/main.rs:463
+#: src/main.rs:465
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "파일 {n}개를 열까요?"
@@ -3654,7 +3654,7 @@ msgstr "바로 가기 키 가져오기"
 
 #: src/keymapui.rs:327
 #: src/macros.rs:629
-#: src/stylecfg.rs:763
+#: src/stylecfg.rs:765
 msgid "Keine Textdatei"
 msgstr "텍스트 파일이 아님"
 
@@ -4145,65 +4145,65 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "매크로 {n}개를 가져왔습니다 – 일부는 반영되지 않았습니다"
 
-#: src/main.rs:465
+#: src/main.rs:467
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "열기(_O)"
 
-#: src/main.rs:596
+#: src/main.rs:598
 msgid "Einstellungen teilweise ungültig"
 msgstr "환경설정 일부가 잘못됨"
 
-#: src/main.rs:599
+#: src/main.rs:601
 msgid "Einstellungen beschädigt"
 msgstr "환경설정이 손상됨"
 
-#: src/main.rs:600
+#: src/main.rs:602
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"덮어쓰지 않기\": 이 세션의 변경 사항은 별도 파일 (settings.json.ungespeichert)에 저장되어 사라지지 않습니다."
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "_Nicht überschreiben"
 msgstr "덮어쓰지 않기(_D)"
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "Einstellungen neu _speichern"
 msgstr "환경설정 다시 저장(_A)"
 
-#: src/main.rs:1320
+#: src/main.rs:1322
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1686
+#: src/main.rs:1688
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++가 이미 이 설정 폴더로 실행 중입니다: 이 창은 추가 창입니다 – 세션, 최근 목록, 설정은 바뀌지 않습니다"
 
-#: src/main.rs:1688
+#: src/main.rs:1690
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "추가 Kladde++ 창: 주 창의 세션, 최근 목록, 설정은 바뀌지 않습니다"
 
-#: src/main.rs:392
+#: src/main.rs:394
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "사용자 정의 언어 \"{n}\"을(를) 가져오지 않습니다"
 
-#: src/main.rs:464
+#: src/main.rs:466
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\"이 일치하는 파일 {n}개를 찾았습니다{note}."
 
-#: src/main.rs:474
+#: src/main.rs:476
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": 검색이 잘렸습니다{note}"
 
-#: src/main.rs:478
+#: src/main.rs:480
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": 일치하는 파일 없음{note}"
 
-#: src/main.rs:614
+#: src/main.rs:616
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "이 세션의 변경 사항은 \"{}\"에 보관됩니다 – settings.json은 그대로입니다."
@@ -5294,7 +5294,7 @@ msgstr "환경설정…"
 
 #: src/menus.rs:638
 #: src/shortcuts.rs:15
-#: src/stylecfg.rs:639
+#: src/stylecfg.rs:641
 msgid "Notepad++-Theme importieren …"
 msgstr "Notepad++ 테마 가져오기…"
 
@@ -7692,177 +7692,177 @@ msgstr "문서와 그 복제본은 항상 서로 다른 보기에 있습니다"
 msgid "Die andere Ansicht ist leer"
 msgstr "다른 보기가 비어 있습니다"
 
-#: src/stylecfg.rs:293
+#: src/stylecfg.rs:295
 msgid "Der Name braucht Buchstaben oder Ziffern."
 msgstr "이름에는 글자나 숫자가 필요합니다."
 
-#: src/stylecfg.rs:305
+#: src/stylecfg.rs:307
 msgid "Zu viele Schemata dieses Namens."
 msgstr "이 이름의 구성표가 너무 많습니다."
 
-#: src/stylecfg.rs:313
+#: src/stylecfg.rs:315
 msgid "Das Schema ließ sich nicht laden."
 msgstr "구성표를 불러올 수 없었습니다."
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigener Hintergrund"
 msgstr "사용자 배경"
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigene Schriftfarbe"
 msgstr "사용자 글자색"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Fett"
 msgstr "굵게"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Kursiv"
 msgstr "기울임꼴"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Unterstrichen"
 msgstr "밑줄"
 
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "wie im Schema"
 msgstr "구성표대로"
 
-#: src/stylecfg.rs:455
+#: src/stylecfg.rs:457
 msgid "Größe in % (0: wie die Schrift)"
 msgstr "크기 (%) (0: 글꼴대로)"
 
-#: src/stylecfg.rs:543
+#: src/stylecfg.rs:545
 msgid "Leere Felder: wie im Original-Schema. Dunkles und helles Schema werden getrennt angepasst (gerade aktiv: das, was die Tabs zeigen)."
 msgstr "빈 칸: 원래 구성표대로. 어두운 구성표와 밝은 구성표는 따로 사용자화합니다 (지금 활성: 탭이 보여 주는 것)."
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Vordergrundfarbe verwenden"
 msgstr "전체 전경색 사용"
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Hintergrundfarbe verwenden"
 msgstr "전체 배경색 사용"
 
-#: src/stylecfg.rs:554
+#: src/stylecfg.rs:556
 msgid "Alle Stile zeigen die Farbe von „Standard“"
 msgstr "모든 스타일이 \"기본값\"의 색을 보여 줍니다"
 
-#: src/stylecfg.rs:577
+#: src/stylecfg.rs:579
 msgid "Zusätzliche Dateiendungen (mit Leerzeichen getrennt)"
 msgstr "추가 파일 확장자 (공백으로 구분)"
 
-#: src/stylecfg.rs:615
-#: src/stylecfg.rs:616
+#: src/stylecfg.rs:617
+#: src/stylecfg.rs:618
 msgid "Farbschema"
 msgstr "색 구성표"
 
-#: src/stylecfg.rs:619
+#: src/stylecfg.rs:621
 msgid "Globale Stile"
 msgstr "전체 스타일"
 
-#: src/stylecfg.rs:638
+#: src/stylecfg.rs:640
 msgid "Als eigenes Schema kopieren …"
 msgstr "사용자 구성표로 복사 …"
 
-#: src/stylecfg.rs:641
+#: src/stylecfg.rs:643
 msgid "Fertig"
 msgstr "완료"
 
-#: src/stylecfg.rs:662
-#: src/stylecfg.rs:733
+#: src/stylecfg.rs:664
+#: src/stylecfg.rs:735
 msgid "Stil-Konfigurator"
 msgstr "스타일 구성"
 
-#: src/stylecfg.rs:709
+#: src/stylecfg.rs:711
 msgid "Farbschema zurückgesetzt"
 msgstr "색 구성표를 초기화했습니다"
 
-#: src/stylecfg.rs:719
+#: src/stylecfg.rs:721
 msgid "Als eigenes Schema kopieren"
 msgstr "사용자 구성표로 복사"
 
-#: src/stylecfg.rs:721
+#: src/stylecfg.rs:723
 #: src/tools_ui.rs:235
 #: src/tools_ui.rs:286
 msgid "_Kopieren"
 msgstr "복사(_O)"
 
-#: src/stylecfg.rs:730
+#: src/stylecfg.rs:732
 msgid "Eigenes Schema angelegt und gewählt"
 msgstr "사용자 구성표를 만들고 선택했습니다"
 
-#: src/stylecfg.rs:753
+#: src/stylecfg.rs:755
 msgid "Notepad++-Theme importieren"
 msgstr "Notepad++ 테마 가져오기"
 
-#: src/stylecfg.rs:762
+#: src/stylecfg.rs:764
 msgid "Theme"
 msgstr "테마"
 
-#: src/stylecfg.rs:766
-#: src/stylecfg.rs:787
+#: src/stylecfg.rs:768
+#: src/stylecfg.rs:789
 msgid "Theme nicht importiert"
 msgstr "테마를 가져오지 않음"
 
-#: src/stylecfg.rs:797
+#: src/stylecfg.rs:799
 msgid "Ein Theme mit diesem Namen wurde bereits importiert. Soll es ersetzt werden, oder sollen beide bleiben?"
 msgstr "이 이름의 테마를 이미 가져왔습니다. 바꿀까요, 아니면 둘 다 둘까요?"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Beide behalten"
 msgstr "둘 다 유지(_K)"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Ersetzen"
 msgstr "바꾸기(_R)"
 
-#: src/stylecfg.rs:121
+#: src/stylecfg.rs:123
 #, rust-format
 msgid "Ungültiger Name eines Farbschemas: „{id}“"
 msgstr "잘못된 색 구성표 이름: \"{id}\""
 
-#: src/stylecfg.rs:257
+#: src/stylecfg.rs:259
 #, rust-format
 msgid "{} (angepasst)"
 msgstr "{} (사용자 지정)"
 
-#: src/stylecfg.rs:528
+#: src/stylecfg.rs:530
 #, rust-format
 msgid "Nicht gespeichert: {e}"
 msgstr "저장 안 됨: {e}"
 
-#: src/stylecfg.rs:540
+#: src/stylecfg.rs:542
 #, rust-format
 msgid "Schema: {base_name} · Sprache: {}"
 msgstr "구성표: {base_name} · 언어: {}"
 
-#: src/stylecfg.rs:541
+#: src/stylecfg.rs:543
 #, rust-format
 msgid "Schema: {base_name} · Globale Stile"
 msgstr "구성표: {base_name} · 전체 스타일"
 
-#: src/stylecfg.rs:718
+#: src/stylecfg.rs:720
 #, rust-format
 msgid "{} (eigenes)"
 msgstr "{} (사용자)"
 
-#: src/stylecfg.rs:785
+#: src/stylecfg.rs:787
 #, rust-format
 msgid "Theme „{name}“ importiert und gewählt"
 msgstr "테마 \"{name}\"을(를) 가져와 선택했습니다"
 
-#: src/stylecfg.rs:796
+#: src/stylecfg.rs:798
 #, rust-format
 msgid "Theme „{name}“ gibt es schon"
 msgstr "테마 \"{name}\"이(가) 이미 있습니다"
 
-#: src/stylecfg.rs:834
+#: src/stylecfg.rs:836
 #, rust-format
 msgid "{name} (importiert)"
 msgstr "{name} (가져옴)"
@@ -8239,26 +8239,26 @@ msgstr "UTF-8 (BOM 포함)"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "연속된 링크가 너무 많음"
 
-#: src/textio.rs:1129
-#: src/textio.rs:912
+#: src/textio.rs:1169
+#: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "심볼릭 링크임 – 쓰지 않음"
 
-#: src/textio.rs:976
+#: src/textio.rs:1016
 msgid "keine normale Datei"
 msgstr "일반 파일이 아님"
 
-#: src/textio.rs:1495
-#: src/textio.rs:1541
-#: src/textio.rs:994
+#: src/textio.rs:1034
+#: src/textio.rs:1535
+#: src/textio.rs:1581
 msgid "keine temporäre Datei möglich"
 msgstr "임시 파일을 만들 수 없음"
 
-#: src/textio.rs:1297
+#: src/textio.rs:1337
 msgid "ungültiger Ordnername"
 msgstr "잘못된 폴더 이름"
 
-#: src/textio.rs:1473
+#: src/textio.rs:1513
 msgid "kein Dateiname"
 msgstr "파일 이름 없음"
 
@@ -8307,12 +8307,12 @@ msgstr "링크 \"{}\"은(는) 사용자 소유가 아닙니다"
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "대상 \"{}\"은(는) 사용자 소유의 일반 파일이 아닙니다"
 
-#: src/textio.rs:877
+#: src/textio.rs:917
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "\"{}\"은(는) 링크입니다 – 쓰지 않고 그대로 둡니다: {e}"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1355
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "\"{}\"은(는) 링크이거나 폴더가 아닙니다 – 따라가지 않음"

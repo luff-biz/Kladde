@@ -128,3 +128,22 @@ fn i35_write_back_keeps_unchanged_lines() {
     let e = write_back(&old, "a \u{FFFD} B\nzwei\nc \u{FFFD} d\nvier\nfünf");
     assert_eq!(apply(&e), format!("a \u{FFFD} B\nzwei\nc {} d\nvier\nfünf", raw_byte_char(0xFF)));
 }
+
+/// Issue #38: "." and ".." in a base folder are resolved; a path without them
+/// stays as it is; the colour scheme name is checked, not the style folder.
+#[test]
+fn i38_normalized_base_paths() {
+    use crate::textio::{lexical, normalized_base};
+    use std::path::Path;
+    assert_eq!(lexical(Path::new("/a/b/../c/./d")), Path::new("/a/c/d"));
+    assert_eq!(normalized_base(Path::new("/a/b/c")), None);
+    assert_eq!(normalized_base(Path::new("relative/../x")), None);
+    // a folder that does not exist: lexically
+    assert_eq!(normalized_base(Path::new("/nonexistent-kladde/x/../y")).as_deref(), Some(Path::new("/nonexistent-kladde/y")));
+    // an existing one: through the file system
+    let d = crate::testdir::root().join("a39/x");
+    std::fs::create_dir_all(&d).unwrap();
+    let dotted = d.join("..").join("x");
+    assert_eq!(normalized_base(&dotted), std::fs::canonicalize(&d).ok());
+    assert!(crate::stylecfg::scheme_file("../x").is_err() && crate::stylecfg::scheme_file("kladde-user-ok").is_ok());
+}

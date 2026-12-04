@@ -92,6 +92,7 @@ pub fn round39_checks(ed: &Rc<Editor>) {
         "raw35" => raw35(),
         "small36" => small36(),
         "mcp37" => mcp37(),
+        "dotdot38" => dotdot38(),
         _ => VecDeque::new(),
     };
     go(
@@ -691,6 +692,40 @@ fn mcp37() -> VecDeque<S> {
         let d = get("d37");
         d.buffer.set_modified(false);
         ed.close_doc(&d);
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #38 ".." in the XDG folders
+
+/// Issue #38 (tools/run-r39.sh with RUN_R39_DOTDOT=1: every XDG folder ends
+/// in "/x/.."): the folders arrive without "..", and a customised colour
+/// scheme can be saved (before: "invalid name of a colour scheme").
+fn dotdot38() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let mut bad = Vec::new();
+        let env: Vec<(String, String)> = ["XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"].iter().map(|v| (v.to_string(), std::env::var(v).unwrap_or_default())).collect();
+        eprintln!("kladde-r39: (env {env:?})");
+        if std::env::var("KLADDE_R39_DOTDOT_SET").is_err() {
+            bad.push("not started with \"..\" in the XDG folders (RUN_R39_DOTDOT=1)".to_string());
+        }
+        for (v, val) in &env {
+            if val.contains("/..") {
+                bad.push(format!("{v} keeps \"..\": {val}"));
+            }
+        }
+        if glib::user_data_dir().components().any(|c| matches!(c, std::path::Component::ParentDir)) {
+            bad.push(format!("user_data_dir {}", glib::user_data_dir().display()));
+        }
+        let mut styles = std::collections::BTreeMap::new();
+        styles.insert("keyword".to_string(), crate::stylecfg::Attr { fg: Some("#0000ff".into()), ..Default::default() });
+        match crate::stylecfg::store(ed, "classic", &styles) {
+            Ok(()) => {}
+            Err(e) => bad.push(format!("store a colour scheme: {e}")),
+        }
+        check("38-dotdot-in-xdg-folders", bad.is_empty(), format!("{bad:?}"));
         W::Ms(100)
     }));
     s

@@ -869,6 +869,46 @@ fn walk_config_link(path: &Path) -> std::io::Result<PathBuf> {
     Err(refuse(crate::tr!("das Ziel „{}“ ist keine eigene normale Datei", path.display())))
 }
 
+/// Issue #38: `p` without "." and ".." (lexically: ".." takes the folder
+/// before it away).
+pub fn lexical(p: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for c in p.components() {
+        match c {
+            std::path::Component::CurDir => {}
+            std::path::Component::ParentDir => {
+                out.pop();
+            }
+            other => out.push(other),
+        }
+    }
+    out
+}
+
+/// Issue #38: a base folder from the environment (HOME, XDG_*_HOME, TMPDIR)
+/// with "." or ".." in it, normalised – through the file system when it
+/// exists (links on the way count), else lexically. None: nothing to do.
+pub fn normalized_base(p: &Path) -> Option<PathBuf> {
+    if !p.is_absolute() || !p.components().any(|c| matches!(c, std::path::Component::ParentDir | std::path::Component::CurDir)) {
+        return None;
+    }
+    Some(std::fs::canonicalize(p).unwrap_or_else(|_| lexical(p)))
+}
+
+/// Issue #38: the base folders of the environment without "." and "..", once
+/// at the start before GLib reads them (a ".." in XDG_DATA_HOME made the
+/// colour scheme folder look invalid and paths compare unequal).
+pub fn normalize_base_env() {
+    for var in ["HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME", "XDG_RUNTIME_DIR", "TMPDIR"] {
+        if let Some(v) = std::env::var_os(var) {
+            if let Some(n) = normalized_base(Path::new(&v)) {
+                // (still single-threaded: main() calls this first)
+                std::env::set_var(var, n);
+            }
+        }
+    }
+}
+
 /// Writes a configuration file of the person (see `config_target`):
 /// atomically at the path – or at the target of the person's own link (the
 /// link stays). `private`: 0600 (settings: the run history may hold secrets).

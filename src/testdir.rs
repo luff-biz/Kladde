@@ -45,6 +45,26 @@ pub fn base() -> PathBuf {
     let cache = std::env::var_os("XDG_CACHE_HOME").filter(|c| !c.is_empty()).map(PathBuf::from).filter(|c| c.is_absolute()).unwrap_or_else(|| {
         PathBuf::from(std::env::var_os("HOME").unwrap_or_else(|| "/nonexistent-home".into())).join(".cache")
     });
+    // issue #38: "." and ".." of XDG_CACHE_HOME resolved (the folders compare as they
+    // are) – like textio::normalized_base (this file is part of both programs' tests)
+    let dotted = cache.components().any(|c| matches!(c, std::path::Component::ParentDir | std::path::Component::CurDir));
+    let cache = if dotted {
+        std::fs::canonicalize(&cache).unwrap_or_else(|_| {
+            let mut out = PathBuf::new();
+            for c in cache.components() {
+                match c {
+                    std::path::Component::CurDir => {}
+                    std::path::Component::ParentDir => {
+                        out.pop();
+                    }
+                    other => out.push(other),
+                }
+            }
+            out
+        })
+    } else {
+        cache
+    };
     cache.join("kladde-tmp")
 }
 

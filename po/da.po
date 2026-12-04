@@ -936,7 +936,7 @@ msgid "Entfernen"
 msgstr "Fjern"
 
 #: src/ctxmenu.rs:376
-#: src/stylecfg.rs:637
+#: src/stylecfg.rs:639
 msgid "Zurücksetzen"
 msgstr "Nulstil"
 
@@ -968,12 +968,12 @@ msgid "hell"
 msgstr "lys"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "ja"
 msgstr "ja"
 
 #: src/debuginfo.rs:191
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "nein"
 msgstr "nej"
 
@@ -2444,7 +2444,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "»{}« indlæst på {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:463
+#: src/main.rs:465
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Åbn {n} filer?"
@@ -3671,7 +3671,7 @@ msgstr "Importér genveje"
 
 #: src/keymapui.rs:327
 #: src/macros.rs:629
-#: src/stylecfg.rs:763
+#: src/stylecfg.rs:765
 msgid "Keine Textdatei"
 msgstr "Ikke en tekstfil"
 
@@ -4165,65 +4165,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro importeret – ikke alt blev overtaget"
 msgstr[1] "{n} makroer importeret – ikke alt blev overtaget"
 
-#: src/main.rs:465
+#: src/main.rs:467
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Åbn"
 
-#: src/main.rs:596
+#: src/main.rs:598
 msgid "Einstellungen teilweise ungültig"
 msgstr "Indstillingerne er delvis ugyldige"
 
-#: src/main.rs:599
+#: src/main.rs:601
 msgid "Einstellungen beschädigt"
 msgstr "Indstillingerne er beskadigede"
 
-#: src/main.rs:600
+#: src/main.rs:602
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "»Overskriv ikke«: ændringerne fra denne session går til en separat fil (settings.json.ungespeichert) og går ikke tabt."
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "_Nicht überschreiben"
 msgstr "Overskriv _ikke"
 
-#: src/main.rs:601
+#: src/main.rs:603
 msgid "Einstellungen neu _speichern"
 msgstr "_Gem indstillingerne igen"
 
-#: src/main.rs:1320
+#: src/main.rs:1322
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1686
+#: src/main.rs:1688
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ kører allerede med denne indstillingsmappe: dette er et ekstra vindue – session, seneste-liste og indstillinger forbliver uændrede"
 
-#: src/main.rs:1688
+#: src/main.rs:1690
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Ekstra Kladde++-vindue: hovedvinduets session, seneste-liste og indstillinger forbliver uændrede"
 
-#: src/main.rs:392
+#: src/main.rs:394
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Det brugerdefinerede sprog »{n}« importeres ikke"
 
-#: src/main.rs:464
+#: src/main.rs:466
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "»-r« fandt {n} passende filer{note}."
 
-#: src/main.rs:474
+#: src/main.rs:476
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "»-r«: søgningen blev afkortet{note}"
 
-#: src/main.rs:478
+#: src/main.rs:480
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "»-r«: ingen passende filer{note}"
 
-#: src/main.rs:614
+#: src/main.rs:616
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Ændringerne fra denne session gemmes i »{}« – settings.json forbliver uberørt."
@@ -5315,7 +5315,7 @@ msgstr "Indstillinger…"
 
 #: src/menus.rs:638
 #: src/shortcuts.rs:15
-#: src/stylecfg.rs:639
+#: src/stylecfg.rs:641
 msgid "Notepad++-Theme importieren …"
 msgstr "Importér Notepad++-tema…"
 
@@ -7735,177 +7735,177 @@ msgstr "Et dokument og dets klon er altid i forskellige visninger"
 msgid "Die andere Ansicht ist leer"
 msgstr "Den anden visning er tom"
 
-#: src/stylecfg.rs:293
+#: src/stylecfg.rs:295
 msgid "Der Name braucht Buchstaben oder Ziffern."
 msgstr "Navnet skal have bogstaver eller cifre."
 
-#: src/stylecfg.rs:305
+#: src/stylecfg.rs:307
 msgid "Zu viele Schemata dieses Namens."
 msgstr "For mange skemaer med dette navn."
 
-#: src/stylecfg.rs:313
+#: src/stylecfg.rs:315
 msgid "Das Schema ließ sich nicht laden."
 msgstr "Skemaet kunne ikke indlæses."
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigener Hintergrund"
 msgstr "Egen baggrund"
 
-#: src/stylecfg.rs:390
+#: src/stylecfg.rs:392
 #: src/udleditor.rs:271
 msgid "Eigene Schriftfarbe"
 msgstr "Egen tekstfarve"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Fett"
 msgstr "Fed"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Kursiv"
 msgstr "Kursiv"
 
-#: src/stylecfg.rs:418
+#: src/stylecfg.rs:420
 #: src/udleditor.rs:301
 msgid "Unterstrichen"
 msgstr "Understreget"
 
-#: src/stylecfg.rs:426
+#: src/stylecfg.rs:428
 msgid "wie im Schema"
 msgstr "som i skemaet"
 
-#: src/stylecfg.rs:455
+#: src/stylecfg.rs:457
 msgid "Größe in % (0: wie die Schrift)"
 msgstr "Størrelse i % (0: som skrifttypen)"
 
-#: src/stylecfg.rs:543
+#: src/stylecfg.rs:545
 msgid "Leere Felder: wie im Original-Schema. Dunkles und helles Schema werden getrennt angepasst (gerade aktiv: das, was die Tabs zeigen)."
 msgstr "Tomme felter: som i det oprindelige skema. Mørke og lyse skemaer tilpasses hver for sig (aktiv nu: det, fanebladene viser)."
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Vordergrundfarbe verwenden"
 msgstr "Brug den globale forgrundsfarve"
 
-#: src/stylecfg.rs:553
+#: src/stylecfg.rs:555
 msgid "Globale Hintergrundfarbe verwenden"
 msgstr "Brug den globale baggrundsfarve"
 
-#: src/stylecfg.rs:554
+#: src/stylecfg.rs:556
 msgid "Alle Stile zeigen die Farbe von „Standard“"
 msgstr "Hver stil viser farven for »Standard«"
 
-#: src/stylecfg.rs:577
+#: src/stylecfg.rs:579
 msgid "Zusätzliche Dateiendungen (mit Leerzeichen getrennt)"
 msgstr "Flere filtypenavne (adskilt af mellemrum)"
 
-#: src/stylecfg.rs:615
-#: src/stylecfg.rs:616
+#: src/stylecfg.rs:617
+#: src/stylecfg.rs:618
 msgid "Farbschema"
 msgstr "Farveskema"
 
-#: src/stylecfg.rs:619
+#: src/stylecfg.rs:621
 msgid "Globale Stile"
 msgstr "Globale stilarter"
 
-#: src/stylecfg.rs:638
+#: src/stylecfg.rs:640
 msgid "Als eigenes Schema kopieren …"
 msgstr "Kopiér som eget skema …"
 
-#: src/stylecfg.rs:641
+#: src/stylecfg.rs:643
 msgid "Fertig"
 msgstr "Færdig"
 
-#: src/stylecfg.rs:662
-#: src/stylecfg.rs:733
+#: src/stylecfg.rs:664
+#: src/stylecfg.rs:735
 msgid "Stil-Konfigurator"
 msgstr "Stilkonfigurator"
 
-#: src/stylecfg.rs:709
+#: src/stylecfg.rs:711
 msgid "Farbschema zurückgesetzt"
 msgstr "Farveskema nulstillet"
 
-#: src/stylecfg.rs:719
+#: src/stylecfg.rs:721
 msgid "Als eigenes Schema kopieren"
 msgstr "Kopiér som eget skema"
 
-#: src/stylecfg.rs:721
+#: src/stylecfg.rs:723
 #: src/tools_ui.rs:235
 #: src/tools_ui.rs:286
 msgid "_Kopieren"
 msgstr "_Kopiér"
 
-#: src/stylecfg.rs:730
+#: src/stylecfg.rs:732
 msgid "Eigenes Schema angelegt und gewählt"
 msgstr "Eget skema oprettet og valgt"
 
-#: src/stylecfg.rs:753
+#: src/stylecfg.rs:755
 msgid "Notepad++-Theme importieren"
 msgstr "Importér Notepad++-tema"
 
-#: src/stylecfg.rs:762
+#: src/stylecfg.rs:764
 msgid "Theme"
 msgstr "Tema"
 
-#: src/stylecfg.rs:766
-#: src/stylecfg.rs:787
+#: src/stylecfg.rs:768
+#: src/stylecfg.rs:789
 msgid "Theme nicht importiert"
 msgstr "Temaet blev ikke importeret"
 
-#: src/stylecfg.rs:797
+#: src/stylecfg.rs:799
 msgid "Ein Theme mit diesem Namen wurde bereits importiert. Soll es ersetzt werden, oder sollen beide bleiben?"
 msgstr "Et tema med dette navn er allerede importeret. Skal det erstattes, eller skal begge blive?"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Beide behalten"
 msgstr "_Behold begge"
 
-#: src/stylecfg.rs:798
+#: src/stylecfg.rs:800
 msgid "_Ersetzen"
 msgstr "_Erstat"
 
-#: src/stylecfg.rs:121
+#: src/stylecfg.rs:123
 #, rust-format
 msgid "Ungültiger Name eines Farbschemas: „{id}“"
 msgstr "Ugyldigt navn på farveskema: »{id}«"
 
-#: src/stylecfg.rs:257
+#: src/stylecfg.rs:259
 #, rust-format
 msgid "{} (angepasst)"
 msgstr "{} (tilpasset)"
 
-#: src/stylecfg.rs:528
+#: src/stylecfg.rs:530
 #, rust-format
 msgid "Nicht gespeichert: {e}"
 msgstr "Ikke gemt: {e}"
 
-#: src/stylecfg.rs:540
+#: src/stylecfg.rs:542
 #, rust-format
 msgid "Schema: {base_name} · Sprache: {}"
 msgstr "Skema: {base_name} · Sprog: {}"
 
-#: src/stylecfg.rs:541
+#: src/stylecfg.rs:543
 #, rust-format
 msgid "Schema: {base_name} · Globale Stile"
 msgstr "Skema: {base_name} · Globale stilarter"
 
-#: src/stylecfg.rs:718
+#: src/stylecfg.rs:720
 #, rust-format
 msgid "{} (eigenes)"
 msgstr "{} (eget)"
 
-#: src/stylecfg.rs:785
+#: src/stylecfg.rs:787
 #, rust-format
 msgid "Theme „{name}“ importiert und gewählt"
 msgstr "Temaet »{name}« er importeret og valgt"
 
-#: src/stylecfg.rs:796
+#: src/stylecfg.rs:798
 #, rust-format
 msgid "Theme „{name}“ gibt es schon"
 msgstr "Temaet »{name}« findes allerede"
 
-#: src/stylecfg.rs:834
+#: src/stylecfg.rs:836
 #, rust-format
 msgid "{name} (importiert)"
 msgstr "{name} (importeret)"
@@ -8283,26 +8283,26 @@ msgstr "UTF-8 med BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "for mange links i træk"
 
-#: src/textio.rs:1129
-#: src/textio.rs:912
+#: src/textio.rs:1169
+#: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "er et symbolsk link – ikke skrevet"
 
-#: src/textio.rs:976
+#: src/textio.rs:1016
 msgid "keine normale Datei"
 msgstr "ikke en almindelig fil"
 
-#: src/textio.rs:1495
-#: src/textio.rs:1541
-#: src/textio.rs:994
+#: src/textio.rs:1034
+#: src/textio.rs:1535
+#: src/textio.rs:1581
 msgid "keine temporäre Datei möglich"
 msgstr "ingen midlertidig fil mulig"
 
-#: src/textio.rs:1297
+#: src/textio.rs:1337
 msgid "ungültiger Ordnername"
 msgstr "ugyldigt mappenavn"
 
-#: src/textio.rs:1473
+#: src/textio.rs:1513
 msgid "kein Dateiname"
 msgstr "intet filnavn"
 
@@ -8351,12 +8351,12 @@ msgstr "linket »{}« tilhører ikke dig"
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "målet »{}« er ikke en almindelig fil, der tilhører dig"
 
-#: src/textio.rs:877
+#: src/textio.rs:917
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "»{}« er et link – ikke skrevet, det forbliver, som det er: {e}"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1355
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "»{}« er et link eller ikke en mappe – ikke fulgt"
