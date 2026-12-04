@@ -992,8 +992,8 @@ struct Staged(PathBuf, std::fs::File);
 ///
 /// Issue #11: never half overwritten. First the whole new content goes into a
 /// temporary file next to the target (that proves the room on its file
-/// system) – or, where the folder allows no new file, in the temporary folder
-/// (issue #32: also an export of hundreds of megabytes) – then the room is
+/// system) – or, where the folder allows no new file, in Kladde++'s cache
+/// folder (issue #32: also an export of hundreds of megabytes) – then the room is
 /// reserved in the file itself (fallocate), and only then the file is
 /// overwritten. Should that still fail, the old content is written back; an
 /// error after which the file is NOT the old one any more is a `Damaged`.
@@ -1023,9 +1023,15 @@ pub fn write_in_place_from(path: &Path, fill: &mut dyn FnMut(&mut std::fs::File)
         }
         Err(std::io::Error::new(std::io::ErrorKind::AlreadyExists, crate::i18n::t("keine temporäre Datei möglich")))
     };
+    // (where the folder allows no new file: Kladde++'s own cache folder – the local
+    // disk, never the often RAM-backed /tmp for content of hundreds of megabytes)
     let mut staged = match stage_in(&dir)? {
         Some(s) => s,
-        None => stage_in(&std::env::temp_dir())?.ok_or_else(|| std::io::Error::from_raw_os_error(libc::EACCES))?,
+        None => {
+            let own = gtk::glib::user_cache_dir().join("kladde");
+            std::fs::create_dir_all(&own)?;
+            stage_in(&own)?.ok_or_else(|| std::io::Error::from_raw_os_error(libc::EACCES))?
+        }
     };
     let stage_path = staged.0.clone();
     let r = in_place_staged(path, &mut f, &old, &mut staged.1, fill);
