@@ -15,6 +15,10 @@ msgstr ""
 msgid "doppelte Zeilen"
 msgstr "yinelenen satırlar"
 
+#: src/actions.rs:274
+msgid "aufeinanderfolgende Duplikate"
+msgstr "ardışık yinelemeler"
+
 #: src/actions.rs:278
 msgid "leere Zeilen"
 msgstr "boş satırlar"
@@ -65,7 +69,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Başka eşleşme yok"
 
 #: src/actions.rs:740
-#: src/document.rs:507
+#: src/document.rs:511
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -114,6 +118,11 @@ msgstr "Önce kaydı bitirin (Ctrl+Shift+R)"
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "Kaydedilmiş makro yok"
+
+#: src/actions.rs:266
+#, rust-format
+msgid "{n} {what} entfernt"
+msgstr "{n} {what} kaldırıldı"
 
 #: src/actions.rs:413
 #, rust-format
@@ -172,7 +181,7 @@ msgstr "Son açılan dosya yok"
 #: src/actions24.rs:192
 #: src/actions24.rs:201
 #: src/tabmenu.rs:107
-#: src/tabmenu.rs:161
+#: src/tabmenu.rs:163
 msgid "Das Dokument hat keine Datei"
 msgstr "Belgenin dosyası yok"
 
@@ -257,6 +266,10 @@ msgstr "Proje {}"
 #: src/actions_extra.rs:42
 msgid "Verzeichnis kopiert"
 msgstr "Dizin kopyalandı"
+
+#: src/actions_extra.rs:42
+msgid "Dateiname kopiert"
+msgstr "Dosya adı kopyalandı"
 
 #: src/actions_extra.rs:50
 msgid "Schreibschutz für diesen Lauf (-fullReadOnly) – nicht abschaltbar"
@@ -354,6 +367,10 @@ msgstr "Bayt konumu"
 msgid "_Abbrechen"
 msgstr "_İptal"
 
+#: src/actions_extra.rs:235
+msgid "_Springen"
+msgstr "_Git"
+
 #: src/actions_extra.rs:262
 #: src/actions_extra.rs:269
 msgid "Keine Markierung"
@@ -392,6 +409,17 @@ msgstr "Bayt 0 ile {bytes_total} arası – dosyada ({}, satır sonu {})"
 #, rust-format
 msgid "Zeile 1 bis {total} (optional „Zeile:Spalte“)"
 msgstr "Satır 1 ile {total} arası (isteğe bağlı “satır:sütun”)"
+
+#: src/actions_extra.rs:276
+#: src/markui.rs:170
+#, rust-format
+msgid "{n} markierte Stelle kopiert"
+msgid_plural "{n} markierte Stellen kopiert"
+msgstr[0] "{n} işaretli yer kopyalandı"
+
+#: src/acui.rs:108
+msgid "Funktion"
+msgstr "İşlev"
 
 #: src/acui.rs:108
 msgid "Schlüsselwort"
@@ -441,6 +469,7 @@ msgstr "Notepad++ otomatik tamamlama (XML)"
 #: src/acui.rs:552
 #: src/udlui.rs:135
 #: src/udlui.rs:313
+#: src/udlui.rs:92
 msgid "Keine UTF-8-Textdatei"
 msgstr "UTF-8 metin dosyası değil"
 
@@ -674,6 +703,11 @@ msgstr "Karşılaştırmak için çok büyük ({} MB'tan fazla)"
 msgid "Zu viele Zeilen zum Vergleichen (über {MAX_LINES})"
 msgstr "Karşılaştırmak için çok fazla satır ({MAX_LINES} üzerinde)"
 
+#: src/compare.rs:372
+#, rust-format
+msgid "Kein Commit (HEAD): {e}"
+msgstr "Commit yok (HEAD): {e}"
+
 #: src/compare.rs:377
 #, rust-format
 msgid "„{}“ ist im letzten Commit nicht enthalten"
@@ -754,6 +788,10 @@ msgstr "Karşılaştırmayı _bitir"
 #: src/compareui.rs:752
 msgid "Vergleichen nicht möglich"
 msgstr "Karşılaştırma yapılamıyor"
+
+#: src/compareui.rs:487
+msgid "Keine Unterschiede"
+msgstr "Fark yok"
 
 #: src/compareui.rs:492
 msgid " – zu unterschiedlich für einen genauen Vergleich in 4 s: vereinfachtes Ergebnis"
@@ -1112,6 +1150,14 @@ msgstr "Görünüm"
 msgid "Wie das System"
 msgstr "Sistemi izle"
 
+#: src/dialogs.rs:68
+msgid "Hell"
+msgstr "Açık"
+
+#: src/dialogs.rs:68
+msgid "Dunkel"
+msgstr "Koyu"
+
 #: src/dialogs.rs:84
 #: src/menus.rs:640
 msgid "Klassische Menüleiste"
@@ -1311,9 +1357,17 @@ msgstr "Asistanın yapabilecekleri"
 msgid "Einrichtung anzeigen …"
 msgstr "Yapılandırmayı göster…"
 
+#: src/dialogs.rs:295
+msgid "KI-Schnittstelle einschalten"
+msgstr "Yapay zekâ arayüzünü aç"
+
 #: src/dialogs.rs:296
 msgid "Was darf ein verbundener KI-Assistent tun? Sie können das später ändern."
 msgstr "Bağlı bir yapay zekâ asistanı ne yapabilir? Bunu daha sonra değiştirebilirsiniz."
+
+#: src/dialogs.rs:313
+msgid "_Einschalten"
+msgstr "_Etkinleştir"
 
 #: src/dialogs.rs:338
 msgid "Freigegebene Ordner"
@@ -1421,6 +1475,11 @@ msgstr "Ekle"
 msgid "Text"
 msgstr "Metin"
 
+#: src/dialogs.rs:524
+#: src/udleditor.rs:216
+msgid "Zahlen"
+msgstr "Sayılar"
+
 #: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "Başlangıç sayısı"
@@ -1455,6 +1514,18 @@ msgstr "Baştaki boşluklar"
 #: src/dialogs.rs:541
 msgid "Format"
 msgstr "Biçim"
+
+#: src/dialogs.rs:542
+msgid "Dezimal"
+msgstr "Ondalık"
+
+#: src/dialogs.rs:542
+msgid "Hexadezimal"
+msgstr "Onaltılık"
+
+#: src/dialogs.rs:542
+msgid "Oktal"
+msgstr "Sekizlik"
 
 #: src/dialogs.rs:542
 msgid "Binär"
@@ -1551,7 +1622,7 @@ msgid "Speichern"
 msgstr "Kaydet"
 
 #: src/docpanel.rs:211
-#: src/tabmenu.rs:212
+#: src/tabmenu.rs:214
 msgid "Schließen"
 msgstr "Kapat"
 
@@ -1604,73 +1675,73 @@ msgstr "Belge salt okunur."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Belge sıralanıyor."
 
-#: src/document.rs:313
+#: src/document.rs:316
 msgid "Texteditor"
 msgstr "Metin düzenleyici"
 
-#: src/document.rs:341
-#: src/document.rs:884
+#: src/document.rs:344
+#: src/document.rs:888
 msgid "Ausblenden"
 msgstr "Gizle"
 
-#: src/document.rs:805
+#: src/document.rs:809
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "İçeriğin tamamı alınamadı – hiçbir şey kaybolmasın diye belge salt okunur."
 
-#: src/document.rs:807
+#: src/document.rs:811
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Dosyanın içeriği düzenleyiciye tamamen aktarılamadı."
 
-#: src/document.rs:879
+#: src/document.rs:883
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Yeniden yükle"
 
-#: src/document.rs:880
+#: src/document.rs:884
 msgid "Erneut versuchen"
 msgstr "Yeniden dene"
 
-#: src/document.rs:881
+#: src/document.rs:885
 msgid "Trotzdem bearbeiten"
 msgstr "Yine de düzenle"
 
-#: src/document.rs:882
+#: src/document.rs:886
 msgid "Neu laden als …"
 msgstr "Farklı yeniden yükle…"
 
-#: src/document.rs:550
+#: src/document.rs:554
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Bir satırda 100 000'den fazla karakter var: \"{}\" dili bu belgeye uygulanmıyor (yoksa pencere donardı)"
 
-#: src/document.rs:828
+#: src/document.rs:832
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Bu dosyadaki bazı bayt dizileri kaydederken {} içinde farklı yazılırdı (belirsiz karakterler). Kaydetmek dosyayı değiştirir – yalnızca sorduktan sonra."
 
-#: src/document.rs:836
+#: src/document.rs:840
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{} olarak okunurken bazı karakterler dönüştürülemedi (� ile değiştirildi). Kaydetmek dosyayı değiştirirdi – yalnızca sorduktan sonra."
 
-#: src/document.rs:844
+#: src/document.rs:848
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Karışık satır sonları ({}). Kaydederken korunurlar; yeni satırlar {} alır. Eşitlemek için: durum çubuğu → satır sonu."
 
-#: src/document.rs:861
+#: src/document.rs:865
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Uyarı: dosya yazı yönünü değiştiren {n} görünmez karakter içeriyor (ilki {line}. satırda). Bunlar metin ve kodun olduğundan farklı görünmesine yol açabilir (\"Trojan Source\"). Görmek için: Görünüm → Sembolleri göster → Yazdırılamayan karakterler."
 
-#: src/document.rs:969
+#: src/document.rs:973
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "\"{}\" şu anda erişilemez ({why}). Sekme kalır; hiçbir şeyin üzerine yazılmaz."
 
-#: src/document.rs:818
+#: src/document.rs:822
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -2176,6 +2247,12 @@ msgstr "Özgün içeriğin üzerine yazılsın mı?"
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Karakterler kodlamaya sığmıyor"
 
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
+#: src/tools_ui.rs:186
+msgid "_Zur Stelle springen"
+msgstr "_Yere git"
+
 #: src/fileio.rs:1231
 #: src/fileio.rs:1238
 msgid "Als _UTF-8 speichern"
@@ -2244,6 +2321,13 @@ msgstr "Değişiklikler kaydedilsin mi?"
 #: src/fileio.rs:1484
 msgid "Alle Änderungen speichern?"
 msgstr "Tüm değişiklikler kaydedilsin mi?"
+
+#: src/fileio.rs:1493
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
+#: src/mcp_tools.rs:777
+msgid "_Verwerfen"
+msgstr "_At"
 
 #: src/fileio.rs:1494
 #: src/hexview.rs:1640
@@ -2315,7 +2399,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\" {ms} ms içinde yüklendi"
 
 #: src/fileio.rs:508
-#: src/main.rs:453
+#: src/main.rs:457
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} dosya açılsın mı?"
@@ -2547,6 +2631,11 @@ msgstr "Arama sonucu yok"
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Arama yapılamıyor"
+
+#: src/findui.rs:1148
+#: src/findui.rs:872
+msgid " · abgebrochen"
+msgstr " · iptal edildi"
 
 #: src/findui.rs:1151
 #: src/findui.rs:875
@@ -3103,12 +3192,6 @@ msgstr "Değişiklikler atılsın mı?"
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Değiştirilen baytlar henüz uygulanmadı veya kaydedilmedi."
 
-#: src/hexview.rs:1052
-#: src/hexview.rs:1639
-#: src/projects.rs:407
-msgid "_Verwerfen"
-msgstr "_At"
-
 #: src/hexview.rs:1247
 #: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
@@ -3527,6 +3610,12 @@ msgstr "Kısayollar dışa aktarıldı"
 msgid "Kürzel importieren"
 msgstr "Kısayolları içe aktar"
 
+#: src/keymapui.rs:327
+#: src/macros.rs:629
+#: src/stylecfg.rs:763
+msgid "Keine Textdatei"
+msgstr "Metin dosyası değil"
+
 #: src/keymapui.rs:329
 msgid "Kürzel importiert"
 msgstr "Kısayollar içe aktarıldı"
@@ -3768,6 +3857,14 @@ msgstr "Makro: {e}"
 msgid "Keine Makro-Datei von Kladde++ (es fehlt „kladde_macros“)."
 msgstr "Kladde++ makro dosyası değil (\"kladde_macros\" eksik)."
 
+#: src/macros.rs:133
+msgid "fertig"
+msgstr "bitti"
+
+#: src/macros.rs:134
+msgid "Dateiende erreicht"
+msgstr "dosya sonuna ulaşıldı"
+
 #: src/macros.rs:135
 msgid "angehalten: ein Durchlauf änderte nichts und der Cursor blieb stehen"
 msgstr "durduruldu: bir çalıştırma hiçbir şeyi değiştirmedi ve imleç hareket etmedi"
@@ -3783,6 +3880,10 @@ msgstr "durduruldu: bir çalıştırma dosyanın sonuna yaklaşmadı"
 #: src/macros.rs:138
 msgid "angehalten: Makro ließ sich nicht abspielen"
 msgstr "durduruldu: makro oynatılamadı"
+
+#: src/macros.rs:139
+msgid "abgebrochen"
+msgstr "iptal edildi"
 
 #: src/macros.rs:276
 #: src/runui.rs:741
@@ -3824,6 +3925,10 @@ msgstr "Geçerli makro"
 #: src/runui.rs:955
 msgid "Ausführen"
 msgstr "Çalıştır"
+
+#: src/macros.rs:430
+msgid "Anzahl Male"
+msgstr "Tekrar sayısı"
 
 #: src/macros.rs:430
 msgid "Bis zum Dateiende"
@@ -3980,6 +4085,12 @@ msgstr "\"{name5}\" makrosu"
 msgid "„{name7}“ wird gelöscht."
 msgstr "\"{name7}\" silinecek."
 
+#: src/macros.rs:524
+#, rust-format
+msgid "{steps} Schritt · {}"
+msgid_plural "{steps} Schritte · {}"
+msgstr[0] "{steps} adım · {}"
+
 #: src/macros.rs:631
 #, rust-format
 msgid "{n} Makro importiert"
@@ -3992,65 +4103,65 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro içe aktarıldı – her şey alınmadı"
 
-#: src/main.rs:455
+#: src/main.rs:459
 #: src/mcp_tools.rs:643
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Aç"
 
-#: src/main.rs:584
+#: src/main.rs:588
 msgid "Einstellungen teilweise ungültig"
 msgstr "Tercihler kısmen geçersiz"
 
-#: src/main.rs:587
+#: src/main.rs:591
 msgid "Einstellungen beschädigt"
 msgstr "Tercihler hasarlı"
 
-#: src/main.rs:588
+#: src/main.rs:592
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"Üzerine yazma\": bu oturumun değişiklikleri ayrı bir dosyaya gider (settings.json.ungespeichert) ve kaybolmaz."
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "_Nicht überschreiben"
 msgstr "Üzerine _yazma"
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "Einstellungen neu _speichern"
 msgstr "Tercihleri yeniden _kaydet"
 
-#: src/main.rs:1306
+#: src/main.rs:1310
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1660
+#: src/main.rs:1670
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ bu ayar klasörüyle zaten çalışıyor: bu ek bir pencere – oturum, son kullanılanlar listesi ve ayarlar değişmeden kalır"
 
-#: src/main.rs:1662
+#: src/main.rs:1672
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Ek Kladde++ penceresi: ana pencerenin oturumu, son kullanılanlar listesi ve ayarları değişmeden kalır"
 
-#: src/main.rs:382
+#: src/main.rs:386
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Kullanıcı tanımlı dil \"{n}\" içe aktarılmıyor"
 
-#: src/main.rs:454
+#: src/main.rs:458
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" {n} eşleşen dosya buldu{note}."
 
-#: src/main.rs:464
+#: src/main.rs:468
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": arama kısaltıldı{note}"
 
-#: src/main.rs:468
+#: src/main.rs:472
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": eşleşen dosya yok{note}"
 
-#: src/main.rs:602
+#: src/main.rs:606
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Bu oturumun değişiklikleri \"{}\" içinde tutulur – settings.json'a dokunulmaz."
@@ -4092,10 +4203,6 @@ msgstr "İşaretle"
 msgid "Bitte einen Suchtext eingeben"
 msgstr "Lütfen bir arama metni girin"
 
-#: src/markui.rs:158
-msgid "Treffer"
-msgstr "Eşleşmeler"
-
 #: src/markui.rs:178
 msgid "Markierungen gelöscht"
 msgstr "İşaretler temizlendi"
@@ -4124,6 +4231,30 @@ msgstr "Stil işaretini kaldır"
 msgid "Alle Stil-Markierungen entfernen"
 msgstr "Tüm stil işaretlerini kaldır"
 
+#: src/markui.rs:286
+#: src/menus.rs:320
+#: src/shortcuts.rs:15
+msgid "Kommentar umschalten"
+msgstr "Yorumu aç/kapat"
+
+#: src/markui.rs:287
+#: src/menus.rs:323
+#: src/shortcuts.rs:15
+msgid "Blockkommentar"
+msgstr "Blok yorum"
+
+#: src/markui.rs:288
+#: src/menus.rs:311
+#: src/shortcuts.rs:15
+msgid "GROSSBUCHSTABEN"
+msgstr "BÜYÜK HARF"
+
+#: src/markui.rs:289
+#: src/menus.rs:312
+#: src/shortcuts.rs:15
+msgid "kleinbuchstaben"
+msgstr "küçük harf"
+
 #: src/markui.rs:294
 #: src/menus.rs:349
 msgid "Bei Auswahl"
@@ -4141,27 +4272,44 @@ msgstr "Bul…"
 msgid "Markieren …"
 msgstr "İşaretle…"
 
-#: src/mcp.rs:214
+#: src/markui.rs:278
+#: src/markui.rs:279
+#, rust-format
+msgid "Stil {i}"
+msgstr "Stil {i}"
+
+#: src/markui.rs:158
+#, rust-format
+msgid "{n} Treffer markiert"
+msgid_plural "{n} Treffer markiert"
+msgstr[0] "{n} eşleşme işaretlendi"
+
+#: src/mcp.rs:173
+#: src/mcp.rs:179
+msgid "unbekannt"
+msgstr "bilinmiyor"
+
+#: src/mcp.rs:223
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR eksik – burada MCP mümkün değil"
 
-#: src/mcp.rs:218
+#: src/mcp.rs:227
 msgid "ungültiger Socket-Pfad"
 msgstr "geçersiz soket yolu"
 
-#: src/mcp.rs:224
+#: src/mcp.rs:233
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "başka bir Kladde++ penceresi MCP arayüzünü zaten sunuyor"
 
-#: src/mcp.rs:228
+#: src/mcp.rs:237
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Soket yolu bir klasör"
 
-#: src/mcp.rs:361
+#: src/mcp.rs:370
 msgid "Die Verbindung wurde im Editor nicht zugelassen."
 msgstr "Bağlantıya düzenleyicide izin verilmedi."
 
-#: src/mcp.rs:168
+#: src/mcp.rs:177
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} ({me} üzerinden)"
@@ -4173,6 +4321,18 @@ msgstr "Yapay zekâ arayüzü başlatılmadı"
 #: src/mcp_tools.rs:303
 msgid "KI-Assistent getrennt"
 msgstr "Yapay zekâ asistanının bağlantısı kesildi"
+
+#: src/mcp_tools.rs:340
+msgid "_Ablehnen"
+msgstr "_Reddet"
+
+#: src/mcp_tools.rs:410
+msgid "KI-Assistent verbinden?"
+msgstr "Yapay zekâ asistanı bağlansın mı?"
+
+#: src/mcp_tools.rs:412
+msgid "_Zulassen"
+msgstr "İ_zin ver"
 
 #: src/mcp_tools.rs:638
 msgid "Datei für den KI-Assistenten öffnen?"
@@ -4205,6 +4365,16 @@ msgstr "İzin ver"
 #: src/mcp_tools.rs:1148
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Klasör yapay zekâ asistanıyla paylaşıldı (Tercihler → Genel)"
+
+#: src/mcp_tools.rs:317
+#, rust-format
+msgid "KI-Assistent verbunden ({})"
+msgstr "Yapay zekâ asistanı bağlı ({})"
+
+#: src/mcp_tools.rs:319
+#, rust-format
+msgid " · Letzte Aktion: {last}"
+msgstr " · Son işlem: {last}"
 
 #: src/mcp_tools.rs:402
 #, rust-format
@@ -4397,7 +4567,7 @@ msgstr "Dosyalarda bul…"
 #: src/menus.rs:262
 #: src/projects.rs:816
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Speichern unter …"
 msgstr "Farklı kaydet…"
 
@@ -4427,7 +4597,7 @@ msgstr "Son açılan tüm dosyaları aç"
 
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Im Browser öffnen"
 msgstr "Tarayıcıda aç"
 
@@ -4484,7 +4654,7 @@ msgstr "Değişmemiş sekmeleri kapat"
 
 #: src/menus.rs:284
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:219
+#: src/tabmenu.rs:221
 msgid "Zuletzt geschlossenen Tab öffnen"
 msgstr "Kapatılan sekmeyi yeniden aç"
 
@@ -4495,7 +4665,7 @@ msgstr "Geri al"
 
 #: src/menus.rs:295
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:191
+#: src/tabmenu.rs:193
 msgid "Verzeichnis kopieren"
 msgstr "Dizini kopyala"
 
@@ -4900,6 +5070,10 @@ msgstr "İşaretli metni kopyala"
 msgid "Lesezeichen"
 msgstr "Yer imleri"
 
+#: src/menus.rs:506
+msgid "Stil-Markierungen"
+msgstr "Stil işaretleri"
+
 #: src/menus.rs:514
 #: src/shortcuts.rs:15
 msgid "Einrückungshilfslinien"
@@ -4946,13 +5120,13 @@ msgstr "Yazdırılamayan karakterler"
 #: src/menus.rs:542
 #: src/menus.rs:647
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht verschieben"
 msgstr "Diğer görünüme taşı"
 
 #: src/menus.rs:543
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht klonen"
 msgstr "Diğer görünüme kopyala"
 
@@ -5207,13 +5381,13 @@ msgstr "Araçlar"
 
 #: src/menus.rs:293
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:189
+#: src/tabmenu.rs:191
 msgid "Dateipfad kopieren"
 msgstr "Dosya yolunu kopyala"
 
 #: src/menus.rs:294
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:190
+#: src/tabmenu.rs:192
 msgid "Dateinamen kopieren"
 msgstr "Dosya adını kopyala"
 
@@ -5221,24 +5395,9 @@ msgstr "Dosya adını kopyala"
 msgid "Leerzeile darunter"
 msgstr "Alta boş satır"
 
-#: src/menus.rs:311
-#: src/shortcuts.rs:15
-msgid "GROSSBUCHSTABEN"
-msgstr "BÜYÜK HARF"
-
-#: src/menus.rs:312
-#: src/shortcuts.rs:15
-msgid "kleinbuchstaben"
-msgstr "küçük harf"
-
 #: src/menus.rs:316
 msgid "iNVERTIEREN"
 msgstr "bÜYÜK/kÜÇÜK hARFİ tERSİNE çEVİR"
-
-#: src/menus.rs:320
-#: src/shortcuts.rs:15
-msgid "Kommentar umschalten"
-msgstr "Yorumu aç/kapat"
 
 #: src/menus.rs:321
 msgid "Auskommentieren"
@@ -5248,11 +5407,6 @@ msgstr "Yoruma al"
 #: src/shortcuts.rs:15
 msgid "Kommentar entfernen"
 msgstr "Yorumu kaldır"
-
-#: src/menus.rs:323
-#: src/shortcuts.rs:15
-msgid "Blockkommentar"
-msgstr "Blok yorum"
 
 #: src/menus.rs:373
 msgid "Absteigend sortieren"
@@ -5481,6 +5635,10 @@ msgstr "Oturum kaydedilmedi"
 msgid " – ungespeicherte Inhalte gehören nicht dazu"
 msgstr " – kaydedilmemiş içerikler buna dahil değil"
 
+#: src/namedsession.rs:497
+msgid "Sitzungen (Kladde++, Notepad++)"
+msgstr "Oturumlar (Kladde++, Notepad++)"
+
 #: src/namedsession.rs:502
 #: src/udlui.rs:112
 msgid "Alle Dateien"
@@ -5489,6 +5647,10 @@ msgstr "Tüm dosyalar"
 #: src/namedsession.rs:507
 msgid "Sitzung laden"
 msgstr "Oturum yükle"
+
+#: src/namedsession.rs:524
+msgid "Keine Textdatei (UTF-8)"
+msgstr "Metin dosyası değil (UTF-8)"
 
 #: src/namedsession.rs:527
 msgid "Sitzung nicht geladen"
@@ -5612,6 +5774,11 @@ msgstr "Yanıt eksik"
 msgid "Kein Notepad++-Theme (\"Default Style\" fehlt)"
 msgstr "Notepad++ teması değil (\"Default Style\" eksik)"
 
+#: src/npp_convert.rs:58
+#, rust-format
+msgid "Keine Verbindung zu {host}: {}"
+msgstr "{host} ile bağlantı yok: {}"
+
 #: src/npp_convert.rs:104
 #, rust-format
 msgid "Server antwortet mit Status {status}"
@@ -5663,6 +5830,10 @@ msgstr "Değiştirme başarısız oldu"
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Son açılan dosya yok"
 
+#: src/panels.rs:539
+msgid "Liste leeren"
+msgstr "Listeyi temizle"
+
 #: src/panels.rs:645
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"Seçimde\" için önce biraz metin seçin"
@@ -5686,6 +5857,11 @@ msgstr "  ·  Seçim: {chars}, {in_lines}"
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
+
+#: src/panels.rs:94
+#, rust-format
+msgid "{enc} (erkannt)"
+msgstr "{enc} (algılandı)"
 
 #: src/panels.rs:95
 #, rust-format
@@ -6123,7 +6299,7 @@ msgid "Ordner des Dateisystems hinzufügen …"
 msgstr "Dosya sisteminden klasör ekle …"
 
 #: src/projects.rs:826
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Umbenennen …"
 msgstr "Yeniden adlandır…"
 
@@ -6259,6 +6435,12 @@ msgstr "yedek alınamıyor ({e}) – hiçbir şey değişmedi"
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "değiştirme {} içinde gösterilemiyor ({e}) – atlandı"
 
+#: src/replacefiles.rs:660
+#: src/replacefiles.rs:666
+#, rust-format
+msgid "Sicherungskopie: {e}"
+msgstr "Yedek kopya: {e}"
+
 #: src/replacefiles.rs:685
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
@@ -6280,6 +6462,11 @@ msgstr "okunamıyor: {e}"
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "geri yazılmadı: {e}"
+
+#: src/replacefiles.rs:781
+#, rust-format
+msgid "Sicherungskopie fehlt: {e}"
+msgstr "Yedek kopya eksik: {e}"
 
 #: src/replaceui.rs:145
 msgid "Vorschau: In Dateien ersetzen"
@@ -6370,6 +6557,11 @@ msgstr "Atlananlar ({})"
 #, rust-format
 msgid "{hits} {in_files} ersetzen"
 msgstr "{hits} değiştir ({in_files})"
+
+#: src/replaceui.rs:534
+#, rust-format
+msgid "{} (ersetzt)"
+msgstr "{} (değiştirildi)"
 
 #: src/replaceui.rs:536
 #, rust-format
@@ -6491,6 +6683,14 @@ msgstr "çalışıyor…"
 #: src/runui.rs:327
 msgid "Fehler"
 msgstr "Hata"
+
+#: src/runui.rs:424
+msgid "durch Signal beendet (gestoppt)"
+msgstr "bir sinyalle sonlandı (durduruldu)"
+
+#: src/runui.rs:427
+msgid "beendet"
+msgstr "sonlandı"
 
 #: src/runui.rs:456
 msgid "keine normale Datei (Gerät, FIFO, /proc …)"
@@ -6688,6 +6888,11 @@ msgstr "Başlatılamadı: {e}\n"
 msgid "\n[… Ausgabe nach {} MB abgeschnitten – der Befehl läuft weiter …]\n"
 msgstr "\n[… çıktı {} MB'tan sonra kesildi – komut çalışmaya devam ediyor …]\n"
 
+#: src/runui.rs:425
+#, rust-format
+msgid "durch Signal beendet ({})"
+msgstr "bir sinyalle sonlandı ({})"
+
 #: src/runui.rs:458
 #, rust-format
 msgid "größer als {} MB"
@@ -6809,10 +7014,19 @@ msgstr "Arama metni boş"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Boş karakter (\\0) aranamaz"
 
+#: src/searchcore.rs:267
+msgid "Suche abgebrochen: Ausdruck zu aufwendig"
+msgstr "Arama iptal edildi: ifade çok maliyetli"
+
 #: src/searchcore.rs:132
 #, rust-format
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Geçersiz düzenli ifade: {}"
+
+#: src/searchcore.rs:269
+#, rust-format
+msgid "Suche abgebrochen: {message}"
+msgstr "Arama iptal edildi: {message}"
 
 #: src/searchcore.rs:397
 #, rust-format
@@ -6971,7 +7185,7 @@ msgid "Tab anheften/lösen"
 msgstr "Sekmeyi sabitle/çöz"
 
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Schreibschutz ein/aus"
 msgstr "Salt okunur açık/kapalı"
 
@@ -7582,6 +7796,11 @@ msgstr "\"{name}\" teması içe aktarıldı ve seçildi"
 msgid "Theme „{name}“ gibt es schon"
 msgstr "\"{name}\" teması zaten var"
 
+#: src/stylecfg.rs:834
+#, rust-format
+msgid "{name} (importiert)"
+msgstr "{name} (içe aktarıldı)"
+
 #: src/stylecfg.rs:34
 msgid "Standard"
 msgstr "Varsayılan"
@@ -7748,45 +7967,45 @@ msgstr "; kaydedilmemiş değişikliklerine \"Kapatılan sekmeyi yeniden aç\" (
 msgid "In den _Papierkorb"
 msgstr "_Çöpe taşı"
 
-#: src/tabmenu.rs:128
+#: src/tabmenu.rs:130
 msgid "In den Papierkorb verschoben"
 msgstr "Çöpe taşındı"
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #: src/workspace.rs:786
 msgid "Nicht verschoben"
 msgstr "Taşınmadı"
 
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 #: src/workspace.rs:528
 msgid "In den Papierkorb …"
 msgstr "Çöpe taşı…"
 
-#: src/tabmenu.rs:202
+#: src/tabmenu.rs:204
 msgid "Keine Farbe"
 msgstr "Renk yok"
 
-#: src/tabmenu.rs:206
+#: src/tabmenu.rs:208
 msgid "Tab-Farbe"
 msgstr "Sekme rengi"
 
-#: src/tabmenu.rs:207
+#: src/tabmenu.rs:209
 msgid "Anheften/Lösen"
 msgstr "Sabitle/çöz"
 
-#: src/tabmenu.rs:213
+#: src/tabmenu.rs:215
 msgid "Andere schließen"
 msgstr "Diğerlerini kapat"
 
-#: src/tabmenu.rs:214
+#: src/tabmenu.rs:216
 msgid "Links schließen"
 msgstr "Soldakileri kapat"
 
-#: src/tabmenu.rs:215
+#: src/tabmenu.rs:217
 msgid "Rechts schließen"
 msgstr "Sağdakileri kapat"
 
-#: src/tabmenu.rs:216
+#: src/tabmenu.rs:218
 msgid "Unveränderte schließen"
 msgstr "Değişmeyenleri kapat"
 
@@ -7812,12 +8031,12 @@ msgstr "\"{}\" çöpe taşınsın mı?"
 msgid "{}\n\nDie Datei lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig. Der Tab wird geschlossen{}."
 msgstr "{}\n\nDosya çöpten geri yüklenebilir – Kladde++ asla kalıcı olarak silmez. Sekme kapatılır{}."
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #, rust-format
 msgid "{} (es wird nie endgültig gelöscht)"
 msgstr "{} (hiçbir şey kalıcı olarak silinmez)"
 
-#: src/tabmenu.rs:192
+#: src/tabmenu.rs:194
 #: src/workspace.rs:530
 msgid "Im Dateimanager zeigen"
 msgstr "Dosya yöneticisinde göster"
@@ -7956,16 +8175,16 @@ msgstr "sembolik bir bağlantı – yazılmadı"
 msgid "keine normale Datei"
 msgstr "normal dosya değil"
 
-#: src/textio.rs:1139
+#: src/textio.rs:1172
 msgid "ungültiger Ordnername"
 msgstr "geçersiz klasör adı"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1348
 msgid "kein Dateiname"
 msgstr "dosya adı yok"
 
-#: src/textio.rs:1337
-#: src/textio.rs:1383
+#: src/textio.rs:1370
+#: src/textio.rs:1416
 msgid "keine temporäre Datei möglich"
 msgstr "geçici dosya oluşturulamıyor"
 
@@ -8019,7 +8238,7 @@ msgstr "\"{}\" hedefi size ait normal bir dosya değil"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "\"{}\" bir bağlantı – yazılmadı, olduğu gibi kalıyor: {e}"
 
-#: src/textio.rs:1157
+#: src/textio.rs:1190
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "\"{}\" bir bağlantı ya da klasör değil – izlenmedi"
@@ -8096,6 +8315,10 @@ msgstr "{} ek tema, standart temaların altında kendi bölümlerinde"
 msgid "Zeichenkette wird nicht geschlossen"
 msgstr "Dize kapatılmamış"
 
+#: src/tools.rs:134
+msgid "\\u braucht vier Hexadezimalziffern"
+msgstr "\\u dört onaltılık basamak gerektirir"
+
 #: src/tools.rs:139
 msgid "Ungültige Escape-Sequenz"
 msgstr "Geçersiz kaçış dizisi"
@@ -8107,6 +8330,10 @@ msgstr "Dizede denetim karakteri (\\n, \\t … yazın)"
 #: src/tools.rs:158
 msgid "Zahlen dürfen nicht mit 0 beginnen"
 msgstr "Sayılar 0 ile başlayamaz"
+
+#: src/tools.rs:166
+msgid "Ziffer erwartet"
+msgstr "Basamak bekleniyor"
 
 #: src/tools.rs:171
 msgid "Ziffer nach dem Dezimalpunkt erwartet"
@@ -8192,6 +8419,12 @@ msgstr "Açılışı olmayan kapanış etiketi"
 msgid "„>“ erwartet"
 msgstr "\">\" bekleniyordu"
 
+#: src/tools.rs:496
+#: src/tools.rs:521
+#: src/udl.rs:112
+msgid "Kommentar"
+msgstr "Yorum"
+
 #: src/tools.rs:499
 msgid "„--“ ist in einem Kommentar nicht erlaubt"
 msgstr "Yorumda \"--\" kullanılamaz"
@@ -8207,6 +8440,11 @@ msgstr "CDATA yalnızca bir öğenin içinde kullanılabilir"
 #: src/tools.rs:513
 msgid "DOCTYPE ist nur einmal vor dem Wurzelelement erlaubt"
 msgstr "DOCTYPE, kök öğeden önce yalnızca bir kez kullanılabilir"
+
+#: src/tools.rs:521
+#: src/tools.rs:542
+msgid "Verarbeitungsanweisung"
+msgstr "İşleme talimatı"
 
 #: src/tools.rs:527
 msgid "DOCTYPE wird nicht geschlossen"
@@ -8231,6 +8469,10 @@ msgstr "Kök öğenin dışında metin"
 #: src/tools.rs:733
 msgid "Die Länge passt nicht zu Base64 (Text abgeschnitten?)"
 msgstr "Uzunluk Base64'e uymuyor (metin kesik mi?)"
+
+#: src/tools.rs:802
+msgid "Ungerade Anzahl Hexadezimalziffern"
+msgstr "Tek sayıda onaltılık basamak"
 
 #: src/tools.rs:866
 msgid "keine normale Datei (Gerät, FIFO, /proc, /sys, /dev)"
@@ -8305,6 +8547,10 @@ msgstr "Sonuç geçerli bir UTF-8 metni değil ({} baytı uymuyor) – metin de�
 #: src/tools_ui.rs:139
 msgid "Umwandlung nicht möglich"
 msgstr "Dönüştürme yapılamıyor"
+
+#: src/tools_ui.rs:205
+msgid "ganzes Dokument"
+msgstr "tüm belge"
 
 #: src/tools_ui.rs:252
 msgid "In die Zwischenablage kopiert"
@@ -8454,10 +8700,6 @@ msgstr "\"{new_name}\" adlı bir dil zaten var."
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "\"{}\" renklendirilemiyor:\n{}"
-
-#: src/udl.rs:112
-msgid "Kommentar"
-msgstr "Yorum"
 
 #: src/udl.rs:112
 msgid "Zeilenkommentar"
@@ -8636,10 +8878,6 @@ msgstr "Blok yorum – başlangıçlar"
 msgid "Blockkommentar – Enden (in derselben Reihenfolge)"
 msgstr "Blok yorum – bitişler (aynı sırada)"
 
-#: src/udleditor.rs:216
-msgid "Zahlen"
-msgstr "Sayılar"
-
 #: src/udleditor.rs:217
 msgid "Präfixe (z. B. 0x 0b)"
 msgstr "Önekler (örn. 0x 0b)"
@@ -8728,6 +8966,7 @@ msgid "Sprache entfernen?"
 msgstr "Dil kaldırılsın mı?"
 
 #: src/udleditor.rs:427
+#: src/udlui.rs:213
 msgid "_Entfernen"
 msgstr "_Kaldır"
 
@@ -8756,6 +8995,10 @@ msgstr "Yeni dil {n}"
 #, rust-format
 msgid "„{}“ wird aus Kladde++ entfernt (Tabs mit dieser Sprache zeigen dann normalen Text)."
 msgstr "\"{}\" Kladde++'tan kaldırılıyor (bu dildeki sekmeler o zaman düz metin gösterir)."
+
+#: src/udlui.rs:108
+msgid "Notepad++-Sprachen (UDL, XML)"
+msgstr "Notepad++ dilleri (UDL, XML)"
 
 #: src/udlui.rs:117
 msgid "Benutzerdefinierte Sprache importieren"
@@ -8827,6 +9070,11 @@ msgstr "Dil içe aktarılmadı"
 msgid " · aus {}"
 msgstr " · kaynak: {}"
 
+#: src/udlui.rs:204
+#, rust-format
+msgid "{} entfernen"
+msgstr "{} kaldır"
+
 #: src/udlui.rs:211
 #, rust-format
 msgid "„{name}“ entfernen?"
@@ -8883,6 +9131,14 @@ msgstr "Yeni klasör…"
 msgid "Pfad kopieren"
 msgstr "Yolu kopyala"
 
+#: src/workspace.rs:532
+msgid "Namen kopieren"
+msgstr "Adı kopyala"
+
+#: src/workspace.rs:538
+msgid "Aktualisieren"
+msgstr "Yenile"
+
 #: src/workspace.rs:540
 msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Çalışma alanından kaldır"
@@ -8893,6 +9149,10 @@ msgstr "Çalışma alanından kaldır"
 #: src/workspace.rs:677
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Yalnızca çalışma alanının klasörlerinin içinde"
+
+#: src/workspace.rs:702
+msgid "An_legen"
+msgstr "_Oluştur"
 
 #: src/workspace.rs:742
 msgid "Neue Datei"
@@ -8973,14 +9233,6 @@ msgid "Arbeitsbereich ({n} Ordner)"
 msgid_plural "Arbeitsbereich ({n} Ordner)"
 msgstr[0] "Çalışma alanı ({n} klasör)"
 
-#: src/workspace.rs:532
-msgid "Namen kopieren"
-msgstr "Adı kopyala"
-
-#: src/workspace.rs:538
-msgid "Aktualisieren"
-msgstr "Yenile"
-
 #: src/xmlmini.rs:150
 msgid "Kommentar nicht abgeschlossen"
 msgstr "Yorum kapatılmamış"
@@ -9005,6 +9257,10 @@ msgstr "Etiket kapatılmamış"
 msgid "Tag ohne Namen"
 msgstr "Adı olmayan etiket"
 
+#: src/xmlmini.rs:225
+msgid "Zu viele Elemente"
+msgstr "Çok fazla öğe"
+
 #: src/xmlmini.rs:243
 msgid "Kein XML-Inhalt"
 msgstr "XML içeriği yok"
@@ -9018,6 +9274,11 @@ msgstr "Tırnaksız \"{name}\" özniteliği"
 #, rust-format
 msgid "Attribut „{name}“ nicht abgeschlossen"
 msgstr "\"{name}\" özniteliği kapatılmamış"
+
+#: src/xmlmini.rs:206
+#, rust-format
+msgid "Unerwartetes </{name}>"
+msgstr "Beklenmeyen </{name}>"
 
 #: src/xmlmini.rs:210
 #, rust-format

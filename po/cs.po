@@ -15,6 +15,10 @@ msgstr ""
 msgid "doppelte Zeilen"
 msgstr "duplicitní řádky"
 
+#: src/actions.rs:274
+msgid "aufeinanderfolgende Duplikate"
+msgstr "po sobě jdoucí duplicity"
+
 #: src/actions.rs:278
 msgid "leere Zeilen"
 msgstr "prázdné řádky"
@@ -65,7 +69,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Žádný další výskyt"
 
 #: src/actions.rs:740
-#: src/document.rs:507
+#: src/document.rs:511
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -114,6 +118,11 @@ msgstr "Nejprve ukončete nahrávání (Ctrl+Shift+R)"
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "Žádné makro nenahráno"
+
+#: src/actions.rs:266
+#, rust-format
+msgid "{n} {what} entfernt"
+msgstr "Odstraněno: {n} {what}"
 
 #: src/actions.rs:413
 #, rust-format
@@ -180,7 +189,7 @@ msgstr "Žádné nedávno otevřené soubory"
 #: src/actions24.rs:192
 #: src/actions24.rs:201
 #: src/tabmenu.rs:107
-#: src/tabmenu.rs:161
+#: src/tabmenu.rs:163
 msgid "Das Dokument hat keine Datei"
 msgstr "Dokument nemá soubor"
 
@@ -265,6 +274,10 @@ msgstr "Projekt {}"
 #: src/actions_extra.rs:42
 msgid "Verzeichnis kopiert"
 msgstr "Adresář zkopírován"
+
+#: src/actions_extra.rs:42
+msgid "Dateiname kopiert"
+msgstr "Název souboru zkopírován"
 
 #: src/actions_extra.rs:50
 msgid "Schreibschutz für diesen Lauf (-fullReadOnly) – nicht abschaltbar"
@@ -362,6 +375,10 @@ msgstr "Pozice bajtu"
 msgid "_Abbrechen"
 msgstr "_Zrušit"
 
+#: src/actions_extra.rs:235
+msgid "_Springen"
+msgstr "_Přejít"
+
 #: src/actions_extra.rs:262
 #: src/actions_extra.rs:269
 msgid "Keine Markierung"
@@ -400,6 +417,19 @@ msgstr "Bajt 0 až {bytes_total} – v souboru ({}, konec řádku {})"
 #, rust-format
 msgid "Zeile 1 bis {total} (optional „Zeile:Spalte“)"
 msgstr "Řádek 1 až {total} (volitelně „řádek:sloupec“)"
+
+#: src/actions_extra.rs:276
+#: src/markui.rs:170
+#, rust-format
+msgid "{n} markierte Stelle kopiert"
+msgid_plural "{n} markierte Stellen kopiert"
+msgstr[0] "Zkopírováno {n} označené místo"
+msgstr[1] "Zkopírována {n} označená místa"
+msgstr[2] "Zkopírováno {n} označených míst"
+
+#: src/acui.rs:108
+msgid "Funktion"
+msgstr "Funkce"
 
 #: src/acui.rs:108
 msgid "Schlüsselwort"
@@ -449,6 +479,7 @@ msgstr "Automatické doplňování z Notepad++ (XML)"
 #: src/acui.rs:552
 #: src/udlui.rs:135
 #: src/udlui.rs:313
+#: src/udlui.rs:92
 msgid "Keine UTF-8-Textdatei"
 msgstr "Není textový soubor v UTF-8"
 
@@ -686,6 +717,11 @@ msgstr "Příliš velký k porovnání (přes {} MB)"
 msgid "Zu viele Zeilen zum Vergleichen (über {MAX_LINES})"
 msgstr "Příliš mnoho řádků k porovnání (přes {MAX_LINES})"
 
+#: src/compare.rs:372
+#, rust-format
+msgid "Kein Commit (HEAD): {e}"
+msgstr "Žádný commit (HEAD): {e}"
+
 #: src/compare.rs:377
 #, rust-format
 msgid "„{}“ ist im letzten Commit nicht enthalten"
@@ -766,6 +802,10 @@ msgstr "_Ukončit porovnání"
 #: src/compareui.rs:752
 msgid "Vergleichen nicht möglich"
 msgstr "Porovnání není možné"
+
+#: src/compareui.rs:487
+msgid "Keine Unterschiede"
+msgstr "Žádné rozdíly"
 
 #: src/compareui.rs:492
 msgid " – zu unterschiedlich für einen genauen Vergleich in 4 s: vereinfachtes Ergebnis"
@@ -1128,6 +1168,14 @@ msgstr "Vzhled"
 msgid "Wie das System"
 msgstr "Podle systému"
 
+#: src/dialogs.rs:68
+msgid "Hell"
+msgstr "Světlý"
+
+#: src/dialogs.rs:68
+msgid "Dunkel"
+msgstr "Tmavý"
+
 #: src/dialogs.rs:84
 #: src/menus.rs:640
 msgid "Klassische Menüleiste"
@@ -1327,9 +1375,17 @@ msgstr "Co smí asistent dělat"
 msgid "Einrichtung anzeigen …"
 msgstr "Zobrazit nastavení…"
 
+#: src/dialogs.rs:295
+msgid "KI-Schnittstelle einschalten"
+msgstr "Zapnout rozhraní AI"
+
 #: src/dialogs.rs:296
 msgid "Was darf ein verbundener KI-Assistent tun? Sie können das später ändern."
 msgstr "Co smí připojený asistent AI dělat? Můžete to později změnit."
+
+#: src/dialogs.rs:313
+msgid "_Einschalten"
+msgstr "Za_pnout"
 
 #: src/dialogs.rs:338
 msgid "Freigegebene Ordner"
@@ -1437,6 +1493,11 @@ msgstr "Vložit"
 msgid "Text"
 msgstr "Text"
 
+#: src/dialogs.rs:524
+#: src/udleditor.rs:216
+msgid "Zahlen"
+msgstr "Čísla"
+
 #: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "Počáteční číslo"
@@ -1471,6 +1532,18 @@ msgstr "Úvodní mezery"
 #: src/dialogs.rs:541
 msgid "Format"
 msgstr "Formát"
+
+#: src/dialogs.rs:542
+msgid "Dezimal"
+msgstr "Desítková"
+
+#: src/dialogs.rs:542
+msgid "Hexadezimal"
+msgstr "Šestnáctková"
+
+#: src/dialogs.rs:542
+msgid "Oktal"
+msgstr "Osmičková"
 
 #: src/dialogs.rs:542
 msgid "Binär"
@@ -1567,7 +1640,7 @@ msgid "Speichern"
 msgstr "Uložit"
 
 #: src/docpanel.rs:211
-#: src/tabmenu.rs:212
+#: src/tabmenu.rs:214
 msgid "Schließen"
 msgstr "Zavřít"
 
@@ -1620,73 +1693,73 @@ msgstr "Dokument je jen pro čtení."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Dokument se řadí."
 
-#: src/document.rs:313
+#: src/document.rs:316
 msgid "Texteditor"
 msgstr "Textový editor"
 
-#: src/document.rs:341
-#: src/document.rs:884
+#: src/document.rs:344
+#: src/document.rs:888
 msgid "Ausblenden"
 msgstr "Skrýt"
 
-#: src/document.rs:805
+#: src/document.rs:809
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Celý obsah se nepodařilo převzít – dokument je jen pro čtení, aby se nic neztratilo."
 
-#: src/document.rs:807
+#: src/document.rs:811
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Obsah souboru se nepodařilo celý převzít do editoru."
 
-#: src/document.rs:879
+#: src/document.rs:883
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Načíst znovu"
 
-#: src/document.rs:880
+#: src/document.rs:884
 msgid "Erneut versuchen"
 msgstr "Zkusit znovu"
 
-#: src/document.rs:881
+#: src/document.rs:885
 msgid "Trotzdem bearbeiten"
 msgstr "Přesto upravit"
 
-#: src/document.rs:882
+#: src/document.rs:886
 msgid "Neu laden als …"
 msgstr "Znovu načíst jako…"
 
-#: src/document.rs:550
+#: src/document.rs:554
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Řádek má více než 100 000 znaků: jazyk „{}“ se na tento dokument nepoužije (jinak by okno zamrzlo)"
 
-#: src/document.rs:828
+#: src/document.rs:832
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Některé sekvence bajtů tohoto souboru by se při uložení v {} zapsaly jinak (nejednoznačné znaky). Uložení soubor změní – jen po dotazu."
 
-#: src/document.rs:836
+#: src/document.rs:840
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Při čtení jako {} nebylo možné převést některé znaky (nahrazeny �). Uložení by soubor změnilo – jen po dotazu."
 
-#: src/document.rs:844
+#: src/document.rs:848
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Smíšené konce řádků ({}). Při uložení zůstanou zachovány; nové řádky dostanou {}. Sjednocení: stavový řádek → konec řádku."
 
-#: src/document.rs:861
+#: src/document.rs:865
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Pozor: soubor obsahuje {n} neviditelných znaků měnících směr psaní (první na řádku {line}). Mohou způsobit, že text a kód vypadají jinak, než jaké jsou („Trojan Source“). Zobrazení: Zobrazit → Zobrazit symboly → Netisknutelné znaky."
 
-#: src/document.rs:969
+#: src/document.rs:973
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "„{}“ teď není dostupný ({why}). Karta zůstává; nic se nepřepisuje."
 
-#: src/document.rs:818
+#: src/document.rs:822
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -2194,6 +2267,12 @@ msgstr "Přepsat původní obsah?"
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Znaky se nevejdou do kódování"
 
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
+#: src/tools_ui.rs:186
+msgid "_Zur Stelle springen"
+msgstr "_Přejít na místo"
+
 #: src/fileio.rs:1231
 #: src/fileio.rs:1238
 msgid "Als _UTF-8 speichern"
@@ -2262,6 +2341,13 @@ msgstr "Uložit změny?"
 #: src/fileio.rs:1484
 msgid "Alle Änderungen speichern?"
 msgstr "Uložit všechny změny?"
+
+#: src/fileio.rs:1493
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
+#: src/mcp_tools.rs:777
+msgid "_Verwerfen"
+msgstr "Z_ahodit"
 
 #: src/fileio.rs:1494
 #: src/hexview.rs:1640
@@ -2333,7 +2419,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}“ načten za {ms} ms"
 
 #: src/fileio.rs:508
-#: src/main.rs:453
+#: src/main.rs:457
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Otevřít {n} souborů?"
@@ -2565,6 +2651,11 @@ msgstr "Žádné výsledky hledání"
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Hledání není možné"
+
+#: src/findui.rs:1148
+#: src/findui.rs:872
+msgid " · abgebrochen"
+msgstr " · zrušeno"
 
 #: src/findui.rs:1151
 #: src/findui.rs:875
@@ -3129,12 +3220,6 @@ msgstr "Zahodit změny?"
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Změněné bajty ještě nebyly použity ani uloženy."
 
-#: src/hexview.rs:1052
-#: src/hexview.rs:1639
-#: src/projects.rs:407
-msgid "_Verwerfen"
-msgstr "Z_ahodit"
-
 #: src/hexview.rs:1247
 #: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
@@ -3559,6 +3644,12 @@ msgstr "Zkratky exportovány"
 msgid "Kürzel importieren"
 msgstr "Importovat zkratky"
 
+#: src/keymapui.rs:327
+#: src/macros.rs:629
+#: src/stylecfg.rs:763
+msgid "Keine Textdatei"
+msgstr "Není to textový soubor"
+
 #: src/keymapui.rs:329
 msgid "Kürzel importiert"
 msgstr "Zkratky importovány"
@@ -3800,6 +3891,14 @@ msgstr "Makro: {e}"
 msgid "Keine Makro-Datei von Kladde++ (es fehlt „kladde_macros“)."
 msgstr "Není soubor maker Kladde++ (chybí „kladde_macros“)."
 
+#: src/macros.rs:133
+msgid "fertig"
+msgstr "hotovo"
+
+#: src/macros.rs:134
+msgid "Dateiende erreicht"
+msgstr "dosažen konec souboru"
+
 #: src/macros.rs:135
 msgid "angehalten: ein Durchlauf änderte nichts und der Cursor blieb stehen"
 msgstr "zastaveno: běh nic nezměnil a kurzor se nepohnul"
@@ -3815,6 +3914,10 @@ msgstr "zastaveno: běh se nepřiblížil ke konci souboru"
 #: src/macros.rs:138
 msgid "angehalten: Makro ließ sich nicht abspielen"
 msgstr "zastaveno: makro nebylo možné přehrát"
+
+#: src/macros.rs:139
+msgid "abgebrochen"
+msgstr "zrušeno"
 
 #: src/macros.rs:276
 #: src/runui.rs:741
@@ -3856,6 +3959,10 @@ msgstr "Aktuální makro"
 #: src/runui.rs:955
 msgid "Ausführen"
 msgstr "Spustit"
+
+#: src/macros.rs:430
+msgid "Anzahl Male"
+msgstr "Počet opakování"
 
 #: src/macros.rs:430
 msgid "Bis zum Dateiende"
@@ -4012,6 +4119,14 @@ msgstr "makro „{name5}“"
 msgid "„{name7}“ wird gelöscht."
 msgstr "„{name7}“ bude smazáno."
 
+#: src/macros.rs:524
+#, rust-format
+msgid "{steps} Schritt · {}"
+msgid_plural "{steps} Schritte · {}"
+msgstr[0] "{steps} krok · {}"
+msgstr[1] "{steps} kroky · {}"
+msgstr[2] "{steps} kroků · {}"
+
 #: src/macros.rs:631
 #, rust-format
 msgid "{n} Makro importiert"
@@ -4028,65 +4143,65 @@ msgstr[0] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[1] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[2] "Importovaná makra: {n} – nepřevzato vše"
 
-#: src/main.rs:455
+#: src/main.rs:459
 #: src/mcp_tools.rs:643
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Otevřít"
 
-#: src/main.rs:584
+#: src/main.rs:588
 msgid "Einstellungen teilweise ungültig"
 msgstr "Předvolby částečně neplatné"
 
-#: src/main.rs:587
+#: src/main.rs:591
 msgid "Einstellungen beschädigt"
 msgstr "Předvolby poškozeny"
 
-#: src/main.rs:588
+#: src/main.rs:592
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Nepřepisovat“: změny z této relace jdou do vlastního souboru (settings.json.ungespeichert) a neztratí se."
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "_Nicht überschreiben"
 msgstr "_Nepřepisovat"
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "Einstellungen neu _speichern"
 msgstr "Uložit předvolby _znovu"
 
-#: src/main.rs:1306
+#: src/main.rs:1310
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1660
+#: src/main.rs:1670
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ už běží s touto složkou nastavení: toto je další okno – relace, seznam nedávných a nastavení zůstávají beze změny"
 
-#: src/main.rs:1662
+#: src/main.rs:1672
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Další okno Kladde++: relace, seznam nedávných a nastavení hlavního okna zůstávají beze změny"
 
-#: src/main.rs:382
+#: src/main.rs:386
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Uživatelsky definovaný jazyk „{n}“ se neimportuje"
 
-#: src/main.rs:454
+#: src/main.rs:458
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "„-r“ našel odpovídající soubory: {n}{note}."
 
-#: src/main.rs:464
+#: src/main.rs:468
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r“: hledání zkráceno{note}"
 
-#: src/main.rs:468
+#: src/main.rs:472
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r“: žádné odpovídající soubory{note}"
 
-#: src/main.rs:602
+#: src/main.rs:606
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Změny z této relace se uchovávají v „{}“ – settings.json zůstává nedotčen."
@@ -4128,10 +4243,6 @@ msgstr "Označit"
 msgid "Bitte einen Suchtext eingeben"
 msgstr "Zadejte prosím hledaný text"
 
-#: src/markui.rs:158
-msgid "Treffer"
-msgstr "Shody"
-
 #: src/markui.rs:178
 msgid "Markierungen gelöscht"
 msgstr "Označení vymazána"
@@ -4160,6 +4271,30 @@ msgstr "Odstranit stylové označení"
 msgid "Alle Stil-Markierungen entfernen"
 msgstr "Odstranit všechna stylová označení"
 
+#: src/markui.rs:286
+#: src/menus.rs:320
+#: src/shortcuts.rs:15
+msgid "Kommentar umschalten"
+msgstr "Přepnout komentář"
+
+#: src/markui.rs:287
+#: src/menus.rs:323
+#: src/shortcuts.rs:15
+msgid "Blockkommentar"
+msgstr "Blokový komentář"
+
+#: src/markui.rs:288
+#: src/menus.rs:311
+#: src/shortcuts.rs:15
+msgid "GROSSBUCHSTABEN"
+msgstr "VELKÁ PÍSMENA"
+
+#: src/markui.rs:289
+#: src/menus.rs:312
+#: src/shortcuts.rs:15
+msgid "kleinbuchstaben"
+msgstr "malá písmena"
+
 #: src/markui.rs:294
 #: src/menus.rs:349
 msgid "Bei Auswahl"
@@ -4177,27 +4312,46 @@ msgstr "Najít…"
 msgid "Markieren …"
 msgstr "Označit…"
 
-#: src/mcp.rs:214
+#: src/markui.rs:278
+#: src/markui.rs:279
+#, rust-format
+msgid "Stil {i}"
+msgstr "Styl {i}"
+
+#: src/markui.rs:158
+#, rust-format
+msgid "{n} Treffer markiert"
+msgid_plural "{n} Treffer markiert"
+msgstr[0] "Označen {n} výskyt"
+msgstr[1] "Označeny {n} výskyty"
+msgstr[2] "Označeno {n} výskytů"
+
+#: src/mcp.rs:173
+#: src/mcp.rs:179
+msgid "unbekannt"
+msgstr "neznámý"
+
+#: src/mcp.rs:223
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "Chybí XDG_RUNTIME_DIR – MCP zde není možné"
 
-#: src/mcp.rs:218
+#: src/mcp.rs:227
 msgid "ungültiger Socket-Pfad"
 msgstr "neplatná cesta k soketu"
 
-#: src/mcp.rs:224
+#: src/mcp.rs:233
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "rozhraní MCP už poskytuje jiné okno Kladde++"
 
-#: src/mcp.rs:228
+#: src/mcp.rs:237
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Cesta k soketu je složka"
 
-#: src/mcp.rs:361
+#: src/mcp.rs:370
 msgid "Die Verbindung wurde im Editor nicht zugelassen."
 msgstr "Spojení nebylo v editoru povoleno."
 
-#: src/mcp.rs:168
+#: src/mcp.rs:177
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (přes {me})"
@@ -4209,6 +4363,18 @@ msgstr "Rozhraní AI nespuštěno"
 #: src/mcp_tools.rs:303
 msgid "KI-Assistent getrennt"
 msgstr "Asistent AI odpojen"
+
+#: src/mcp_tools.rs:340
+msgid "_Ablehnen"
+msgstr "O_dmítnout"
+
+#: src/mcp_tools.rs:410
+msgid "KI-Assistent verbinden?"
+msgstr "Připojit asistenta AI?"
+
+#: src/mcp_tools.rs:412
+msgid "_Zulassen"
+msgstr "_Povolit"
 
 #: src/mcp_tools.rs:638
 msgid "Datei für den KI-Assistenten öffnen?"
@@ -4241,6 +4407,16 @@ msgstr "Povolit"
 #: src/mcp_tools.rs:1148
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Složka sdílena s asistentem AI (Předvolby → Obecné)"
+
+#: src/mcp_tools.rs:317
+#, rust-format
+msgid "KI-Assistent verbunden ({})"
+msgstr "Asistent AI připojen ({})"
+
+#: src/mcp_tools.rs:319
+#, rust-format
+msgid " · Letzte Aktion: {last}"
+msgstr " · Poslední akce: {last}"
 
 #: src/mcp_tools.rs:402
 #, rust-format
@@ -4433,7 +4609,7 @@ msgstr "Najít v souborech…"
 #: src/menus.rs:262
 #: src/projects.rs:816
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Speichern unter …"
 msgstr "Uložit jako…"
 
@@ -4463,7 +4639,7 @@ msgstr "Otevřít všechny nedávno otevřené soubory"
 
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Im Browser öffnen"
 msgstr "Otevřít v prohlížeči"
 
@@ -4520,7 +4696,7 @@ msgstr "Zavřít nezměněné karty"
 
 #: src/menus.rs:284
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:219
+#: src/tabmenu.rs:221
 msgid "Zuletzt geschlossenen Tab öffnen"
 msgstr "Znovu otevřít zavřenou kartu"
 
@@ -4531,7 +4707,7 @@ msgstr "Zpět"
 
 #: src/menus.rs:295
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:191
+#: src/tabmenu.rs:193
 msgid "Verzeichnis kopieren"
 msgstr "Kopírovat adresář"
 
@@ -4936,6 +5112,10 @@ msgstr "Kopírovat označený text"
 msgid "Lesezeichen"
 msgstr "Záložky"
 
+#: src/menus.rs:506
+msgid "Stil-Markierungen"
+msgstr "Značky stylu"
+
 #: src/menus.rs:514
 #: src/shortcuts.rs:15
 msgid "Einrückungshilfslinien"
@@ -4982,13 +5162,13 @@ msgstr "Netisknutelné znaky"
 #: src/menus.rs:542
 #: src/menus.rs:647
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht verschieben"
 msgstr "Přesunout do druhého zobrazení"
 
 #: src/menus.rs:543
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht klonen"
 msgstr "Klonovat do druhého zobrazení"
 
@@ -5243,13 +5423,13 @@ msgstr "Nástroje"
 
 #: src/menus.rs:293
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:189
+#: src/tabmenu.rs:191
 msgid "Dateipfad kopieren"
 msgstr "Kopírovat cestu k souboru"
 
 #: src/menus.rs:294
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:190
+#: src/tabmenu.rs:192
 msgid "Dateinamen kopieren"
 msgstr "Kopírovat název souboru"
 
@@ -5257,24 +5437,9 @@ msgstr "Kopírovat název souboru"
 msgid "Leerzeile darunter"
 msgstr "Prázdný řádek pod"
 
-#: src/menus.rs:311
-#: src/shortcuts.rs:15
-msgid "GROSSBUCHSTABEN"
-msgstr "VELKÁ PÍSMENA"
-
-#: src/menus.rs:312
-#: src/shortcuts.rs:15
-msgid "kleinbuchstaben"
-msgstr "malá písmena"
-
 #: src/menus.rs:316
 msgid "iNVERTIEREN"
 msgstr "oBRÁTIT vELIKOST"
-
-#: src/menus.rs:320
-#: src/shortcuts.rs:15
-msgid "Kommentar umschalten"
-msgstr "Přepnout komentář"
 
 #: src/menus.rs:321
 msgid "Auskommentieren"
@@ -5284,11 +5449,6 @@ msgstr "Zakomentovat"
 #: src/shortcuts.rs:15
 msgid "Kommentar entfernen"
 msgstr "Odkomentovat"
-
-#: src/menus.rs:323
-#: src/shortcuts.rs:15
-msgid "Blockkommentar"
-msgstr "Blokový komentář"
 
 #: src/menus.rs:373
 msgid "Absteigend sortieren"
@@ -5517,6 +5677,10 @@ msgstr "Relace neuložena"
 msgid " – ungespeicherte Inhalte gehören nicht dazu"
 msgstr " – neuložený obsah není její součástí"
 
+#: src/namedsession.rs:497
+msgid "Sitzungen (Kladde++, Notepad++)"
+msgstr "Relace (Kladde++, Notepad++)"
+
 #: src/namedsession.rs:502
 #: src/udlui.rs:112
 msgid "Alle Dateien"
@@ -5525,6 +5689,10 @@ msgstr "Všechny soubory"
 #: src/namedsession.rs:507
 msgid "Sitzung laden"
 msgstr "Načíst relaci"
+
+#: src/namedsession.rs:524
+msgid "Keine Textdatei (UTF-8)"
+msgstr "Není to textový soubor (UTF-8)"
 
 #: src/namedsession.rs:527
 msgid "Sitzung nicht geladen"
@@ -5658,6 +5826,11 @@ msgstr "Odpověď neúplná"
 msgid "Kein Notepad++-Theme (\"Default Style\" fehlt)"
 msgstr "Není motiv Notepad++ (chybí „Default Style“)"
 
+#: src/npp_convert.rs:58
+#, rust-format
+msgid "Keine Verbindung zu {host}: {}"
+msgstr "Žádné spojení s {host}: {}"
+
 #: src/npp_convert.rs:104
 #, rust-format
 msgid "Server antwortet mit Status {status}"
@@ -5709,6 +5882,10 @@ msgstr "Nahrazení selhalo"
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Žádné nedávno otevřené soubory"
 
+#: src/panels.rs:539
+msgid "Liste leeren"
+msgstr "Vyprázdnit seznam"
+
 #: src/panels.rs:645
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Pro „Ve výběru“ nejprve vyberte text"
@@ -5732,6 +5909,11 @@ msgstr "  ·  Výběr: {chars} {in_lines}"
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
+
+#: src/panels.rs:94
+#, rust-format
+msgid "{enc} (erkannt)"
+msgstr "{enc} (rozpoznáno)"
 
 #: src/panels.rs:95
 #, rust-format
@@ -6181,7 +6363,7 @@ msgid "Ordner des Dateisystems hinzufügen …"
 msgstr "Přidat složku ze souborového systému …"
 
 #: src/projects.rs:826
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Umbenennen …"
 msgstr "Přejmenovat…"
 
@@ -6319,6 +6501,12 @@ msgstr "záloha není možná ({e}) – nic se nezměnilo"
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "náhradu nelze vyjádřit v {} ({e}) – přeskočeno"
 
+#: src/replacefiles.rs:660
+#: src/replacefiles.rs:666
+#, rust-format
+msgid "Sicherungskopie: {e}"
+msgstr "Záložní kopie: {e}"
+
 #: src/replacefiles.rs:685
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
@@ -6340,6 +6528,11 @@ msgstr "nečitelný: {e}"
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "nezapsáno zpět: {e}"
+
+#: src/replacefiles.rs:781
+#, rust-format
+msgid "Sicherungskopie fehlt: {e}"
+msgstr "Záložní kopie chybí: {e}"
 
 #: src/replaceui.rs:145
 msgid "Vorschau: In Dateien ersetzen"
@@ -6430,6 +6623,11 @@ msgstr "Přeskočeno ({})"
 #, rust-format
 msgid "{hits} {in_files} ersetzen"
 msgstr "Nahradit {hits} {in_files}"
+
+#: src/replaceui.rs:534
+#, rust-format
+msgid "{} (ersetzt)"
+msgstr "{} (nahrazeno)"
 
 #: src/replaceui.rs:536
 #, rust-format
@@ -6569,6 +6767,14 @@ msgstr "běží…"
 #: src/runui.rs:327
 msgid "Fehler"
 msgstr "Chyba"
+
+#: src/runui.rs:424
+msgid "durch Signal beendet (gestoppt)"
+msgstr "ukončeno signálem (zastaveno)"
+
+#: src/runui.rs:427
+msgid "beendet"
+msgstr "ukončeno"
 
 #: src/runui.rs:456
 msgid "keine normale Datei (Gerät, FIFO, /proc …)"
@@ -6766,6 +6972,11 @@ msgstr "Nelze spustit: {e}\n"
 msgid "\n[… Ausgabe nach {} MB abgeschnitten – der Befehl läuft weiter …]\n"
 msgstr "\n[… výstup oříznut po {} MB – příkaz běží dál …]\n"
 
+#: src/runui.rs:425
+#, rust-format
+msgid "durch Signal beendet ({})"
+msgstr "ukončeno signálem ({})"
+
 #: src/runui.rs:458
 #, rust-format
 msgid "größer als {} MB"
@@ -6887,10 +7098,19 @@ msgstr "Hledaný text je prázdný"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Nulový znak (\\0) nelze hledat"
 
+#: src/searchcore.rs:267
+msgid "Suche abgebrochen: Ausdruck zu aufwendig"
+msgstr "Hledání zrušeno: výraz je příliš náročný"
+
 #: src/searchcore.rs:132
 #, rust-format
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Neplatný regulární výraz: {}"
+
+#: src/searchcore.rs:269
+#, rust-format
+msgid "Suche abgebrochen: {message}"
+msgstr "Hledání zrušeno: {message}"
 
 #: src/searchcore.rs:397
 #, rust-format
@@ -7051,7 +7271,7 @@ msgid "Tab anheften/lösen"
 msgstr "Připnout/odepnout kartu"
 
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Schreibschutz ein/aus"
 msgstr "Jen pro čtení zap./vyp."
 
@@ -7662,6 +7882,11 @@ msgstr "Motiv „{name}“ importován a zvolen"
 msgid "Theme „{name}“ gibt es schon"
 msgstr "Motiv „{name}“ už existuje"
 
+#: src/stylecfg.rs:834
+#, rust-format
+msgid "{name} (importiert)"
+msgstr "{name} (importováno)"
+
 #: src/stylecfg.rs:34
 msgid "Standard"
 msgstr "Výchozí"
@@ -7828,45 +8053,45 @@ msgstr "; jeho neuložené změny zůstávají dostupné přes „Znovu otevří
 msgid "In den _Papierkorb"
 msgstr "Přesunout do _koše"
 
-#: src/tabmenu.rs:128
+#: src/tabmenu.rs:130
 msgid "In den Papierkorb verschoben"
 msgstr "Přesunuto do koše"
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #: src/workspace.rs:786
 msgid "Nicht verschoben"
 msgstr "Nepřesunuto"
 
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 #: src/workspace.rs:528
 msgid "In den Papierkorb …"
 msgstr "Přesunout do koše…"
 
-#: src/tabmenu.rs:202
+#: src/tabmenu.rs:204
 msgid "Keine Farbe"
 msgstr "Bez barvy"
 
-#: src/tabmenu.rs:206
+#: src/tabmenu.rs:208
 msgid "Tab-Farbe"
 msgstr "Barva karty"
 
-#: src/tabmenu.rs:207
+#: src/tabmenu.rs:209
 msgid "Anheften/Lösen"
 msgstr "Připnout/odepnout"
 
-#: src/tabmenu.rs:213
+#: src/tabmenu.rs:215
 msgid "Andere schließen"
 msgstr "Zavřít ostatní"
 
-#: src/tabmenu.rs:214
+#: src/tabmenu.rs:216
 msgid "Links schließen"
 msgstr "Zavřít vlevo"
 
-#: src/tabmenu.rs:215
+#: src/tabmenu.rs:217
 msgid "Rechts schließen"
 msgstr "Zavřít vpravo"
 
-#: src/tabmenu.rs:216
+#: src/tabmenu.rs:218
 msgid "Unveränderte schließen"
 msgstr "Zavřít nezměněné"
 
@@ -7892,12 +8117,12 @@ msgstr "Přesunout „{}“ do koše?"
 msgid "{}\n\nDie Datei lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig. Der Tab wird geschlossen{}."
 msgstr "{}\n\nSoubor lze z koše obnovit – Kladde++ nikdy nemaže natrvalo. Karta se zavře{}."
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #, rust-format
 msgid "{} (es wird nie endgültig gelöscht)"
 msgstr "{} (nic se nikdy nemaže natrvalo)"
 
-#: src/tabmenu.rs:192
+#: src/tabmenu.rs:194
 #: src/workspace.rs:530
 msgid "Im Dateimanager zeigen"
 msgstr "Zobrazit ve správci souborů"
@@ -8036,16 +8261,16 @@ msgstr "je symbolický odkaz – nezapsáno"
 msgid "keine normale Datei"
 msgstr "není běžný soubor"
 
-#: src/textio.rs:1139
+#: src/textio.rs:1172
 msgid "ungültiger Ordnername"
 msgstr "neplatný název složky"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1348
 msgid "kein Dateiname"
 msgstr "bez názvu souboru"
 
-#: src/textio.rs:1337
-#: src/textio.rs:1383
+#: src/textio.rs:1370
+#: src/textio.rs:1416
 msgid "keine temporäre Datei möglich"
 msgstr "dočasný soubor není možný"
 
@@ -8099,7 +8324,7 @@ msgstr "cíl „{}“ není váš běžný soubor"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "„{}“ je odkaz – nezapsáno, zůstává, jak je: {e}"
 
-#: src/textio.rs:1157
+#: src/textio.rs:1190
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "„{}“ je odkaz nebo to není složka – nenásledováno"
@@ -8180,6 +8405,10 @@ msgstr "Další motivy ({}) jsou ve vlastních oddílech pod standardními motiv
 msgid "Zeichenkette wird nicht geschlossen"
 msgstr "Řetězec není uzavřen"
 
+#: src/tools.rs:134
+msgid "\\u braucht vier Hexadezimalziffern"
+msgstr "\\u potřebuje čtyři šestnáctkové číslice"
+
 #: src/tools.rs:139
 msgid "Ungültige Escape-Sequenz"
 msgstr "Neplatná řídicí sekvence"
@@ -8191,6 +8420,10 @@ msgstr "Řídicí znak v řetězci (pište \\n, \\t …)"
 #: src/tools.rs:158
 msgid "Zahlen dürfen nicht mit 0 beginnen"
 msgstr "Čísla nesmějí začínat 0"
+
+#: src/tools.rs:166
+msgid "Ziffer erwartet"
+msgstr "Očekávána číslice"
 
 #: src/tools.rs:171
 msgid "Ziffer nach dem Dezimalpunkt erwartet"
@@ -8276,6 +8509,12 @@ msgstr "Uzavírací značka bez otevírací"
 msgid "„>“ erwartet"
 msgstr "Očekáváno „>“"
 
+#: src/tools.rs:496
+#: src/tools.rs:521
+#: src/udl.rs:112
+msgid "Kommentar"
+msgstr "Komentář"
+
 #: src/tools.rs:499
 msgid "„--“ ist in einem Kommentar nicht erlaubt"
 msgstr "„--“ není v komentáři povoleno"
@@ -8291,6 +8530,11 @@ msgstr "CDATA je povoleno jen uvnitř elementu"
 #: src/tools.rs:513
 msgid "DOCTYPE ist nur einmal vor dem Wurzelelement erlaubt"
 msgstr "DOCTYPE je povolen jen jednou před kořenovým elementem"
+
+#: src/tools.rs:521
+#: src/tools.rs:542
+msgid "Verarbeitungsanweisung"
+msgstr "Instrukce zpracování"
 
 #: src/tools.rs:527
 msgid "DOCTYPE wird nicht geschlossen"
@@ -8315,6 +8559,10 @@ msgstr "Text mimo kořenový element"
 #: src/tools.rs:733
 msgid "Die Länge passt nicht zu Base64 (Text abgeschnitten?)"
 msgstr "Délka neodpovídá Base64 (text useknut?)"
+
+#: src/tools.rs:802
+msgid "Ungerade Anzahl Hexadezimalziffern"
+msgstr "Lichý počet šestnáctkových číslic"
 
 #: src/tools.rs:866
 msgid "keine normale Datei (Gerät, FIFO, /proc, /sys, /dev)"
@@ -8389,6 +8637,10 @@ msgstr "Výsledek není platný text UTF-8 (bajt {} nepasuje) – text zůstáv�
 #: src/tools_ui.rs:139
 msgid "Umwandlung nicht möglich"
 msgstr "Převod není možný"
+
+#: src/tools_ui.rs:205
+msgid "ganzes Dokument"
+msgstr "celý dokument"
 
 #: src/tools_ui.rs:252
 msgid "In die Zwischenablage kopiert"
@@ -8538,10 +8790,6 @@ msgstr "Jazyk „{new_name}“ už existuje."
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "„{}“ nelze obarvit:\n{}"
-
-#: src/udl.rs:112
-msgid "Kommentar"
-msgstr "Komentář"
 
 #: src/udl.rs:112
 msgid "Zeilenkommentar"
@@ -8720,10 +8968,6 @@ msgstr "Blokový komentář – začátky"
 msgid "Blockkommentar – Enden (in derselben Reihenfolge)"
 msgstr "Blokový komentář – konce (ve stejném pořadí)"
 
-#: src/udleditor.rs:216
-msgid "Zahlen"
-msgstr "Čísla"
-
 #: src/udleditor.rs:217
 msgid "Präfixe (z. B. 0x 0b)"
 msgstr "Předpony (např. 0x 0b)"
@@ -8812,6 +9056,7 @@ msgid "Sprache entfernen?"
 msgstr "Odebrat jazyk?"
 
 #: src/udleditor.rs:427
+#: src/udlui.rs:213
 msgid "_Entfernen"
 msgstr "_Odebrat"
 
@@ -8840,6 +9085,10 @@ msgstr "Nový jazyk {n}"
 #, rust-format
 msgid "„{}“ wird aus Kladde++ entfernt (Tabs mit dieser Sprache zeigen dann normalen Text)."
 msgstr "„{}“ se z Kladde++ odebere (karty s tímto jazykem pak ukazují prostý text)."
+
+#: src/udlui.rs:108
+msgid "Notepad++-Sprachen (UDL, XML)"
+msgstr "Jazyky Notepad++ (UDL, XML)"
 
 #: src/udlui.rs:117
 msgid "Benutzerdefinierte Sprache importieren"
@@ -8911,6 +9160,11 @@ msgstr "Jazyk neimportován"
 msgid " · aus {}"
 msgstr " · z {}"
 
+#: src/udlui.rs:204
+#, rust-format
+msgid "{} entfernen"
+msgstr "Odebrat {}"
+
 #: src/udlui.rs:211
 #, rust-format
 msgid "„{name}“ entfernen?"
@@ -8967,6 +9221,14 @@ msgstr "Nová složka…"
 msgid "Pfad kopieren"
 msgstr "Kopírovat cestu"
 
+#: src/workspace.rs:532
+msgid "Namen kopieren"
+msgstr "Kopírovat název"
+
+#: src/workspace.rs:538
+msgid "Aktualisieren"
+msgstr "Obnovit"
+
 #: src/workspace.rs:540
 msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Odebrat z pracovního prostoru"
@@ -8977,6 +9239,10 @@ msgstr "Odebrat z pracovního prostoru"
 #: src/workspace.rs:677
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Jen uvnitř složek pracovního prostoru"
+
+#: src/workspace.rs:702
+msgid "An_legen"
+msgstr "_Vytvořit"
 
 #: src/workspace.rs:742
 msgid "Neue Datei"
@@ -9059,14 +9325,6 @@ msgstr[0] "Pracovní prostor (složky: {n})"
 msgstr[1] "Pracovní prostor (složky: {n})"
 msgstr[2] "Pracovní prostor (složky: {n})"
 
-#: src/workspace.rs:532
-msgid "Namen kopieren"
-msgstr "Kopírovat název"
-
-#: src/workspace.rs:538
-msgid "Aktualisieren"
-msgstr "Obnovit"
-
 #: src/xmlmini.rs:150
 msgid "Kommentar nicht abgeschlossen"
 msgstr "Komentář není uzavřen"
@@ -9091,6 +9349,10 @@ msgstr "Značka není uzavřena"
 msgid "Tag ohne Namen"
 msgstr "Značka bez názvu"
 
+#: src/xmlmini.rs:225
+msgid "Zu viele Elemente"
+msgstr "Příliš mnoho prvků"
+
 #: src/xmlmini.rs:243
 msgid "Kein XML-Inhalt"
 msgstr "Žádný obsah XML"
@@ -9104,6 +9366,11 @@ msgstr "Atribut „{name}“ bez uvozovek"
 #, rust-format
 msgid "Attribut „{name}“ nicht abgeschlossen"
 msgstr "Atribut „{name}“ není uzavřen"
+
+#: src/xmlmini.rs:206
+#, rust-format
+msgid "Unerwartetes </{name}>"
+msgstr "Nečekané </{name}>"
 
 #: src/xmlmini.rs:210
 #, rust-format

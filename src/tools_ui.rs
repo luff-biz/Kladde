@@ -183,7 +183,7 @@ fn show_check_error(ed: &Rc<Editor>, d: &Rc<Document>, start: i32, text: &str, e
     ed.choose(
         &crate::tr!("{what} ist nicht gültig"),
         &crate::tr!("Zeile {line}, Spalte {col}: {}", e.message),
-        &[("close", crate::i18n::t("_Schließen"), None), ("jump", "_Zur Stelle springen", Some(adw::ResponseAppearance::Suggested))],
+        &[("close", crate::i18n::t("_Schließen"), None), ("jump", crate::i18n::t("_Zur Stelle springen"), Some(adw::ResponseAppearance::Suggested))],
         move |r| {
             if r == "jump" {
                 let it = dd.buffer.iter_at_offset(off);
@@ -202,7 +202,7 @@ pub fn check(ed: &Rc<Editor>, d: &Rc<Document>, xml: bool) {
     let what = if xml { "XML" } else { "JSON" };
     let r = if xml { tools::xml_check(&text) } else { tools::json_check(&text) };
     match r {
-        Ok(()) => ed.toast(&crate::tr!("{what} ist gültig ({})", if sel { crate::i18n::t("Auswahl") } else { "ganzes Dokument" })),
+        Ok(()) => ed.toast(&crate::tr!("{what} ist gültig ({})", if sel { crate::i18n::t("Auswahl") } else { crate::i18n::t("ganzes Dokument") })),
         Err(e) => show_check_error(ed, d, so, &text, &e, what),
     }
 }

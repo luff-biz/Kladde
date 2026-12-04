@@ -203,7 +203,7 @@ pub fn parse(xml: &str) -> Result<Element, String> {
         if let Some(name) = tag.strip_prefix('/') {
             let name = name.trim();
             if stack.len() < 2 {
-                return Err(format!("Unerwartetes </{name}>"));
+                return Err(crate::tr!("Unerwartetes </{name}>"));
             }
             let el = stack.pop().unwrap_or_default();
             if !el.name.eq_ignore_ascii_case(name) {
@@ -222,7 +222,7 @@ pub fn parse(xml: &str) -> Result<Element, String> {
         }
         count += 1;
         if count > MAX_ELEMENTS {
-            return Err("Zu viele Elemente".into());
+            return Err(crate::i18n::t("Zu viele Elemente").into());
         }
         let el = Element { name, attrs: attributes(inner)?, ..Default::default() };
         if self_closing {

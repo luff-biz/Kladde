@@ -657,13 +657,13 @@ pub fn apply(plan: &Plan, backup_root: &Path, cancel: &AtomicBool, progress: &dy
             // 1. the old content goes to the backup
             n += 1;
             let name = format!("{n:06}.bak");
-            textio::atomic_write_private(&dir.join(&name), &bytes).map_err(|e| format!("Sicherungskopie: {e}"))?;
+            textio::atomic_write_private(&dir.join(&name), &bytes).map_err(|e| crate::tr!("Sicherungskopie: {e}"))?;
             // 2. the entry BEFORE the file changes (a crash leaves an undoable state)
             let before = std::fs::symlink_metadata(&f.path).map_err(|e| e.to_string())?;
             let in_place = before.nlink() > 1;
             let new_copy = if in_place {
                 let nn = format!("{n:06}.neu");
-                textio::atomic_write_private(&dir.join(&nn), &new_bytes).map_err(|e| format!("Sicherungskopie: {e}"))?;
+                textio::atomic_write_private(&dir.join(&nn), &new_bytes).map_err(|e| crate::tr!("Sicherungskopie: {e}"))?;
                 nn
             } else {
                 String::new()
@@ -778,7 +778,7 @@ pub fn undo_last(backup_root: &Path) -> Result<Report, String> {
                     Ok(_) => report.written.push(path),
                     Err(e) => report.skipped.push((path, crate::tr!("nicht zurückgeschrieben: {e}"))),
                 },
-                Err(e) => report.skipped.push((path, format!("Sicherungskopie fehlt: {e}"))),
+                Err(e) => report.skipped.push((path, crate::tr!("Sicherungskopie fehlt: {e}"))),
             },
             Ok(_) => report.skipped.push((path, crate::i18n::t("seitdem geändert – nicht zurückgesetzt").into())),
             Err(e) => report.skipped.push((path, crate::tr!("nicht lesbar: {e}"))),

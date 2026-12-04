@@ -760,7 +760,7 @@ pub fn import_dialog(ed: &Rc<Editor>) {
                 Err(r) => Err(r.message()),
             };
             let name = f.basename().map(|b| b.to_string_lossy().trim_end_matches(".xml").to_string()).unwrap_or_else(|| crate::i18n::t("Theme").into());
-            let xml = match bytes.and_then(|b| String::from_utf8(b).map_err(|_| "Keine Textdatei".to_string())) {
+            let xml = match bytes.and_then(|b| String::from_utf8(b).map_err(|_| crate::i18n::t("Keine Textdatei").to_string())) {
                 Ok(x) => x,
                 Err(e) => {
                     ed.show_error(crate::i18n::t("Theme nicht importiert"), &e);
@@ -831,7 +831,7 @@ pub fn import_xml(_ed: &Editor, xml: &str, name: &str) -> Result<String, String>
     }
     let id = import_id(name);
     let path = scheme_file(&id)?;
-    let scheme = crate::npp_convert::convert(xml, &id, &format!("{name} (importiert)"), name)?;
+    let scheme = crate::npp_convert::convert(xml, &id, &crate::tr!("{name} (importiert)"), name)?;
     std::fs::create_dir_all(user_dir()).map_err(|e| e.to_string())?;
     crate::textio::atomic_write_config(&path, scheme.as_bytes(), false).map_err(|e| e.to_string())?;
     sourceview5::StyleSchemeManager::default().force_rescan();

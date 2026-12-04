@@ -70,6 +70,15 @@ impl Access {
             Access::Files => "Dateien öffnen und speichern",
         }
     }
+    /// Issue #25/#30: the mode in English (MCP answers); the interface shows
+    /// `i18n::t(label())`.
+    pub fn label_en(self) -> &'static str {
+        match self {
+            Access::Read => "read only",
+            Access::Edit => "edit open tabs",
+            Access::Files => "open and save files",
+        }
+    }
 }
 
 pub struct PeerInfo {
@@ -161,13 +170,13 @@ fn proc_exe(pid: i32) -> Option<String> {
 /// process id; when nothing is visible (other sandbox) each connection asks.
 fn peer_info(pid: i32, conn: u64) -> PeerInfo {
     if pid <= 0 {
-        return PeerInfo { pid, program: "unbekannt".into(), identity: format!("unknown#{conn}") };
+        return PeerInfo { pid, program: crate::i18n::t("unbekannt").into(), identity: format!("unknown#{conn}") };
     }
     let parent = proc_parent(pid).filter(|p| *p > 1);
     let program = match (proc_comm(pid), parent.and_then(proc_comm)) {
         (Some(me), Some(p)) => crate::tr!("{p} (über {me})"),
         (Some(me), None) => me,
-        _ => "unbekannt".into(),
+        _ => crate::i18n::t("unbekannt").into(),
     };
     let client_pid = parent.unwrap_or(pid);
     let identity = match proc_exe(client_pid) {

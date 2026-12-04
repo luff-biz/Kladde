@@ -105,7 +105,7 @@ mod imp {
             match cell.column() {
                 sourceview5::CompletionColumn::Icon => cell.set_icon_name(if c.func { "lang-function-symbolic" } else { "lang-define-symbolic" }),
                 sourceview5::CompletionColumn::TypedText => cell.set_text(Some(&c.word)),
-                sourceview5::CompletionColumn::Comment => cell.set_text(Some(if c.detail.is_empty() { if c.func { "Funktion" } else { crate::i18n::t("Schlüsselwort") } } else { &c.detail })),
+                sourceview5::CompletionColumn::Comment => cell.set_text(Some(if c.detail.is_empty() { if c.func { crate::i18n::t("Funktion") } else { crate::i18n::t("Schlüsselwort") } } else { &c.detail })),
                 sourceview5::CompletionColumn::Details => cell.set_text(if c.detail.is_empty() { None } else { Some(&c.detail) }),
                 _ => cell.set_text(None),
             }

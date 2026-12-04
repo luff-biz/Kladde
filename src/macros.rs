@@ -130,13 +130,13 @@ pub enum Stop {
 impl Stop {
     pub fn de(self) -> &'static str {
         match self {
-            Stop::Count => "fertig",
-            Stop::End => "Dateiende erreicht",
+            Stop::Count => crate::i18n::t("fertig"),
+            Stop::End => crate::i18n::t("Dateiende erreicht"),
             Stop::NoChange => crate::i18n::t("angehalten: ein Durchlauf änderte nichts und der Cursor blieb stehen"),
             Stop::Limit => crate::i18n::t("angehalten nach einer Million Durchläufen"),
             Stop::NoProgress => crate::i18n::t("angehalten: ein Durchlauf kam dem Dateiende nicht näher"),
             Stop::Failed => crate::i18n::t("angehalten: Makro ließ sich nicht abspielen"),
-            Stop::Cancelled => "abgebrochen",
+            Stop::Cancelled => crate::i18n::t("abgebrochen"),
         }
     }
 }
@@ -427,7 +427,7 @@ fn repeat_dialog(ed: &Rc<Editor>) {
     names.extend(saved.iter().map(|m| m.name.clone()));
     let names_ref: Vec<&str> = names.iter().map(String::as_str).collect();
     let which = adw::ComboRow::builder().title(crate::i18n::t("Makro")).model(&gtk::StringList::new(&names_ref)).build();
-    let mode = adw::ComboRow::builder().title(crate::i18n::t("Ausführen")).model(&gtk::StringList::new(&["Anzahl Male", crate::i18n::t("Bis zum Dateiende")])).build();
+    let mode = adw::ComboRow::builder().title(crate::i18n::t("Ausführen")).model(&gtk::StringList::new(&[crate::i18n::t("Anzahl Male"), crate::i18n::t("Bis zum Dateiende")])).build();
     let count = adw::SpinRow::builder().title(crate::i18n::t("Anzahl")).adjustment(&gtk::Adjustment::new(10.0, 1.0, 100_000.0, 1.0, 10.0, 0.0)).build();
     let c2 = count.clone();
     mode.connect_selected_notify(move |m| c2.set_sensitive(m.selected() == 0));
@@ -521,7 +521,7 @@ fn manage_dialog(ed: &Rc<Editor>) {
                 let steps = macro_rec::load(&m.steps).map(|s| s.len()).unwrap_or(0);
                 let row = adw::ActionRow::builder()
                     .title(glib::markup_escape_text(&m.name).as_str())
-                    .subtitle(format!("{steps} Schritte · {}", if m.accel.is_empty() { crate::i18n::t("kein Kürzel").to_string() } else { crate::keymap::label(&m.accel) }))
+                    .subtitle(crate::trn!(steps, "{steps} Schritt · {}", "{steps} Schritte · {}", if m.accel.is_empty() { crate::i18n::t("kein Kürzel").to_string() } else { crate::keymap::label(&m.accel) }))
                     .build();
                 let play = gtk::Button::builder().icon_name("media-playback-start-symbolic").tooltip_text(crate::i18n::t("Abspielen")).valign(gtk::Align::Center).css_classes(["flat"]).build();
                 let ren = gtk::Button::builder().icon_name("document-edit-symbolic").tooltip_text(crate::i18n::t("Umbenennen")).valign(gtk::Align::Center).css_classes(["flat"]).build();
@@ -626,7 +626,7 @@ fn manage_dialog(ed: &Rc<Editor>) {
                         Ok(_) => crate::safeopen::read_capped(&f, 4 * 1024 * 1024, Duration::from_secs(10)).await,
                         Err(r) => Err(r.message()),
                     };
-                    let r = bytes.and_then(|b| String::from_utf8(b).map_err(|_| "Keine Textdatei".to_string())).and_then(|t| import_string(&ed, &t));
+                    let r = bytes.and_then(|b| String::from_utf8(b).map_err(|_| crate::i18n::t("Keine Textdatei").to_string())).and_then(|t| import_string(&ed, &t));
                     match r {
                         Ok((n, p)) if p.is_empty() => ed.toast(&crate::trn!(n, "{n} Makro importiert", "{n} Makros importiert")),
                         Ok((n, p)) => ed.show_error(&crate::trn!(n, "{n} Makro importiert – nicht alles übernommen", "{n} Makros importiert – nicht alles übernommen"), &p.join("\n")),

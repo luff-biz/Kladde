@@ -494,7 +494,7 @@ pub fn save_to(ed: &Editor, path: &Path) -> Result<String, String> {
 /// "Sitzung laden …" (also a Notepad++ session.xml).
 pub fn load_dialog(ed: &Rc<Editor>) {
     let filter = gtk::FileFilter::new();
-    filter.set_name(Some("Sitzungen (Kladde++, Notepad++)"));
+    filter.set_name(Some(crate::i18n::t("Sitzungen (Kladde++, Notepad++)")));
     filter.add_pattern("*.kladde-session");
     filter.add_pattern("*.json");
     filter.add_pattern("*.xml");
@@ -521,7 +521,7 @@ pub fn load_file(ed: &Rc<Editor>, f: gio::File) {
             Ok(_) => crate::safeopen::read_capped(&f, MAX_BYTES as u64 + 1, std::time::Duration::from_secs(10)).await,
             Err(r) => Err(r.message()),
         };
-        let parsed = bytes.and_then(|b| String::from_utf8(b).map_err(|_| "Keine Textdatei (UTF-8)".to_string())).and_then(|t| parse(&t));
+        let parsed = bytes.and_then(|b| String::from_utf8(b).map_err(|_| crate::i18n::t("Keine Textdatei (UTF-8)").to_string())).and_then(|t| parse(&t));
         match parsed {
             Ok(s) => load(&ed, s),
             Err(e) => ed.show_error(crate::i18n::t("Sitzung nicht geladen"), &e),

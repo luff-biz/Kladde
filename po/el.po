@@ -15,6 +15,10 @@ msgstr ""
 msgid "doppelte Zeilen"
 msgstr "διπλές γραμμές"
 
+#: src/actions.rs:274
+msgid "aufeinanderfolgende Duplikate"
+msgstr "διαδοχικά διπλότυπα"
+
 #: src/actions.rs:278
 msgid "leere Zeilen"
 msgstr "κενές γραμμές"
@@ -65,7 +69,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Καμία άλλη εμφάνιση"
 
 #: src/actions.rs:740
-#: src/document.rs:507
+#: src/document.rs:511
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -114,6 +118,11 @@ msgstr "Σταματήστε πρώτα την εγγραφή (Ctrl+Shift+R)"
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "Δεν έχει εγγραφεί μακροεντολή"
+
+#: src/actions.rs:266
+#, rust-format
+msgid "{n} {what} entfernt"
+msgstr "Αφαιρέθηκαν {n} {what}"
 
 #: src/actions.rs:413
 #, rust-format
@@ -176,7 +185,7 @@ msgstr "Δεν υπάρχουν πρόσφατα ανοιγμένα αρχεία
 #: src/actions24.rs:192
 #: src/actions24.rs:201
 #: src/tabmenu.rs:107
-#: src/tabmenu.rs:161
+#: src/tabmenu.rs:163
 msgid "Das Dokument hat keine Datei"
 msgstr "Το έγγραφο δεν έχει αρχείο"
 
@@ -261,6 +270,10 @@ msgstr "Έργο {}"
 #: src/actions_extra.rs:42
 msgid "Verzeichnis kopiert"
 msgstr "Ο φάκελος αντιγράφηκε"
+
+#: src/actions_extra.rs:42
+msgid "Dateiname kopiert"
+msgstr "Το όνομα αρχείου αντιγράφηκε"
 
 #: src/actions_extra.rs:50
 msgid "Schreibschutz für diesen Lauf (-fullReadOnly) – nicht abschaltbar"
@@ -358,6 +371,10 @@ msgstr "Θέση byte"
 msgid "_Abbrechen"
 msgstr "Ακύρωση(_C)"
 
+#: src/actions_extra.rs:235
+msgid "_Springen"
+msgstr "Μετάβαση(_G)"
+
 #: src/actions_extra.rs:262
 #: src/actions_extra.rs:269
 msgid "Keine Markierung"
@@ -396,6 +413,18 @@ msgstr "Byte 0 έως {bytes_total} – στο αρχείο ({}, τέλος γρ
 #, rust-format
 msgid "Zeile 1 bis {total} (optional „Zeile:Spalte“)"
 msgstr "Γραμμή 1 έως {total} (προαιρετικά “γραμμή:στήλη”)"
+
+#: src/actions_extra.rs:276
+#: src/markui.rs:170
+#, rust-format
+msgid "{n} markierte Stelle kopiert"
+msgid_plural "{n} markierte Stellen kopiert"
+msgstr[0] "Αντιγράφηκε {n} σημειωμένο σημείο"
+msgstr[1] "Αντιγράφηκαν {n} σημειωμένα σημεία"
+
+#: src/acui.rs:108
+msgid "Funktion"
+msgstr "Συνάρτηση"
 
 #: src/acui.rs:108
 msgid "Schlüsselwort"
@@ -445,6 +474,7 @@ msgstr "Αυτόματη συμπλήρωση Notepad++ (XML)"
 #: src/acui.rs:552
 #: src/udlui.rs:135
 #: src/udlui.rs:313
+#: src/udlui.rs:92
 msgid "Keine UTF-8-Textdatei"
 msgstr "Δεν είναι αρχείο κειμένου UTF-8"
 
@@ -680,6 +710,11 @@ msgstr "Πολύ μεγάλο για σύγκριση (πάνω από {} MB)"
 msgid "Zu viele Zeilen zum Vergleichen (über {MAX_LINES})"
 msgstr "Πάρα πολλές γραμμές για σύγκριση (πάνω από {MAX_LINES})"
 
+#: src/compare.rs:372
+#, rust-format
+msgid "Kein Commit (HEAD): {e}"
+msgstr "Καμία υποβολή (HEAD): {e}"
+
 #: src/compare.rs:377
 #, rust-format
 msgid "„{}“ ist im letzten Commit nicht enthalten"
@@ -760,6 +795,10 @@ msgstr "Τέλος σύγκρισης(_E)"
 #: src/compareui.rs:752
 msgid "Vergleichen nicht möglich"
 msgstr "Η σύγκριση δεν είναι δυνατή"
+
+#: src/compareui.rs:487
+msgid "Keine Unterschiede"
+msgstr "Καμία διαφορά"
 
 #: src/compareui.rs:492
 msgid " – zu unterschiedlich für einen genauen Vergleich in 4 s: vereinfachtes Ergebnis"
@@ -1120,6 +1159,14 @@ msgstr "Εμφάνιση"
 msgid "Wie das System"
 msgstr "Όπως το σύστημα"
 
+#: src/dialogs.rs:68
+msgid "Hell"
+msgstr "Ανοιχτό"
+
+#: src/dialogs.rs:68
+msgid "Dunkel"
+msgstr "Σκούρο"
+
 #: src/dialogs.rs:84
 #: src/menus.rs:640
 msgid "Klassische Menüleiste"
@@ -1319,9 +1366,17 @@ msgstr "Τι μπορεί να κάνει ο βοηθός"
 msgid "Einrichtung anzeigen …"
 msgstr "Εμφάνιση ρύθμισης…"
 
+#: src/dialogs.rs:295
+msgid "KI-Schnittstelle einschalten"
+msgstr "Ενεργοποίηση της διεπαφής ΤΝ"
+
 #: src/dialogs.rs:296
 msgid "Was darf ein verbundener KI-Assistent tun? Sie können das später ändern."
 msgstr "Τι μπορεί να κάνει ένας συνδεδεμένος βοηθός ΤΝ; Μπορείτε να το αλλάξετε αργότερα."
+
+#: src/dialogs.rs:313
+msgid "_Einschalten"
+msgstr "Ενεργοποίηση(_S)"
 
 #: src/dialogs.rs:338
 msgid "Freigegebene Ordner"
@@ -1429,6 +1484,11 @@ msgstr "Εισαγωγή"
 msgid "Text"
 msgstr "Κείμενο"
 
+#: src/dialogs.rs:524
+#: src/udleditor.rs:216
+msgid "Zahlen"
+msgstr "Αριθμοί"
+
 #: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "Αρχικός αριθμός"
@@ -1463,6 +1523,18 @@ msgstr "Αρχικά κενά"
 #: src/dialogs.rs:541
 msgid "Format"
 msgstr "Μορφή"
+
+#: src/dialogs.rs:542
+msgid "Dezimal"
+msgstr "Δεκαδικό"
+
+#: src/dialogs.rs:542
+msgid "Hexadezimal"
+msgstr "Δεκαεξαδικό"
+
+#: src/dialogs.rs:542
+msgid "Oktal"
+msgstr "Οκταδικό"
 
 #: src/dialogs.rs:542
 msgid "Binär"
@@ -1559,7 +1631,7 @@ msgid "Speichern"
 msgstr "Αποθήκευση"
 
 #: src/docpanel.rs:211
-#: src/tabmenu.rs:212
+#: src/tabmenu.rs:214
 msgid "Schließen"
 msgstr "Κλείσιμο"
 
@@ -1612,73 +1684,73 @@ msgstr "Το έγγραφο είναι μόνο για ανάγνωση."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Το έγγραφο ταξινομείται."
 
-#: src/document.rs:313
+#: src/document.rs:316
 msgid "Texteditor"
 msgstr "Επεξεργαστής κειμένου"
 
-#: src/document.rs:341
-#: src/document.rs:884
+#: src/document.rs:344
+#: src/document.rs:888
 msgid "Ausblenden"
 msgstr "Απόκρυψη"
 
-#: src/document.rs:805
+#: src/document.rs:809
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Το περιεχόμενο δεν μεταφέρθηκε πλήρως – το έγγραφο είναι μόνο για ανάγνωση ώστε να μη χαθεί τίποτα."
 
-#: src/document.rs:807
+#: src/document.rs:811
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Το περιεχόμενο του αρχείου δεν μεταφέρθηκε πλήρως στον επεξεργαστή."
 
-#: src/document.rs:879
+#: src/document.rs:883
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Επαναφόρτωση"
 
-#: src/document.rs:880
+#: src/document.rs:884
 msgid "Erneut versuchen"
 msgstr "Δοκιμή ξανά"
 
-#: src/document.rs:881
+#: src/document.rs:885
 msgid "Trotzdem bearbeiten"
 msgstr "Επεξεργασία παρ’ όλα αυτά"
 
-#: src/document.rs:882
+#: src/document.rs:886
 msgid "Neu laden als …"
 msgstr "Επαναφόρτωση ως…"
 
-#: src/document.rs:550
+#: src/document.rs:554
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Μια γραμμή έχει πάνω από 100 000 χαρακτήρες: η γλώσσα “{}” δεν εφαρμόζεται σε αυτό το έγγραφο (αλλιώς το παράθυρο θα κολλούσε)"
 
-#: src/document.rs:828
+#: src/document.rs:832
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Ορισμένες ακολουθίες byte αυτού του αρχείου θα γράφονταν διαφορετικά σε {} κατά την αποθήκευση (αμφίσημοι χαρακτήρες). Η αποθήκευση αλλάζει το αρχείο – μόνο μετά από ερώτηση."
 
-#: src/document.rs:836
+#: src/document.rs:840
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Κατά την ανάγνωση ως {} ορισμένοι χαρακτήρες δεν μετατράπηκαν (αντικαταστάθηκαν με �). Η αποθήκευση θα άλλαζε το αρχείο – μόνο μετά από ερώτηση."
 
-#: src/document.rs:844
+#: src/document.rs:848
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Μικτά τέλη γραμμών ({}). Διατηρούνται κατά την αποθήκευση· οι νέες γραμμές παίρνουν {}. Ενοποίηση: γραμμή κατάστασης → τέλος γραμμής."
 
-#: src/document.rs:861
+#: src/document.rs:865
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Προειδοποίηση: το αρχείο περιέχει {n} αόρατους χαρακτήρες που αλλάζουν την κατεύθυνση γραφής (ο πρώτος στη γραμμή {line}). Μπορούν να κάνουν κείμενο και κώδικα να φαίνονται διαφορετικά από ό,τι είναι (“Trojan Source”). Για να τους δείτε: Προβολή → Εμφάνιση συμβόλων → Μη εκτυπώσιμοι χαρακτήρες."
 
-#: src/document.rs:969
+#: src/document.rs:973
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "Το “{}” δεν είναι προσβάσιμο αυτή τη στιγμή ({why}). Η καρτέλα μένει· τίποτα δεν αντικαθίσταται."
 
-#: src/document.rs:818
+#: src/document.rs:822
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -2185,6 +2257,12 @@ msgstr "Αντικατάσταση του αρχικού περιεχομένο�
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Οι χαρακτήρες δεν χωρούν στην κωδικοποίηση"
 
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
+#: src/tools_ui.rs:186
+msgid "_Zur Stelle springen"
+msgstr "Μετάβαση στο σημείο(_J)"
+
 #: src/fileio.rs:1231
 #: src/fileio.rs:1238
 msgid "Als _UTF-8 speichern"
@@ -2253,6 +2331,13 @@ msgstr "Αποθήκευση αλλαγών;"
 #: src/fileio.rs:1484
 msgid "Alle Änderungen speichern?"
 msgstr "Αποθήκευση όλων των αλλαγών;"
+
+#: src/fileio.rs:1493
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
+#: src/mcp_tools.rs:777
+msgid "_Verwerfen"
+msgstr "Απόρριψη(_D)"
 
 #: src/fileio.rs:1494
 #: src/hexview.rs:1640
@@ -2324,7 +2409,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "Το “{}” φορτώθηκε σε {ms} ms"
 
 #: src/fileio.rs:508
-#: src/main.rs:453
+#: src/main.rs:457
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Άνοιγμα {n} αρχείων;"
@@ -2556,6 +2641,11 @@ msgstr "Κανένα αποτέλεσμα αναζήτησης"
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Η αναζήτηση δεν είναι δυνατή"
+
+#: src/findui.rs:1148
+#: src/findui.rs:872
+msgid " · abgebrochen"
+msgstr " · ακυρώθηκε"
 
 #: src/findui.rs:1151
 #: src/findui.rs:875
@@ -3116,12 +3206,6 @@ msgstr "Απόρριψη των αλλαγών;"
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Τα αλλαγμένα byte δεν έχουν εφαρμοστεί ή αποθηκευτεί ακόμη."
 
-#: src/hexview.rs:1052
-#: src/hexview.rs:1639
-#: src/projects.rs:407
-msgid "_Verwerfen"
-msgstr "Απόρριψη(_D)"
-
 #: src/hexview.rs:1247
 #: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
@@ -3543,6 +3627,12 @@ msgstr "Οι συντομεύσεις εξήχθησαν"
 msgid "Kürzel importieren"
 msgstr "Εισαγωγή συντομεύσεων"
 
+#: src/keymapui.rs:327
+#: src/macros.rs:629
+#: src/stylecfg.rs:763
+msgid "Keine Textdatei"
+msgstr "Δεν είναι αρχείο κειμένου"
+
 #: src/keymapui.rs:329
 msgid "Kürzel importiert"
 msgstr "Οι συντομεύσεις εισήχθησαν"
@@ -3784,6 +3874,14 @@ msgstr "Μακροεντολή: {e}"
 msgid "Keine Makro-Datei von Kladde++ (es fehlt „kladde_macros“)."
 msgstr "Δεν είναι αρχείο μακροεντολών του Kladde++ (λείπει το “kladde_macros”)."
 
+#: src/macros.rs:133
+msgid "fertig"
+msgstr "τέλος"
+
+#: src/macros.rs:134
+msgid "Dateiende erreicht"
+msgstr "έφτασε στο τέλος του αρχείου"
+
 #: src/macros.rs:135
 msgid "angehalten: ein Durchlauf änderte nichts und der Cursor blieb stehen"
 msgstr "σταμάτησε: μια εκτέλεση δεν άλλαξε τίποτα και ο δρομέας δεν κινήθηκε"
@@ -3799,6 +3897,10 @@ msgstr "σταμάτησε: μια εκτέλεση δεν πλησίασε το
 #: src/macros.rs:138
 msgid "angehalten: Makro ließ sich nicht abspielen"
 msgstr "σταμάτησε: η μακροεντολή δεν αναπαράχθηκε"
+
+#: src/macros.rs:139
+msgid "abgebrochen"
+msgstr "ακυρώθηκε"
 
 #: src/macros.rs:276
 #: src/runui.rs:741
@@ -3840,6 +3942,10 @@ msgstr "Τρέχουσα μακροεντολή"
 #: src/runui.rs:955
 msgid "Ausführen"
 msgstr "Εκτέλεση"
+
+#: src/macros.rs:430
+msgid "Anzahl Male"
+msgstr "Πλήθος φορών"
 
 #: src/macros.rs:430
 msgid "Bis zum Dateiende"
@@ -3996,6 +4102,13 @@ msgstr "η μακροεντολή “{name5}”"
 msgid "„{name7}“ wird gelöscht."
 msgstr "Το “{name7}” θα διαγραφεί."
 
+#: src/macros.rs:524
+#, rust-format
+msgid "{steps} Schritt · {}"
+msgid_plural "{steps} Schritte · {}"
+msgstr[0] "{steps} βήμα · {}"
+msgstr[1] "{steps} βήματα · {}"
+
 #: src/macros.rs:631
 #, rust-format
 msgid "{n} Makro importiert"
@@ -4010,65 +4123,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} μακροεντολή εισήχθη – δεν μεταφέρθηκαν όλα"
 msgstr[1] "{n} μακροεντολές εισήχθησαν – δεν μεταφέρθηκαν όλα"
 
-#: src/main.rs:455
+#: src/main.rs:459
 #: src/mcp_tools.rs:643
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "Άνοιγμα(_O)"
 
-#: src/main.rs:584
+#: src/main.rs:588
 msgid "Einstellungen teilweise ungültig"
 msgstr "Οι προτιμήσεις είναι εν μέρει άκυρες"
 
-#: src/main.rs:587
+#: src/main.rs:591
 msgid "Einstellungen beschädigt"
 msgstr "Οι προτιμήσεις είναι κατεστραμμένες"
 
-#: src/main.rs:588
+#: src/main.rs:592
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“Χωρίς αντικατάσταση”: οι αλλαγές αυτής της συνεδρίας πηγαίνουν σε δικό τους αρχείο (settings.json.ungespeichert) και δεν χάνονται."
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "_Nicht überschreiben"
 msgstr "Χωρίς αντικατάσταση(_D)"
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "Einstellungen neu _speichern"
 msgstr "Αποθήκευση των προτιμήσεων ξανά(_A)"
 
-#: src/main.rs:1306
+#: src/main.rs:1310
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1660
+#: src/main.rs:1670
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Το Kladde++ εκτελείται ήδη με αυτόν τον φάκελο ρυθμίσεων: αυτό είναι πρόσθετο παράθυρο – συνεδρία, λίστα πρόσφατων και ρυθμίσεις μένουν αμετάβλητα"
 
-#: src/main.rs:1662
+#: src/main.rs:1672
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Πρόσθετο παράθυρο Kladde++: η συνεδρία, η λίστα πρόσφατων και οι ρυθμίσεις του κύριου παραθύρου μένουν αμετάβλητες"
 
-#: src/main.rs:382
+#: src/main.rs:386
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Η γλώσσα χρήστη “{n}” δεν έχει εισαχθεί"
 
-#: src/main.rs:454
+#: src/main.rs:458
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "Το “-r” βρήκε {n} αντίστοιχα αρχεία{note}."
 
-#: src/main.rs:464
+#: src/main.rs:468
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: η αναζήτηση περικόπηκε{note}"
 
-#: src/main.rs:468
+#: src/main.rs:472
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: κανένα αντίστοιχο αρχείο{note}"
 
-#: src/main.rs:602
+#: src/main.rs:606
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Οι αλλαγές αυτής της συνεδρίας κρατιούνται στο “{}” – το settings.json μένει ανέγγιχτο."
@@ -4110,10 +4223,6 @@ msgstr "Σήμανση"
 msgid "Bitte einen Suchtext eingeben"
 msgstr "Εισαγάγετε κείμενο αναζήτησης"
 
-#: src/markui.rs:158
-msgid "Treffer"
-msgstr "Αποτελέσματα"
-
 #: src/markui.rs:178
 msgid "Markierungen gelöscht"
 msgstr "Οι σημάνσεις διαγράφηκαν"
@@ -4142,6 +4251,30 @@ msgstr "Αφαίρεση σήμανσης στυλ"
 msgid "Alle Stil-Markierungen entfernen"
 msgstr "Αφαίρεση όλων των σημάνσεων στυλ"
 
+#: src/markui.rs:286
+#: src/menus.rs:320
+#: src/shortcuts.rs:15
+msgid "Kommentar umschalten"
+msgstr "Εναλλαγή σχολίου"
+
+#: src/markui.rs:287
+#: src/menus.rs:323
+#: src/shortcuts.rs:15
+msgid "Blockkommentar"
+msgstr "Σχόλιο μπλοκ"
+
+#: src/markui.rs:288
+#: src/menus.rs:311
+#: src/shortcuts.rs:15
+msgid "GROSSBUCHSTABEN"
+msgstr "ΚΕΦΑΛΑΙΑ"
+
+#: src/markui.rs:289
+#: src/menus.rs:312
+#: src/shortcuts.rs:15
+msgid "kleinbuchstaben"
+msgstr "πεζά"
+
 #: src/markui.rs:294
 #: src/menus.rs:349
 msgid "Bei Auswahl"
@@ -4159,27 +4292,45 @@ msgstr "Εύρεση…"
 msgid "Markieren …"
 msgstr "Σήμανση…"
 
-#: src/mcp.rs:214
+#: src/markui.rs:278
+#: src/markui.rs:279
+#, rust-format
+msgid "Stil {i}"
+msgstr "Στυλ {i}"
+
+#: src/markui.rs:158
+#, rust-format
+msgid "{n} Treffer markiert"
+msgid_plural "{n} Treffer markiert"
+msgstr[0] "Σημειώθηκε {n} αποτέλεσμα"
+msgstr[1] "Σημειώθηκαν {n} αποτελέσματα"
+
+#: src/mcp.rs:173
+#: src/mcp.rs:179
+msgid "unbekannt"
+msgstr "άγνωστο"
+
+#: src/mcp.rs:223
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "Λείπει το XDG_RUNTIME_DIR – το MCP δεν είναι δυνατό εδώ"
 
-#: src/mcp.rs:218
+#: src/mcp.rs:227
 msgid "ungültiger Socket-Pfad"
 msgstr "μη έγκυρη διαδρομή υποδοχής"
 
-#: src/mcp.rs:224
+#: src/mcp.rs:233
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "άλλο παράθυρο του Kladde++ παρέχει ήδη τη διεπαφή MCP"
 
-#: src/mcp.rs:228
+#: src/mcp.rs:237
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Η διαδρομή υποδοχής είναι φάκελος"
 
-#: src/mcp.rs:361
+#: src/mcp.rs:370
 msgid "Die Verbindung wurde im Editor nicht zugelassen."
 msgstr "Η σύνδεση δεν επιτράπηκε στον επεξεργαστή."
 
-#: src/mcp.rs:168
+#: src/mcp.rs:177
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (μέσω {me})"
@@ -4191,6 +4342,18 @@ msgstr "Η διεπαφή ΤΝ δεν ξεκίνησε"
 #: src/mcp_tools.rs:303
 msgid "KI-Assistent getrennt"
 msgstr "Ο βοηθός ΤΝ αποσυνδέθηκε"
+
+#: src/mcp_tools.rs:340
+msgid "_Ablehnen"
+msgstr "Απόρριψη(_N)"
+
+#: src/mcp_tools.rs:410
+msgid "KI-Assistent verbinden?"
+msgstr "Σύνδεση του βοηθού ΤΝ;"
+
+#: src/mcp_tools.rs:412
+msgid "_Zulassen"
+msgstr "Αποδοχή(_A)"
 
 #: src/mcp_tools.rs:638
 msgid "Datei für den KI-Assistenten öffnen?"
@@ -4223,6 +4386,16 @@ msgstr "Να επιτραπεί"
 #: src/mcp_tools.rs:1148
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Ο φάκελος κοινοποιήθηκε στον βοηθό ΤΝ (Προτιμήσεις → Γενικά)"
+
+#: src/mcp_tools.rs:317
+#, rust-format
+msgid "KI-Assistent verbunden ({})"
+msgstr "Βοηθός ΤΝ συνδεδεμένος ({})"
+
+#: src/mcp_tools.rs:319
+#, rust-format
+msgid " · Letzte Aktion: {last}"
+msgstr " · Τελευταία ενέργεια: {last}"
 
 #: src/mcp_tools.rs:402
 #, rust-format
@@ -4415,7 +4588,7 @@ msgstr "Αναζήτηση σε αρχεία…"
 #: src/menus.rs:262
 #: src/projects.rs:816
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Speichern unter …"
 msgstr "Αποθήκευση ως…"
 
@@ -4445,7 +4618,7 @@ msgstr "Άνοιγμα όλων των πρόσφατα ανοιγμένων α�
 
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Im Browser öffnen"
 msgstr "Άνοιγμα στον περιηγητή"
 
@@ -4502,7 +4675,7 @@ msgstr "Κλείσιμο αμετάβλητων καρτελών"
 
 #: src/menus.rs:284
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:219
+#: src/tabmenu.rs:221
 msgid "Zuletzt geschlossenen Tab öffnen"
 msgstr "Επαναφορά κλειστής καρτέλας"
 
@@ -4513,7 +4686,7 @@ msgstr "Αναίρεση"
 
 #: src/menus.rs:295
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:191
+#: src/tabmenu.rs:193
 msgid "Verzeichnis kopieren"
 msgstr "Αντιγραφή καταλόγου"
 
@@ -4918,6 +5091,10 @@ msgstr "Αντιγραφή σημειωμένου κειμένου"
 msgid "Lesezeichen"
 msgstr "Σελιδοδείκτες"
 
+#: src/menus.rs:506
+msgid "Stil-Markierungen"
+msgstr "Σημάνσεις στυλ"
+
 #: src/menus.rs:514
 #: src/shortcuts.rs:15
 msgid "Einrückungshilfslinien"
@@ -4964,13 +5141,13 @@ msgstr "Μη εκτυπώσιμοι χαρακτήρες"
 #: src/menus.rs:542
 #: src/menus.rs:647
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht verschieben"
 msgstr "Μετακίνηση στην άλλη προβολή"
 
 #: src/menus.rs:543
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht klonen"
 msgstr "Κλωνοποίηση στην άλλη προβολή"
 
@@ -5225,13 +5402,13 @@ msgstr "Εργαλεία"
 
 #: src/menus.rs:293
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:189
+#: src/tabmenu.rs:191
 msgid "Dateipfad kopieren"
 msgstr "Αντιγραφή διαδρομής αρχείου"
 
 #: src/menus.rs:294
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:190
+#: src/tabmenu.rs:192
 msgid "Dateinamen kopieren"
 msgstr "Αντιγραφή ονόματος αρχείου"
 
@@ -5239,24 +5416,9 @@ msgstr "Αντιγραφή ονόματος αρχείου"
 msgid "Leerzeile darunter"
 msgstr "Κενή γραμμή από κάτω"
 
-#: src/menus.rs:311
-#: src/shortcuts.rs:15
-msgid "GROSSBUCHSTABEN"
-msgstr "ΚΕΦΑΛΑΙΑ"
-
-#: src/menus.rs:312
-#: src/shortcuts.rs:15
-msgid "kleinbuchstaben"
-msgstr "πεζά"
-
 #: src/menus.rs:316
 msgid "iNVERTIEREN"
 msgstr "αΝΤΙΣΤΡΟΦΗ πΕΖΩΝ"
-
-#: src/menus.rs:320
-#: src/shortcuts.rs:15
-msgid "Kommentar umschalten"
-msgstr "Εναλλαγή σχολίου"
 
 #: src/menus.rs:321
 msgid "Auskommentieren"
@@ -5266,11 +5428,6 @@ msgstr "Μετατροπή σε σχόλιο"
 #: src/shortcuts.rs:15
 msgid "Kommentar entfernen"
 msgstr "Αφαίρεση σχολίου"
-
-#: src/menus.rs:323
-#: src/shortcuts.rs:15
-msgid "Blockkommentar"
-msgstr "Σχόλιο μπλοκ"
 
 #: src/menus.rs:373
 msgid "Absteigend sortieren"
@@ -5499,6 +5656,10 @@ msgstr "Η συνεδρία δεν αποθηκεύτηκε"
 msgid " – ungespeicherte Inhalte gehören nicht dazu"
 msgstr " – τα μη αποθηκευμένα περιεχόμενα δεν περιλαμβάνονται"
 
+#: src/namedsession.rs:497
+msgid "Sitzungen (Kladde++, Notepad++)"
+msgstr "Συνεδρίες (Kladde++, Notepad++)"
+
 #: src/namedsession.rs:502
 #: src/udlui.rs:112
 msgid "Alle Dateien"
@@ -5507,6 +5668,10 @@ msgstr "Όλα τα αρχεία"
 #: src/namedsession.rs:507
 msgid "Sitzung laden"
 msgstr "Φόρτωση συνεδρίας"
+
+#: src/namedsession.rs:524
+msgid "Keine Textdatei (UTF-8)"
+msgstr "Δεν είναι αρχείο κειμένου (UTF-8)"
 
 #: src/namedsession.rs:527
 msgid "Sitzung nicht geladen"
@@ -5635,6 +5800,11 @@ msgstr "Η απάντηση είναι ελλιπής"
 msgid "Kein Notepad++-Theme (\"Default Style\" fehlt)"
 msgstr "Δεν είναι θέμα του Notepad++ (λείπει το \"Default Style\")"
 
+#: src/npp_convert.rs:58
+#, rust-format
+msgid "Keine Verbindung zu {host}: {}"
+msgstr "Καμία σύνδεση με {host}: {}"
+
 #: src/npp_convert.rs:104
 #, rust-format
 msgid "Server antwortet mit Status {status}"
@@ -5686,6 +5856,10 @@ msgstr "Η αντικατάσταση απέτυχε"
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Κανένα πρόσφατα ανοιγμένο αρχείο"
 
+#: src/panels.rs:539
+msgid "Liste leeren"
+msgstr "Εκκαθάριση λίστας"
+
 #: src/panels.rs:645
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Για το “Στην επιλογή” επιλέξτε πρώτα κείμενο"
@@ -5709,6 +5883,11 @@ msgstr "  ·  Επιλογή: {chars} {in_lines}"
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
+
+#: src/panels.rs:94
+#, rust-format
+msgid "{enc} (erkannt)"
+msgstr "{enc} (εντοπίστηκε)"
 
 #: src/panels.rs:95
 #, rust-format
@@ -6152,7 +6331,7 @@ msgid "Ordner des Dateisystems hinzufügen …"
 msgstr "Προσθήκη φακέλου του συστήματος αρχείων …"
 
 #: src/projects.rs:826
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Umbenennen …"
 msgstr "Μετονομασία…"
 
@@ -6289,6 +6468,12 @@ msgstr "δεν είναι δυνατό αντίγραφο ασφαλείας ({e
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "η αντικατάσταση δεν αναπαρίσταται σε {} ({e}) – παραλείφθηκε"
 
+#: src/replacefiles.rs:660
+#: src/replacefiles.rs:666
+#, rust-format
+msgid "Sicherungskopie: {e}"
+msgstr "Αντίγραφο ασφαλείας: {e}"
+
 #: src/replacefiles.rs:685
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
@@ -6310,6 +6495,11 @@ msgstr "δεν διαβάζεται: {e}"
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "δεν ξαναγράφτηκε: {e}"
+
+#: src/replacefiles.rs:781
+#, rust-format
+msgid "Sicherungskopie fehlt: {e}"
+msgstr "Λείπει το αντίγραφο ασφαλείας: {e}"
 
 #: src/replaceui.rs:145
 msgid "Vorschau: In Dateien ersetzen"
@@ -6400,6 +6590,11 @@ msgstr "Παραλείφθηκαν ({})"
 #, rust-format
 msgid "{hits} {in_files} ersetzen"
 msgstr "Αντικατάσταση {hits} {in_files}"
+
+#: src/replaceui.rs:534
+#, rust-format
+msgid "{} (ersetzt)"
+msgstr "{} (αντικαταστάθηκε)"
 
 #: src/replaceui.rs:536
 #, rust-format
@@ -6530,6 +6725,14 @@ msgstr "εκτελείται…"
 #: src/runui.rs:327
 msgid "Fehler"
 msgstr "Σφάλμα"
+
+#: src/runui.rs:424
+msgid "durch Signal beendet (gestoppt)"
+msgstr "τερματίστηκε από σήμα (διακόπηκε)"
+
+#: src/runui.rs:427
+msgid "beendet"
+msgstr "τερματίστηκε"
 
 #: src/runui.rs:456
 msgid "keine normale Datei (Gerät, FIFO, /proc …)"
@@ -6727,6 +6930,11 @@ msgstr "Δεν ξεκίνησε: {e}\n"
 msgid "\n[… Ausgabe nach {} MB abgeschnitten – der Befehl läuft weiter …]\n"
 msgstr "\n[… η έξοδος περικόπηκε μετά από {} MB – η εντολή συνεχίζει …]\n"
 
+#: src/runui.rs:425
+#, rust-format
+msgid "durch Signal beendet ({})"
+msgstr "τερματίστηκε από σήμα ({})"
+
 #: src/runui.rs:458
 #, rust-format
 msgid "größer als {} MB"
@@ -6848,10 +7056,19 @@ msgstr "Το κείμενο αναζήτησης είναι κενό"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Ο μηδενικός χαρακτήρας (\\0) δεν αναζητείται"
 
+#: src/searchcore.rs:267
+msgid "Suche abgebrochen: Ausdruck zu aufwendig"
+msgstr "Η αναζήτηση ακυρώθηκε: η έκφραση είναι πολύ δαπανηρή"
+
 #: src/searchcore.rs:132
 #, rust-format
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Μη έγκυρη κανονική έκφραση: {}"
+
+#: src/searchcore.rs:269
+#, rust-format
+msgid "Suche abgebrochen: {message}"
+msgstr "Η αναζήτηση ακυρώθηκε: {message}"
 
 #: src/searchcore.rs:397
 #, rust-format
@@ -7011,7 +7228,7 @@ msgid "Tab anheften/lösen"
 msgstr "Καρφίτσωμα/ξεκαρφίτσωμα καρτέλας"
 
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Schreibschutz ein/aus"
 msgstr "Μόνο ανάγνωση ναι/όχι"
 
@@ -7622,6 +7839,11 @@ msgstr "Το θέμα “{name}” εισήχθη και επιλέχθηκε"
 msgid "Theme „{name}“ gibt es schon"
 msgstr "Το θέμα “{name}” υπάρχει ήδη"
 
+#: src/stylecfg.rs:834
+#, rust-format
+msgid "{name} (importiert)"
+msgstr "{name} (εισαγμένο)"
+
 #: src/stylecfg.rs:34
 msgid "Standard"
 msgstr "Προεπιλογή"
@@ -7788,45 +8010,45 @@ msgstr "· οι μη αποθηκευμένες αλλαγές του μένου
 msgid "In den _Papierkorb"
 msgstr "Μετακίνηση στα απορρίμματα(_T)"
 
-#: src/tabmenu.rs:128
+#: src/tabmenu.rs:130
 msgid "In den Papierkorb verschoben"
 msgstr "Μετακινήθηκε στα απορρίμματα"
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #: src/workspace.rs:786
 msgid "Nicht verschoben"
 msgstr "Δεν μετακινήθηκε"
 
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 #: src/workspace.rs:528
 msgid "In den Papierkorb …"
 msgstr "Μετακίνηση στα απορρίμματα…"
 
-#: src/tabmenu.rs:202
+#: src/tabmenu.rs:204
 msgid "Keine Farbe"
 msgstr "Χωρίς χρώμα"
 
-#: src/tabmenu.rs:206
+#: src/tabmenu.rs:208
 msgid "Tab-Farbe"
 msgstr "Χρώμα καρτέλας"
 
-#: src/tabmenu.rs:207
+#: src/tabmenu.rs:209
 msgid "Anheften/Lösen"
 msgstr "Καρφίτσωμα/ξεκαρφίτσωμα"
 
-#: src/tabmenu.rs:213
+#: src/tabmenu.rs:215
 msgid "Andere schließen"
 msgstr "Κλείσιμο των άλλων"
 
-#: src/tabmenu.rs:214
+#: src/tabmenu.rs:216
 msgid "Links schließen"
 msgstr "Κλείσιμο αριστερά"
 
-#: src/tabmenu.rs:215
+#: src/tabmenu.rs:217
 msgid "Rechts schließen"
 msgstr "Κλείσιμο δεξιά"
 
-#: src/tabmenu.rs:216
+#: src/tabmenu.rs:218
 msgid "Unveränderte schließen"
 msgstr "Κλείσιμο αμετάβλητων"
 
@@ -7852,12 +8074,12 @@ msgstr "Μετακίνηση του “{}” στα απορρίμματα;"
 msgid "{}\n\nDie Datei lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig. Der Tab wird geschlossen{}."
 msgstr "{}\n\nΤο αρχείο μπορεί να ανακτηθεί από τα απορρίμματα – το Kladde++ δεν διαγράφει ποτέ οριστικά. Η καρτέλα κλείνει{}."
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #, rust-format
 msgid "{} (es wird nie endgültig gelöscht)"
 msgstr "{} (τίποτα δεν διαγράφεται ποτέ οριστικά)"
 
-#: src/tabmenu.rs:192
+#: src/tabmenu.rs:194
 #: src/workspace.rs:530
 msgid "Im Dateimanager zeigen"
 msgstr "Εμφάνιση στη διαχείριση αρχείων"
@@ -7996,16 +8218,16 @@ msgstr "είναι συμβολικός σύνδεσμος – δεν γράφτ
 msgid "keine normale Datei"
 msgstr "όχι κανονικό αρχείο"
 
-#: src/textio.rs:1139
+#: src/textio.rs:1172
 msgid "ungültiger Ordnername"
 msgstr "μη έγκυρο όνομα φακέλου"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1348
 msgid "kein Dateiname"
 msgstr "κανένα όνομα αρχείου"
 
-#: src/textio.rs:1337
-#: src/textio.rs:1383
+#: src/textio.rs:1370
+#: src/textio.rs:1416
 msgid "keine temporäre Datei möglich"
 msgstr "δεν είναι δυνατό προσωρινό αρχείο"
 
@@ -8059,7 +8281,7 @@ msgstr "ο στόχος “{}” δεν είναι δικό σας κανονι�
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "Το “{}” είναι σύνδεσμος – δεν γράφτηκε, μένει ως έχει: {e}"
 
-#: src/textio.rs:1157
+#: src/textio.rs:1190
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "Το “{}” είναι σύνδεσμος ή όχι φάκελος – δεν ακολουθήθηκε"
@@ -8138,6 +8360,10 @@ msgstr "{} πρόσθετα θέματα βρίσκονται σε δικές τ
 msgid "Zeichenkette wird nicht geschlossen"
 msgstr "Η συμβολοσειρά δεν κλείνει"
 
+#: src/tools.rs:134
+msgid "\\u braucht vier Hexadezimalziffern"
+msgstr "Το \\u χρειάζεται τέσσερα δεκαεξαδικά ψηφία"
+
 #: src/tools.rs:139
 msgid "Ungültige Escape-Sequenz"
 msgstr "Μη έγκυρη ακολουθία διαφυγής"
@@ -8149,6 +8375,10 @@ msgstr "Χαρακτήρας ελέγχου σε συμβολοσειρά (γρ�
 #: src/tools.rs:158
 msgid "Zahlen dürfen nicht mit 0 beginnen"
 msgstr "Οι αριθμοί δεν πρέπει να αρχίζουν με 0"
+
+#: src/tools.rs:166
+msgid "Ziffer erwartet"
+msgstr "Αναμενόταν ψηφίο"
 
 #: src/tools.rs:171
 msgid "Ziffer nach dem Dezimalpunkt erwartet"
@@ -8234,6 +8464,12 @@ msgstr "Ετικέτα κλεισίματος χωρίς ετικέτα ανοί
 msgid "„>“ erwartet"
 msgstr "Αναμενόταν “>”"
 
+#: src/tools.rs:496
+#: src/tools.rs:521
+#: src/udl.rs:112
+msgid "Kommentar"
+msgstr "Σχόλιο"
+
 #: src/tools.rs:499
 msgid "„--“ ist in einem Kommentar nicht erlaubt"
 msgstr "Το “--” δεν επιτρέπεται σε σχόλιο"
@@ -8249,6 +8485,11 @@ msgstr "Το CDATA επιτρέπεται μόνο μέσα σε στοιχεί�
 #: src/tools.rs:513
 msgid "DOCTYPE ist nur einmal vor dem Wurzelelement erlaubt"
 msgstr "Το DOCTYPE επιτρέπεται μόνο μία φορά πριν από το ριζικό στοιχείο"
+
+#: src/tools.rs:521
+#: src/tools.rs:542
+msgid "Verarbeitungsanweisung"
+msgstr "Οδηγία επεξεργασίας"
 
 #: src/tools.rs:527
 msgid "DOCTYPE wird nicht geschlossen"
@@ -8273,6 +8514,10 @@ msgstr "Κείμενο εκτός του ριζικού στοιχείου"
 #: src/tools.rs:733
 msgid "Die Länge passt nicht zu Base64 (Text abgeschnitten?)"
 msgstr "Το μήκος δεν ταιριάζει με Base64 (περικομμένο κείμενο;)"
+
+#: src/tools.rs:802
+msgid "Ungerade Anzahl Hexadezimalziffern"
+msgstr "Περιττός αριθμός δεκαεξαδικών ψηφίων"
 
 #: src/tools.rs:866
 msgid "keine normale Datei (Gerät, FIFO, /proc, /sys, /dev)"
@@ -8347,6 +8592,10 @@ msgstr "Το αποτέλεσμα δεν είναι έγκυρο κείμενο 
 #: src/tools_ui.rs:139
 msgid "Umwandlung nicht möglich"
 msgstr "Η μετατροπή δεν είναι δυνατή"
+
+#: src/tools_ui.rs:205
+msgid "ganzes Dokument"
+msgstr "ολόκληρο το έγγραφο"
 
 #: src/tools_ui.rs:252
 msgid "In die Zwischenablage kopiert"
@@ -8496,10 +8745,6 @@ msgstr "Υπάρχει ήδη γλώσσα “{new_name}”."
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "Το “{}” δεν μπορεί να χρωματιστεί:\n{}"
-
-#: src/udl.rs:112
-msgid "Kommentar"
-msgstr "Σχόλιο"
 
 #: src/udl.rs:112
 msgid "Zeilenkommentar"
@@ -8678,10 +8923,6 @@ msgstr "Σχόλιο μπλοκ – αρχές"
 msgid "Blockkommentar – Enden (in derselben Reihenfolge)"
 msgstr "Σχόλιο μπλοκ – τέλη (με την ίδια σειρά)"
 
-#: src/udleditor.rs:216
-msgid "Zahlen"
-msgstr "Αριθμοί"
-
 #: src/udleditor.rs:217
 msgid "Präfixe (z. B. 0x 0b)"
 msgstr "Προθέματα (π.χ. 0x 0b)"
@@ -8770,6 +9011,7 @@ msgid "Sprache entfernen?"
 msgstr "Αφαίρεση της γλώσσας;"
 
 #: src/udleditor.rs:427
+#: src/udlui.rs:213
 msgid "_Entfernen"
 msgstr "Αφαίρεση(_R)"
 
@@ -8798,6 +9040,10 @@ msgstr "Νέα γλώσσα {n}"
 #, rust-format
 msgid "„{}“ wird aus Kladde++ entfernt (Tabs mit dieser Sprache zeigen dann normalen Text)."
 msgstr "Το “{}” αφαιρείται από το Kladde++ (οι καρτέλες με αυτή τη γλώσσα δείχνουν τότε απλό κείμενο)."
+
+#: src/udlui.rs:108
+msgid "Notepad++-Sprachen (UDL, XML)"
+msgstr "Γλώσσες Notepad++ (UDL, XML)"
 
 #: src/udlui.rs:117
 msgid "Benutzerdefinierte Sprache importieren"
@@ -8869,6 +9115,11 @@ msgstr "Η γλώσσα δεν εισήχθη"
 msgid " · aus {}"
 msgstr " · από {}"
 
+#: src/udlui.rs:204
+#, rust-format
+msgid "{} entfernen"
+msgstr "Αφαίρεση {}"
+
 #: src/udlui.rs:211
 #, rust-format
 msgid "„{name}“ entfernen?"
@@ -8925,6 +9176,14 @@ msgstr "Νέος φάκελος…"
 msgid "Pfad kopieren"
 msgstr "Αντιγραφή διαδρομής"
 
+#: src/workspace.rs:532
+msgid "Namen kopieren"
+msgstr "Αντιγραφή ονόματος"
+
+#: src/workspace.rs:538
+msgid "Aktualisieren"
+msgstr "Ανανέωση"
+
 #: src/workspace.rs:540
 msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Αφαίρεση από τον χώρο εργασίας"
@@ -8935,6 +9194,10 @@ msgstr "Αφαίρεση από τον χώρο εργασίας"
 #: src/workspace.rs:677
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Μόνο μέσα στους φακέλους του χώρου εργασίας"
+
+#: src/workspace.rs:702
+msgid "An_legen"
+msgstr "Δημιουργία(_R)"
 
 #: src/workspace.rs:742
 msgid "Neue Datei"
@@ -9016,14 +9279,6 @@ msgid_plural "Arbeitsbereich ({n} Ordner)"
 msgstr[0] "Χώρος εργασίας ({n} φάκελος)"
 msgstr[1] "Χώρος εργασίας ({n} φάκελοι)"
 
-#: src/workspace.rs:532
-msgid "Namen kopieren"
-msgstr "Αντιγραφή ονόματος"
-
-#: src/workspace.rs:538
-msgid "Aktualisieren"
-msgstr "Ανανέωση"
-
 #: src/xmlmini.rs:150
 msgid "Kommentar nicht abgeschlossen"
 msgstr "Το σχόλιο δεν κλείνει"
@@ -9048,6 +9303,10 @@ msgstr "Η ετικέτα δεν κλείνει"
 msgid "Tag ohne Namen"
 msgstr "Ετικέτα χωρίς όνομα"
 
+#: src/xmlmini.rs:225
+msgid "Zu viele Elemente"
+msgstr "Πάρα πολλά στοιχεία"
+
 #: src/xmlmini.rs:243
 msgid "Kein XML-Inhalt"
 msgstr "Κανένα περιεχόμενο XML"
@@ -9061,6 +9320,11 @@ msgstr "Το χαρακτηριστικό “{name}” χωρίς εισαγωγ
 #, rust-format
 msgid "Attribut „{name}“ nicht abgeschlossen"
 msgstr "Το χαρακτηριστικό “{name}” δεν κλείνει"
+
+#: src/xmlmini.rs:206
+#, rust-format
+msgid "Unerwartetes </{name}>"
+msgstr "Απροσδόκητο </{name}>"
 
 #: src/xmlmini.rs:210
 #, rust-format

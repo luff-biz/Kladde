@@ -55,7 +55,7 @@ fn http_get(host: &str, path: &str, redirects: u32) -> Result<Vec<u8>, String> {
     client.set_timeout(30);
     let conn = client
         .connect_to_host(host, 443, None::<&gio::Cancellable>)
-        .map_err(|e| format!("Keine Verbindung zu {host}: {}", e.message()))?;
+        .map_err(|e| crate::tr!("Keine Verbindung zu {host}: {}", e.message()))?;
     let req = format!(
         // name-check: keep (the HTTP client name stays)
         "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: Kladde/{}\r\nAccept: */*\r\nConnection: close\r\n\r\n",

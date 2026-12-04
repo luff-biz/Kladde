@@ -15,6 +15,10 @@ msgstr ""
 msgid "doppelte Zeilen"
 msgstr "kaksoiskappalerivit"
 
+#: src/actions.rs:274
+msgid "aufeinanderfolgende Duplikate"
+msgstr "peräkkäiset kaksoiskappaleet"
+
 #: src/actions.rs:278
 msgid "leere Zeilen"
 msgstr "tyhjät rivit"
@@ -65,7 +69,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Ei enempää esiintymiä"
 
 #: src/actions.rs:740
-#: src/document.rs:507
+#: src/document.rs:511
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -114,6 +118,11 @@ msgstr "Lopeta ensin nauhoitus (Ctrl+Vaihto+R)"
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "Makroa ei ole nauhoitettu"
+
+#: src/actions.rs:266
+#, rust-format
+msgid "{n} {what} entfernt"
+msgstr "{n} {what} poistettu"
 
 #: src/actions.rs:413
 #, rust-format
@@ -176,7 +185,7 @@ msgstr "Ei äskettäin avattuja tiedostoja"
 #: src/actions24.rs:192
 #: src/actions24.rs:201
 #: src/tabmenu.rs:107
-#: src/tabmenu.rs:161
+#: src/tabmenu.rs:163
 msgid "Das Dokument hat keine Datei"
 msgstr "Asiakirjalla ei ole tiedostoa"
 
@@ -261,6 +270,10 @@ msgstr "Projekti {}"
 #: src/actions_extra.rs:42
 msgid "Verzeichnis kopiert"
 msgstr "Hakemisto kopioitu"
+
+#: src/actions_extra.rs:42
+msgid "Dateiname kopiert"
+msgstr "Tiedostonimi kopioitu"
 
 #: src/actions_extra.rs:50
 msgid "Schreibschutz für diesen Lauf (-fullReadOnly) – nicht abschaltbar"
@@ -358,6 +371,10 @@ msgstr "Tavun sijainti"
 msgid "_Abbrechen"
 msgstr "P_eru"
 
+#: src/actions_extra.rs:235
+msgid "_Springen"
+msgstr "_Siirry"
+
 #: src/actions_extra.rs:262
 #: src/actions_extra.rs:269
 msgid "Keine Markierung"
@@ -396,6 +413,18 @@ msgstr "Tavu 0–{bytes_total} – tiedostossa ({}, rivinvaihto {})"
 #, rust-format
 msgid "Zeile 1 bis {total} (optional „Zeile:Spalte“)"
 msgstr "Rivi 1–{total} (valinnaisesti ”rivi:sarake”)"
+
+#: src/actions_extra.rs:276
+#: src/markui.rs:170
+#, rust-format
+msgid "{n} markierte Stelle kopiert"
+msgid_plural "{n} markierte Stellen kopiert"
+msgstr[0] "{n} merkitty kohta kopioitu"
+msgstr[1] "{n} merkittyä kohtaa kopioitu"
+
+#: src/acui.rs:108
+msgid "Funktion"
+msgstr "Funktio"
 
 #: src/acui.rs:108
 msgid "Schlüsselwort"
@@ -445,6 +474,7 @@ msgstr "Notepad++:n automaattinen täydennys (XML)"
 #: src/acui.rs:552
 #: src/udlui.rs:135
 #: src/udlui.rs:313
+#: src/udlui.rs:92
 msgid "Keine UTF-8-Textdatei"
 msgstr "Ei UTF-8-tekstitiedosto"
 
@@ -680,6 +710,11 @@ msgstr "Liian suuri verrattavaksi (yli {} Mt)"
 msgid "Zu viele Zeilen zum Vergleichen (über {MAX_LINES})"
 msgstr "Liian monta riviä verrattavaksi (yli {MAX_LINES})"
 
+#: src/compare.rs:372
+#, rust-format
+msgid "Kein Commit (HEAD): {e}"
+msgstr "Ei committia (HEAD): {e}"
+
 #: src/compare.rs:377
 #, rust-format
 msgid "„{}“ ist im letzten Commit nicht enthalten"
@@ -760,6 +795,10 @@ msgstr "_Lopeta vertailu"
 #: src/compareui.rs:752
 msgid "Vergleichen nicht möglich"
 msgstr "Vertailu ei ole mahdollista"
+
+#: src/compareui.rs:487
+msgid "Keine Unterschiede"
+msgstr "Ei eroja"
 
 #: src/compareui.rs:492
 msgid " – zu unterschiedlich für einen genauen Vergleich in 4 s: vereinfachtes Ergebnis"
@@ -1120,6 +1159,14 @@ msgstr "Ulkoasu"
 msgid "Wie das System"
 msgstr "Seuraa järjestelmää"
 
+#: src/dialogs.rs:68
+msgid "Hell"
+msgstr "Vaalea"
+
+#: src/dialogs.rs:68
+msgid "Dunkel"
+msgstr "Tumma"
+
 #: src/dialogs.rs:84
 #: src/menus.rs:640
 msgid "Klassische Menüleiste"
@@ -1319,9 +1366,17 @@ msgstr "Mitä avustaja saa tehdä"
 msgid "Einrichtung anzeigen …"
 msgstr "Näytä asetukset…"
 
+#: src/dialogs.rs:295
+msgid "KI-Schnittstelle einschalten"
+msgstr "Ota tekoälyrajapinta käyttöön"
+
 #: src/dialogs.rs:296
 msgid "Was darf ein verbundener KI-Assistent tun? Sie können das später ändern."
 msgstr "Mitä yhdistetty tekoälyavustaja saa tehdä? Voit muuttaa tätä myöhemmin."
+
+#: src/dialogs.rs:313
+msgid "_Einschalten"
+msgstr "_Ota käyttöön"
 
 #: src/dialogs.rs:338
 msgid "Freigegebene Ordner"
@@ -1429,6 +1484,11 @@ msgstr "Lisää"
 msgid "Text"
 msgstr "Teksti"
 
+#: src/dialogs.rs:524
+#: src/udleditor.rs:216
+msgid "Zahlen"
+msgstr "Luvut"
+
 #: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "Aloitusnumero"
@@ -1463,6 +1523,18 @@ msgstr "Etuvälilyönnit"
 #: src/dialogs.rs:541
 msgid "Format"
 msgstr "Muoto"
+
+#: src/dialogs.rs:542
+msgid "Dezimal"
+msgstr "Desimaali"
+
+#: src/dialogs.rs:542
+msgid "Hexadezimal"
+msgstr "Heksadesimaali"
+
+#: src/dialogs.rs:542
+msgid "Oktal"
+msgstr "Oktaali"
 
 #: src/dialogs.rs:542
 msgid "Binär"
@@ -1559,7 +1631,7 @@ msgid "Speichern"
 msgstr "Tallenna"
 
 #: src/docpanel.rs:211
-#: src/tabmenu.rs:212
+#: src/tabmenu.rs:214
 msgid "Schließen"
 msgstr "Sulje"
 
@@ -1612,73 +1684,73 @@ msgstr "Asiakirja on vain luku -tilassa."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Asiakirjaa lajitellaan."
 
-#: src/document.rs:313
+#: src/document.rs:316
 msgid "Texteditor"
 msgstr "Tekstieditori"
 
-#: src/document.rs:341
-#: src/document.rs:884
+#: src/document.rs:344
+#: src/document.rs:888
 msgid "Ausblenden"
 msgstr "Piilota"
 
-#: src/document.rs:805
+#: src/document.rs:809
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Koko sisältöä ei voitu vastaanottaa – asiakirja on vain luku -tilassa, jotta mitään ei katoa."
 
-#: src/document.rs:807
+#: src/document.rs:811
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Tiedoston sisältöä ei voitu siirtää kokonaan editoriin."
 
-#: src/document.rs:879
+#: src/document.rs:883
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Lataa uudelleen"
 
-#: src/document.rs:880
+#: src/document.rs:884
 msgid "Erneut versuchen"
 msgstr "Yritä uudelleen"
 
-#: src/document.rs:881
+#: src/document.rs:885
 msgid "Trotzdem bearbeiten"
 msgstr "Muokkaa silti"
 
-#: src/document.rs:882
+#: src/document.rs:886
 msgid "Neu laden als …"
 msgstr "Lataa uudelleen muodossa…"
 
-#: src/document.rs:550
+#: src/document.rs:554
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Rivillä on yli 100 000 merkkiä: kieltä ”{}” ei käytetä tähän asiakirjaan (muuten ikkuna jumittuisi)"
 
-#: src/document.rs:828
+#: src/document.rs:832
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Jotkin tämän tiedoston tavujonot kirjoitettaisiin tallennettaessa eri tavalla koodauksessa {} (moniselitteiset merkit). Tallennus muuttaa tiedostoa – vain kysyttäessä."
 
-#: src/document.rs:836
+#: src/document.rs:840
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Luettaessa koodauksella {} joitakin merkkejä ei voitu muuntaa (korvattu merkillä �). Tallennus muuttaisi tiedostoa – vain kysyttäessä."
 
-#: src/document.rs:844
+#: src/document.rs:848
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Sekalaiset rivinvaihdot ({}). Ne säilytetään tallennettaessa; uudet rivit saavat {}. Yhtenäistäminen: tilarivi → rivinvaihto."
 
-#: src/document.rs:861
+#: src/document.rs:865
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Varoitus: tiedostossa on {n} näkymätöntä merkkiä, jotka muuttavat kirjoitussuuntaa (ensimmäinen rivillä {line}). Ne voivat saada tekstin ja koodin näyttämään erilaisilta kuin ne ovat (”Trojan Source”). Näyttäminen: Näytä → Näytä symbolit → Tulostumattomat merkit."
 
-#: src/document.rs:969
+#: src/document.rs:973
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "”{}” ei ole juuri nyt tavoitettavissa ({why}). Välilehti säilyy; mitään ei korvata."
 
-#: src/document.rs:818
+#: src/document.rs:822
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -2185,6 +2257,12 @@ msgstr "Korvataanko alkuperäinen sisältö?"
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Merkit eivät mahdu koodaukseen"
 
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
+#: src/tools_ui.rs:186
+msgid "_Zur Stelle springen"
+msgstr "Siirry k_ohtaan"
+
 #: src/fileio.rs:1231
 #: src/fileio.rs:1238
 msgid "Als _UTF-8 speichern"
@@ -2253,6 +2331,13 @@ msgstr "Tallennetaanko muutokset?"
 #: src/fileio.rs:1484
 msgid "Alle Änderungen speichern?"
 msgstr "Tallennetaanko kaikki muutokset?"
+
+#: src/fileio.rs:1493
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
+#: src/mcp_tools.rs:777
+msgid "_Verwerfen"
+msgstr "_Hylkää"
 
 #: src/fileio.rs:1494
 #: src/hexview.rs:1640
@@ -2324,7 +2409,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "”{}” ladattu {ms} ms:ssa"
 
 #: src/fileio.rs:508
-#: src/main.rs:453
+#: src/main.rs:457
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Avataanko {n} tiedostoa?"
@@ -2556,6 +2641,11 @@ msgstr "Ei hakutuloksia"
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Haku ei ole mahdollinen"
+
+#: src/findui.rs:1148
+#: src/findui.rs:872
+msgid " · abgebrochen"
+msgstr " · peruttu"
 
 #: src/findui.rs:1151
 #: src/findui.rs:875
@@ -3116,12 +3206,6 @@ msgstr "Hylätäänkö muutokset?"
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Muutettuja tavuja ei ole vielä otettu käyttöön eikä tallennettu."
 
-#: src/hexview.rs:1052
-#: src/hexview.rs:1639
-#: src/projects.rs:407
-msgid "_Verwerfen"
-msgstr "_Hylkää"
-
 #: src/hexview.rs:1247
 #: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
@@ -3543,6 +3627,12 @@ msgstr "Pikanäppäimet viety"
 msgid "Kürzel importieren"
 msgstr "Tuo pikanäppäimet"
 
+#: src/keymapui.rs:327
+#: src/macros.rs:629
+#: src/stylecfg.rs:763
+msgid "Keine Textdatei"
+msgstr "Ei tekstitiedosto"
+
 #: src/keymapui.rs:329
 msgid "Kürzel importiert"
 msgstr "Pikanäppäimet tuotu"
@@ -3784,6 +3874,14 @@ msgstr "Makro: {e}"
 msgid "Keine Makro-Datei von Kladde++ (es fehlt „kladde_macros“)."
 msgstr "Ei Kladde++:n makrotiedosto (”kladde_macros” puuttuu)."
 
+#: src/macros.rs:133
+msgid "fertig"
+msgstr "valmis"
+
+#: src/macros.rs:134
+msgid "Dateiende erreicht"
+msgstr "tiedoston loppu saavutettu"
+
 #: src/macros.rs:135
 msgid "angehalten: ein Durchlauf änderte nichts und der Cursor blieb stehen"
 msgstr "pysäytetty: suoritus ei muuttanut mitään eikä kohdistin liikkunut"
@@ -3799,6 +3897,10 @@ msgstr "pysäytetty: suoritus ei päässyt lähemmäs tiedoston loppua"
 #: src/macros.rs:138
 msgid "angehalten: Makro ließ sich nicht abspielen"
 msgstr "pysäytetty: makroa ei voitu toistaa"
+
+#: src/macros.rs:139
+msgid "abgebrochen"
+msgstr "peruttu"
 
 #: src/macros.rs:276
 #: src/runui.rs:741
@@ -3840,6 +3942,10 @@ msgstr "Nykyinen makro"
 #: src/runui.rs:955
 msgid "Ausführen"
 msgstr "Suorita"
+
+#: src/macros.rs:430
+msgid "Anzahl Male"
+msgstr "Kertojen määrä"
 
 #: src/macros.rs:430
 msgid "Bis zum Dateiende"
@@ -3996,6 +4102,13 @@ msgstr "makro ”{name5}”"
 msgid "„{name7}“ wird gelöscht."
 msgstr "”{name7}” poistetaan."
 
+#: src/macros.rs:524
+#, rust-format
+msgid "{steps} Schritt · {}"
+msgid_plural "{steps} Schritte · {}"
+msgstr[0] "{steps} vaihe · {}"
+msgstr[1] "{steps} vaihetta · {}"
+
 #: src/macros.rs:631
 #, rust-format
 msgid "{n} Makro importiert"
@@ -4010,65 +4123,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro tuotu – kaikkea ei otettu mukaan"
 msgstr[1] "{n} makroa tuotu – kaikkea ei otettu käyttöön"
 
-#: src/main.rs:455
+#: src/main.rs:459
 #: src/mcp_tools.rs:643
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Avaa"
 
-#: src/main.rs:584
+#: src/main.rs:588
 msgid "Einstellungen teilweise ungültig"
 msgstr "Asetukset osittain virheelliset"
 
-#: src/main.rs:587
+#: src/main.rs:591
 msgid "Einstellungen beschädigt"
 msgstr "Asetukset vahingoittuneet"
 
-#: src/main.rs:588
+#: src/main.rs:592
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "”Älä korvaa”: tämän istunnon muutokset menevät omaan tiedostoonsa (settings.json.ungespeichert) eivätkä katoa."
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "_Nicht überschreiben"
 msgstr "_Älä korvaa"
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "Einstellungen neu _speichern"
 msgstr "Tallenna asetukset _uudelleen"
 
-#: src/main.rs:1306
+#: src/main.rs:1310
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1660
+#: src/main.rs:1670
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ on jo käynnissä tällä asetuskansiolla: tämä on lisäikkuna – istunto, viimeisimpien luettelo ja asetukset pysyvät ennallaan"
 
-#: src/main.rs:1662
+#: src/main.rs:1672
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Kladde++:n lisäikkuna: pääikkunan istunto, viimeisimpien luettelo ja asetukset pysyvät ennallaan"
 
-#: src/main.rs:382
+#: src/main.rs:386
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Käyttäjän määrittämää kieltä ”{n}” ei tuoda"
 
-#: src/main.rs:454
+#: src/main.rs:458
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "”-r” löysi {n} vastaavaa tiedostoa{note}."
 
-#: src/main.rs:464
+#: src/main.rs:468
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "”-r”: haku katkaistu{note}"
 
-#: src/main.rs:468
+#: src/main.rs:472
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "”-r”: ei vastaavia tiedostoja{note}"
 
-#: src/main.rs:602
+#: src/main.rs:606
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Tämän istunnon muutokset säilytetään tiedostossa ”{}” – settings.json pysyy koskemattomana."
@@ -4110,10 +4223,6 @@ msgstr "Merkitse"
 msgid "Bitte einen Suchtext eingeben"
 msgstr "Anna hakuteksti"
 
-#: src/markui.rs:158
-msgid "Treffer"
-msgstr "Osumat"
-
 #: src/markui.rs:178
 msgid "Markierungen gelöscht"
 msgstr "Merkinnät tyhjennetty"
@@ -4142,6 +4251,30 @@ msgstr "Poista tyylimerkintä"
 msgid "Alle Stil-Markierungen entfernen"
 msgstr "Poista kaikki tyylimerkinnät"
 
+#: src/markui.rs:286
+#: src/menus.rs:320
+#: src/shortcuts.rs:15
+msgid "Kommentar umschalten"
+msgstr "Vaihda kommentti"
+
+#: src/markui.rs:287
+#: src/menus.rs:323
+#: src/shortcuts.rs:15
+msgid "Blockkommentar"
+msgstr "Lohkokommentti"
+
+#: src/markui.rs:288
+#: src/menus.rs:311
+#: src/shortcuts.rs:15
+msgid "GROSSBUCHSTABEN"
+msgstr "ISOT KIRJAIMET"
+
+#: src/markui.rs:289
+#: src/menus.rs:312
+#: src/shortcuts.rs:15
+msgid "kleinbuchstaben"
+msgstr "pienet kirjaimet"
+
 #: src/markui.rs:294
 #: src/menus.rs:349
 msgid "Bei Auswahl"
@@ -4159,27 +4292,45 @@ msgstr "Etsi…"
 msgid "Markieren …"
 msgstr "Merkitse…"
 
-#: src/mcp.rs:214
+#: src/markui.rs:278
+#: src/markui.rs:279
+#, rust-format
+msgid "Stil {i}"
+msgstr "Tyyli {i}"
+
+#: src/markui.rs:158
+#, rust-format
+msgid "{n} Treffer markiert"
+msgid_plural "{n} Treffer markiert"
+msgstr[0] "{n} osuma merkitty"
+msgstr[1] "{n} osumaa merkitty"
+
+#: src/mcp.rs:173
+#: src/mcp.rs:179
+msgid "unbekannt"
+msgstr "tuntematon"
+
+#: src/mcp.rs:223
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR puuttuu – MCP ei ole täällä mahdollinen"
 
-#: src/mcp.rs:218
+#: src/mcp.rs:227
 msgid "ungültiger Socket-Pfad"
 msgstr "virheellinen pistokepolku"
 
-#: src/mcp.rs:224
+#: src/mcp.rs:233
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "toinen Kladde++-ikkuna tarjoaa jo MCP-liittymän"
 
-#: src/mcp.rs:228
+#: src/mcp.rs:237
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Pistokepolku on kansio"
 
-#: src/mcp.rs:361
+#: src/mcp.rs:370
 msgid "Die Verbindung wurde im Editor nicht zugelassen."
 msgstr "Yhteyttä ei sallittu editorissa."
 
-#: src/mcp.rs:168
+#: src/mcp.rs:177
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (kautta {me})"
@@ -4191,6 +4342,18 @@ msgstr "Tekoälyliittymää ei käynnistetty"
 #: src/mcp_tools.rs:303
 msgid "KI-Assistent getrennt"
 msgstr "Tekoälyavustajan yhteys katkaistu"
+
+#: src/mcp_tools.rs:340
+msgid "_Ablehnen"
+msgstr "_Kiellä"
+
+#: src/mcp_tools.rs:410
+msgid "KI-Assistent verbinden?"
+msgstr "Yhdistetäänkö tekoälyavustaja?"
+
+#: src/mcp_tools.rs:412
+msgid "_Zulassen"
+msgstr "_Salli"
 
 #: src/mcp_tools.rs:638
 msgid "Datei für den KI-Assistenten öffnen?"
@@ -4223,6 +4386,16 @@ msgstr "Salli"
 #: src/mcp_tools.rs:1148
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Kansio jaettu tekoälyavustajalle (Asetukset → Yleiset)"
+
+#: src/mcp_tools.rs:317
+#, rust-format
+msgid "KI-Assistent verbunden ({})"
+msgstr "Tekoälyavustaja yhdistetty ({})"
+
+#: src/mcp_tools.rs:319
+#, rust-format
+msgid " · Letzte Aktion: {last}"
+msgstr " · Viimeisin toiminto: {last}"
 
 #: src/mcp_tools.rs:402
 #, rust-format
@@ -4415,7 +4588,7 @@ msgstr "Etsi tiedostoista…"
 #: src/menus.rs:262
 #: src/projects.rs:816
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Speichern unter …"
 msgstr "Tallenna nimellä…"
 
@@ -4445,7 +4618,7 @@ msgstr "Avaa kaikki viimeksi avatut tiedostot"
 
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Im Browser öffnen"
 msgstr "Avaa selaimessa"
 
@@ -4502,7 +4675,7 @@ msgstr "Sulje muuttamattomat välilehdet"
 
 #: src/menus.rs:284
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:219
+#: src/tabmenu.rs:221
 msgid "Zuletzt geschlossenen Tab öffnen"
 msgstr "Avaa suljettu välilehti uudelleen"
 
@@ -4513,7 +4686,7 @@ msgstr "Kumoa"
 
 #: src/menus.rs:295
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:191
+#: src/tabmenu.rs:193
 msgid "Verzeichnis kopieren"
 msgstr "Kopioi hakemisto"
 
@@ -4918,6 +5091,10 @@ msgstr "Kopioi merkitty teksti"
 msgid "Lesezeichen"
 msgstr "Kirjanmerkit"
 
+#: src/menus.rs:506
+msgid "Stil-Markierungen"
+msgstr "Tyylimerkinnät"
+
 #: src/menus.rs:514
 #: src/shortcuts.rs:15
 msgid "Einrückungshilfslinien"
@@ -4964,13 +5141,13 @@ msgstr "Tulostumattomat merkit"
 #: src/menus.rs:542
 #: src/menus.rs:647
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht verschieben"
 msgstr "Siirrä toiseen näkymään"
 
 #: src/menus.rs:543
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht klonen"
 msgstr "Kloonaa toiseen näkymään"
 
@@ -5225,13 +5402,13 @@ msgstr "Työkalut"
 
 #: src/menus.rs:293
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:189
+#: src/tabmenu.rs:191
 msgid "Dateipfad kopieren"
 msgstr "Kopioi tiedoston polku"
 
 #: src/menus.rs:294
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:190
+#: src/tabmenu.rs:192
 msgid "Dateinamen kopieren"
 msgstr "Kopioi tiedoston nimi"
 
@@ -5239,24 +5416,9 @@ msgstr "Kopioi tiedoston nimi"
 msgid "Leerzeile darunter"
 msgstr "Tyhjä rivi alapuolelle"
 
-#: src/menus.rs:311
-#: src/shortcuts.rs:15
-msgid "GROSSBUCHSTABEN"
-msgstr "ISOT KIRJAIMET"
-
-#: src/menus.rs:312
-#: src/shortcuts.rs:15
-msgid "kleinbuchstaben"
-msgstr "pienet kirjaimet"
-
 #: src/menus.rs:316
 msgid "iNVERTIEREN"
 msgstr "kÄÄNNÄ kIRJAINKOKO"
-
-#: src/menus.rs:320
-#: src/shortcuts.rs:15
-msgid "Kommentar umschalten"
-msgstr "Vaihda kommentti"
 
 #: src/menus.rs:321
 msgid "Auskommentieren"
@@ -5266,11 +5428,6 @@ msgstr "Kommentoi pois"
 #: src/shortcuts.rs:15
 msgid "Kommentar entfernen"
 msgstr "Poista kommentointi"
-
-#: src/menus.rs:323
-#: src/shortcuts.rs:15
-msgid "Blockkommentar"
-msgstr "Lohkokommentti"
 
 #: src/menus.rs:373
 msgid "Absteigend sortieren"
@@ -5499,6 +5656,10 @@ msgstr "Istuntoa ei tallennettu"
 msgid " – ungespeicherte Inhalte gehören nicht dazu"
 msgstr " – tallentamaton sisältö ei kuulu siihen"
 
+#: src/namedsession.rs:497
+msgid "Sitzungen (Kladde++, Notepad++)"
+msgstr "Istunnot (Kladde++, Notepad++)"
+
 #: src/namedsession.rs:502
 #: src/udlui.rs:112
 msgid "Alle Dateien"
@@ -5507,6 +5668,10 @@ msgstr "Kaikki tiedostot"
 #: src/namedsession.rs:507
 msgid "Sitzung laden"
 msgstr "Lataa istunto"
+
+#: src/namedsession.rs:524
+msgid "Keine Textdatei (UTF-8)"
+msgstr "Ei tekstitiedosto (UTF-8)"
 
 #: src/namedsession.rs:527
 msgid "Sitzung nicht geladen"
@@ -5635,6 +5800,11 @@ msgstr "Vastaus on puutteellinen"
 msgid "Kein Notepad++-Theme (\"Default Style\" fehlt)"
 msgstr "Ei Notepad++-teema (”Default Style” puuttuu)"
 
+#: src/npp_convert.rs:58
+#, rust-format
+msgid "Keine Verbindung zu {host}: {}"
+msgstr "Ei yhteyttä kohteeseen {host}: {}"
+
 #: src/npp_convert.rs:104
 #, rust-format
 msgid "Server antwortet mit Status {status}"
@@ -5686,6 +5856,10 @@ msgstr "Korvaus epäonnistui"
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Ei viimeksi avattuja tiedostoja"
 
+#: src/panels.rs:539
+msgid "Liste leeren"
+msgstr "Tyhjennä luettelo"
+
 #: src/panels.rs:645
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Valitse ensin tekstiä toimintoa ”Valinnassa” varten"
@@ -5709,6 +5883,11 @@ msgstr "  ·  Valinta: {chars} {in_lines}"
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
+
+#: src/panels.rs:94
+#, rust-format
+msgid "{enc} (erkannt)"
+msgstr "{enc} (tunnistettu)"
 
 #: src/panels.rs:95
 #, rust-format
@@ -6152,7 +6331,7 @@ msgid "Ordner des Dateisystems hinzufügen …"
 msgstr "Lisää kansio tiedostojärjestelmästä …"
 
 #: src/projects.rs:826
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Umbenennen …"
 msgstr "Nimeä uudelleen…"
 
@@ -6289,6 +6468,12 @@ msgstr "varmuuskopio ei mahdollinen ({e}) – mitään ei muutettu"
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "korvausta ei voi esittää koodauksessa {} ({e}) – ohitettu"
 
+#: src/replacefiles.rs:660
+#: src/replacefiles.rs:666
+#, rust-format
+msgid "Sicherungskopie: {e}"
+msgstr "Varmuuskopio: {e}"
+
 #: src/replacefiles.rs:685
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
@@ -6310,6 +6495,11 @@ msgstr "ei luettavissa: {e}"
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "ei kirjoitettu takaisin: {e}"
+
+#: src/replacefiles.rs:781
+#, rust-format
+msgid "Sicherungskopie fehlt: {e}"
+msgstr "Varmuuskopio puuttuu: {e}"
 
 #: src/replaceui.rs:145
 msgid "Vorschau: In Dateien ersetzen"
@@ -6400,6 +6590,11 @@ msgstr "Ohitettu ({})"
 #, rust-format
 msgid "{hits} {in_files} ersetzen"
 msgstr "Korvaa {hits} {in_files}"
+
+#: src/replaceui.rs:534
+#, rust-format
+msgid "{} (ersetzt)"
+msgstr "{} (korvattu)"
 
 #: src/replaceui.rs:536
 #, rust-format
@@ -6530,6 +6725,14 @@ msgstr "käynnissä…"
 #: src/runui.rs:327
 msgid "Fehler"
 msgstr "Virhe"
+
+#: src/runui.rs:424
+msgid "durch Signal beendet (gestoppt)"
+msgstr "signaali päätti (pysäytetty)"
+
+#: src/runui.rs:427
+msgid "beendet"
+msgstr "päättynyt"
 
 #: src/runui.rs:456
 msgid "keine normale Datei (Gerät, FIFO, /proc …)"
@@ -6727,6 +6930,11 @@ msgstr "Ei voitu käynnistää: {e}\n"
 msgid "\n[… Ausgabe nach {} MB abgeschnitten – der Befehl läuft weiter …]\n"
 msgstr "\n[… tuloste katkaistu {} Mt:n jälkeen – komento jatkuu …]\n"
 
+#: src/runui.rs:425
+#, rust-format
+msgid "durch Signal beendet ({})"
+msgstr "signaali päätti ({})"
+
 #: src/runui.rs:458
 #, rust-format
 msgid "größer als {} MB"
@@ -6848,10 +7056,19 @@ msgstr "Hakuteksti on tyhjä"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Nollamerkkiä (\\0) ei voi hakea"
 
+#: src/searchcore.rs:267
+msgid "Suche abgebrochen: Ausdruck zu aufwendig"
+msgstr "Haku keskeytetty: lauseke liian raskas"
+
 #: src/searchcore.rs:132
 #, rust-format
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Virheellinen säännöllinen lauseke: {}"
+
+#: src/searchcore.rs:269
+#, rust-format
+msgid "Suche abgebrochen: {message}"
+msgstr "Haku keskeytetty: {message}"
 
 #: src/searchcore.rs:397
 #, rust-format
@@ -7011,7 +7228,7 @@ msgid "Tab anheften/lösen"
 msgstr "Kiinnitä/irrota välilehti"
 
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Schreibschutz ein/aus"
 msgstr "Vain luku päälle/pois"
 
@@ -7622,6 +7839,11 @@ msgstr "Teema ”{name}” tuotu ja valittu"
 msgid "Theme „{name}“ gibt es schon"
 msgstr "Teema ”{name}” on jo olemassa"
 
+#: src/stylecfg.rs:834
+#, rust-format
+msgid "{name} (importiert)"
+msgstr "{name} (tuotu)"
+
 #: src/stylecfg.rs:34
 msgid "Standard"
 msgstr "Oletus"
@@ -7788,45 +8010,45 @@ msgstr "; sen tallentamattomat muutokset ovat yhä saatavilla toiminnolla ”Ava
 msgid "In den _Papierkorb"
 msgstr "Siirrä _roskakoriin"
 
-#: src/tabmenu.rs:128
+#: src/tabmenu.rs:130
 msgid "In den Papierkorb verschoben"
 msgstr "Siirretty roskakoriin"
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #: src/workspace.rs:786
 msgid "Nicht verschoben"
 msgstr "Ei siirretty"
 
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 #: src/workspace.rs:528
 msgid "In den Papierkorb …"
 msgstr "Siirrä roskakoriin…"
 
-#: src/tabmenu.rs:202
+#: src/tabmenu.rs:204
 msgid "Keine Farbe"
 msgstr "Ei väriä"
 
-#: src/tabmenu.rs:206
+#: src/tabmenu.rs:208
 msgid "Tab-Farbe"
 msgstr "Välilehden väri"
 
-#: src/tabmenu.rs:207
+#: src/tabmenu.rs:209
 msgid "Anheften/Lösen"
 msgstr "Kiinnitä/irrota"
 
-#: src/tabmenu.rs:213
+#: src/tabmenu.rs:215
 msgid "Andere schließen"
 msgstr "Sulje muut"
 
-#: src/tabmenu.rs:214
+#: src/tabmenu.rs:216
 msgid "Links schließen"
 msgstr "Sulje vasemmalta"
 
-#: src/tabmenu.rs:215
+#: src/tabmenu.rs:217
 msgid "Rechts schließen"
 msgstr "Sulje oikealta"
 
-#: src/tabmenu.rs:216
+#: src/tabmenu.rs:218
 msgid "Unveränderte schließen"
 msgstr "Sulje muuttamattomat"
 
@@ -7852,12 +8074,12 @@ msgstr "Siirretäänkö ”{}” roskakoriin?"
 msgid "{}\n\nDie Datei lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig. Der Tab wird geschlossen{}."
 msgstr "{}\n\nTiedoston voi palauttaa roskakorista – Kladde++ ei koskaan poista lopullisesti. Välilehti suljetaan{}."
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #, rust-format
 msgid "{} (es wird nie endgültig gelöscht)"
 msgstr "{} (mitään ei koskaan poisteta lopullisesti)"
 
-#: src/tabmenu.rs:192
+#: src/tabmenu.rs:194
 #: src/workspace.rs:530
 msgid "Im Dateimanager zeigen"
 msgstr "Näytä tiedostonhallinnassa"
@@ -7996,16 +8218,16 @@ msgstr "on symbolinen linkki – ei kirjoitettu"
 msgid "keine normale Datei"
 msgstr "ei tavallinen tiedosto"
 
-#: src/textio.rs:1139
+#: src/textio.rs:1172
 msgid "ungültiger Ordnername"
 msgstr "virheellinen kansion nimi"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1348
 msgid "kein Dateiname"
 msgstr "ei tiedostonimeä"
 
-#: src/textio.rs:1337
-#: src/textio.rs:1383
+#: src/textio.rs:1370
+#: src/textio.rs:1416
 msgid "keine temporäre Datei möglich"
 msgstr "väliaikainen tiedosto ei mahdollinen"
 
@@ -8059,7 +8281,7 @@ msgstr "kohde ”{}” ei ole oma tavallinen tiedostosi"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "”{}” on linkki – ei kirjoitettu, se pysyy ennallaan: {e}"
 
-#: src/textio.rs:1157
+#: src/textio.rs:1190
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "”{}” on linkki tai ei kansio – ei seurattu"
@@ -8138,6 +8360,10 @@ msgstr "{} lisäteemaa on omissa osioissaan vakioteemojen alla"
 msgid "Zeichenkette wird nicht geschlossen"
 msgstr "Merkkijonoa ei ole suljettu"
 
+#: src/tools.rs:134
+msgid "\\u braucht vier Hexadezimalziffern"
+msgstr "\\u tarvitsee neljä heksadesimaalinumeroa"
+
 #: src/tools.rs:139
 msgid "Ungültige Escape-Sequenz"
 msgstr "Virheellinen koodinvaihtojono"
@@ -8149,6 +8375,10 @@ msgstr "Ohjausmerkki merkkijonossa (kirjoita \\n, \\t …)"
 #: src/tools.rs:158
 msgid "Zahlen dürfen nicht mit 0 beginnen"
 msgstr "Luvut eivät saa alkaa nollalla"
+
+#: src/tools.rs:166
+msgid "Ziffer erwartet"
+msgstr "Numero odotettiin"
 
 #: src/tools.rs:171
 msgid "Ziffer nach dem Dezimalpunkt erwartet"
@@ -8234,6 +8464,12 @@ msgstr "Lopputagi ilman alkutagia"
 msgid "„>“ erwartet"
 msgstr "Odotettiin ”>”"
 
+#: src/tools.rs:496
+#: src/tools.rs:521
+#: src/udl.rs:112
+msgid "Kommentar"
+msgstr "Kommentti"
+
 #: src/tools.rs:499
 msgid "„--“ ist in einem Kommentar nicht erlaubt"
 msgstr "”--” ei ole sallittu kommentissa"
@@ -8249,6 +8485,11 @@ msgstr "CDATA on sallittu vain elementin sisällä"
 #: src/tools.rs:513
 msgid "DOCTYPE ist nur einmal vor dem Wurzelelement erlaubt"
 msgstr "DOCTYPE on sallittu vain kerran ennen juurielementtiä"
+
+#: src/tools.rs:521
+#: src/tools.rs:542
+msgid "Verarbeitungsanweisung"
+msgstr "Käsittelyohje"
 
 #: src/tools.rs:527
 msgid "DOCTYPE wird nicht geschlossen"
@@ -8273,6 +8514,10 @@ msgstr "Tekstiä juurielementin ulkopuolella"
 #: src/tools.rs:733
 msgid "Die Länge passt nicht zu Base64 (Text abgeschnitten?)"
 msgstr "Pituus ei sovi Base64:ään (teksti katkaistu?)"
+
+#: src/tools.rs:802
+msgid "Ungerade Anzahl Hexadezimalziffern"
+msgstr "Pariton määrä heksadesimaalinumeroita"
 
 #: src/tools.rs:866
 msgid "keine normale Datei (Gerät, FIFO, /proc, /sys, /dev)"
@@ -8347,6 +8592,10 @@ msgstr "Tulos ei ole kelvollista UTF-8-tekstiä (tavu {} ei sovi) – teksti pys
 #: src/tools_ui.rs:139
 msgid "Umwandlung nicht möglich"
 msgstr "Muunnos ei ole mahdollinen"
+
+#: src/tools_ui.rs:205
+msgid "ganzes Dokument"
+msgstr "koko asiakirja"
 
 #: src/tools_ui.rs:252
 msgid "In die Zwischenablage kopiert"
@@ -8496,10 +8745,6 @@ msgstr "Kieli ”{new_name}” on jo olemassa."
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "Kohdetta ”{}” ei voi värittää:\n{}"
-
-#: src/udl.rs:112
-msgid "Kommentar"
-msgstr "Kommentti"
 
 #: src/udl.rs:112
 msgid "Zeilenkommentar"
@@ -8678,10 +8923,6 @@ msgstr "Lohkokommentti – alut"
 msgid "Blockkommentar – Enden (in derselben Reihenfolge)"
 msgstr "Lohkokommentti – loput (samassa järjestyksessä)"
 
-#: src/udleditor.rs:216
-msgid "Zahlen"
-msgstr "Luvut"
-
 #: src/udleditor.rs:217
 msgid "Präfixe (z. B. 0x 0b)"
 msgstr "Etuliitteet (esim. 0x 0b)"
@@ -8770,6 +9011,7 @@ msgid "Sprache entfernen?"
 msgstr "Poistetaanko kieli?"
 
 #: src/udleditor.rs:427
+#: src/udlui.rs:213
 msgid "_Entfernen"
 msgstr "_Poista"
 
@@ -8798,6 +9040,10 @@ msgstr "Uusi kieli {n}"
 #, rust-format
 msgid "„{}“ wird aus Kladde++ entfernt (Tabs mit dieser Sprache zeigen dann normalen Text)."
 msgstr "”{}” poistetaan Kladde++:sta (tämän kielen välilehdet näyttävät sitten pelkkää tekstiä)."
+
+#: src/udlui.rs:108
+msgid "Notepad++-Sprachen (UDL, XML)"
+msgstr "Notepad++-kielet (UDL, XML)"
 
 #: src/udlui.rs:117
 msgid "Benutzerdefinierte Sprache importieren"
@@ -8869,6 +9115,11 @@ msgstr "Kieltä ei tuotu"
 msgid " · aus {}"
 msgstr " · lähteestä {}"
 
+#: src/udlui.rs:204
+#, rust-format
+msgid "{} entfernen"
+msgstr "Poista {}"
+
 #: src/udlui.rs:211
 #, rust-format
 msgid "„{name}“ entfernen?"
@@ -8925,6 +9176,14 @@ msgstr "Uusi kansio…"
 msgid "Pfad kopieren"
 msgstr "Kopioi polku"
 
+#: src/workspace.rs:532
+msgid "Namen kopieren"
+msgstr "Kopioi nimi"
+
+#: src/workspace.rs:538
+msgid "Aktualisieren"
+msgstr "Päivitä"
+
 #: src/workspace.rs:540
 msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Poista työtilasta"
@@ -8935,6 +9194,10 @@ msgstr "Poista työtilasta"
 #: src/workspace.rs:677
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Vain työtilan kansioiden sisällä"
+
+#: src/workspace.rs:702
+msgid "An_legen"
+msgstr "_Luo"
 
 #: src/workspace.rs:742
 msgid "Neue Datei"
@@ -9016,14 +9279,6 @@ msgid_plural "Arbeitsbereich ({n} Ordner)"
 msgstr[0] "Työtila ({n} kansio)"
 msgstr[1] "Työtila ({n} kansiota)"
 
-#: src/workspace.rs:532
-msgid "Namen kopieren"
-msgstr "Kopioi nimi"
-
-#: src/workspace.rs:538
-msgid "Aktualisieren"
-msgstr "Päivitä"
-
 #: src/xmlmini.rs:150
 msgid "Kommentar nicht abgeschlossen"
 msgstr "Kommenttia ei ole suljettu"
@@ -9048,6 +9303,10 @@ msgstr "Tagia ei ole suljettu"
 msgid "Tag ohne Namen"
 msgstr "Tagi ilman nimeä"
 
+#: src/xmlmini.rs:225
+msgid "Zu viele Elemente"
+msgstr "Liian monta elementtiä"
+
 #: src/xmlmini.rs:243
 msgid "Kein XML-Inhalt"
 msgstr "Ei XML-sisältöä"
@@ -9061,6 +9320,11 @@ msgstr "Attribuutti ”{name}” ilman lainausmerkkejä"
 #, rust-format
 msgid "Attribut „{name}“ nicht abgeschlossen"
 msgstr "Attribuuttia ”{name}” ei ole suljettu"
+
+#: src/xmlmini.rs:206
+#, rust-format
+msgid "Unerwartetes </{name}>"
+msgstr "Odottamaton </{name}>"
 
 #: src/xmlmini.rs:210
 #, rust-format

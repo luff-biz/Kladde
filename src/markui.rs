@@ -155,7 +155,7 @@ pub fn mark_dialog(ed: &Rc<Editor>) {
         let r = mark_all(&d, &q);
         ed.recorder.borrow_mut().end_command();
         match r {
-            Ok(n) => count2.set_label(&format!("{n} {} markiert", if n == 1 { crate::i18n::t("Treffer") } else { crate::i18n::t("Treffer") })),
+            Ok(n) => count2.set_label(&crate::trn!(n, "{n} Treffer markiert", "{n} Treffer markiert")),
             Err(e) => count2.set_label(&e),
         }
     });
@@ -167,7 +167,7 @@ pub fn mark_dialog(ed: &Rc<Editor>) {
     copy_btn.connect_clicked(move |_| {
         if let Some(ed) = w.upgrade() {
             let n = copy_marked(&ed);
-            count3.set_label(&format!("{n} markierte Stellen kopiert"));
+            count3.set_label(&crate::trn!(n, "{n} markierte Stelle kopiert", "{n} markierte Stellen kopiert"));
         }
     });
     let (w, count4) = (Rc::downgrade(ed), count.clone());
@@ -275,18 +275,18 @@ pub fn context_menu() -> gio::Menu {
     let set = gio::Menu::new();
     let unset = gio::Menu::new();
     for i in 1..=5 {
-        set.append(Some(&format!("Stil {i}")), Some(&format!("win.mark-{i}")));
-        unset.append(Some(&format!("Stil {i}")), Some(&format!("win.unmark-{i}")));
+        set.append(Some(&crate::tr!("Stil {i}")), Some(&format!("win.mark-{i}")));
+        unset.append(Some(&crate::tr!("Stil {i}")), Some(&format!("win.unmark-{i}")));
     }
     marks.append_submenu(Some(crate::i18n::t("Stil-Markierung setzen")), &set);
     marks.append_submenu(Some(crate::i18n::t("Stil-Markierung entfernen")), &unset);
     marks.append(Some(crate::i18n::t("Alle Stil-Markierungen entfernen")), Some("win.clear-marks"));
     m.append_section(None, &marks);
     let edit = gio::Menu::new();
-    edit.append(Some("Kommentar umschalten"), Some("win.toggle-comment"));
-    edit.append(Some("Blockkommentar"), Some("win.block-comment"));
-    edit.append(Some("GROSSBUCHSTABEN"), Some("win.uppercase"));
-    edit.append(Some("kleinbuchstaben"), Some("win.lowercase"));
+    edit.append(Some(crate::i18n::t("Kommentar umschalten")), Some("win.toggle-comment"));
+    edit.append(Some(crate::i18n::t("Blockkommentar")), Some("win.block-comment"));
+    edit.append(Some(crate::i18n::t("GROSSBUCHSTABEN")), Some("win.uppercase"));
+    edit.append(Some(crate::i18n::t("kleinbuchstaben")), Some("win.lowercase"));
     m.append_section(None, &edit);
     // Paket F: Bei Auswahl
     m.append_section(None, &{

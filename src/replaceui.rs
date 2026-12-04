@@ -531,7 +531,7 @@ fn finish(ed: &Rc<Editor>, pv: &Preview, plan: &Plan, report: Report) {
             Some(d) if f.in_editor() => Target::Doc(d.id),
             _ => Target::File(f.path.clone()),
         };
-        ed.add_results(&format!("{} (ersetzt)", f.label), target, hits);
+        ed.add_results(&crate::tr!("{} (ersetzt)", f.label), target, hits);
     }
     let mut msg = crate::tr!(
         "{repl} {in_files}",

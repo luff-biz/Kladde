@@ -91,7 +91,7 @@ impl Editor {
         let enc = d.encoding.get().display(d.bom.get());
         if d.enc_guessed.get() {
             // no BOM and not UTF-8: Kladde++ guessed it
-            self.st_encoding.set_label(&format!("{enc} (erkannt)"));
+            self.st_encoding.set_label(&crate::tr!("{enc} (erkannt)"));
             self.st_encoding.set_tooltip_text(Some(&crate::tr!("Zeichenkodierung – {enc} wurde automatisch erkannt (keine BOM, kein UTF-8)")));
         } else {
             self.st_encoding.set_label(enc);
@@ -536,7 +536,7 @@ impl Editor {
         self.recent_menu.append_section(Some(crate::i18n::t("Zuletzt geöffnet")), &files);
         let more = gio::Menu::new();
         more.append(Some(crate::i18n::t("Ordner öffnen …")), Some("win.open-folder"));
-        more.append(Some("Liste leeren"), Some("win.clear-recent"));
+        more.append(Some(crate::i18n::t("Liste leeren")), Some("win.clear-recent"));
         self.recent_menu.append_section(None, &more);
     }
 

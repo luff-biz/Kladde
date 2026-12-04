@@ -39,7 +39,7 @@ fn copy_name(ed: &Rc<Editor>, d: &Document, dir: bool) {
     };
     if let Some(t) = text {
         crate::cliphist::copy_text(&ed.window, &t);
-        ed.toast(if dir { crate::i18n::t("Verzeichnis kopiert") } else { "Dateiname kopiert" });
+        ed.toast(if dir { crate::i18n::t("Verzeichnis kopiert") } else { crate::i18n::t("Dateiname kopiert") });
     }
 }
 
@@ -232,7 +232,7 @@ pub fn goto_dialog(ed: &Rc<Editor>) {
     content.append(&entry);
     content.append(&hint);
     dialog.set_extra_child(Some(&content));
-    dialog.add_responses(&[("cancel", crate::i18n::t("_Abbrechen")), ("go", "_Springen")]);
+    dialog.add_responses(&[("cancel", crate::i18n::t("_Abbrechen")), ("go", crate::i18n::t("_Springen"))]);
     dialog.set_response_appearance("go", adw::ResponseAppearance::Suggested);
     dialog.set_default_response(Some("go"));
     dialog.set_close_response("cancel");
@@ -273,7 +273,7 @@ pub fn install(ed: &Rc<Editor>) {
     act(ed, "copy-marked", |ed| {
         let n = crate::markui::copy_marked(ed);
         if n > 0 {
-            ed.toast(&format!("{n} markierte Stellen kopiert"));
+            ed.toast(&crate::trn!(n, "{n} markierte Stelle kopiert", "{n} markierte Stellen kopiert"));
         }
     });
     act(ed, "mark-dialog", |ed| crate::markui::mark_dialog(ed));

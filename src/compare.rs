@@ -369,7 +369,7 @@ pub fn git_head_version_max(path: &std::path::Path, max: u64) -> Result<Vec<u8>,
     let full = std::fs::canonicalize(dir).map_err(|e| e.to_string())?.join(name);
     let work = std::fs::canonicalize(work).map_err(|e| e.to_string())?;
     let rel = full.strip_prefix(&work).map_err(|_| crate::i18n::t("Die Datei liegt nicht im Arbeitsordner des Repositorys").to_string())?;
-    let commit = repo.head_commit().map_err(|e| format!("Kein Commit (HEAD): {e}"))?;
+    let commit = repo.head_commit().map_err(|e| crate::tr!("Kein Commit (HEAD): {e}"))?;
     let tree = commit.tree().map_err(|e| e.to_string())?;
     let entry = tree
         .lookup_entry_by_path(rel)

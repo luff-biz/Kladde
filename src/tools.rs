@@ -131,7 +131,7 @@ fn json_string(c: &mut Cursor) -> Result<String, PosError> {
                 Some('u') => {
                     for _ in 0..4 {
                         if !c.peek().is_some_and(|h| h.is_ascii_hexdigit()) {
-                            return Err(c.error("\\u braucht vier Hexadezimalziffern"));
+                            return Err(c.error(crate::i18n::t("\\u braucht vier Hexadezimalziffern")));
                         }
                         c.bump();
                     }
@@ -163,7 +163,7 @@ fn json_number(c: &mut Cursor) -> Result<String, PosError> {
                 c.bump();
             }
         }
-        _ => return Err(c.error("Ziffer erwartet")),
+        _ => return Err(c.error(crate::i18n::t("Ziffer erwartet"))),
     }
     if c.peek() == Some('.') {
         c.bump();
@@ -493,7 +493,7 @@ impl XmlParser<'_> {
             } else if self.c.starts_with("<!--") {
                 self.c.pos += 4;
                 let body_start = self.c.pos;
-                let raw = self.until("-->", here, "Kommentar")?;
+                let raw = self.until("-->", here, crate::i18n::t("Kommentar"))?;
                 let body_end = self.c.pos - 3;
                 if let Some(k) = (body_start..body_end.saturating_sub(1)).find(|&k| self.c.chars[k] == '-' && self.c.chars[k + 1] == '-') {
                     return Err(self.c.error_at(k, crate::i18n::t("„--“ ist in einem Kommentar nicht erlaubt")));
@@ -518,7 +518,7 @@ impl XmlParser<'_> {
                     // comments and processing instructions of the internal subset
                     // (an apostrophe in "<!-- it's -->" is no quote)
                     if quote.is_none() && depth > 0 && (self.c.starts_with("<!--") || self.c.starts_with("<?")) {
-                        let (end, what) = if self.c.starts_with("<!--") { ("-->", "Kommentar") } else { ("?>", "Verarbeitungsanweisung") };
+                        let (end, what) = if self.c.starts_with("<!--") { ("-->", crate::i18n::t("Kommentar")) } else { ("?>", crate::i18n::t("Verarbeitungsanweisung")) };
                         let at = self.c.pos;
                         self.until(end, at, what)?;
                         continue;
@@ -539,7 +539,7 @@ impl XmlParser<'_> {
             } else if self.c.starts_with("<?") {
                 self.c.pos += 2;
                 let target = self.name()?;
-                let raw = self.until("?>", here, "Verarbeitungsanweisung")?;
+                let raw = self.until("?>", here, crate::i18n::t("Verarbeitungsanweisung"))?;
                 if target.eq_ignore_ascii_case("xml") {
                     let at_start = here == 0 || (here == 1 && self.c.chars[0] == '\u{feff}');
                     if !at_start {
@@ -799,7 +799,7 @@ pub fn hex_decode(text: &str) -> Result<Vec<u8>, String> {
         }
     }
     if digits.len() % 2 == 1 {
-        return Err("Ungerade Anzahl Hexadezimalziffern".into());
+        return Err(crate::i18n::t("Ungerade Anzahl Hexadezimalziffern").into());
     }
     Ok(digits.chunks(2).map(|p| p[0] << 4 | p[1]).collect())
 }

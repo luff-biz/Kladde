@@ -65,7 +65,7 @@ pub fn preferences_at(ed: &Rc<Editor>, page_name: Option<&str>) {
 
     let mode = adw::ComboRow::builder()
         .title(crate::i18n::t("Erscheinungsbild"))
-        .model(&gtk::StringList::new(&[crate::i18n::t("Wie das System"), "Hell", "Dunkel"]))
+        .model(&gtk::StringList::new(&[crate::i18n::t("Wie das System"), crate::i18n::t("Hell"), crate::i18n::t("Dunkel")]))
         .selected(s.color_mode)
         .build();
     let w = Rc::downgrade(ed);
@@ -292,7 +292,7 @@ fn mcp_preferences(ed: &Rc<Editor>, page: &adw::PreferencesPage, dlg: &adw::Pref
             return;
         }
         let alert = adw::AlertDialog::new(
-            Some("KI-Schnittstelle einschalten"),
+            Some(crate::i18n::t("KI-Schnittstelle einschalten")),
             Some(crate::i18n::t("Was darf ein verbundener KI-Assistent tun? Sie können das später ändern.")),
         );
         let choices = gtk::Box::new(gtk::Orientation::Vertical, 6);
@@ -310,7 +310,7 @@ fn mcp_preferences(ed: &Rc<Editor>, page: &adw::PreferencesPage, dlg: &adw::Pref
             buttons.push(b);
         }
         alert.set_extra_child(Some(&choices));
-        alert.add_responses(&[("cancel", crate::i18n::t("_Abbrechen")), ("on", "_Einschalten")]);
+        alert.add_responses(&[("cancel", crate::i18n::t("_Abbrechen")), ("on", crate::i18n::t("_Einschalten"))]);
         alert.set_response_appearance("on", adw::ResponseAppearance::Suggested);
         alert.set_default_response(Some("on"));
         alert.set_close_response("cancel");
@@ -448,7 +448,7 @@ pub fn mcp_info(ed: &Rc<Editor>) {
         (None, true) => crate::i18n::t("Nicht aktiv – ein anderes Kladde++-Fenster stellt die Schnittstelle bereits bereit, oder XDG_RUNTIME_DIR fehlt.").to_string(),
         _ => crate::i18n::t("Ausgeschaltet – in den Einstellungen unter „Allgemein“ einschalten.").to_string(),
     };
-    let status = crate::tr!("{}\nModus: {}", status, ed.mcp_access().label());
+    let status = crate::tr!("{}\nModus: {}", status, crate::i18n::t(ed.mcp_access().label()));
     let config = crate::mcp::client_config();
     let tools: Vec<String> = crate::mcp::tool_names_for(ed.mcp_access()).iter().map(|s| s.to_string()).collect();
 
@@ -521,7 +521,7 @@ pub fn column_editor(ed: &Rc<Editor>) {
     }
     let kind = adw::ComboRow::builder()
         .title(crate::i18n::t("Einfügen"))
-        .model(&gtk::StringList::new(&[crate::i18n::t("Text"), "Zahlen"]))
+        .model(&gtk::StringList::new(&[crate::i18n::t("Text"), crate::i18n::t("Zahlen")]))
         .build();
     let text = adw::EntryRow::builder().title(crate::i18n::t("Text")).build();
     let start = adw::SpinRow::with_range(-1_000_000_000.0, 1_000_000_000.0, 1.0);
@@ -539,7 +539,7 @@ pub fn column_editor(ed: &Rc<Editor>) {
         .build();
     let base = adw::ComboRow::builder()
         .title(crate::i18n::t("Format"))
-        .model(&gtk::StringList::new(&["Dezimal", "Hexadezimal", "Oktal", crate::i18n::t("Binär")]))
+        .model(&gtk::StringList::new(&[crate::i18n::t("Dezimal"), crate::i18n::t("Hexadezimal"), crate::i18n::t("Oktal"), crate::i18n::t("Binär")]))
         .build();
     let numbers = [start.upcast_ref::<gtk::Widget>().clone(), step.clone().upcast(), repeat.clone().upcast(), leading.clone().upcast(), base.clone().upcast()];
     let group = adw::PreferencesGroup::builder()

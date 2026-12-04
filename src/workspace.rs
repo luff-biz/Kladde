@@ -527,15 +527,15 @@ fn context_menu(path: &str, dir: bool, root: bool) -> gio::Menu {
         b.append_item(&item(crate::i18n::t("Umbenennen"), "win.ws-rename"));
         b.append_item(&item(crate::i18n::t("In den Papierkorb …"), "win.ws-trash"));
     }
-    b.append_item(&item("Im Dateimanager zeigen", "win.ws-show"));
+    b.append_item(&item(crate::i18n::t("Im Dateimanager zeigen"), "win.ws-show"));
     b.append_item(&item(crate::i18n::t("Pfad kopieren"), "win.ws-copy-path"));
-    b.append_item(&item("Namen kopieren", "win.ws-copy-name"));
+    b.append_item(&item(crate::i18n::t("Namen kopieren"), "win.ws-copy-name"));
     m.append_section(None, &b);
     let c = gio::Menu::new();
     if dir {
         c.append_item(&item(crate::i18n::t("In Dateien suchen …"), "win.ws-find"));
     }
-    c.append_item(&item("Aktualisieren", "win.ws-refresh"));
+    c.append_item(&item(crate::i18n::t("Aktualisieren"), "win.ws-refresh"));
     if root {
         c.append_item(&item(crate::i18n::t("Aus dem Arbeitsbereich entfernen"), "win.ws-remove-root"));
     }
@@ -699,7 +699,7 @@ fn ask_name(ed: &Rc<Editor>, heading: &str, initial: &str, then: impl Fn(&Rc<Edi
     g.add(&entry);
     let dl = adw::AlertDialog::new(Some(heading), None);
     dl.set_extra_child(Some(&g));
-    dl.add_responses(&[("cancel", crate::i18n::t("_Abbrechen")), ("ok", "_Anlegen")]);
+    dl.add_responses(&[("cancel", crate::i18n::t("_Abbrechen")), ("ok", crate::i18n::t("An_legen"))]);
     dl.set_response_appearance("ok", adw::ResponseAppearance::Suggested);
     dl.set_default_response(Some("ok"));
     dl.set_close_response("cancel");

@@ -503,7 +503,7 @@ pub fn main_menu(profile: u32) -> gio::Menu {
         );
         let s = gio::Menu::new();
         s.append_submenu(Some(crate::i18n::t("Lesezeichen")), &bm);
-        s.append_submenu(Some("Stil-Markierungen"), &marks);
+        s.append_submenu(Some(crate::i18n::t("Stil-Markierungen")), &marks);
         search.append_section(None, &s);
     }
     more.append_item(&sub(

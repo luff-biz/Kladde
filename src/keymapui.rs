@@ -324,7 +324,7 @@ pub fn preferences_page(ed: &Rc<Editor>, dialog: &adw::PreferencesDialog) -> adw
                         Ok(_) => crate::safeopen::read_capped(&f, 1024 * 1024, std::time::Duration::from_secs(10)).await,
                         Err(r) => Err(r.message()),
                     };
-                    let r = bytes.and_then(|b| String::from_utf8(b).map_err(|_| "Keine Textdatei".to_string())).and_then(|t| import_keys(&ed, &t));
+                    let r = bytes.and_then(|b| String::from_utf8(b).map_err(|_| crate::i18n::t("Keine Textdatei").to_string())).and_then(|t| import_keys(&ed, &t));
                     match r {
                         Ok(problems) if problems.is_empty() => ed.toast(crate::i18n::t("Kürzel importiert")),
                         Ok(problems) => ed.show_error(crate::i18n::t("Kürzel importiert – nicht alles übernommen"), &problems.join("\n")),

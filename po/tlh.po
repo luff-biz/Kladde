@@ -15,6 +15,10 @@ msgstr ""
 msgid "doppelte Zeilen"
 msgstr "cha'logh tlhegh"
 
+#: src/actions.rs:274
+msgid "aufeinanderfolgende Duplikate"
+msgstr "tlhegh rap tlhoS"
+
 #: src/actions.rs:278
 msgid "leere Zeilen"
 msgstr "tlhegh chIm"
@@ -65,7 +69,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "latlh Daq tu'lu'be'"
 
 #: src/actions.rs:740
-#: src/document.rs:507
+#: src/document.rs:511
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -114,6 +118,11 @@ msgstr "wa'DIch qonlu'taHghach yImev (Ctrl+Shift+R)"
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "ra'wI' tlhegh qonlu'be'"
+
+#: src/actions.rs:266
+#, rust-format
+msgid "{n} {what} entfernt"
+msgstr "{n} {what} teqlu'"
 
 #: src/actions.rs:413
 #, rust-format
@@ -176,7 +185,7 @@ msgstr "De'wI' teywI' poSmoHlu'pu'bogh tu'lu'be'"
 #: src/actions24.rs:192
 #: src/actions24.rs:201
 #: src/tabmenu.rs:107
-#: src/tabmenu.rs:161
+#: src/tabmenu.rs:163
 msgid "Das Dokument hat keine Datei"
 msgstr "ghItlh De'wI' teywI' ghajbe'"
 
@@ -261,6 +270,10 @@ msgstr "jInmol {}"
 #: src/actions_extra.rs:42
 msgid "Verzeichnis kopiert"
 msgstr "ngaSwI' velqa'lu'pu'"
+
+#: src/actions_extra.rs:42
+msgid "Dateiname kopiert"
+msgstr "De'wI' QIn pong lI'lu'"
 
 #: src/actions_extra.rs:50
 msgid "Schreibschutz für diesen Lauf (-fullReadOnly) – nicht abschaltbar"
@@ -358,6 +371,10 @@ msgstr "byte Daq"
 msgid "_Abbrechen"
 msgstr "_qIl"
 
+#: src/actions_extra.rs:235
+msgid "_Springen"
+msgstr "yI_ghoS"
+
 #: src/actions_extra.rs:262
 #: src/actions_extra.rs:269
 msgid "Keine Markierung"
@@ -396,6 +413,18 @@ msgstr "byte 0 – {bytes_total} – De'wI' teywI'Daq ({}, tlhegh van {})"
 #, rust-format
 msgid "Zeile 1 bis {total} (optional „Zeile:Spalte“)"
 msgstr "tlhegh 1 – {total} («tlhegh:tut» je)"
+
+#: src/actions_extra.rs:276
+#: src/markui.rs:170
+#, rust-format
+msgid "{n} markierte Stelle kopiert"
+msgid_plural "{n} markierte Stellen kopiert"
+msgstr[0] "{n} Daq ghItlhlu'bogh lI'lu'"
+msgstr[1] "{n} Daqmey ghItlhlu'bogh lI'lu'"
+
+#: src/acui.rs:108
+msgid "Funktion"
+msgstr "mIw"
 
 #: src/acui.rs:108
 msgid "Schlüsselwort"
@@ -445,6 +474,7 @@ msgstr "Notepad++ rIn'eghmoH (XML)"
 #: src/acui.rs:552
 #: src/udlui.rs:135
 #: src/udlui.rs:313
+#: src/udlui.rs:92
 msgid "Keine UTF-8-Textdatei"
 msgstr "UTF-8 ghItlh De'wI' teywI' 'oHbe'"
 
@@ -680,6 +710,11 @@ msgstr "tIn law' – ruvlaHbe' ({} MB law')"
 msgid "Zu viele Zeilen zum Vergleichen (über {MAX_LINES})"
 msgstr "tlhegh law' – ruvlaHbe' ({MAX_LINES} law')"
 
+#: src/compare.rs:372
+#, rust-format
+msgid "Kein Commit (HEAD): {e}"
+msgstr "commit tu'lu'be' (HEAD): {e}"
+
 #: src/compare.rs:377
 #, rust-format
 msgid "„{}“ ist im letzten Commit nicht enthalten"
@@ -760,6 +795,10 @@ msgstr "ruvghach _yImev"
 #: src/compareui.rs:752
 msgid "Vergleichen nicht möglich"
 msgstr "ruvlaHbe'"
+
+#: src/compareui.rs:487
+msgid "Keine Unterschiede"
+msgstr "pIm tu'lu'be'"
 
 #: src/compareui.rs:492
 msgid " – zu unterschiedlich für einen genauen Vergleich in 4 s: vereinfachtes Ergebnis"
@@ -1120,6 +1159,14 @@ msgstr "tu'qom"
 msgid "Wie das System"
 msgstr "De'wI' yItlha'"
 
+#: src/dialogs.rs:68
+msgid "Hell"
+msgstr "wov"
+
+#: src/dialogs.rs:68
+msgid "Dunkel"
+msgstr "Hurgh"
+
 #: src/dialogs.rs:84
 #: src/menus.rs:640
 msgid "Klassische Menüleiste"
@@ -1319,9 +1366,17 @@ msgstr "boQ chaw'"
 msgid "Einrichtung anzeigen …"
 msgstr "mIw yI'ang…"
 
+#: src/dialogs.rs:295
+msgid "KI-Schnittstelle einschalten"
+msgstr "De'wI' QeD HIDjolev yIchu'"
+
 #: src/dialogs.rs:296
 msgid "Was darf ein verbundener KI-Assistent tun? Sie können das später ändern."
 msgstr "De'wI' boQ rarlu'bogh chaw' nuq? tugh DachoHlaH."
+
+#: src/dialogs.rs:313
+msgid "_Einschalten"
+msgstr "yI_chu'"
 
 #: src/dialogs.rs:338
 msgid "Freigegebene Ordner"
@@ -1429,6 +1484,11 @@ msgstr "yI'el"
 msgid "Text"
 msgstr "ghItlh"
 
+#: src/dialogs.rs:524
+#: src/udleditor.rs:216
+msgid "Zahlen"
+msgstr "mI'mey"
+
 #: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "mI' wa'DIch"
@@ -1463,6 +1523,18 @@ msgstr "chIm Daq nItebHa'"
 #: src/dialogs.rs:541
 msgid "Format"
 msgstr "mIw"
+
+#: src/dialogs.rs:542
+msgid "Dezimal"
+msgstr "wa'maH"
+
+#: src/dialogs.rs:542
+msgid "Hexadezimal"
+msgstr "wa'maHjav"
+
+#: src/dialogs.rs:542
+msgid "Oktal"
+msgstr "chorgh"
 
 #: src/dialogs.rs:542
 msgid "Binär"
@@ -1559,7 +1631,7 @@ msgid "Speichern"
 msgstr "yIpol"
 
 #: src/docpanel.rs:211
-#: src/tabmenu.rs:212
+#: src/tabmenu.rs:214
 msgid "Schließen"
 msgstr "yISoQmoH"
 
@@ -1612,73 +1684,73 @@ msgstr "ghItlh laD neH."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "ghItlh Damlu'taH."
 
-#: src/document.rs:313
+#: src/document.rs:316
 msgid "Texteditor"
 msgstr "ghItlh choHwI'"
 
-#: src/document.rs:341
-#: src/document.rs:884
+#: src/document.rs:344
+#: src/document.rs:888
 msgid "Ausblenden"
 msgstr "yISo'"
 
-#: src/document.rs:805
+#: src/document.rs:809
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Hoch ghItlh Hevbe'lu' – pagh luj'eghmeH laD neH ghItlh."
 
-#: src/document.rs:807
+#: src/document.rs:811
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "De'wI' teywI' ghItlh Hoch choHwI' lI'laHbe'."
 
-#: src/document.rs:879
+#: src/document.rs:883
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "yIlI'qa'"
 
-#: src/document.rs:880
+#: src/document.rs:884
 msgid "Erneut versuchen"
 msgstr "yInIDqa'"
 
-#: src/document.rs:881
+#: src/document.rs:885
 msgid "Trotzdem bearbeiten"
 msgstr "vaj choH"
 
-#: src/document.rs:882
+#: src/document.rs:886
 msgid "Neu laden als …"
 msgstr "latlh mIwvaD lI'qa'…"
 
-#: src/document.rs:550
+#: src/document.rs:554
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "tlhegh 100 000 ngutlh law' ghaj: ghItlh vam \"{}\" Hol lo'be'lu' (Qorwagh tammoHbe'meH)"
 
-#: src/document.rs:828
+#: src/document.rs:832
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "pollu'DI' {} Daq latlh mIw ghItlhlu' De'wI' teywI' vam ngutlh tlheghmey (ngutlh Sovbe'lu'bogh). polDI' De'wI' teywI' choHlu' – ghelDI' neH."
 
-#: src/document.rs:836
+#: src/document.rs:840
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{} laDlu'DI' ngutlh 'op choHlaHbe'lu' (� lo'lu'). polDI' De'wI' teywI' choHlu'ta' – ghelDI' neH."
 
-#: src/document.rs:844
+#: src/document.rs:848
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "tlhegh van ghomHa'lu' ({}). pollu'DI' polmeH; tlhegh chu' {} Hev. wa' mIw: Dotlh → tlhegh van."
 
-#: src/document.rs:861
+#: src/document.rs:865
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "yIqIm: De'wI' teywI' ghItlh He choHbogh {n} ngutlh So'lu'bogh ngaS (wa'DIch tlhegh {line}). ghItlh ngoq je DaH lughajbe'bogh Dep luleghmoH (\"Trojan Source\"). leghmeH: legh → Degh yI'ang → ngutlh ghItlhlaHbe'lu'bogh."
 
-#: src/document.rs:969
+#: src/document.rs:973
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "DaH \"{}\" naw'laHbe'lu' ({why}). ratlh QIn mI'; pagh ghIQlu'."
 
-#: src/document.rs:818
+#: src/document.rs:822
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -2185,6 +2257,12 @@ msgstr "ghItlh wa'DIch yIghIQ'a'?"
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "ngoq Daq ngutlhmey 'elbe'"
 
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
+#: src/tools_ui.rs:186
+msgid "_Zur Stelle springen"
+msgstr "Daq yI_ghoS"
+
 #: src/fileio.rs:1231
 #: src/fileio.rs:1238
 msgid "Als _UTF-8 speichern"
@@ -2253,6 +2331,13 @@ msgstr "choHmey yIpol'a'?"
 #: src/fileio.rs:1484
 msgid "Alle Änderungen speichern?"
 msgstr "choHmey Hoch yIpol'a'?"
+
+#: src/fileio.rs:1493
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
+#: src/mcp_tools.rs:777
+msgid "_Verwerfen"
+msgstr "yI_woD"
 
 #: src/fileio.rs:1494
 #: src/hexview.rs:1640
@@ -2324,7 +2409,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\" {ms} ms lI'lu'"
 
 #: src/fileio.rs:508
-#: src/main.rs:453
+#: src/main.rs:457
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} De'wI' teywI'mey yIpoSmoH'a'?"
@@ -2556,6 +2641,11 @@ msgstr "nej ghotvam tu'lu'be'"
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "nejlaHbe'lu'"
+
+#: src/findui.rs:1148
+#: src/findui.rs:872
+msgid " · abgebrochen"
+msgstr " · qIllu'"
 
 #: src/findui.rs:1151
 #: src/findui.rs:875
@@ -3116,12 +3206,6 @@ msgstr "choHmey yIwoD'a'?"
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "'otlhmey choHlu'pu'bogh lo'be'lu', pollu'be' je."
 
-#: src/hexview.rs:1052
-#: src/hexview.rs:1639
-#: src/projects.rs:407
-msgid "_Verwerfen"
-msgstr "yI_woD"
-
 #: src/hexview.rs:1247
 #: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
@@ -3543,6 +3627,12 @@ msgstr "leQmey nobHa'lu'"
 msgid "Kürzel importieren"
 msgstr "leQmey yI'el"
 
+#: src/keymapui.rs:327
+#: src/macros.rs:629
+#: src/stylecfg.rs:763
+msgid "Keine Textdatei"
+msgstr "ghItlh De'wI' QIn ghaHbe'"
+
 #: src/keymapui.rs:329
 msgid "Kürzel importiert"
 msgstr "leQmey 'ellu'"
@@ -3784,6 +3874,14 @@ msgstr "ra'wI' tlhegh: {e}"
 msgid "Keine Makro-Datei von Kladde++ (es fehlt „kladde_macros“)."
 msgstr "Kladde++ ra'wI' tlhegh De'wI' teywI' ghaHbe' (\"kladde_macros\" tu'lu'be')."
 
+#: src/macros.rs:133
+msgid "fertig"
+msgstr "rIn"
+
+#: src/macros.rs:134
+msgid "Dateiende erreicht"
+msgstr "De'wI' QIn Dorlu'"
+
 #: src/macros.rs:135
 msgid "angehalten: ein Durchlauf änderte nichts und der Cursor blieb stehen"
 msgstr "mevlu': Qapqa'DI' pagh choHlu', 'ej ghItlhwI' vIHbe'"
@@ -3799,6 +3897,10 @@ msgstr "mevlu': Qapqa'DI' De'wI' teywI' van Sumqu'be'"
 #: src/macros.rs:138
 msgid "angehalten: Makro ließ sich nicht abspielen"
 msgstr "mevlu': ra'wI' tlhegh Qapmoh laHbe'lu'"
+
+#: src/macros.rs:139
+msgid "abgebrochen"
+msgstr "qIllu'"
 
 #: src/macros.rs:276
 #: src/runui.rs:741
@@ -3840,6 +3942,10 @@ msgstr "DaH ra'wI' tlhegh"
 #: src/runui.rs:955
 msgid "Ausführen"
 msgstr "ruch"
+
+#: src/macros.rs:430
+msgid "Anzahl Male"
+msgstr "'ar Qaw'"
 
 #: src/macros.rs:430
 msgid "Bis zum Dateiende"
@@ -3996,6 +4102,13 @@ msgstr "ra'wI' tlhegh \"{name5}\""
 msgid "„{name7}“ wird gelöscht."
 msgstr "\"{name7}\" Qaw'lu'."
 
+#: src/macros.rs:524
+#, rust-format
+msgid "{steps} Schritt · {}"
+msgid_plural "{steps} Schritte · {}"
+msgstr[0] "{steps} mIw · {}"
+msgstr[1] "{steps} mIwmey · {}"
+
 #: src/macros.rs:631
 #, rust-format
 msgid "{n} Makro importiert"
@@ -4010,65 +4123,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} ra'wI' tlheghmey 'ellu' – Hoch Hevbe'lu'"
 msgstr[1] "{n} ra'wI' tlheghmey 'ellu' – Hoch Hevbe'lu'"
 
-#: src/main.rs:455
+#: src/main.rs:459
 #: src/mcp_tools.rs:643
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "yI_poSmoH"
 
-#: src/main.rs:584
+#: src/main.rs:588
 msgid "Einstellungen teilweise ungültig"
 msgstr "DuHmey 'op muj"
 
-#: src/main.rs:587
+#: src/main.rs:591
 msgid "Einstellungen beschädigt"
 msgstr "DuHmey QIHlu'"
 
-#: src/main.rs:588
+#: src/main.rs:592
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"yIghIQQo'\": poHvam choHmey latlh De'wI' teywI' (settings.json.ungespeichert) Daq ghoS 'ej lujbe'."
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "_Nicht überschreiben"
 msgstr "yIghIQ_Qo'"
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "Einstellungen neu _speichern"
 msgstr "DuHmey _yIpolqa'"
 
-#: src/main.rs:1306
+#: src/main.rs:1310
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1660
+#: src/main.rs:1670
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "DuH ngaSwI'vam lo'taHvIS Qap Kladde++: Qorwagh chel ghaH – poH, ret tetlh, DuHmey je choHbe'"
 
-#: src/main.rs:1662
+#: src/main.rs:1672
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Kladde++ Qorwagh chel: Qorwagh wa'DIch poH, ret tetlh, DuHmey je choHbe'"
 
-#: src/main.rs:382
+#: src/main.rs:386
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "lo'wI' Hol \"{n}\" 'ellu'be'"
 
-#: src/main.rs:454
+#: src/main.rs:458
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" {n} De'wI' teywI'mey rap tu'{note}."
 
-#: src/main.rs:464
+#: src/main.rs:468
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": nej ngajmoHlu'{note}"
 
-#: src/main.rs:468
+#: src/main.rs:472
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": De'wI' teywI'mey rap tu'lu'be'{note}"
 
-#: src/main.rs:602
+#: src/main.rs:606
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "\"{}\" Daq poHvam choHmey pollu' – settings.json Hotlu'be'."
@@ -4110,10 +4223,6 @@ msgstr "yIghItlh"
 msgid "Bitte einen Suchtext eingeben"
 msgstr "nejmeH ghItlh yIghItlh"
 
-#: src/markui.rs:158
-msgid "Treffer"
-msgstr "tu'lu'bogh"
-
 #: src/markui.rs:178
 msgid "Markierungen gelöscht"
 msgstr "ghItlhmey Huvlu'"
@@ -4142,6 +4251,30 @@ msgstr "mIw ghItlh yIteq"
 msgid "Alle Stil-Markierungen entfernen"
 msgstr "mIw ghItlhmey Hoch yIteq"
 
+#: src/markui.rs:286
+#: src/menus.rs:320
+#: src/shortcuts.rs:15
+msgid "Kommentar umschalten"
+msgstr "QIn qorDu' yIchoH"
+
+#: src/markui.rs:287
+#: src/menus.rs:323
+#: src/shortcuts.rs:15
+msgid "Blockkommentar"
+msgstr "ghom QIn"
+
+#: src/markui.rs:288
+#: src/menus.rs:311
+#: src/shortcuts.rs:15
+msgid "GROSSBUCHSTABEN"
+msgstr "NGUTLH TIN"
+
+#: src/markui.rs:289
+#: src/menus.rs:312
+#: src/shortcuts.rs:15
+msgid "kleinbuchstaben"
+msgstr "ngutlh mach"
+
 #: src/markui.rs:294
 #: src/menus.rs:349
 msgid "Bei Auswahl"
@@ -4159,27 +4292,45 @@ msgstr "yInej…"
 msgid "Markieren …"
 msgstr "yIghItlh…"
 
-#: src/mcp.rs:214
+#: src/markui.rs:278
+#: src/markui.rs:279
+#, rust-format
+msgid "Stil {i}"
+msgstr "mIw {i}"
+
+#: src/markui.rs:158
+#, rust-format
+msgid "{n} Treffer markiert"
+msgid_plural "{n} Treffer markiert"
+msgstr[0] "{n} rap ghItlhlu'"
+msgstr[1] "{n} rapmey ghItlhlu'"
+
+#: src/mcp.rs:173
+#: src/mcp.rs:179
+msgid "unbekannt"
+msgstr "Sovbe'lu'"
+
+#: src/mcp.rs:223
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR tu'lu'be' – naDev MCP lo'laHbe'lu'"
 
-#: src/mcp.rs:218
+#: src/mcp.rs:227
 msgid "ungültiger Socket-Pfad"
 msgstr "rarwI' He muj"
 
-#: src/mcp.rs:224
+#: src/mcp.rs:233
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "latlh Kladde++ Qorwagh MCP HIDjolev nob"
 
-#: src/mcp.rs:228
+#: src/mcp.rs:237
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "rarwI' He ngaSwI' ghaH"
 
-#: src/mcp.rs:361
+#: src/mcp.rs:370
 msgid "Die Verbindung wurde im Editor nicht zugelassen."
 msgstr "choHwI' Daq rar chaw'be'lu'."
 
-#: src/mcp.rs:168
+#: src/mcp.rs:177
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} ({me} lo')"
@@ -4191,6 +4342,18 @@ msgstr "De'wI' boQ HIDjolev tagha'be'lu'"
 #: src/mcp_tools.rs:303
 msgid "KI-Assistent getrennt"
 msgstr "De'wI' boQ rarHa'lu'"
+
+#: src/mcp_tools.rs:340
+msgid "_Ablehnen"
+msgstr "yI_lajQo'"
+
+#: src/mcp_tools.rs:410
+msgid "KI-Assistent verbinden?"
+msgstr "De'wI' QeD boQ yIrar'a'?"
+
+#: src/mcp_tools.rs:412
+msgid "_Zulassen"
+msgstr "yI_chaw'"
 
 #: src/mcp_tools.rs:638
 msgid "Datei für den KI-Assistenten öffnen?"
@@ -4223,6 +4386,16 @@ msgstr "yIchaw'"
 #: src/mcp_tools.rs:1148
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "De'wI' boQ ngaSwI' noblu' (DuHmey → Hoch)"
+
+#: src/mcp_tools.rs:317
+#, rust-format
+msgid "KI-Assistent verbunden ({})"
+msgstr "De'wI' QeD boQ rarlu' ({})"
+
+#: src/mcp_tools.rs:319
+#, rust-format
+msgid " · Letzte Aktion: {last}"
+msgstr " · Qu' Qav: {last}"
 
 #: src/mcp_tools.rs:402
 #, rust-format
@@ -4415,7 +4588,7 @@ msgstr "De'wI' teywI'mey Daq yInej…"
 #: src/menus.rs:262
 #: src/projects.rs:816
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Speichern unter …"
 msgstr "latlh pong yIpol…"
 
@@ -4445,7 +4618,7 @@ msgstr "ret poSmoHlu'pu'bogh Hoch yIpoSmoH"
 
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Im Browser öffnen"
 msgstr "QIn legh Daq yIpoSmoH"
 
@@ -4502,7 +4675,7 @@ msgstr "QIn mI'mey choHbe'lu'bogh yISoQmoH"
 
 #: src/menus.rs:284
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:219
+#: src/tabmenu.rs:221
 msgid "Zuletzt geschlossenen Tab öffnen"
 msgstr "QIn mI' SoQmoHlu'pu'bogh yIpoSmoHqa'"
 
@@ -4513,7 +4686,7 @@ msgstr "yIchel"
 
 #: src/menus.rs:295
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:191
+#: src/tabmenu.rs:193
 msgid "Verzeichnis kopieren"
 msgstr "ngaSwI' He yIlI'"
 
@@ -4918,6 +5091,10 @@ msgstr "ghItlh ghItlhlu'pu'bogh yIlI'"
 msgid "Lesezeichen"
 msgstr "ghItlh waHmey"
 
+#: src/menus.rs:506
+msgid "Stil-Markierungen"
+msgstr "mIw ghItlhmey"
+
 #: src/menus.rs:514
 #: src/shortcuts.rs:15
 msgid "Einrückungshilfslinien"
@@ -4964,13 +5141,13 @@ msgstr "ngutlh ghItlhlaHbe'lu'bogh"
 #: src/menus.rs:542
 #: src/menus.rs:647
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht verschieben"
 msgstr "latlh legh yIghoSmoH"
 
 #: src/menus.rs:543
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht klonen"
 msgstr "latlh legh Daq yIcha'logh"
 
@@ -5225,13 +5402,13 @@ msgstr "janmey"
 
 #: src/menus.rs:293
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:189
+#: src/tabmenu.rs:191
 msgid "Dateipfad kopieren"
 msgstr "De'wI' teywI' He yIlI'"
 
 #: src/menus.rs:294
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:190
+#: src/tabmenu.rs:192
 msgid "Dateinamen kopieren"
 msgstr "De'wI' teywI' pong yIlI'"
 
@@ -5239,24 +5416,9 @@ msgstr "De'wI' teywI' pong yIlI'"
 msgid "Leerzeile darunter"
 msgstr "bIng tlhegh chIm"
 
-#: src/menus.rs:311
-#: src/shortcuts.rs:15
-msgid "GROSSBUCHSTABEN"
-msgstr "NGUTLH TIN"
-
-#: src/menus.rs:312
-#: src/shortcuts.rs:15
-msgid "kleinbuchstaben"
-msgstr "ngutlh mach"
-
 #: src/menus.rs:316
 msgid "iNVERTIEREN"
 msgstr "nGUTLH tIN mACH yIDOHmOH"
-
-#: src/menus.rs:320
-#: src/shortcuts.rs:15
-msgid "Kommentar umschalten"
-msgstr "QIn qorDu' yIchoH"
 
 #: src/menus.rs:321
 msgid "Auskommentieren"
@@ -5266,11 +5428,6 @@ msgstr "QIn qorDu' yIchenmoH"
 #: src/shortcuts.rs:15
 msgid "Kommentar entfernen"
 msgstr "QIn qorDu' yIteq"
-
-#: src/menus.rs:323
-#: src/shortcuts.rs:15
-msgid "Blockkommentar"
-msgstr "ghom QIn"
 
 #: src/menus.rs:373
 msgid "Absteigend sortieren"
@@ -5499,6 +5656,10 @@ msgstr "poH pollu'be'"
 msgid " – ungespeicherte Inhalte gehören nicht dazu"
 msgstr " – ghItlh pollu'be'bogh ngaSbe'"
 
+#: src/namedsession.rs:497
+msgid "Sitzungen (Kladde++, Notepad++)"
+msgstr "poHmey (Kladde++, Notepad++)"
+
 #: src/namedsession.rs:502
 #: src/udlui.rs:112
 msgid "Alle Dateien"
@@ -5507,6 +5668,10 @@ msgstr "De'wI' teywI'mey Hoch"
 #: src/namedsession.rs:507
 msgid "Sitzung laden"
 msgstr "poH yIlI'"
+
+#: src/namedsession.rs:524
+msgid "Keine Textdatei (UTF-8)"
+msgstr "ghItlh De'wI' QIn ghaHbe' (UTF-8)"
 
 #: src/namedsession.rs:527
 msgid "Sitzung nicht geladen"
@@ -5635,6 +5800,11 @@ msgstr "jang naQbe'"
 msgid "Kein Notepad++-Theme (\"Default Style\" fehlt)"
 msgstr "Notepad++ mIw ghaHbe' (\"Default Style\" tu'lu'be')"
 
+#: src/npp_convert.rs:58
+#, rust-format
+msgid "Keine Verbindung zu {host}: {}"
+msgstr "{host} rarbe'lu': {}"
+
 #: src/npp_convert.rs:104
 #, rust-format
 msgid "Server antwortet mit Status {status}"
@@ -5686,6 +5856,10 @@ msgstr "tam luj"
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "ret poSmoHlu'pu'bogh De'wI' teywI' tu'lu'be'"
 
+#: src/panels.rs:539
+msgid "Liste leeren"
+msgstr "tetlh yIchImmoH"
+
 #: src/panels.rs:645
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"wIvghach Daq\" lo'meH wa'DIch ghItlh yIwIv"
@@ -5709,6 +5883,11 @@ msgstr "  ·  wIv: {chars} {in_lines}"
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
+
+#: src/panels.rs:94
+#, rust-format
+msgid "{enc} (erkannt)"
+msgstr "{enc} (tu'lu')"
 
 #: src/panels.rs:95
 #, rust-format
@@ -6152,7 +6331,7 @@ msgid "Ordner des Dateisystems hinzufügen …"
 msgstr "De'wI' teywI' pat ngaSwI' yIchel …"
 
 #: src/projects.rs:826
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Umbenennen …"
 msgstr "pong yIchoH…"
 
@@ -6289,6 +6468,12 @@ msgstr "ngeQ chenmoHlaHbe'lu' ({e}) – pagh choHlu'"
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "{} Daq tam 'anglaHbe'lu' ({e}) – buSHa'lu'"
 
+#: src/replacefiles.rs:660
+#: src/replacefiles.rs:666
+#, rust-format
+msgid "Sicherungskopie: {e}"
+msgstr "Qan lI': {e}"
+
 #: src/replacefiles.rs:685
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
@@ -6310,6 +6495,11 @@ msgstr "laDlaHbe'lu': {e}"
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "ghItlhqa'lu'be': {e}"
+
+#: src/replacefiles.rs:781
+#, rust-format
+msgid "Sicherungskopie fehlt: {e}"
+msgstr "Qan lI' tu'lu'be': {e}"
 
 #: src/replaceui.rs:145
 msgid "Vorschau: In Dateien ersetzen"
@@ -6400,6 +6590,11 @@ msgstr "buSHa'lu' ({})"
 #, rust-format
 msgid "{hits} {in_files} ersetzen"
 msgstr "{hits} {in_files} yItam"
+
+#: src/replaceui.rs:534
+#, rust-format
+msgid "{} (ersetzt)"
+msgstr "{} (tamlu')"
 
 #: src/replaceui.rs:536
 #, rust-format
@@ -6530,6 +6725,14 @@ msgstr "QaptaH…"
 #: src/runui.rs:327
 msgid "Fehler"
 msgstr "Qagh"
+
+#: src/runui.rs:424
+msgid "durch Signal beendet (gestoppt)"
+msgstr "QIn rInmoH (mevmoHlu')"
+
+#: src/runui.rs:427
+msgid "beendet"
+msgstr "rIn"
 
 #: src/runui.rs:456
 msgid "keine normale Datei (Gerät, FIFO, /proc …)"
@@ -6727,6 +6930,11 @@ msgstr "tagha'laHbe'lu': {e}\n"
 msgid "\n[… Ausgabe nach {} MB abgeschnitten – der Befehl läuft weiter …]\n"
 msgstr "\n[… {} MB ret nobHa' pe'lu' – Qaptaj ra' …]\n"
 
+#: src/runui.rs:425
+#, rust-format
+msgid "durch Signal beendet ({})"
+msgstr "QIn rInmoH ({})"
+
 #: src/runui.rs:458
 #, rust-format
 msgid "größer als {} MB"
@@ -6848,10 +7056,19 @@ msgstr "nej ghItlh chIm"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "pagh ngutlh (\\0) nejlaHbe'lu'"
 
+#: src/searchcore.rs:267
+msgid "Suche abgebrochen: Ausdruck zu aufwendig"
+msgstr "nej qIllu': mu'tlhegh Qatlh law'"
+
 #: src/searchcore.rs:132
 #, rust-format
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "mu'tlhegh mIw muj: {}"
+
+#: src/searchcore.rs:269
+#, rust-format
+msgid "Suche abgebrochen: {message}"
+msgstr "nej qIllu': {message}"
 
 #: src/searchcore.rs:397
 #, rust-format
@@ -7011,7 +7228,7 @@ msgid "Tab anheften/lösen"
 msgstr "QIn mI' yIrar/yIrarHa'"
 
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Schreibschutz ein/aus"
 msgstr "laD neH Qap/Qapbe'"
 
@@ -7622,6 +7839,11 @@ msgstr "mIw \"{name}\" 'ellu' 'ej wIvlu'"
 msgid "Theme „{name}“ gibt es schon"
 msgstr "mIw \"{name}\" tu'lu'pu'"
 
+#: src/stylecfg.rs:834
+#, rust-format
+msgid "{name} (importiert)"
+msgstr "{name} (Sammol)"
+
 #: src/stylecfg.rs:34
 msgid "Standard"
 msgstr "motlh"
@@ -7788,45 +8010,45 @@ msgstr "; choHmeyDaj pollu'be'bogh \"QIn mI' SoQmoHlu'pu'bogh yIpoSmoHqa'\" (Ctr
 msgid "In den _Papierkorb"
 msgstr "veQ _DuSaQ yIghoSmoH"
 
-#: src/tabmenu.rs:128
+#: src/tabmenu.rs:130
 msgid "In den Papierkorb verschoben"
 msgstr "veQ DuSaQ ghoSmoHlu'"
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #: src/workspace.rs:786
 msgid "Nicht verschoben"
 msgstr "vIHmoHlu'be'"
 
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 #: src/workspace.rs:528
 msgid "In den Papierkorb …"
 msgstr "veQ DuSaQ yIghoSmoH…"
 
-#: src/tabmenu.rs:202
+#: src/tabmenu.rs:204
 msgid "Keine Farbe"
 msgstr "rItlh Hutlh"
 
-#: src/tabmenu.rs:206
+#: src/tabmenu.rs:208
 msgid "Tab-Farbe"
 msgstr "QIn mI' rItlh"
 
-#: src/tabmenu.rs:207
+#: src/tabmenu.rs:209
 msgid "Anheften/Lösen"
 msgstr "yIrar/yIrarHa'"
 
-#: src/tabmenu.rs:213
+#: src/tabmenu.rs:215
 msgid "Andere schließen"
 msgstr "latlh yISoQmoH"
 
-#: src/tabmenu.rs:214
+#: src/tabmenu.rs:216
 msgid "Links schließen"
 msgstr "poS yISoQmoH"
 
-#: src/tabmenu.rs:215
+#: src/tabmenu.rs:217
 msgid "Rechts schließen"
 msgstr "nIH yISoQmoH"
 
-#: src/tabmenu.rs:216
+#: src/tabmenu.rs:218
 msgid "Unveränderte schließen"
 msgstr "choHbe'lu'bogh yISoQmoH"
 
@@ -7852,12 +8074,12 @@ msgstr "veQ DuSaQ \"{}\" yIghoSmoH'a'?"
 msgid "{}\n\nDie Datei lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig. Der Tab wird geschlossen{}."
 msgstr "{}\n\nveQ DuSaQ vo' De'wI' teywI' chenqa'moHlaH – not reH Qaw' Kladde++. QIn mI' SoQmoHlu'{}."
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #, rust-format
 msgid "{} (es wird nie endgültig gelöscht)"
 msgstr "{} (not reH Qaw'lu')"
 
-#: src/tabmenu.rs:192
+#: src/tabmenu.rs:194
 #: src/workspace.rs:530
 msgid "Im Dateimanager zeigen"
 msgstr "De'wI' teywI' vu'wI' Daq yI'ang"
@@ -7996,16 +8218,16 @@ msgstr "rarwI' Degh ghaH – ghItlhlu'be'"
 msgid "keine normale Datei"
 msgstr "De'wI' teywI' motlh ghaHbe'"
 
-#: src/textio.rs:1139
+#: src/textio.rs:1172
 msgid "ungültiger Ordnername"
 msgstr "ngaSwI' pong muj"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1348
 msgid "kein Dateiname"
 msgstr "De'wI' teywI' pong tu'lu'be'"
 
-#: src/textio.rs:1337
-#: src/textio.rs:1383
+#: src/textio.rs:1370
+#: src/textio.rs:1416
 msgid "keine temporäre Datei möglich"
 msgstr "De'wI' teywI' ratlhbe'bogh chenmoHlaHbe'lu'"
 
@@ -8059,7 +8281,7 @@ msgstr "ghoS \"{}\" De'wI' teywI' motlh DaghajmoHbe'"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "rarwI' ghaH \"{}\" – ghItlhlu'be', ratlh: {e}"
 
-#: src/textio.rs:1157
+#: src/textio.rs:1190
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "rarwI' ghaH \"{}\" pagh ngaSwI' ghaHbe' – tlha'lu'be'"
@@ -8138,6 +8360,10 @@ msgstr "{} mIwmey chel mIwmey motlh bIng ghommeyDaj Daq tu'lu'"
 msgid "Zeichenkette wird nicht geschlossen"
 msgstr "ngutlh tlhegh SoQmoHlu'be'"
 
+#: src/tools.rs:134
+msgid "\\u braucht vier Hexadezimalziffern"
+msgstr "\\u loS wa'maHjav mI' poQ"
+
 #: src/tools.rs:139
 msgid "Ungültige Escape-Sequenz"
 msgstr "nargh tlhegh muj"
@@ -8149,6 +8375,10 @@ msgstr "ngutlh tlhegh Daq SeH ngutlh (\\n, \\t … yIghItlh)"
 #: src/tools.rs:158
 msgid "Zahlen dürfen nicht mit 0 beginnen"
 msgstr "0 tagha'be'nIS mI'mey"
+
+#: src/tools.rs:166
+msgid "Ziffer erwartet"
+msgstr "mI' wIghov"
 
 #: src/tools.rs:171
 msgid "Ziffer nach dem Dezimalpunkt erwartet"
@@ -8234,6 +8464,12 @@ msgstr "poSmoH tag Hutlh SoQmoH tag"
 msgid "„>“ erwartet"
 msgstr "\">\" pIHlu'"
 
+#: src/tools.rs:496
+#: src/tools.rs:521
+#: src/udl.rs:112
+msgid "Kommentar"
+msgstr "QIn qorDu'"
+
 #: src/tools.rs:499
 msgid "„--“ ist in einem Kommentar nicht erlaubt"
 msgstr "QIn qorDu' Daq \"--\" chaw'be'lu'"
@@ -8249,6 +8485,11 @@ msgstr "Doch qoD neH CDATA chaw'lu'"
 #: src/tools.rs:513
 msgid "DOCTYPE ist nur einmal vor dem Wurzelelement erlaubt"
 msgstr "'oy' Doch retlh wa'logh neH DOCTYPE chaw'lu'"
+
+#: src/tools.rs:521
+#: src/tools.rs:542
+msgid "Verarbeitungsanweisung"
+msgstr "mIw ra'"
 
 #: src/tools.rs:527
 msgid "DOCTYPE wird nicht geschlossen"
@@ -8273,6 +8514,10 @@ msgstr "'oy' Doch Hur ghItlh"
 #: src/tools.rs:733
 msgid "Die Länge passt nicht zu Base64 (Text abgeschnitten?)"
 msgstr "Base64 rurbe' juch (ghItlh pe'lu''a'?)"
+
+#: src/tools.rs:802
+msgid "Ungerade Anzahl Hexadezimalziffern"
+msgstr "wa'maHjav mI' mI' chang'eng ghajbe'"
 
 #: src/tools.rs:866
 msgid "keine normale Datei (Gerät, FIFO, /proc, /sys, /dev)"
@@ -8347,6 +8592,10 @@ msgstr "UTF-8 ghItlh lugh ghaHbe' ghot ('otlh {} rapbe') – ghItlh choHbe'."
 #: src/tools_ui.rs:139
 msgid "Umwandlung nicht möglich"
 msgstr "ghIjmoHlaHbe'lu'"
+
+#: src/tools_ui.rs:205
+msgid "ganzes Dokument"
+msgstr "Hoch ghItlh"
 
 #: src/tools_ui.rs:252
 msgid "In die Zwischenablage kopiert"
@@ -8496,10 +8745,6 @@ msgstr "Hol \"{new_name}\" tu'lu'pu'."
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "\"{}\" rItlh nobHa'laHbe'lu':\n{}"
-
-#: src/udl.rs:112
-msgid "Kommentar"
-msgstr "QIn qorDu'"
 
 #: src/udl.rs:112
 msgid "Zeilenkommentar"
@@ -8678,10 +8923,6 @@ msgstr "ghom QIn – tagha'mey"
 msgid "Blockkommentar – Enden (in derselben Reihenfolge)"
 msgstr "ghom QIn – vanmey (rap mIw)"
 
-#: src/udleditor.rs:216
-msgid "Zahlen"
-msgstr "mI'mey"
-
 #: src/udleditor.rs:217
 msgid "Präfixe (z. B. 0x 0b)"
 msgstr "nachmey (0x 0b)"
@@ -8770,6 +9011,7 @@ msgid "Sprache entfernen?"
 msgstr "Hol yIteq'a'?"
 
 #: src/udleditor.rs:427
+#: src/udlui.rs:213
 msgid "_Entfernen"
 msgstr "yI_teq"
 
@@ -8798,6 +9040,10 @@ msgstr "Hol chu' {n}"
 #, rust-format
 msgid "„{}“ wird aus Kladde++ entfernt (Tabs mit dieser Sprache zeigen dann normalen Text)."
 msgstr "Kladde++ vo' \"{}\" teqlu' (Holvam QIn mI'mey ghItlh motlh 'ang)."
+
+#: src/udlui.rs:108
+msgid "Notepad++-Sprachen (UDL, XML)"
+msgstr "Notepad++ Holmey (UDL, XML)"
 
 #: src/udlui.rs:117
 msgid "Benutzerdefinierte Sprache importieren"
@@ -8869,6 +9115,11 @@ msgstr "Hol 'ellu'be'"
 msgid " · aus {}"
 msgstr " · {} vo'"
 
+#: src/udlui.rs:204
+#, rust-format
+msgid "{} entfernen"
+msgstr "{} yIteq"
+
 #: src/udlui.rs:211
 #, rust-format
 msgid "„{name}“ entfernen?"
@@ -8925,6 +9176,14 @@ msgstr "ngaSwI' chu'…"
 msgid "Pfad kopieren"
 msgstr "He yIlI'"
 
+#: src/workspace.rs:532
+msgid "Namen kopieren"
+msgstr "pong yIlI'"
+
+#: src/workspace.rs:538
+msgid "Aktualisieren"
+msgstr "yIchu'qa'moH"
+
 #: src/workspace.rs:540
 msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Qu' Daq vo' yIteq"
@@ -8935,6 +9194,10 @@ msgstr "Qu' Daq vo' yIteq"
 #: src/workspace.rs:677
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Qu' Daq ngaSwI'mey qoD neH"
+
+#: src/workspace.rs:702
+msgid "An_legen"
+msgstr "yI_chenmoH"
 
 #: src/workspace.rs:742
 msgid "Neue Datei"
@@ -9016,14 +9279,6 @@ msgid_plural "Arbeitsbereich ({n} Ordner)"
 msgstr[0] "Qu' Daq ({n} ngaSwI'mey)"
 msgstr[1] "Qu' Daq ({n} ngaSwI'mey)"
 
-#: src/workspace.rs:532
-msgid "Namen kopieren"
-msgstr "pong yIlI'"
-
-#: src/workspace.rs:538
-msgid "Aktualisieren"
-msgstr "yIchu'qa'moH"
-
 #: src/xmlmini.rs:150
 msgid "Kommentar nicht abgeschlossen"
 msgstr "QIn qorDu' SoQmoHlu'be'"
@@ -9048,6 +9303,10 @@ msgstr "tag SoQmoHlu'be'"
 msgid "Tag ohne Namen"
 msgstr "pong Hutlh tag"
 
+#: src/xmlmini.rs:225
+msgid "Zu viele Elemente"
+msgstr "Dochmey law' law'"
+
 #: src/xmlmini.rs:243
 msgid "Kein XML-Inhalt"
 msgstr "XML ghItlh tu'lu'be'"
@@ -9061,6 +9320,11 @@ msgstr "tlhoy' ghItlh Hutlh Daw' DIr \"{name}\""
 #, rust-format
 msgid "Attribut „{name}“ nicht abgeschlossen"
 msgstr "Daw' DIr \"{name}\" SoQmoHlu'be'"
+
+#: src/xmlmini.rs:206
+#, rust-format
+msgid "Unerwartetes </{name}>"
+msgstr "</{name}> pIHbe'lu'"
 
 #: src/xmlmini.rs:210
 #, rust-format

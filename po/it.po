@@ -15,6 +15,10 @@ msgstr ""
 msgid "doppelte Zeilen"
 msgstr "righe duplicate"
 
+#: src/actions.rs:274
+msgid "aufeinanderfolgende Duplikate"
+msgstr "duplicati consecutivi"
+
 #: src/actions.rs:278
 msgid "leere Zeilen"
 msgstr "righe vuote"
@@ -65,7 +69,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Nessun'altra occorrenza"
 
 #: src/actions.rs:740
-#: src/document.rs:507
+#: src/document.rs:511
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -114,6 +118,11 @@ msgstr "Termina prima la registrazione (Ctrl+Maiusc+R)"
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "Nessuna macro registrata"
+
+#: src/actions.rs:266
+#, rust-format
+msgid "{n} {what} entfernt"
+msgstr "{n} {what} rimossi"
 
 #: src/actions.rs:413
 #, rust-format
@@ -176,7 +185,7 @@ msgstr "Nessun file aperto di recente"
 #: src/actions24.rs:192
 #: src/actions24.rs:201
 #: src/tabmenu.rs:107
-#: src/tabmenu.rs:161
+#: src/tabmenu.rs:163
 msgid "Das Dokument hat keine Datei"
 msgstr "Il documento non ha un file"
 
@@ -261,6 +270,10 @@ msgstr "Progetto {}"
 #: src/actions_extra.rs:42
 msgid "Verzeichnis kopiert"
 msgstr "Cartella copiata"
+
+#: src/actions_extra.rs:42
+msgid "Dateiname kopiert"
+msgstr "Nome del file copiato"
 
 #: src/actions_extra.rs:50
 msgid "Schreibschutz für diesen Lauf (-fullReadOnly) – nicht abschaltbar"
@@ -358,6 +371,10 @@ msgstr "Posizione del byte"
 msgid "_Abbrechen"
 msgstr "_Annulla"
 
+#: src/actions_extra.rs:235
+msgid "_Springen"
+msgstr "_Vai"
+
 #: src/actions_extra.rs:262
 #: src/actions_extra.rs:269
 msgid "Keine Markierung"
@@ -396,6 +413,18 @@ msgstr "Byte da 0 a {bytes_total} – nel file ({}, fine riga {})"
 #, rust-format
 msgid "Zeile 1 bis {total} (optional „Zeile:Spalte“)"
 msgstr "Riga da 1 a {total} (facoltativo «riga:colonna»)"
+
+#: src/actions_extra.rs:276
+#: src/markui.rs:170
+#, rust-format
+msgid "{n} markierte Stelle kopiert"
+msgid_plural "{n} markierte Stellen kopiert"
+msgstr[0] "{n} punto marcato copiato"
+msgstr[1] "{n} punti marcati copiati"
+
+#: src/acui.rs:108
+msgid "Funktion"
+msgstr "Funzione"
 
 #: src/acui.rs:108
 msgid "Schlüsselwort"
@@ -445,6 +474,7 @@ msgstr "Completamento automatico di Notepad++ (XML)"
 #: src/acui.rs:552
 #: src/udlui.rs:135
 #: src/udlui.rs:313
+#: src/udlui.rs:92
 msgid "Keine UTF-8-Textdatei"
 msgstr "Non è un file di testo UTF-8"
 
@@ -680,6 +710,11 @@ msgstr "Troppo grande per il confronto (oltre {} MB)"
 msgid "Zu viele Zeilen zum Vergleichen (über {MAX_LINES})"
 msgstr "Troppe righe da confrontare (oltre {MAX_LINES})"
 
+#: src/compare.rs:372
+#, rust-format
+msgid "Kein Commit (HEAD): {e}"
+msgstr "Nessun commit (HEAD): {e}"
+
 #: src/compare.rs:377
 #, rust-format
 msgid "„{}“ ist im letzten Commit nicht enthalten"
@@ -760,6 +795,10 @@ msgstr "_Termina confronto"
 #: src/compareui.rs:752
 msgid "Vergleichen nicht möglich"
 msgstr "Confronto impossibile"
+
+#: src/compareui.rs:487
+msgid "Keine Unterschiede"
+msgstr "Nessuna differenza"
 
 #: src/compareui.rs:492
 msgid " – zu unterschiedlich für einen genauen Vergleich in 4 s: vereinfachtes Ergebnis"
@@ -1120,6 +1159,14 @@ msgstr "Aspetto"
 msgid "Wie das System"
 msgstr "Segui il sistema"
 
+#: src/dialogs.rs:68
+msgid "Hell"
+msgstr "Chiaro"
+
+#: src/dialogs.rs:68
+msgid "Dunkel"
+msgstr "Scuro"
+
 #: src/dialogs.rs:84
 #: src/menus.rs:640
 msgid "Klassische Menüleiste"
@@ -1319,9 +1366,17 @@ msgstr "Cosa può fare l'assistente"
 msgid "Einrichtung anzeigen …"
 msgstr "Mostra configurazione…"
 
+#: src/dialogs.rs:295
+msgid "KI-Schnittstelle einschalten"
+msgstr "Attiva l’interfaccia IA"
+
 #: src/dialogs.rs:296
 msgid "Was darf ein verbundener KI-Assistent tun? Sie können das später ändern."
 msgstr "Cosa può fare un assistente IA connesso? Potrai cambiarlo in seguito."
+
+#: src/dialogs.rs:313
+msgid "_Einschalten"
+msgstr "A_ttiva"
 
 #: src/dialogs.rs:338
 msgid "Freigegebene Ordner"
@@ -1429,6 +1484,11 @@ msgstr "Inserisci"
 msgid "Text"
 msgstr "Testo"
 
+#: src/dialogs.rs:524
+#: src/udleditor.rs:216
+msgid "Zahlen"
+msgstr "Numeri"
+
 #: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "Numero iniziale"
@@ -1463,6 +1523,18 @@ msgstr "Spazi iniziali"
 #: src/dialogs.rs:541
 msgid "Format"
 msgstr "Formato"
+
+#: src/dialogs.rs:542
+msgid "Dezimal"
+msgstr "Decimale"
+
+#: src/dialogs.rs:542
+msgid "Hexadezimal"
+msgstr "Esadecimale"
+
+#: src/dialogs.rs:542
+msgid "Oktal"
+msgstr "Ottale"
 
 #: src/dialogs.rs:542
 msgid "Binär"
@@ -1559,7 +1631,7 @@ msgid "Speichern"
 msgstr "Salva"
 
 #: src/docpanel.rs:211
-#: src/tabmenu.rs:212
+#: src/tabmenu.rs:214
 msgid "Schließen"
 msgstr "Chiudi"
 
@@ -1612,73 +1684,73 @@ msgstr "Il documento è in sola lettura."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Il documento è in ordinamento."
 
-#: src/document.rs:313
+#: src/document.rs:316
 msgid "Texteditor"
 msgstr "Editor di testo"
 
-#: src/document.rs:341
-#: src/document.rs:884
+#: src/document.rs:344
+#: src/document.rs:888
 msgid "Ausblenden"
 msgstr "Nascondi"
 
-#: src/document.rs:805
+#: src/document.rs:809
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Il contenuto non è stato acquisito completamente: il documento è in sola lettura perché nulla vada perso."
 
-#: src/document.rs:807
+#: src/document.rs:811
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Il contenuto del file non è stato acquisito completamente nell'editor."
 
-#: src/document.rs:879
+#: src/document.rs:883
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Ricarica"
 
-#: src/document.rs:880
+#: src/document.rs:884
 msgid "Erneut versuchen"
 msgstr "Riprova"
 
-#: src/document.rs:881
+#: src/document.rs:885
 msgid "Trotzdem bearbeiten"
 msgstr "Modifica comunque"
 
-#: src/document.rs:882
+#: src/document.rs:886
 msgid "Neu laden als …"
 msgstr "Ricarica come…"
 
-#: src/document.rs:550
+#: src/document.rs:554
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Una riga supera i 100 000 caratteri: il linguaggio «{}» non viene applicato a questo documento (altrimenti la finestra si bloccherebbe)"
 
-#: src/document.rs:828
+#: src/document.rs:832
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Alcune sequenze di byte di questo file verrebbero scritte diversamente in {} al salvataggio (caratteri ambigui). Il salvataggio modifica il file, solo dopo aver chiesto."
 
-#: src/document.rs:836
+#: src/document.rs:840
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Leggendo come {} alcuni caratteri non sono stati convertiti (sostituiti con �). Il salvataggio modificherebbe il file, solo dopo aver chiesto."
 
-#: src/document.rs:844
+#: src/document.rs:848
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Fine riga miste ({}). Vengono mantenute al salvataggio; le nuove righe ricevono {}. Per uniformarle: barra di stato → fine riga."
 
-#: src/document.rs:861
+#: src/document.rs:865
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Attenzione: il file contiene {n} caratteri invisibili che cambiano la direzione di scrittura (il primo alla riga {line}). Possono far sembrare testo e codice diversi da come sono («Trojan Source»). Per vederli: Visualizza → Mostra simboli → Caratteri non stampabili."
 
-#: src/document.rs:969
+#: src/document.rs:973
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "«{}» non è raggiungibile al momento ({why}). La scheda resta; non viene sovrascritto nulla."
 
-#: src/document.rs:818
+#: src/document.rs:822
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -2185,6 +2257,12 @@ msgstr "Sovrascrivere il contenuto originale?"
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Alcuni caratteri non rientrano nella codifica"
 
+#: src/fileio.rs:1230
+#: src/fileio.rs:1237
+#: src/tools_ui.rs:186
+msgid "_Zur Stelle springen"
+msgstr "_Vai al punto"
+
 #: src/fileio.rs:1231
 #: src/fileio.rs:1238
 msgid "Als _UTF-8 speichern"
@@ -2253,6 +2331,13 @@ msgstr "Salvare le modifiche?"
 #: src/fileio.rs:1484
 msgid "Alle Änderungen speichern?"
 msgstr "Salvare tutte le modifiche?"
+
+#: src/fileio.rs:1493
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
+#: src/mcp_tools.rs:777
+msgid "_Verwerfen"
+msgstr "S_carta"
 
 #: src/fileio.rs:1494
 #: src/hexview.rs:1640
@@ -2324,7 +2409,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "«{}» caricato in {ms} ms"
 
 #: src/fileio.rs:508
-#: src/main.rs:453
+#: src/main.rs:457
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Aprire {n} file?"
@@ -2556,6 +2641,11 @@ msgstr "Nessun risultato"
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Ricerca impossibile"
+
+#: src/findui.rs:1148
+#: src/findui.rs:872
+msgid " · abgebrochen"
+msgstr " · annullato"
 
 #: src/findui.rs:1151
 #: src/findui.rs:875
@@ -3116,12 +3206,6 @@ msgstr "Scartare le modifiche?"
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "I byte modificati non sono ancora stati applicati né salvati."
 
-#: src/hexview.rs:1052
-#: src/hexview.rs:1639
-#: src/projects.rs:407
-msgid "_Verwerfen"
-msgstr "S_carta"
-
 #: src/hexview.rs:1247
 #: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
@@ -3543,6 +3627,12 @@ msgstr "Scorciatoie esportate"
 msgid "Kürzel importieren"
 msgstr "Importa scorciatoie"
 
+#: src/keymapui.rs:327
+#: src/macros.rs:629
+#: src/stylecfg.rs:763
+msgid "Keine Textdatei"
+msgstr "Non è un file di testo"
+
 #: src/keymapui.rs:329
 msgid "Kürzel importiert"
 msgstr "Scorciatoie importate"
@@ -3784,6 +3874,14 @@ msgstr "Macro: {e}"
 msgid "Keine Makro-Datei von Kladde++ (es fehlt „kladde_macros“)."
 msgstr "Non è un file di macro di Kladde++ (manca «kladde_macros»)."
 
+#: src/macros.rs:133
+msgid "fertig"
+msgstr "fatto"
+
+#: src/macros.rs:134
+msgid "Dateiende erreicht"
+msgstr "raggiunta la fine del file"
+
 #: src/macros.rs:135
 msgid "angehalten: ein Durchlauf änderte nichts und der Cursor blieb stehen"
 msgstr "interrotta: un'esecuzione non ha cambiato nulla e il cursore non si è mosso"
@@ -3799,6 +3897,10 @@ msgstr "interrotta: un'esecuzione non si è avvicinata alla fine del file"
 #: src/macros.rs:138
 msgid "angehalten: Makro ließ sich nicht abspielen"
 msgstr "interrotta: non è stato possibile riprodurre la macro"
+
+#: src/macros.rs:139
+msgid "abgebrochen"
+msgstr "annullato"
 
 #: src/macros.rs:276
 #: src/runui.rs:741
@@ -3840,6 +3942,10 @@ msgstr "Macro attuale"
 #: src/runui.rs:955
 msgid "Ausführen"
 msgstr "Esegui"
+
+#: src/macros.rs:430
+msgid "Anzahl Male"
+msgstr "Numero di volte"
 
 #: src/macros.rs:430
 msgid "Bis zum Dateiende"
@@ -3996,6 +4102,13 @@ msgstr "la macro «{name5}»"
 msgid "„{name7}“ wird gelöscht."
 msgstr "«{name7}» verrà eliminata."
 
+#: src/macros.rs:524
+#, rust-format
+msgid "{steps} Schritt · {}"
+msgid_plural "{steps} Schritte · {}"
+msgstr[0] "{steps} passo · {}"
+msgstr[1] "{steps} passi · {}"
+
 #: src/macros.rs:631
 #, rust-format
 msgid "{n} Makro importiert"
@@ -4010,65 +4123,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro importata – non tutto è stato ripreso"
 msgstr[1] "{n} macro importate – non tutto è stato acquisito"
 
-#: src/main.rs:455
+#: src/main.rs:459
 #: src/mcp_tools.rs:643
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "A_pri"
 
-#: src/main.rs:584
+#: src/main.rs:588
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferenze in parte non valide"
 
-#: src/main.rs:587
+#: src/main.rs:591
 msgid "Einstellungen beschädigt"
 msgstr "Preferenze danneggiate"
 
-#: src/main.rs:588
+#: src/main.rs:592
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "«Non sovrascrivere»: le modifiche di questa sessione vanno in un file a parte (settings.json.ungespeichert) e non vanno perse."
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "_Nicht überschreiben"
 msgstr "_Non sovrascrivere"
 
-#: src/main.rs:589
+#: src/main.rs:593
 msgid "Einstellungen neu _speichern"
 msgstr "_Salva di nuovo le preferenze"
 
-#: src/main.rs:1306
+#: src/main.rs:1310
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1660
+#: src/main.rs:1670
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ è già in esecuzione con questa cartella delle impostazioni: questa è una finestra aggiuntiva – sessione, elenco recenti e impostazioni restano invariati"
 
-#: src/main.rs:1662
+#: src/main.rs:1672
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Finestra aggiuntiva di Kladde++: la sessione, l'elenco recenti e le impostazioni della finestra principale restano invariati"
 
-#: src/main.rs:382
+#: src/main.rs:386
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Il linguaggio definito dall'utente «{n}» non viene importato"
 
-#: src/main.rs:454
+#: src/main.rs:458
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "«-r» ha trovato {n} file corrispondenti{note}."
 
-#: src/main.rs:464
+#: src/main.rs:468
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "«-r»: ricerca troncata{note}"
 
-#: src/main.rs:468
+#: src/main.rs:472
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "«-r»: nessun file corrispondente{note}"
 
-#: src/main.rs:602
+#: src/main.rs:606
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Le modifiche di questa sessione sono conservate in «{}» – settings.json resta intatto."
@@ -4110,10 +4223,6 @@ msgstr "Contrassegna"
 msgid "Bitte einen Suchtext eingeben"
 msgstr "Inserisci un testo da cercare"
 
-#: src/markui.rs:158
-msgid "Treffer"
-msgstr "Corrispondenze"
-
 #: src/markui.rs:178
 msgid "Markierungen gelöscht"
 msgstr "Contrassegni rimossi"
@@ -4142,6 +4251,30 @@ msgstr "Rimuovi contrassegno di stile"
 msgid "Alle Stil-Markierungen entfernen"
 msgstr "Rimuovi tutti i contrassegni di stile"
 
+#: src/markui.rs:286
+#: src/menus.rs:320
+#: src/shortcuts.rs:15
+msgid "Kommentar umschalten"
+msgstr "Commenta/decommenta"
+
+#: src/markui.rs:287
+#: src/menus.rs:323
+#: src/shortcuts.rs:15
+msgid "Blockkommentar"
+msgstr "Commento di blocco"
+
+#: src/markui.rs:288
+#: src/menus.rs:311
+#: src/shortcuts.rs:15
+msgid "GROSSBUCHSTABEN"
+msgstr "MAIUSCOLO"
+
+#: src/markui.rs:289
+#: src/menus.rs:312
+#: src/shortcuts.rs:15
+msgid "kleinbuchstaben"
+msgstr "minuscolo"
+
 #: src/markui.rs:294
 #: src/menus.rs:349
 msgid "Bei Auswahl"
@@ -4159,27 +4292,45 @@ msgstr "Trova…"
 msgid "Markieren …"
 msgstr "Contrassegna…"
 
-#: src/mcp.rs:214
+#: src/markui.rs:278
+#: src/markui.rs:279
+#, rust-format
+msgid "Stil {i}"
+msgstr "Stile {i}"
+
+#: src/markui.rs:158
+#, rust-format
+msgid "{n} Treffer markiert"
+msgid_plural "{n} Treffer markiert"
+msgstr[0] "{n} occorrenza marcata"
+msgstr[1] "{n} occorrenze marcate"
+
+#: src/mcp.rs:173
+#: src/mcp.rs:179
+msgid "unbekannt"
+msgstr "sconosciuto"
+
+#: src/mcp.rs:223
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "Manca XDG_RUNTIME_DIR – MCP non è possibile qui"
 
-#: src/mcp.rs:218
+#: src/mcp.rs:227
 msgid "ungültiger Socket-Pfad"
 msgstr "percorso del socket non valido"
 
-#: src/mcp.rs:224
+#: src/mcp.rs:233
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "un'altra finestra di Kladde++ fornisce già l'interfaccia MCP"
 
-#: src/mcp.rs:228
+#: src/mcp.rs:237
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Il percorso del socket è una cartella"
 
-#: src/mcp.rs:361
+#: src/mcp.rs:370
 msgid "Die Verbindung wurde im Editor nicht zugelassen."
 msgstr "La connessione non è stata consentita nell'editor."
 
-#: src/mcp.rs:168
+#: src/mcp.rs:177
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (tramite {me})"
@@ -4191,6 +4342,18 @@ msgstr "Interfaccia IA non avviata"
 #: src/mcp_tools.rs:303
 msgid "KI-Assistent getrennt"
 msgstr "Assistente IA disconnesso"
+
+#: src/mcp_tools.rs:340
+msgid "_Ablehnen"
+msgstr "_Rifiuta"
+
+#: src/mcp_tools.rs:410
+msgid "KI-Assistent verbinden?"
+msgstr "Collegare l’assistente IA?"
+
+#: src/mcp_tools.rs:412
+msgid "_Zulassen"
+msgstr "_Consenti"
 
 #: src/mcp_tools.rs:638
 msgid "Datei für den KI-Assistenten öffnen?"
@@ -4223,6 +4386,16 @@ msgstr "Consenti"
 #: src/mcp_tools.rs:1148
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Cartella condivisa con l'assistente IA (Preferenze → Generale)"
+
+#: src/mcp_tools.rs:317
+#, rust-format
+msgid "KI-Assistent verbunden ({})"
+msgstr "Assistente IA collegato ({})"
+
+#: src/mcp_tools.rs:319
+#, rust-format
+msgid " · Letzte Aktion: {last}"
+msgstr " · Ultima azione: {last}"
 
 #: src/mcp_tools.rs:402
 #, rust-format
@@ -4415,7 +4588,7 @@ msgstr "Trova nei file…"
 #: src/menus.rs:262
 #: src/projects.rs:816
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Speichern unter …"
 msgstr "Salva come…"
 
@@ -4445,7 +4618,7 @@ msgstr "Apri tutti i file recenti"
 
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Im Browser öffnen"
 msgstr "Apri nel browser"
 
@@ -4502,7 +4675,7 @@ msgstr "Chiudi le schede non modificate"
 
 #: src/menus.rs:284
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:219
+#: src/tabmenu.rs:221
 msgid "Zuletzt geschlossenen Tab öffnen"
 msgstr "Riapri la scheda chiusa"
 
@@ -4513,7 +4686,7 @@ msgstr "Annulla"
 
 #: src/menus.rs:295
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:191
+#: src/tabmenu.rs:193
 msgid "Verzeichnis kopieren"
 msgstr "Copia cartella"
 
@@ -4918,6 +5091,10 @@ msgstr "Copia il testo contrassegnato"
 msgid "Lesezeichen"
 msgstr "Segnalibri"
 
+#: src/menus.rs:506
+msgid "Stil-Markierungen"
+msgstr "Segni di stile"
+
 #: src/menus.rs:514
 #: src/shortcuts.rs:15
 msgid "Einrückungshilfslinien"
@@ -4964,13 +5141,13 @@ msgstr "Caratteri non stampabili"
 #: src/menus.rs:542
 #: src/menus.rs:647
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht verschieben"
 msgstr "Sposta nell'altra vista"
 
 #: src/menus.rs:543
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:195
+#: src/tabmenu.rs:197
 msgid "In andere Ansicht klonen"
 msgstr "Clona nell'altra vista"
 
@@ -5225,13 +5402,13 @@ msgstr "Strumenti"
 
 #: src/menus.rs:293
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:189
+#: src/tabmenu.rs:191
 msgid "Dateipfad kopieren"
 msgstr "Copia percorso del file"
 
 #: src/menus.rs:294
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:190
+#: src/tabmenu.rs:192
 msgid "Dateinamen kopieren"
 msgstr "Copia nome del file"
 
@@ -5239,24 +5416,9 @@ msgstr "Copia nome del file"
 msgid "Leerzeile darunter"
 msgstr "Riga vuota sotto"
 
-#: src/menus.rs:311
-#: src/shortcuts.rs:15
-msgid "GROSSBUCHSTABEN"
-msgstr "MAIUSCOLO"
-
-#: src/menus.rs:312
-#: src/shortcuts.rs:15
-msgid "kleinbuchstaben"
-msgstr "minuscolo"
-
 #: src/menus.rs:316
 msgid "iNVERTIEREN"
 msgstr "iNVERTI mAIUSCOLE"
-
-#: src/menus.rs:320
-#: src/shortcuts.rs:15
-msgid "Kommentar umschalten"
-msgstr "Commenta/decommenta"
 
 #: src/menus.rs:321
 msgid "Auskommentieren"
@@ -5266,11 +5428,6 @@ msgstr "Commenta"
 #: src/shortcuts.rs:15
 msgid "Kommentar entfernen"
 msgstr "Rimuovi commento"
-
-#: src/menus.rs:323
-#: src/shortcuts.rs:15
-msgid "Blockkommentar"
-msgstr "Commento di blocco"
 
 #: src/menus.rs:373
 msgid "Absteigend sortieren"
@@ -5499,6 +5656,10 @@ msgstr "Sessione non salvata"
 msgid " – ungespeicherte Inhalte gehören nicht dazu"
 msgstr " – i contenuti non salvati non ne fanno parte"
 
+#: src/namedsession.rs:497
+msgid "Sitzungen (Kladde++, Notepad++)"
+msgstr "Sessioni (Kladde++, Notepad++)"
+
 #: src/namedsession.rs:502
 #: src/udlui.rs:112
 msgid "Alle Dateien"
@@ -5507,6 +5668,10 @@ msgstr "Tutti i file"
 #: src/namedsession.rs:507
 msgid "Sitzung laden"
 msgstr "Carica sessione"
+
+#: src/namedsession.rs:524
+msgid "Keine Textdatei (UTF-8)"
+msgstr "Non è un file di testo (UTF-8)"
 
 #: src/namedsession.rs:527
 msgid "Sitzung nicht geladen"
@@ -5635,6 +5800,11 @@ msgstr "Risposta incompleta"
 msgid "Kein Notepad++-Theme (\"Default Style\" fehlt)"
 msgstr "Non è un tema di Notepad++ (manca «Default Style»)"
 
+#: src/npp_convert.rs:58
+#, rust-format
+msgid "Keine Verbindung zu {host}: {}"
+msgstr "Nessuna connessione a {host}: {}"
+
 #: src/npp_convert.rs:104
 #, rust-format
 msgid "Server antwortet mit Status {status}"
@@ -5686,6 +5856,10 @@ msgstr "Sostituzione non riuscita"
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Nessun file recente"
 
+#: src/panels.rs:539
+msgid "Liste leeren"
+msgstr "Svuota l’elenco"
+
 #: src/panels.rs:645
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Per «Nella selezione» seleziona prima del testo"
@@ -5709,6 +5883,11 @@ msgstr "  ·  Selezione: {chars} {in_lines}"
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
+
+#: src/panels.rs:94
+#, rust-format
+msgid "{enc} (erkannt)"
+msgstr "{enc} (rilevato)"
 
 #: src/panels.rs:95
 #, rust-format
@@ -6152,7 +6331,7 @@ msgid "Ordner des Dateisystems hinzufügen …"
 msgstr "Aggiungi una cartella del file system …"
 
 #: src/projects.rs:826
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 msgid "Umbenennen …"
 msgstr "Rinomina…"
 
@@ -6289,6 +6468,12 @@ msgstr "nessuna copia di backup possibile ({e}) – nulla è cambiato"
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "la sostituzione non può essere rappresentata in {} ({e}) – saltato"
 
+#: src/replacefiles.rs:660
+#: src/replacefiles.rs:666
+#, rust-format
+msgid "Sicherungskopie: {e}"
+msgstr "Copia di backup: {e}"
+
 #: src/replacefiles.rs:685
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
@@ -6310,6 +6495,11 @@ msgstr "non leggibile: {e}"
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "non riscritto: {e}"
+
+#: src/replacefiles.rs:781
+#, rust-format
+msgid "Sicherungskopie fehlt: {e}"
+msgstr "Copia di backup mancante: {e}"
 
 #: src/replaceui.rs:145
 msgid "Vorschau: In Dateien ersetzen"
@@ -6400,6 +6590,11 @@ msgstr "Saltati ({})"
 #, rust-format
 msgid "{hits} {in_files} ersetzen"
 msgstr "Sostituisci {hits} {in_files}"
+
+#: src/replaceui.rs:534
+#, rust-format
+msgid "{} (ersetzt)"
+msgstr "{} (sostituito)"
 
 #: src/replaceui.rs:536
 #, rust-format
@@ -6530,6 +6725,14 @@ msgstr "in esecuzione…"
 #: src/runui.rs:327
 msgid "Fehler"
 msgstr "Errore"
+
+#: src/runui.rs:424
+msgid "durch Signal beendet (gestoppt)"
+msgstr "terminato da un segnale (fermato)"
+
+#: src/runui.rs:427
+msgid "beendet"
+msgstr "terminato"
 
 #: src/runui.rs:456
 msgid "keine normale Datei (Gerät, FIFO, /proc …)"
@@ -6727,6 +6930,11 @@ msgstr "Impossibile avviare: {e}\n"
 msgid "\n[… Ausgabe nach {} MB abgeschnitten – der Befehl läuft weiter …]\n"
 msgstr "\n[… output troncato dopo {} MB – il comando continua …]\n"
 
+#: src/runui.rs:425
+#, rust-format
+msgid "durch Signal beendet ({})"
+msgstr "terminato da un segnale ({})"
+
 #: src/runui.rs:458
 #, rust-format
 msgid "größer als {} MB"
@@ -6848,10 +7056,19 @@ msgstr "Il testo da cercare è vuoto"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Il carattere nullo (\\0) non può essere cercato"
 
+#: src/searchcore.rs:267
+msgid "Suche abgebrochen: Ausdruck zu aufwendig"
+msgstr "Ricerca annullata: espressione troppo onerosa"
+
 #: src/searchcore.rs:132
 #, rust-format
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Espressione regolare non valida: {}"
+
+#: src/searchcore.rs:269
+#, rust-format
+msgid "Suche abgebrochen: {message}"
+msgstr "Ricerca annullata: {message}"
 
 #: src/searchcore.rs:397
 #, rust-format
@@ -7011,7 +7228,7 @@ msgid "Tab anheften/lösen"
 msgstr "Fissa/sblocca scheda"
 
 #: src/shortcuts.rs:15
-#: src/tabmenu.rs:185
+#: src/tabmenu.rs:187
 msgid "Schreibschutz ein/aus"
 msgstr "Sola lettura sì/no"
 
@@ -7622,6 +7839,11 @@ msgstr "Tema «{name}» importato e scelto"
 msgid "Theme „{name}“ gibt es schon"
 msgstr "Il tema «{name}» esiste già"
 
+#: src/stylecfg.rs:834
+#, rust-format
+msgid "{name} (importiert)"
+msgstr "{name} (importato)"
+
 #: src/stylecfg.rs:34
 msgid "Standard"
 msgstr "Predefinito"
@@ -7788,45 +8010,45 @@ msgstr "; le sue modifiche non salvate restano raggiungibili con «Riapri la sch
 msgid "In den _Papierkorb"
 msgstr "Sposta nel _cestino"
 
-#: src/tabmenu.rs:128
+#: src/tabmenu.rs:130
 msgid "In den Papierkorb verschoben"
 msgstr "Spostato nel cestino"
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #: src/workspace.rs:786
 msgid "Nicht verschoben"
 msgstr "Non spostato"
 
-#: src/tabmenu.rs:184
+#: src/tabmenu.rs:186
 #: src/workspace.rs:528
 msgid "In den Papierkorb …"
 msgstr "Sposta nel cestino…"
 
-#: src/tabmenu.rs:202
+#: src/tabmenu.rs:204
 msgid "Keine Farbe"
 msgstr "Nessun colore"
 
-#: src/tabmenu.rs:206
+#: src/tabmenu.rs:208
 msgid "Tab-Farbe"
 msgstr "Colore della scheda"
 
-#: src/tabmenu.rs:207
+#: src/tabmenu.rs:209
 msgid "Anheften/Lösen"
 msgstr "Fissa/sblocca"
 
-#: src/tabmenu.rs:213
+#: src/tabmenu.rs:215
 msgid "Andere schließen"
 msgstr "Chiudi le altre"
 
-#: src/tabmenu.rs:214
+#: src/tabmenu.rs:216
 msgid "Links schließen"
 msgstr "Chiudi a sinistra"
 
-#: src/tabmenu.rs:215
+#: src/tabmenu.rs:217
 msgid "Rechts schließen"
 msgstr "Chiudi a destra"
 
-#: src/tabmenu.rs:216
+#: src/tabmenu.rs:218
 msgid "Unveränderte schließen"
 msgstr "Chiudi le non modificate"
 
@@ -7852,12 +8074,12 @@ msgstr "Spostare «{}» nel cestino?"
 msgid "{}\n\nDie Datei lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig. Der Tab wird geschlossen{}."
 msgstr "{}\n\nIl file può essere ripristinato dal cestino – Kladde++ non elimina mai definitivamente. La scheda viene chiusa{}."
 
-#: src/tabmenu.rs:130
+#: src/tabmenu.rs:132
 #, rust-format
 msgid "{} (es wird nie endgültig gelöscht)"
 msgstr "{} (non si elimina mai nulla definitivamente)"
 
-#: src/tabmenu.rs:192
+#: src/tabmenu.rs:194
 #: src/workspace.rs:530
 msgid "Im Dateimanager zeigen"
 msgstr "Mostra nel gestore file"
@@ -7996,16 +8218,16 @@ msgstr "è un collegamento simbolico – non scritto"
 msgid "keine normale Datei"
 msgstr "non è un file normale"
 
-#: src/textio.rs:1139
+#: src/textio.rs:1172
 msgid "ungültiger Ordnername"
 msgstr "nome della cartella non valido"
 
-#: src/textio.rs:1315
+#: src/textio.rs:1348
 msgid "kein Dateiname"
 msgstr "nessun nome di file"
 
-#: src/textio.rs:1337
-#: src/textio.rs:1383
+#: src/textio.rs:1370
+#: src/textio.rs:1416
 msgid "keine temporäre Datei möglich"
 msgstr "nessun file temporaneo possibile"
 
@@ -8059,7 +8281,7 @@ msgstr "la destinazione «{}» non è un file normale di tua proprietà"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "«{}» è un collegamento – non scritto, resta com'è: {e}"
 
-#: src/textio.rs:1157
+#: src/textio.rs:1190
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "«{}» è un collegamento o non è una cartella – non seguito"
@@ -8138,6 +8360,10 @@ msgstr "{} temi aggiuntivi sono in sezioni proprie sotto i temi standard"
 msgid "Zeichenkette wird nicht geschlossen"
 msgstr "La stringa non è chiusa"
 
+#: src/tools.rs:134
+msgid "\\u braucht vier Hexadezimalziffern"
+msgstr "\\u richiede quattro cifre esadecimali"
+
 #: src/tools.rs:139
 msgid "Ungültige Escape-Sequenz"
 msgstr "Sequenza di escape non valida"
@@ -8149,6 +8375,10 @@ msgstr "Carattere di controllo in una stringa (scrivi \\n, \\t …)"
 #: src/tools.rs:158
 msgid "Zahlen dürfen nicht mit 0 beginnen"
 msgstr "I numeri non devono iniziare con 0"
+
+#: src/tools.rs:166
+msgid "Ziffer erwartet"
+msgstr "Cifra attesa"
 
 #: src/tools.rs:171
 msgid "Ziffer nach dem Dezimalpunkt erwartet"
@@ -8234,6 +8464,12 @@ msgstr "Tag di chiusura senza apertura"
 msgid "„>“ erwartet"
 msgstr "«>» atteso"
 
+#: src/tools.rs:496
+#: src/tools.rs:521
+#: src/udl.rs:112
+msgid "Kommentar"
+msgstr "Commento"
+
 #: src/tools.rs:499
 msgid "„--“ ist in einem Kommentar nicht erlaubt"
 msgstr "«--» non è consentito in un commento"
@@ -8249,6 +8485,11 @@ msgstr "CDATA è consentito solo all'interno di un elemento"
 #: src/tools.rs:513
 msgid "DOCTYPE ist nur einmal vor dem Wurzelelement erlaubt"
 msgstr "DOCTYPE è consentito una sola volta prima dell'elemento radice"
+
+#: src/tools.rs:521
+#: src/tools.rs:542
+msgid "Verarbeitungsanweisung"
+msgstr "Istruzione di elaborazione"
 
 #: src/tools.rs:527
 msgid "DOCTYPE wird nicht geschlossen"
@@ -8273,6 +8514,10 @@ msgstr "Testo fuori dall'elemento radice"
 #: src/tools.rs:733
 msgid "Die Länge passt nicht zu Base64 (Text abgeschnitten?)"
 msgstr "La lunghezza non è adatta a Base64 (testo troncato?)"
+
+#: src/tools.rs:802
+msgid "Ungerade Anzahl Hexadezimalziffern"
+msgstr "Numero dispari di cifre esadecimali"
 
 #: src/tools.rs:866
 msgid "keine normale Datei (Gerät, FIFO, /proc, /sys, /dev)"
@@ -8347,6 +8592,10 @@ msgstr "Il risultato non è un testo UTF-8 valido (il byte {} non è adatto) –
 #: src/tools_ui.rs:139
 msgid "Umwandlung nicht möglich"
 msgstr "Conversione impossibile"
+
+#: src/tools_ui.rs:205
+msgid "ganzes Dokument"
+msgstr "intero documento"
 
 #: src/tools_ui.rs:252
 msgid "In die Zwischenablage kopiert"
@@ -8496,10 +8745,6 @@ msgstr "Esiste già un linguaggio «{new_name}»."
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "«{}» non può essere colorato:\n{}"
-
-#: src/udl.rs:112
-msgid "Kommentar"
-msgstr "Commento"
 
 #: src/udl.rs:112
 msgid "Zeilenkommentar"
@@ -8678,10 +8923,6 @@ msgstr "Commento di blocco – inizi"
 msgid "Blockkommentar – Enden (in derselben Reihenfolge)"
 msgstr "Commento di blocco – fine (nello stesso ordine)"
 
-#: src/udleditor.rs:216
-msgid "Zahlen"
-msgstr "Numeri"
-
 #: src/udleditor.rs:217
 msgid "Präfixe (z. B. 0x 0b)"
 msgstr "Prefissi (ad es. 0x 0b)"
@@ -8770,6 +9011,7 @@ msgid "Sprache entfernen?"
 msgstr "Rimuovere il linguaggio?"
 
 #: src/udleditor.rs:427
+#: src/udlui.rs:213
 msgid "_Entfernen"
 msgstr "_Rimuovi"
 
@@ -8798,6 +9040,10 @@ msgstr "Nuovo linguaggio {n}"
 #, rust-format
 msgid "„{}“ wird aus Kladde++ entfernt (Tabs mit dieser Sprache zeigen dann normalen Text)."
 msgstr "«{}» viene rimosso da Kladde++ (le schede con questo linguaggio mostreranno testo semplice)."
+
+#: src/udlui.rs:108
+msgid "Notepad++-Sprachen (UDL, XML)"
+msgstr "Linguaggi di Notepad++ (UDL, XML)"
 
 #: src/udlui.rs:117
 msgid "Benutzerdefinierte Sprache importieren"
@@ -8869,6 +9115,11 @@ msgstr "Linguaggio non importato"
 msgid " · aus {}"
 msgstr " · da {}"
 
+#: src/udlui.rs:204
+#, rust-format
+msgid "{} entfernen"
+msgstr "Rimuovi {}"
+
 #: src/udlui.rs:211
 #, rust-format
 msgid "„{name}“ entfernen?"
@@ -8925,6 +9176,14 @@ msgstr "Nuova cartella…"
 msgid "Pfad kopieren"
 msgstr "Copia percorso"
 
+#: src/workspace.rs:532
+msgid "Namen kopieren"
+msgstr "Copia nome"
+
+#: src/workspace.rs:538
+msgid "Aktualisieren"
+msgstr "Aggiorna"
+
 #: src/workspace.rs:540
 msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Rimuovi dall'area di lavoro"
@@ -8935,6 +9194,10 @@ msgstr "Rimuovi dall'area di lavoro"
 #: src/workspace.rs:677
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Solo all'interno delle cartelle dell'area di lavoro"
+
+#: src/workspace.rs:702
+msgid "An_legen"
+msgstr "_Crea"
 
 #: src/workspace.rs:742
 msgid "Neue Datei"
@@ -9016,14 +9279,6 @@ msgid_plural "Arbeitsbereich ({n} Ordner)"
 msgstr[0] "Area di lavoro ({n} cartella)"
 msgstr[1] "Area di lavoro ({n} cartelle)"
 
-#: src/workspace.rs:532
-msgid "Namen kopieren"
-msgstr "Copia nome"
-
-#: src/workspace.rs:538
-msgid "Aktualisieren"
-msgstr "Aggiorna"
-
 #: src/xmlmini.rs:150
 msgid "Kommentar nicht abgeschlossen"
 msgstr "Commento non chiuso"
@@ -9048,6 +9303,10 @@ msgstr "Tag non chiuso"
 msgid "Tag ohne Namen"
 msgstr "Tag senza nome"
 
+#: src/xmlmini.rs:225
+msgid "Zu viele Elemente"
+msgstr "Troppi elementi"
+
 #: src/xmlmini.rs:243
 msgid "Kein XML-Inhalt"
 msgstr "Nessun contenuto XML"
@@ -9061,6 +9320,11 @@ msgstr "Attributo «{name}» senza virgolette"
 #, rust-format
 msgid "Attribut „{name}“ nicht abgeschlossen"
 msgstr "Attributo «{name}» non chiuso"
+
+#: src/xmlmini.rs:206
+#, rust-format
+msgid "Unerwartetes </{name}>"
+msgstr "</{name}> inatteso"
 
 #: src/xmlmini.rs:210
 #, rust-format

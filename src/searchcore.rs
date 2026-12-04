@@ -264,9 +264,9 @@ fn literal_pattern(t: &str) -> String {
 pub fn match_error_text(message: &str) -> String {
     let m = message.to_lowercase();
     if m.contains("limit") || m.contains("recursion") || m.contains("stack") || m.contains("heap") {
-        "Suche abgebrochen: Ausdruck zu aufwendig".to_string()
+        crate::i18n::t("Suche abgebrochen: Ausdruck zu aufwendig").to_string()
     } else {
-        format!("Suche abgebrochen: {message}")
+        crate::tr!("Suche abgebrochen: {message}")
     }
 }
 

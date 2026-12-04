@@ -314,9 +314,9 @@ impl Editor {
             return;
         }
         let last = self.mcp_last.borrow().clone();
-        let mut title = format!("KI-Assistent verbunden ({})", self.mcp_access().label());
+        let mut title = crate::tr!("KI-Assistent verbunden ({})", crate::i18n::t(self.mcp_access().label()));
         if !last.is_empty() {
-            title.push_str(&format!(" · Letzte Aktion: {last}"));
+            title.push_str(&crate::tr!(" · Letzte Aktion: {last}"));
         }
         self.mcp_banner.set_title(&glib::markup_escape_text(&title));
         self.mcp_banner.set_revealed(true);
@@ -337,7 +337,7 @@ impl Editor {
         done: impl FnOnce(bool) + 'static,
     ) {
         let dialog = adw::AlertDialog::new(Some(heading), Some(body));
-        dialog.add_responses(&[("deny", "_Ablehnen"), ("allow", accept)]);
+        dialog.add_responses(&[("deny", crate::i18n::t("_Ablehnen")), ("allow", accept)]);
         dialog.set_response_appearance("allow", adw::ResponseAppearance::Suggested);
         dialog.set_default_response(Some("deny"));
         dialog.set_close_response("deny");
@@ -403,13 +403,13 @@ impl Editor {
             "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit.",
             peer.program,
             peer.pid,
-            self.mcp_access().label()
+            crate::i18n::t(self.mcp_access().label())
         );
         let ed = self.clone();
         self.ask(
-            "KI-Assistent verbinden?",
+            crate::i18n::t("KI-Assistent verbinden?"),
             &body,
-            "_Zulassen",
+            crate::i18n::t("_Zulassen"),
             Some(Instant::now() + mcp::APPROVAL_TIMEOUT),
             None,
             move |ok| {
@@ -441,7 +441,7 @@ impl Editor {
             Some(_) => {
                 let _ = call
                     .reply
-                    .send(Err(format!("The tool '{}' is not available in the current access mode ({}).", call.name, access.label())));
+                    .send(Err(format!("The tool '{}' is not available in the current access mode ({}).", call.name, access.label_en())));
                 return;
             }
             None => {
@@ -774,7 +774,7 @@ impl Editor {
                 "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen.",
                 d.title()
             ),
-            accept: "_Verwerfen",
+            accept: crate::i18n::t("_Verwerfen"),
             run: Box::new(move |ed: &Rc<Editor>, reply: Reply, _guard: Guard| mcp_close_now(ed, &doc, true, reply)),
         }
     }

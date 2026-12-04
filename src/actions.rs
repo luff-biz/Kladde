@@ -263,7 +263,7 @@ pub fn install(ed: &Rc<Editor>) {
         with_doc(ed, move |d| textops::sort_lines(d, SortMode::Random(seed)))
     });
     let counted = |ed: &Rc<Editor>, n: usize, what: &str| {
-        ed.toast(&format!("{n} {what} entfernt"));
+        ed.toast(&crate::tr!("{n} {what} entfernt"));
     };
     act(ed, "remove-duplicates", move |ed| {
         let ed2 = ed.clone();
@@ -271,7 +271,7 @@ pub fn install(ed: &Rc<Editor>) {
     });
     act(ed, "remove-consecutive-duplicates", move |ed| {
         let ed2 = ed.clone();
-        with_doc(ed, move |d| counted(&ed2, textops::remove_consecutive_duplicates(d), "aufeinanderfolgende Duplikate"))
+        with_doc(ed, move |d| counted(&ed2, textops::remove_consecutive_duplicates(d), crate::i18n::t("aufeinanderfolgende Duplikate")))
     });
     act(ed, "remove-empty-lines", move |ed| {
         let ed2 = ed.clone();

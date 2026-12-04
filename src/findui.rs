@@ -869,7 +869,7 @@ impl Editor {
                         ed.results.cancel.borrow_mut().take();
                         let mut msg = crate::tr!("„{text}“: {hits} {in_docs}", hits = crate::trn!(total, "{} Treffer", "{} Treffer", total), in_docs = crate::trn!(files, "in {} Dokument", "in {} Dokumenten", files));
                         if cancelled {
-                            msg.push_str(" · abgebrochen");
+                            msg.push_str(crate::i18n::t(" · abgebrochen"));
                         }
                         if ed.results.truncated.get() || total >= MAX_RESULTS {
                             msg.push_str(crate::i18n::t(" · nach 100 000 Treffern beendet"));
@@ -1145,7 +1145,7 @@ impl Editor {
                                     msg.push_str(&crate::tr!(" · {} übersprungen (binär/zu groß)", s.files_skipped));
                                 }
                                 if s.cancelled {
-                                    msg.push_str(" · abgebrochen");
+                                    msg.push_str(crate::i18n::t(" · abgebrochen"));
                                 }
                                 if s.limit_reached || ed.results.truncated.get() {
                                     msg.push_str(crate::i18n::t(" · nach 100 000 Treffern beendet"));

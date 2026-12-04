@@ -13,13 +13,16 @@ and it is not inside crate::i18n::t(…), crate::tr!(…), crate::trn!(…) or t
 Known exceptions (texts that are no UI or are translated later) are listed
 in tools/i18n_allow.txt as "file<TAB>literal".
 Exit status 1 and a list when something is found.
-Usage: tools/i18n_untranslated.py [--list]"""
+Usage: tools/i18n_untranslated.py [--list] [project root]"""
 import os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n_wrap import GERMAN, SKIP_FILES, SKIP_LINE, STR  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# (issue #25) another project tree can be checked: tools/i18n_untranslated.py <root>
+if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]):
+    HERE = os.path.abspath(sys.argv[1])
 SRC = os.path.join(HERE, "src")
 
 # calls whose (first) argument is shown
@@ -34,8 +37,50 @@ WRAPPED = re.compile(r"(i18n::t\(\s*$|\bt\(\s*$|tr!\(\s*$|trn!\(\s*$|trn!\([^\x2
 WORDS = re.compile(r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß0-9 .,:;!?()/'„“–…+-]{2,}$")
 
 
+def _po_words(path, field):
+    """Lower-case words (4+ letters) of the msgids (field "msgid") or msgstrs of a catalogue."""
+    out = set()
+    p = os.path.join(HERE, "po", path)
+    if not os.path.exists(p):
+        return out
+    for line in open(p, encoding="utf-8"):
+        if line.startswith(field + " ") or (field == "msgstr" and line.startswith("msgstr[")):
+            out.update(w.lower() for w in re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", line.split(" ", 1)[1]))
+    return out
+
+
+# issue #25: a word of the German source texts that the English catalogue never uses
+# (verbinden, zulassen, ablehnen …) marks a German literal – not only a fixed word list
+GERMAN_ONLY = _po_words("de.po", "msgid") - _po_words("en.po", "msgstr")
+
+
 def german(s):
-    return bool(GERMAN.search(s.replace("_", "")))
+    t = s.replace("_", "")
+    if GERMAN.search(t):
+        return True
+    return any(w.lower() in GERMAN_ONLY for w in re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", t))
+
+
+TABLE_FILES = {"menus.rs", "tabmenu.rs"}
+
+
+def technical(lit):
+    if "::" in lit or lit.lstrip().startswith("<") or lit.startswith("--"):
+        return True
+    if re.fullmatch(r"\$\([A-Z_]+\)", lit) or (re.fullmatch(r"[a-z0-9_.-]+", lit) and re.search(r"[0-9_.-]", lit)):
+        return True
+    if not re.search(r"\s", lit) and re.search(r"[{}/<>.$#]", lit):
+        return True
+    if re.match(r"^[a-z_]+ = ", lit):
+        return True
+    # only placeholders and punctuation (debug output of checks)
+    return not re.search(r"[A-Za-zÄÖÜäöüß]", re.sub(r"\{[^}]*\}", "", lit))
+
+
+# issue #25: a label with a mnemonic ("_Verwerfen", "Speichern _unter …") is always shown
+MNEMONIC = re.compile(r"^(?=.*[A-Za-zÄÖÜäöü]{2})(?:.*[\s(])?_[A-Za-zÄÖÜäöü?]")
+# issue #25: the answers of a dialog ("discard", "_Verwerfen") and the fields of a question
+TUPLE_OR_FIELD = re.compile(r'\(\s*"[a-z][a-z0-9-]*",\s*&?$|\b(heading|body|accept|title|subtitle|label|tooltip)\s*:\s*&?$')
 
 
 def allowed():
@@ -105,8 +150,18 @@ def scan(path, allow):
             # standard abbreviations (control character names like NUL, RLO, ZWSP)
             if re.fullmatch(r"[A-Z0-9]{2,5}", lit):
                 continue
-            sink = bool(SINKS.search(before)) and bool(WORDS.match(lit)) and not re.fullmatch(r"[a-z0-9_.:-]+", lit)
-            if german(lit) or sink:
+            # (issue #25) technical strings: paths, Rust paths, keys, file names, accelerators,
+            # $(VARIABLES), command line options, markup templates, pure placeholders
+            if technical(lit):
+                continue
+            # (issue #25) the menu tables of menus.rs and tabmenu.rs translate their labels
+            # themselves (section/sub/item → t_owned): ("Label", "win.action")
+            after = code[m.end():m.end() + 12]
+            if name in TABLE_FILES and (re.match(r'",?\s*"(win|app)\.', '"' + after) or re.search(r"\b(sub|item|section)\(\s*&?\[?\(?\s*$", before)):
+                continue
+            sink = bool(SINKS.search(before) or TUPLE_OR_FIELD.search(before)) and bool(WORDS.match(lit.lstrip("_"))) and not re.fullmatch(r"[a-z0-9_.:-]+", lit)
+            mnemonic = bool(MNEMONIC.match(lit)) and not re.fullmatch(r"[A-Za-z0-9_]+", lit.replace("_", "", 1).replace(" ", "")) or bool(re.fullmatch(r"_[A-ZÄÖÜ][a-zäöüß]+", lit))
+            if german(lit) or sink or mnemonic:
                 # a German literal used as a key or compared is no text that is shown
                 after = code[m.end():m.end() + 6]
                 if re.match(r"\s*(=>|==|!=|\))\s*\{?", after) and not sink and re.search(r"(==|!=|match|\bif\b|=>\s*$)", before[-12:] + after):

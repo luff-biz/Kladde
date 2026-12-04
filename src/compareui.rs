@@ -484,7 +484,7 @@ fn show(a: &Document, b: &Document, diff: Diff, edits: (u64, u64), coarse: bool)
     render_side(b, &diff, false);
     let (add, del, chg) = diff.counts();
     let mut text = if diff.blocks.is_empty() {
-        "Keine Unterschiede".to_string()
+        crate::i18n::t("Keine Unterschiede").to_string()
     } else {
         crate::tr!("{add} hinzugefügt · {del} entfernt · {chg} geändert ({} Abweichungen)", diff.blocks.len())
     };

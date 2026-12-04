@@ -421,10 +421,10 @@ fn handle_end(ed: &Rc<Editor>, e: Event) -> bool {
 /// would only be a number.
 pub fn exit_text(code: Option<i32>, signal: Option<i32>, stopped: bool) -> String {
     match (stopped, signal, code) {
-        (true, _, _) => "durch Signal beendet (gestoppt)".to_string(),
-        (false, Some(s), _) => format!("durch Signal beendet ({})", signal_name(s)),
+        (true, _, _) => crate::i18n::t("durch Signal beendet (gestoppt)").to_string(),
+        (false, Some(s), _) => crate::tr!("durch Signal beendet ({})", signal_name(s)),
         (false, None, Some(c)) => format!("Exit-Code {c}"),
-        _ => "beendet".to_string(),
+        _ => crate::i18n::t("beendet").to_string(),
     }
 }
 

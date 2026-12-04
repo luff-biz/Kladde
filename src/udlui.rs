@@ -89,7 +89,7 @@ pub fn refresh(ed: &Rc<Editor>, removed: Option<&str>) {
 /// Imports a UDL file (checks, the language menu). Ok(imported names).
 pub fn import_path(ed: &Rc<Editor>, path: &Path) -> Result<Vec<String>, String> {
     let (bytes, _) = crate::safeopen::read_regular(path, crate::xmlmini::MAX_BYTES as u64).map_err(|e| e.to_string())?;
-    let text = String::from_utf8(bytes).map_err(|_| "Keine UTF-8-Textdatei".to_string())?;
+    let text = String::from_utf8(bytes).map_err(|_| crate::i18n::t("Keine UTF-8-Textdatei").to_string())?;
     let source = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let names = crate::udl::import_text(&text, &source)?;
     refresh(ed, None);
@@ -105,7 +105,7 @@ pub fn remove(ed: &Rc<Editor>, id: &str) -> Result<(), String> {
 
 fn import_dialog(ed: &Rc<Editor>, then: impl Fn() + 'static) {
     let filter = gtk::FileFilter::new();
-    filter.set_name(Some("Notepad++-Sprachen (UDL, XML)"));
+    filter.set_name(Some(crate::i18n::t("Notepad++-Sprachen (UDL, XML)")));
     filter.add_pattern("*.xml");
     filter.add_pattern("*.XML");
     let all = gtk::FileFilter::new();
@@ -201,7 +201,7 @@ pub fn dialog(ed: &Rc<Editor>) {
                 );
                 let row = adw::ActionRow::builder().title(glib::markup_escape_text(&s.name).as_str()).subtitle(glib::markup_escape_text(&sub).as_str()).build();
                 let del = gtk::Button::builder().icon_name("user-trash-symbolic").valign(gtk::Align::Center).tooltip_text(crate::i18n::t("Entfernen")).css_classes(["flat"]).build();
-                del.update_property(&[gtk::accessible::Property::Label(&format!("{} entfernen", s.name))]);
+                del.update_property(&[gtk::accessible::Property::Label(&crate::tr!("{} entfernen", s.name))]);
                 let (id, name, w2) = (s.id.clone(), s.name.clone(), w.clone());
                 let list2 = list.clone();
                 del.connect_clicked(move |_| {
@@ -210,7 +210,7 @@ pub fn dialog(ed: &Rc<Editor>) {
                     ed.choose(
                         &crate::tr!("„{name}“ entfernen?"),
                         crate::i18n::t("Die Sprache verschwindet aus der Sprachauswahl; offene Tabs mit dieser Sprache werden zu normalem Text. Die importierte Datei selbst bleibt unberührt."),
-                        &[("cancel", crate::i18n::t("_Abbrechen"), None), ("remove", "_Entfernen", Some(adw::ResponseAppearance::Destructive))],
+                        &[("cancel", crate::i18n::t("_Abbrechen"), None), ("remove", crate::i18n::t("_Entfernen"), Some(adw::ResponseAppearance::Destructive))],
                         move |r| {
                             if r == "remove" {
                                 match remove(&ed2, &id) {

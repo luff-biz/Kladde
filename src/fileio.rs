@@ -1227,14 +1227,14 @@ impl Editor {
                     &if guessed {
                         vec![
                             ("cancel", crate::i18n::t("_Abbrechen"), None),
-                            ("show", "_Zur Stelle springen", None),
+                            ("show", crate::i18n::t("_Zur Stelle springen"), None),
                             ("utf8", crate::i18n::t("Als _UTF-8 speichern"), None),
                             ("reload", crate::i18n::t("Mit anderer _Kodierung neu laden"), Some(adw::ResponseAppearance::Suggested)),
                         ]
                     } else {
                         vec![
                             ("cancel", crate::i18n::t("_Abbrechen"), None),
-                            ("show", "_Zur Stelle springen", None),
+                            ("show", crate::i18n::t("_Zur Stelle springen"), None),
                             ("utf8", crate::i18n::t("Als _UTF-8 speichern"), Some(adw::ResponseAppearance::Suggested)),
                         ]
                     },
@@ -1490,7 +1490,7 @@ impl Editor {
             &body,
             &[
                 ("cancel", crate::i18n::t("_Abbrechen"), None),
-                ("discard", "_Verwerfen", Some(adw::ResponseAppearance::Destructive)),
+                ("discard", crate::i18n::t("_Verwerfen"), Some(adw::ResponseAppearance::Destructive)),
                 ("save", crate::i18n::t("_Speichern"), Some(adw::ResponseAppearance::Suggested)),
             ],
             move |r| match r.as_str() {
