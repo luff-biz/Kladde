@@ -1246,6 +1246,7 @@ fn commit_doc_in_background(ed: &Rc<Editor>, h: &Rc<Hex>, made_in: Enc, done: Bo
         return;
     };
     let keep_format = h.fmt.get().is_some_and(|f| f != fmt_of(&d));
+    let eol = eol_to(h, &d);
     h.saving.set(true);
     h.status.set_label(crate::i18n::t("Übernehmen wird vorbereitet …"));
     let gen0 = d.generation();
@@ -1284,7 +1285,7 @@ fn commit_doc_in_background(ed: &Rc<Editor>, h: &Rc<Hex>, made_in: Enc, done: Bo
             glib::timeout_future(std::time::Duration::ZERO).await;
         }
         // 2. what differs (worker thread)
-        let r = gio::spawn_blocking(move || prepare_edits(&text, &bytes, made_in)).await.unwrap_or_else(|_| Err(Problem::Fail("thread".into())));
+        let r = gio::spawn_blocking(move || prepare_edits(&text, &bytes, made_in, eol)).await.unwrap_or_else(|_| Err(Problem::Fail("thread".into())));
         let (Some(d), Some(h), Some(ed)) = (wd.upgrade(), wh.upgrade(), we.upgrade()) else { return };
         // (issue #4) the window was closed („Verwerfen“): nothing goes into the document
         if h.gone.get() {
@@ -1327,10 +1328,15 @@ fn commit_doc_in_background(ed: &Rc<Editor>, h: &Rc<Hex>, made_in: Enc, done: Bo
 /// (10, worker thread) The edits that turn `old` into the text of `bytes`
 /// (read in `enc`): (first character, end character, new text) in order, from a
 /// line comparison; and whether the bytes start with a BOM.
-fn prepare_edits(old: &str, bytes: &[u8], enc: Enc) -> Result<(Vec<(usize, usize, String)>, bool), Problem> {
+fn prepare_edits(old: &str, bytes: &[u8], enc: Enc, eol: Option<crate::textio::Eol>) -> Result<(Vec<(usize, usize, String)>, bool), Problem> {
     let bom = bom_bytes(enc);
     let new_bom = !bom.is_empty() && bytes.starts_with(bom);
     let new = decode_part(&bytes[if new_bom { bom.len() } else { 0 }..], enc)?;
+    // (issue #5) the document's line ending changed since: the bytes get it
+    let new = match eol {
+        Some(e) => with_eol(&new, e),
+        None => new,
+    };
     let diff = similar::TextDiff::configure().algorithm(similar::Algorithm::Myers).timeout(std::time::Duration::from_secs(20)).diff_lines(old, new.as_str());
     let (ol, nl) = (diff.old_slices(), diff.new_slices());
     // characters before every line of the old text
@@ -1695,7 +1701,7 @@ fn try_commit(ed: &Rc<Editor>, h: &Rc<Hex>, allow: Allow) -> Result<String, Prob
             }
             match minimal {
                 Some(()) => {}
-                None => commit_whole(&d, h, h.fmt.get().filter(|_| format_changed).map(|f| f.0))?,
+                None => commit_whole(&d, h, h.fmt.get().filter(|_| format_changed).map(|f| f.0), eol_to(h, &d))?,
             }
             h.gen.set(d.generation());
             h.fmt.set(Some(fmt_of(&d)));
@@ -1831,13 +1837,17 @@ fn commit_part(d: &Rc<crate::document::Document>, h: &Rc<Hex>) -> Result<Option<
 /// (N1) `made_in`: the encoding the bytes were made in when the document's
 /// encoding, BOM or line ending changed since – they are read in that one and
 /// the document keeps its newer encoding and BOM.
-fn commit_whole(d: &Rc<crate::document::Document>, h: &Rc<Hex>, made_in: Option<Enc>) -> Result<(), Problem> {
+fn commit_whole(d: &Rc<crate::document::Document>, h: &Rc<Hex>, made_in: Option<Enc>, eol: Option<crate::textio::Eol>) -> Result<(), Problem> {
     let enc = made_in.unwrap_or_else(|| d.encoding.get());
     let bom = bom_bytes(enc);
     let new_bom = !bom.is_empty() && h.bytes.borrow().starts_with(bom);
     let text = {
         let b = h.bytes.borrow();
         decode_part(&b[if new_bom { bom.len() } else { 0 }..], enc)?
+    };
+    let text = match eol {
+        Some(e) => with_eol(&text, e),
+        None => text,
     };
     h.own_change.set(true);
     let r = d.edit(crate::macro_rec::Origin::Command, |b| {
@@ -1855,6 +1865,22 @@ fn commit_whole(d: &Rc<crate::document::Document>, h: &Rc<Hex>, made_in: Option<
     }
     h.own_change.set(false);
     Ok(())
+}
+
+/// Issue #5: the line ending the bytes must get when they go into the document –
+/// the document's line ending changed since the bytes were made (they still
+/// have the old breaks); None: they are kept as they are.
+fn eol_to(h: &Hex, d: &crate::document::Document) -> Option<crate::textio::Eol> {
+    h.fmt.get().filter(|f| f.2 != d.eol.get()).map(|_| d.eol.get())
+}
+
+/// Every line break of `text` (LF, CRLF, CR) as `eol`.
+fn with_eol(text: &str, eol: crate::textio::Eol) -> String {
+    let lf = text.replace("\r\n", "\n").replace('\r', "\n");
+    match eol {
+        crate::textio::Eol::Lf => lf,
+        e => lf.replace('\n', e.as_str()),
+    }
 }
 
 /// (N1) Encoding, BOM and line ending of a document.
@@ -1886,6 +1912,27 @@ mod tests {
         assert_eq!(find(&b, b"xyz", 0), None);
         assert_eq!(char_of_byte("aä€b".as_bytes(), 6, Enc::Utf8), 3);
         assert_eq!(byte_of_char("aä€b", 3, Enc::Utf8, false), 6);
+    }
+
+    /// Issue #5: bytes made before a change of the line ending get the
+    /// document's line ending when they are applied (at once and in the background)
+    #[test]
+    fn i5_applied_bytes_take_the_documents_line_ending() {
+        use crate::textio::Eol;
+        assert_eq!(with_eol("a\r\nb\rc\n", Eol::Lf), "a\nb\nc\n");
+        assert_eq!(with_eol("a\r\nb\n", Eol::Cr), "a\rb\r");
+        assert_eq!(with_eol("a\nb\r", Eol::CrLf), "a\r\nb\r\n");
+        // the background path: old text with LF, bytes still with CRLF and one change
+        let old = "eins\nzwei\ndrei\n".repeat(1000);
+        let bytes = "Eins\r\nzwei\r\ndrei\r\n".to_string() + &"eins\r\nzwei\r\ndrei\r\n".repeat(999);
+        let (edits, _) = prepare_edits(&old, bytes.as_bytes(), Enc::Utf8, Some(Eol::Lf)).unwrap();
+        let mut t = old.clone();
+        for (a, b, seg) in edits.iter().rev() {
+            let (ba, bb) = (t.char_indices().nth(*a).map(|x| x.0).unwrap_or(t.len()), t.char_indices().nth(*b).map(|x| x.0).unwrap_or(t.len()));
+            t.replace_range(ba..bb, seg);
+        }
+        assert!(!t.contains('\r') && t.starts_with("Eins\nzwei"), "{:?}", &t[..20]);
+        assert_eq!(edits.len(), 1, "only the changed line");
     }
 
     #[test]

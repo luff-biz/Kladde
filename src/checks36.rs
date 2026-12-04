@@ -107,6 +107,7 @@ pub fn round36_checks(ed: &Rc<Editor>) {
         "filerace" => filerace(),
         "race" => race(),
         "quit" => quit(),
+        "eol" => eol(),
         _ => VecDeque::new(),
     };
     go(
@@ -348,4 +349,44 @@ fn put_n(n: Rc<Cell<u32>>) {
 }
 fn get_n() -> u32 {
     N.with(|x| x.borrow().as_ref().map(|n| n.get()).unwrap_or(0))
+}
+
+// ------------------------------------------------------------------ #5
+fn eol() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    // (the background path of big documents: unit test i5_… in hexview.rs)
+    for &(big, target) in &[(false, "lf"), (false, "cr")] {
+        s.push_back(Box::new(move |ed| {
+            let line = "Zeile mit Text\r\n";
+            let text = if big { line.repeat(3 * 1024 * 1024 / line.len()) } else { line.repeat(3) };
+            let d = doc(ed, &text, Eol::CrLf);
+            put("e", &d);
+            ed.select_doc(&d);
+            let h = crate::hexview::open_doc(ed).unwrap();
+            if let Some(a) = ed.actions.lookup_action("eol") {
+                a.change_state(&target.to_variant());
+            }
+            h.set_cursor(0);
+            h.put(b'z');
+            set_flag(0);
+            crate::hexview::commit_with_then(ed, &h, crate::hexview::Allow { stale: true, ..Default::default() }, |ok| set_flag(if ok { 1 } else { 2 }));
+            W::Until(Box::new(|| flag() != 0), 60000)
+        }));
+        s.push_back(Box::new(move |ed| {
+            let d = get("e");
+            let t = d.text();
+            let want = if target == "lf" { Eol::Lf } else { Eol::Cr };
+            let breaks_ok = match want {
+                Eol::Lf => !t.contains('\r'),
+                _ => !t.contains('\n'),
+            };
+            check(&format!("5-apply-anyway-keeps-{target}{}", if big { "-big" } else { "" }), d.eol.get() == want && breaks_ok && t.starts_with("zeile"), format!("eol {:?}, CR in text {}, LF in text {}, start {:?}", d.eol.get(), t.contains('\r'), t.contains('\n'), &t[..t.len().min(8)]));
+            close_dialogs(ed);
+            hexes_close();
+            d.buffer.set_modified(false);
+            ed.close_doc(&d);
+            W::Ms(300)
+        }));
+    }
+    s
 }
