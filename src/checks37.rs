@@ -102,6 +102,7 @@ pub fn round37_checks(ed: &Rc<Editor>) {
     let s = match part.as_str() {
         "fulldisk" => fulldisk(),
         "clipboard" => clipboard(),
+        "deleted" => deleted(),
         _ => VecDeque::new(),
     };
     go(
@@ -373,6 +374,80 @@ fn clipboard() -> VecDeque<S> {
         go(ed2, steps, Box::new(|_| set_flag(9)));
         set_flag(0);
         W::Until(Box::new(|| flag() == 9), 300_000)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #13 deleted outside
+
+fn deleted() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let d = dir();
+        std::fs::write(d.join("del-clean.txt"), "Nur noch im Editor\n").unwrap();
+        std::fs::write(d.join("del-mod.txt"), "geaendert\n").unwrap();
+        open(ed, "dc", &d.join("del-clean.txt"));
+        open(ed, "dm", &d.join("del-mod.txt"));
+        W::Until(Box::new(|| try_get("dc").is_some() && try_get("dm").is_some()), 8000)
+    }));
+    s.push_back(Box::new(|ed| {
+        append(&get("dm"), "EDITOR");
+        std::fs::remove_file(dir().join("del-clean.txt")).unwrap();
+        std::fs::remove_file(dir().join("del-mod.txt")).unwrap();
+        // the tab of the clean one is shown again (a tab switch checks the disk too)
+        ed.select_doc(&get("dm"));
+        ed.select_doc(&get("dc"));
+        W::Ms(2000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("dc");
+        check("13-deleted-file-counts-as-missing", d.missing.get(), format!("missing={} modified={} notice={:?}", d.missing.get(), d.is_modified(), d.notice.get()));
+        let path = dir().join("del-clean.txt").display().to_string();
+        let kept = ed.build_session().is_some_and(|s| s.tabs.iter().any(|t| t.path.as_deref() == Some(path.as_str()) && t.text.as_deref() == Some("Nur noch im Editor\n")));
+        check("13-session-keeps-the-text", kept, "");
+        close_dialogs(ed);
+        ed.close_doc(&d);
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|ed| {
+        let q = dialog(ed);
+        check("13-closing-asks", q.is_some() && is_open(ed, "dc"), format!("{q:?} still open {}", is_open(ed, "dc")));
+        // "Abbrechen": the tab stays
+        answer(ed, "cancel");
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        check("13-cancel-keeps-the-tab", is_open(ed, "dc"), "");
+        close_dialogs(ed);
+        if is_open(ed, "dc") {
+            ed.close_doc(&get("dc"));
+        }
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|ed| {
+        answer(ed, "discard");
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let last = ed.closed_tabs.borrow().last().map(|t| (t.uri.clone(), t.text.clone()));
+        let ok = !is_open(ed, "dc") && last.as_ref().is_some_and(|(u, t)| u.as_deref().is_some_and(|u| u.ends_with("del-clean.txt")) && t.as_deref() == Some("Nur noch im Editor\n"));
+        check("13-closed-tab-keeps-the-text", ok, format!("{last:?}"));
+        // "Zuletzt geschlossenen Tab öffnen" brings the text back
+        ed.reopen_closed_tab();
+        W::Ms(600)
+    }));
+    s.push_back(Box::new(|ed| {
+        let back = ed.docs.borrow().iter().find(|d| d.location().ends_with("del-clean.txt")).cloned();
+        check("13-reopened-tab-has-the-text", back.as_ref().is_some_and(|d| d.text() == "Nur noch im Editor\n"), format!("{:?}", back.as_ref().map(|d| d.text())));
+        close_dialogs(ed);
+        let all: Vec<_> = ed.docs.borrow().clone();
+        for d in &all {
+            d.buffer.set_modified(false);
+            d.missing.set(false);
+            ed.close_doc(d);
+        }
+        close_dialogs(ed);
+        W::Ms(100)
     }));
     s
 }

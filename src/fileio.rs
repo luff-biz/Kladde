@@ -944,15 +944,35 @@ impl Editor {
     }
 
     /// Shows the "changed by another program" banner when that is the case (asynchronously).
-    pub fn check_disk(&self, doc: &Rc<Document>) {
+    pub fn check_disk(self: &Rc<Self>, doc: &Rc<Document>) {
         let Some(file) = doc.file.borrow().clone() else { return };
         if doc.placeholder.get() || doc.monitoring.get() {
             // a monitored file follows the disk by itself (monitor.rs)
             return;
         }
-        let d = doc.clone();
+        let (d, ed) = (doc.clone(), Rc::downgrade(self));
         glib::spawn_future_local(async move {
             let p = probe(&file).await;
+            // issue #13: a deleted (or moved) file: the text is only in Kladde++ now –
+            // closing and quitting ask, the session and the closed tabs keep it
+            if p == Probe::Missing && d.stamp.get().is_some() {
+                if !d.missing.replace(true) {
+                    d.show_notice(Notice::Missing, &crate::tr!("„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an.", d.location()));
+                    if let Some(ed) = ed.upgrade() {
+                        ed.update_tab(&d);
+                        ed.sync_doc_action_states();
+                        ed.schedule_session_save();
+                    }
+                }
+                return;
+            }
+            if d.missing.get() && matches!(p, Probe::Exists(_)) {
+                // it is back (another program put it there again)
+                d.missing.set(false);
+                if let Some(ed) = ed.upgrade() {
+                    ed.update_tab(&d);
+                }
+            }
             if d.differs_from(&p) && d.notice.get() != Notice::ChangedOnDisk {
                 let what = if p == Probe::Missing { crate::i18n::t("gelöscht oder verschoben") } else { crate::i18n::t("geändert") };
                 d.show_notice(Notice::ChangedOnDisk, &crate::tr!("Die Datei wurde außerhalb von Kladde++ {what}."));
@@ -1433,7 +1453,11 @@ impl Editor {
 
     /// Asks whether to save the given documents; `then(true)` when it's fine to go on.
     pub fn ask_save_then(self: &Rc<Self>, docs: Vec<Rc<Document>>, then: impl Fn(bool) + 'static) {
-        let names: Vec<String> = docs.iter().map(|d| format!("• {}", d.title())).collect();
+        // issue #13: a file deleted outside Kladde++ says so
+        let names: Vec<String> = docs
+            .iter()
+            .map(|d| if d.missing.get() && !d.is_modified() { crate::tr!("• {} (Datei gelöscht oder verschoben)", d.title()) } else { format!("• {}", d.title()) })
+            .collect();
         let heading = if docs.len() == 1 { crate::i18n::t("Änderungen speichern?") } else { crate::i18n::t("Alle Änderungen speichern?") };
         let body = crate::tr!("Ungespeicherte Änderungen gehen sonst verloren.\n\n{}", names.join("\n"));
         let ed = self.clone();

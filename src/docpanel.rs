@@ -35,7 +35,7 @@ fn folder_of(d: &Document) -> String {
 
 fn status_of(d: &Document) -> String {
     let mut s = String::new();
-    if d.is_modified() {
+    if d.unsaved() {
         s.push('●');
     }
     if d.user_readonly.get() {
@@ -167,7 +167,7 @@ pub fn selected(ed: &Editor, sel: &gtk::MultiSelection) -> Vec<Rc<Document>> {
 pub fn save_docs(ed: &Rc<Editor>, docs: &[Rc<Document>]) {
     for d in docs {
         if d.file.borrow().is_some() {
-            if d.is_modified() {
+            if d.unsaved() {
                 ed.save_doc(d, |_| {});
             }
         } else {

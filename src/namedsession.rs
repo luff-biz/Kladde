@@ -594,7 +594,7 @@ pub fn load(ed: &Rc<Editor>, s: NamedSession) {
 
 fn load_checked(ed: &Rc<Editor>, s: NamedSession) {
     let docs: Vec<Rc<Document>> = ed.docs_in_tab_order().into_iter().filter(|d| !d.temp.get()).collect();
-    let unsaved: Vec<Rc<Document>> = docs.iter().filter(|d| d.is_modified() && !(d.file.borrow().is_none() && d.buffer.char_count() == 0)).cloned().collect();
+    let unsaved: Vec<Rc<Document>> = docs.iter().filter(|d| d.unsaved() && !(d.file.borrow().is_none() && d.buffer.char_count() == 0)).cloned().collect();
     let w = Rc::downgrade(ed);
     let go = move |ok: bool| {
         let Some(ed) = w.upgrade() else { return };

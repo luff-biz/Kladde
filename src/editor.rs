@@ -918,7 +918,7 @@ impl Editor {
             if let Some(id) = ed.session_timer.borrow_mut().take() {
                 id.remove();
             }
-            let dirty: Vec<Rc<Document>> = ed.docs.borrow().iter().filter(|d| d.is_modified()).cloned().collect();
+            let dirty: Vec<Rc<Document>> = ed.docs.borrow().iter().filter(|d| d.unsaved()).cloned().collect();
             let keep_in_session = ed.settings.borrow().restore_session && !ed.nosession.get();
             match ed.save_session_now() {
                 Ok(()) if keep_in_session || dirty.is_empty() => {
@@ -947,7 +947,7 @@ impl Editor {
                         move |r| {
                             if r == "save" {
                                 let dirty: Vec<Rc<Document>> =
-                                    ed2.docs.borrow().iter().filter(|d| d.is_modified()).cloned().collect();
+                                    ed2.docs.borrow().iter().filter(|d| d.unsaved()).cloned().collect();
                                 let ed3 = ed2.clone();
                                 ed2.ask_save_then(dirty, move |ok| {
                                     if ok {

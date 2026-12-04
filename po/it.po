@@ -65,7 +65,7 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Nessun'altra occorrenza"
 
 #: src/actions.rs:740
-#: src/document.rs:491
+#: src/document.rs:498
 #: src/editor.rs:514
 #: src/panels.rs:125
 msgid "Normaler Text"
@@ -1218,7 +1218,7 @@ msgid "Allgemein"
 msgstr "Generale"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1697
+#: src/fileio.rs:1721
 msgid "Sitzung"
 msgstr "Sessione"
 
@@ -1613,61 +1613,61 @@ msgid "Texteditor"
 msgstr "Editor di testo"
 
 #: src/document.rs:333
-#: src/document.rs:854
+#: src/document.rs:861
 msgid "Ausblenden"
 msgstr "Nascondi"
 
-#: src/document.rs:788
+#: src/document.rs:795
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Il contenuto non è stato acquisito completamente: il documento è in sola lettura perché nulla vada perso."
 
-#: src/document.rs:790
+#: src/document.rs:797
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Il contenuto del file non è stato acquisito completamente nell'editor."
 
-#: src/document.rs:851
+#: src/document.rs:858
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "Ricarica"
 
-#: src/document.rs:852
+#: src/document.rs:859
 msgid "Erneut versuchen"
 msgstr "Riprova"
 
-#: src/document.rs:534
+#: src/document.rs:541
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Una riga supera i 100 000 caratteri: il linguaggio «{}» non viene applicato a questo documento (altrimenti la finestra si bloccherebbe)"
 
-#: src/document.rs:800
+#: src/document.rs:807
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Alcune sequenze di byte di questo file verrebbero scritte diversamente in {} al salvataggio (caratteri ambigui). Il salvataggio modifica il file, solo dopo aver chiesto."
 
-#: src/document.rs:808
+#: src/document.rs:815
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Leggendo come {} alcuni caratteri non sono stati convertiti (sostituiti con �). Il salvataggio modificherebbe il file, solo dopo aver chiesto."
 
-#: src/document.rs:816
+#: src/document.rs:823
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Fine riga miste ({}). Vengono mantenute al salvataggio; le nuove righe ricevono {}. Per uniformarle: barra di stato → fine riga."
 
-#: src/document.rs:833
+#: src/document.rs:840
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Attenzione: il file contiene {n} caratteri invisibili che cambiano la direzione di scrittura (il primo alla riga {line}). Possono far sembrare testo e codice diversi da come sono («Trojan Source»). Per vederli: Visualizza → Mostra simboli → Caratteri non stampabili."
 
-#: src/document.rs:939
+#: src/document.rs:946
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "«{}» non è raggiungibile al momento ({why}). La scheda resta; non viene sovrascritto nulla."
 
 #: src/editor.rs:216
-#: src/tabs.rs:685
+#: src/tabs.rs:688
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1872,7 +1872,7 @@ msgid "Zwischenablage"
 msgstr "Appunti"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1652
+#: src/fileio.rs:1676
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Impossibile salvare la sessione"
 
@@ -2101,166 +2101,166 @@ msgstr "Aperto in modo ridotto: sola lettura, senza a capo automatico"
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Questo documento non è mai stato salvato."
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1327
 #: src/fileio.rs:922
 msgid "Neu laden fehlgeschlagen"
 msgstr "Ricaricamento non riuscito"
 
 #: src/fileio.rs:929
-#: src/mcp_tools.rs:734
+#: src/mcp_tools.rs:768
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Scartare le modifiche non salvate?"
 
-#: src/fileio.rs:1297
+#: src/fileio.rs:1317
 #: src/fileio.rs:934
 msgid "_Neu laden"
 msgstr "_Ricarica"
 
-#: src/fileio.rs:957
+#: src/fileio.rs:977
 msgid "gelöscht oder verschoben"
 msgstr "eliminato o spostato"
 
-#: src/fileio.rs:957
+#: src/fileio.rs:977
 msgid "geändert"
 msgstr "modificato"
 
-#: src/fileio.rs:1018
+#: src/fileio.rs:1038
 msgid "Speichern nicht möglich"
 msgstr "Salvataggio impossibile"
 
-#: src/fileio.rs:1018
+#: src/fileio.rs:1038
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Questo file non era raggiungibile; il suo contenuto non è mai stato caricato."
 
-#: src/fileio.rs:1023
+#: src/fileio.rs:1043
 msgid "Speichern unter"
 msgstr "Salva come"
 
-#: src/fileio.rs:1083
+#: src/fileio.rs:1103
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "Il file è aperto in un'altra scheda"
 
-#: src/fileio.rs:1087
+#: src/fileio.rs:1107
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – con modifiche non salvate"
 
-#: src/fileio.rs:1089
-#: src/fileio.rs:1161
-#: src/fileio.rs:1298
+#: src/fileio.rs:1109
+#: src/fileio.rs:1181
+#: src/fileio.rs:1318
 #: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "S_ovrascrivi"
 
-#: src/fileio.rs:1135
-#: src/fileio.rs:1142
-#: src/fileio.rs:1333
-#: src/tabs.rs:678
+#: src/fileio.rs:1155
+#: src/fileio.rs:1162
+#: src/fileio.rs:1353
+#: src/tabs.rs:681
 msgid "Nicht gespeichert"
 msgstr "Non salvato"
 
-#: src/fileio.rs:1156
+#: src/fileio.rs:1176
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Sovrascrivere il contenuto originale?"
 
-#: src/fileio.rs:1186
+#: src/fileio.rs:1206
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Alcuni caratteri non rientrano nella codifica"
 
-#: src/fileio.rs:1200
-#: src/fileio.rs:1207
+#: src/fileio.rs:1220
+#: src/fileio.rs:1227
 msgid "Als _UTF-8 speichern"
 msgstr "Salva come _UTF-8"
 
-#: src/fileio.rs:1201
+#: src/fileio.rs:1221
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Ricarica con un'altra _codifica"
 
-#: src/fileio.rs:1218
+#: src/fileio.rs:1238
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Barra di stato → Codifica → gruppo → «Ricarica con codifica»"
 
-#: src/fileio.rs:1253
+#: src/fileio.rs:1273
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "Il file non è stato letto senza perdite"
 
-#: src/fileio.rs:1255
+#: src/fileio.rs:1275
 msgid "_Trotzdem speichern"
 msgstr "_Salva comunque"
 
-#: src/fileio.rs:1275
+#: src/fileio.rs:1295
 msgid "Speicherort nicht erreichbar"
 msgstr "Posizione non raggiungibile"
 
-#: src/fileio.rs:1290
+#: src/fileio.rs:1310
 #: src/hexview.rs:1408
 #: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "Il file è stato modificato dall'esterno"
 
-#: src/fileio.rs:1351
-#: src/fileio.rs:1431
+#: src/fileio.rs:1371
+#: src/fileio.rs:1451
 msgid "Speichern fehlgeschlagen"
 msgstr "Salvataggio non riuscito"
 
-#: src/fileio.rs:1368
+#: src/fileio.rs:1388
 #: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Tempo scaduto durante la copia di backup"
 
-#: src/fileio.rs:1373
+#: src/fileio.rs:1393
 #: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "Copia di backup impossibile"
 
-#: src/fileio.rs:1375
+#: src/fileio.rs:1395
 #: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "_Salva senza copia di backup"
 
-#: src/fileio.rs:1437
+#: src/fileio.rs:1461
 msgid "Änderungen speichern?"
 msgstr "Salvare le modifiche?"
 
-#: src/fileio.rs:1437
+#: src/fileio.rs:1461
 msgid "Alle Änderungen speichern?"
 msgstr "Salvare tutte le modifiche?"
 
-#: src/fileio.rs:1447
+#: src/fileio.rs:1471
 #: src/hexview.rs:1638
 #: src/macros.rs:400
-#: src/mcp_tools.rs:709
+#: src/mcp_tools.rs:743
 msgid "_Speichern"
 msgstr "_Salva"
 
-#: src/fileio.rs:1595
+#: src/fileio.rs:1619
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "L'elenco delle schede è in modifica"
 
-#: src/fileio.rs:1610
+#: src/fileio.rs:1634
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "L'elenco delle schede era bloccato"
 
-#: src/fileio.rs:1641
+#: src/fileio.rs:1665
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Tempo scaduto durante il salvataggio della sessione (20 s)"
 
-#: src/fileio.rs:1738
+#: src/fileio.rs:1762
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Schede non salvate recuperate"
 
-#: src/fileio.rs:1739
+#: src/fileio.rs:1763
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "L'ultima volta Kladde++ è stato chiuso senza chiedere. Le schede non salvate sono state ripristinate."
 
-#: src/fileio.rs:1791
+#: src/fileio.rs:1815
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Il file è stato modificato fuori da Kladde++ dall'ultima sessione. Il tuo testo non salvato è conservato; Kladde++ chiede prima di salvare."
 
-#: src/fileio.rs:1799
+#: src/fileio.rs:1823
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Questo file non è stato letto senza perdite; salvataggio solo dopo aver chiesto."
 
-#: src/fileio.rs:1942
+#: src/fileio.rs:1966
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Nessuna scheda chiusa da ripristinare"
 
@@ -2345,77 +2345,87 @@ msgstr "«{}» ha una riga di {} KB (limite: {} KB, impostabile in Preferenze �
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "«{}» viene ricaricato dal disco. Puoi recuperare le tue modifiche in seguito con Ctrl+Z."
 
-#: src/fileio.rs:958
+#: src/fileio.rs:960
+#, rust-format
+msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
+msgstr "«{}» è stato eliminato o spostato fuori da Kladde++. Il testo ora è solo nell’editor; salvando il file viene ricreato."
+
+#: src/fileio.rs:978
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "Il file è stato {what} fuori da Kladde++."
 
-#: src/fileio.rs:1084
+#: src/fileio.rs:1104
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "«{}» è già aperto in un'altra scheda{}. Se salvi qui, questo file viene sovrascritto e l'altra scheda mostrerà uno stato non aggiornato."
 
-#: src/fileio.rs:1136
+#: src/fileio.rs:1156
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "«{}» non era raggiungibile; il suo contenuto non è mai stato caricato e quindi non viene sovrascritto."
 
-#: src/fileio.rs:1157
+#: src/fileio.rs:1177
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "«{}» è stato mostrato come testo con «Apri comunque», anche se non è un file di testo. Il salvataggio scrive il testo mostrato come UTF-8 (con � al posto dei byte illeggibili) sopra il file: il contenuto originale va perso e non può essere ripristinato."
 
-#: src/fileio.rs:1189
+#: src/fileio.rs:1209
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nLa codifica è stata solo stimata: verificala. Se {} è errata, ricarica il file con la codifica corretta. Non è stato salvato nulla."
 
-#: src/fileio.rs:1194
+#: src/fileio.rs:1214
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nNon è stato salvato nulla. In UTF-8 tutti i caratteri vengono conservati."
 
-#: src/fileio.rs:1248
+#: src/fileio.rs:1268
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "All'apertura di «{}» alcuni caratteri non sono stati convertiti (appaiono come �). Il salvataggio sostituisce per sempre i byte originali in quei punti: vanno persi.\n\nSuggerimento: «Ricarica con codifica» nella barra di stato prova un'altra codifica."
 
-#: src/fileio.rs:1276
+#: src/fileio.rs:1296
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nNon è stato salvato nulla; il testo è ancora nell'editor."
 
-#: src/fileio.rs:1291
+#: src/fileio.rs:1311
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "«{}» è stato modificato da quando Kladde++ lo ha aperto o salvato, forse da un altro programma.\n\nSovrascrivi sostituisce queste altre modifiche. Ricarica le porta nell'editor (la tua versione resta raggiungibile con Ctrl+Z)."
 
-#: src/fileio.rs:1352
+#: src/fileio.rs:1372
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nIl file su disco è invariato; il testo è ancora nell'editor."
 
-#: src/fileio.rs:1374
+#: src/fileio.rs:1394
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Prima del salvataggio occorreva una copia di backup di «{}», che non è riuscita:\n\n{e}\n\nSalvare senza copia di backup?"
 
-#: src/fileio.rs:1438
+#: src/fileio.rs:1459
+#, rust-format
+msgid "• {} (Datei gelöscht oder verschoben)"
+msgstr "• {} (file eliminato o spostato)"
+
+#: src/fileio.rs:1462
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Altrimenti le modifiche non salvate vanno perse.\n\n{}"
 
-#: src/fileio.rs:1653
+#: src/fileio.rs:1677
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nPer ora le schede non salvate esistono solo nell'editor. Salva i documenti importanti."
 
-#: src/fileio.rs:1777
+#: src/fileio.rs:1801
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "«{}» al momento non esiste. Il testo non salvato è stato ripristinato dalla sessione; salvando il file viene ricreato lì."
 
-#: src/fileio.rs:1784
+#: src/fileio.rs:1808
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "«{}» al momento non è raggiungibile ({e}). Il testo non salvato è stato ripristinato dalla sessione."
@@ -3967,7 +3977,7 @@ msgstr[0] "{n} macro importata – non tutto è stato ripreso"
 msgstr[1] "{n} macro importate – non tutto è stato acquisito"
 
 #: src/main.rs:455
-#: src/mcp_tools.rs:605
+#: src/mcp_tools.rs:639
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "A_pri"
@@ -4140,66 +4150,66 @@ msgstr "La connessione non è stata consentita nell'editor."
 msgid "{p} (über {me})"
 msgstr "{p} (tramite {me})"
 
-#: src/mcp_tools.rs:191
+#: src/mcp_tools.rs:225
 msgid "KI-Schnittstelle nicht gestartet"
 msgstr "Interfaccia IA non avviata"
 
-#: src/mcp_tools.rs:266
+#: src/mcp_tools.rs:300
 msgid "KI-Assistent getrennt"
 msgstr "Assistente IA disconnesso"
 
-#: src/mcp_tools.rs:600
+#: src/mcp_tools.rs:634
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Aprire il file per l'assistente IA?"
 
-#: src/mcp_tools.rs:647
+#: src/mcp_tools.rs:681
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "La posizione non è in una cartella condivisa."
 
-#: src/mcp_tools.rs:650
+#: src/mcp_tools.rs:684
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Il documento viene salvato con un nuovo nome."
 
-#: src/mcp_tools.rs:652
+#: src/mcp_tools.rs:686
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Un file esistente verrà sovrascritto."
 
-#: src/mcp_tools.rs:702
+#: src/mcp_tools.rs:736
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Consentire all'assistente IA di salvare?"
 
-#: src/mcp_tools.rs:764
+#: src/mcp_tools.rs:798
 msgid "other_path needs the access mode 'Dateien' (the user sets it in Kladde++'s preferences); use other_document_id instead."
 msgstr "other_path richiede la modalità di accesso 'Dateien' (l'utente la imposta nelle preferenze di Kladde++); usa invece other_document_id."
 
-#: src/mcp_tools.rs:1102
+#: src/mcp_tools.rs:1135
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Condividere questa cartella con l'assistente IA?"
 
-#: src/mcp_tools.rs:1103
+#: src/mcp_tools.rs:1136
 msgid "Freigeben"
 msgstr "Consenti"
 
-#: src/mcp_tools.rs:1110
+#: src/mcp_tools.rs:1143
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Cartella condivisa con l'assistente IA (Preferenze → Generale)"
 
-#: src/mcp_tools.rs:365
+#: src/mcp_tools.rs:399
 #, rust-format
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Un programma vuole accedere a Kladde++ tramite l'interfaccia MCP.\n\nProgramma: {} (PID {})\nModalità: {}\n\nConsentilo solo se hai appena avviato tu stesso l'assistente IA. Il permesso vale solo per questo programma finché è in esecuzione. Con «Disconnetti» nel banner puoi terminare la connessione in qualsiasi momento."
 
-#: src/mcp_tools.rs:601
+#: src/mcp_tools.rs:635
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "L'assistente IA vuole aprire e leggere questo file:\n\n{}\n\nNon è in una cartella condivisa."
 
-#: src/mcp_tools.rs:703
+#: src/mcp_tools.rs:737
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "L'assistente IA vuole salvare «{}» su disco:\n\n{}\n\n{}\n\nNon si può annullare con Ctrl+Z."
 
-#: src/mcp_tools.rs:735
+#: src/mcp_tools.rs:769
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "L'assistente IA vuole chiudere «{}» e scartare le modifiche non salvate."
@@ -7944,39 +7954,43 @@ msgstr "File non raggiungibile"
 msgid "Ungespeicherte Änderungen"
 msgstr "Modifiche non salvate"
 
-#: src/tabs.rs:638
+#: src/tabs.rs:628
+msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
+msgstr "File eliminato o spostato – il testo ora è solo nell’editor"
+
+#: src/tabs.rs:641
 msgid "Wird überwacht (tail -f)"
 msgstr "Monitorato (tail -f)"
 
-#: src/tabs.rs:640
+#: src/tabs.rs:643
 msgid "Schreibgeschützt"
 msgstr "Sola lettura"
 
-#: src/tabs.rs:664
+#: src/tabs.rs:667
 msgid "Noch nicht gespeichert"
 msgstr "Non ancora salvato"
 
-#: src/tabs.rs:653
+#: src/tabs.rs:656
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:654
+#: src/tabs.rs:657
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:660
+#: src/tabs.rs:663
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Editor di testo – {label}"
 
-#: src/tabs.rs:681
+#: src/tabs.rs:684
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:720
 #, rust-format
 msgid "Neu {n}"
 msgstr "Nuovo {n}"

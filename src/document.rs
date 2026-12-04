@@ -475,6 +475,13 @@ impl Document {
         self.buffer.is_modified()
     }
 
+    /// Issue #13: whether closing would lose text – changed, or its file was
+    /// deleted or moved outside Kladde++ (then the text is only here, like
+    /// Notepad++'s "Keep non existing file in editor?").
+    pub fn unsaved(&self) -> bool {
+        self.is_modified() || (self.missing.get() && !self.placeholder.get() && self.file.try_borrow().is_ok_and(|f| f.is_some()))
+    }
+
     pub fn text(&self) -> String {
         let (s, e) = self.buffer.bounds();
         self.buffer.text(&s, &e, true).to_string()

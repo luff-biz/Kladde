@@ -56,7 +56,7 @@ impl Editor {
         // read-only (e.g. not completely read), placeholders and loading tabs are never saved
         set_enabled(self, "save", has_doc && editable && (modified || !has_file));
         set_enabled(self, "save-as", has_doc && editable);
-        set_enabled(self, "save-all", self.docs.borrow().iter().any(|d| d.is_modified() && d.can_edit()));
+        set_enabled(self, "save-all", self.docs.borrow().iter().any(|d| d.unsaved() && d.can_edit()));
         set_enabled(self, "copy-path", has_file);
         // not while the file is being read (a second load would be refused)
         let loading = d.as_ref().is_some_and(|d| d.loading.get());

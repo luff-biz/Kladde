@@ -623,6 +623,9 @@ impl Editor {
                 Some(("network-offline-symbolic", crate::i18n::t("Datei nicht erreichbar")))
             } else if doc.is_modified() {
                 Some(("media-record-symbolic", crate::i18n::t("Ungespeicherte Änderungen")))
+            } else if doc.unsaved() {
+                // issue #13: the file was deleted or moved – the text is only here
+                Some(("media-record-symbolic", crate::i18n::t("Datei gelöscht oder verschoben – der Text ist nur noch im Editor")))
             } else {
                 None
             };
@@ -697,7 +700,9 @@ impl Editor {
             if !self.search_revealer.reveals_child() {
                 d.active_view().grab_focus();
             }
-            self.check_disk(&d);
+            if let Some(ed) = crate::fileio::the_editor() {
+                ed.check_disk(&d);
+            }
             self.note_tab_used(d.id);
             if self.split.shows_sidebar() && self.side_stack.visible_child_name().as_deref() == Some("functions") {
                 self.refresh_function_list();

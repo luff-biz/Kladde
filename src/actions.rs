@@ -112,7 +112,7 @@ pub fn install(ed: &Rc<Editor>) {
     });
     act(ed, "save-all", |ed| {
         // placeholders (unreadable files) are skipped silently – no cascade of error dialogs
-        let docs: Vec<_> = ed.docs.borrow().iter().filter(|d| d.is_modified() && d.can_edit()).cloned().collect();
+        let docs: Vec<_> = ed.docs.borrow().iter().filter(|d| d.unsaved() && d.can_edit()).cloned().collect();
         for d in docs {
             if d.file.borrow().is_some() {
                 ed.save_doc(&d, |_| {});

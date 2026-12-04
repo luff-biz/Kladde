@@ -288,7 +288,7 @@ impl Editor {
             });
             return;
         }
-        if doc.is_modified() && !(doc.file.borrow().is_none() && doc.buffer.char_count() == 0) {
+        if doc.unsaved() && !(doc.file.borrow().is_none() && doc.buffer.char_count() == 0) {
             let (ed, tv2, page2) = (self.clone(), tv.clone(), page.clone());
             self.ask_save_then(vec![doc.clone()], move |ok| {
                 if ok {
