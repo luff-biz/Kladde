@@ -40,7 +40,7 @@ import sys
 
 WRITE = re.compile(
     r"atomic_write_config\(|atomic_write_private\(|atomic_write\(|std::fs::write\(|fs::copy\(|File::create\(|replace_contents|create_dir_all\("
-    r"|\.write\(true\)|\.create\(true\)|\.create_new\(true\)|\.append\(true\)|fs::rename\(|remove_file\(|remove_dir_all\(|\.trash\(|\.trash_future\(|DirBuilder::new\(\)"
+    r"|\.write\(true\)|\.create\(true\)|\.create_new\(true\)|\.append\(true\)|fs::rename\(|remove_file\(|remove_dir_all\(|\.trash\(|\.trash_future\(|DirBuilder::new\(\)|\.replace_future\(|\.replace\(None"
 )
 CENTRAL = ("config_writes_blocked()", "fs_writes_blocked()")
 FN = re.compile(r"(?m)^\s*(?:pub(?:\([a-z:]+\))? )?(?:async )?fn ([a-z_0-9]+)[^{;]*\{")

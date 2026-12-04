@@ -89,11 +89,13 @@ mod checks30;
 mod audit31;
 mod audit33;
 mod audit36;
+mod audit37;
 mod checks31;
 mod checks32;
 mod checks33;
 mod checks35;
 mod checks36;
+mod checks37;
 mod testdir;
 mod a11y;
 mod help;
@@ -1483,6 +1485,12 @@ fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>
                             e3.apply_settings_to_all();
                         }
                     });
+                });
+            }
+            if dev_env("KLADDE_SCREENSHOT_ROUND37").is_ok() {
+                let ed2 = ed.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+                    checks37::round37_checks(&ed2);
                 });
             }
             if dev_env("KLADDE_SCREENSHOT_ROUND36").is_ok() {

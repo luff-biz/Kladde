@@ -1541,20 +1541,14 @@ async fn write_file(p: PathBuf, known: PathBuf, known_id: Option<(u64, u64)>, kn
             None => return Err(Problem::NoBackup(crate::i18n::t("Zeitüberschreitung beim Sichern").to_string())),
         }
     }
-    // the bytes like saving a document: GIO replaces the file (permissions kept;
-    // a file with hard links is written in place, the links keep seeing it),
-    // its extended attributes stay
+    // the bytes like saving a document (issue #11: the one safe write – atomic,
+    // or in place for a file with hard links, never half written; permissions
+    // kept), its extended attributes stay
     let r3 = real.clone();
     let xattrs = blocking(std::time::Duration::from_secs(10), move || crate::textio::read_xattrs(&r3)).await.unwrap_or_default();
-    let written = glib::future_with_timeout(crate::fileio::WRITE_TIMEOUT, gio::File::for_path(&real).replace_contents_future(bytes, None, false, gio::FileCreateFlags::NONE))
-        .await
-        .map_err(|_| timeout())?;
-    if let Err((_, e)) = written {
-        return Err(Problem::Fail(if e.matches(gio::IOErrorEnum::PermissionDenied) {
-            crate::tr!("„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert.", p.display())
-        } else {
-            crate::tr!("„{}“ wurde nicht gespeichert: {}", p.display(), e.message())
-        }));
+    if let Err(f) = crate::fileio::write_bytes(&gio::File::for_path(&real), bytes).await {
+        // (a file without write permission was said by check_file already)
+        return Err(Problem::Fail(f.text(&p.display().to_string())));
     }
     let r4 = real.clone();
     let facts = blocking(std::time::Duration::from_secs(10), move || {

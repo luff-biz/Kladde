@@ -48,7 +48,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Inget vikbart block börjar här"
 
 #: src/actions.rs:505
-#: src/fileio.rs:836
+#: src/fileio.rs:903
 msgid "Neu laden nicht möglich"
 msgstr "Det går inte att läsa in igen"
 
@@ -164,16 +164,17 @@ msgid "Das Ziel ist die Datei dieses Tabs – sie wird normal gespeichert"
 msgstr "Målet är filen för denna flik – den sparas normalt"
 
 #: src/actions24.rs:101
-#: src/actions24.rs:110
+#: src/actions24.rs:112
+#: src/actions24.rs:118
 msgid "Kopie nicht gespeichert"
 msgstr "Kopian sparades inte"
 
-#: src/actions24.rs:127
+#: src/actions24.rs:135
 msgid "Keine zuletzt geöffneten Dateien vorhanden"
 msgstr "Inga nyligen öppnade filer finns"
 
-#: src/actions24.rs:184
-#: src/actions24.rs:193
+#: src/actions24.rs:192
+#: src/actions24.rs:201
 #: src/tabmenu.rs:107
 #: src/tabmenu.rs:161
 msgid "Das Dokument hat keine Datei"
@@ -184,7 +185,7 @@ msgstr "Dokumentet har ingen fil"
 msgid "Kopie – {base}"
 msgstr "Kopia – {base}"
 
-#: src/actions24.rs:109
+#: src/actions24.rs:117
 #, rust-format
 msgid "Kopie gespeichert: {}"
 msgstr "Kopia sparad: {}"
@@ -353,7 +354,7 @@ msgstr "Byteposition"
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
 #: src/editor.rs:944
-#: src/export.rs:509
+#: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "_Avbryt"
 
@@ -457,7 +458,7 @@ msgid "API-Liste wird importiert …"
 msgstr "Importerar API-listan …"
 
 #: src/acui.rs:565
-#: src/udl.rs:1394
+#: src/udl.rs:1395
 msgid "Import abgebrochen"
 msgstr "Importen avbröts"
 
@@ -526,24 +527,24 @@ msgstr "Listan innehåller inga ord (<KeyWord>)."
 msgid "Die Datei ist zu groß (höchstens {} MB)."
 msgstr "Filen är för stor (högst {} MB)."
 
-#: src/backup.rs:165
-#: src/backup.rs:207
-#: src/backup.rs:212
+#: src/backup.rs:166
+#: src/backup.rs:208
+#: src/backup.rs:213
 #, rust-format
 msgid "Sicherung „{}“: {e}"
 msgstr "Säkerhetskopia ”{}”: {e}"
 
-#: src/backup.rs:172
+#: src/backup.rs:173
 #, rust-format
 msgid "Sicherungsordner „{}“: ungültig"
 msgstr "Mapp för säkerhetskopior ”{}”: ogiltig"
 
-#: src/backup.rs:173
+#: src/backup.rs:174
 #, rust-format
 msgid "Sicherungsordner „{}“: {e}"
 msgstr "Mapp för säkerhetskopior ”{}”: {e}"
 
-#: src/backup.rs:210
+#: src/backup.rs:211
 #, rust-format
 msgid "Sicherung „{}“: kein freier Name"
 msgstr "Säkerhetskopia ”{}”: inget ledigt namn"
@@ -1217,7 +1218,7 @@ msgid "Allgemein"
 msgstr "Allmänt"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1632
+#: src/fileio.rs:1697
 msgid "Sitzung"
 msgstr "Session"
 
@@ -1671,7 +1672,7 @@ msgid "Kladde++"
 msgstr "Kladde++"
 
 #: src/editor.rs:238
-#: src/workspace.rs:519
+#: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "Öppna"
 
@@ -1871,7 +1872,7 @@ msgid "Zwischenablage"
 msgstr "Urklipp"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1587
+#: src/fileio.rs:1652
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Sessionen kunde inte sparas"
 
@@ -1919,87 +1920,87 @@ msgstr "”{}”: {w}"
 msgid "Regeln aus .editorconfig:\n{}\n\nDateien:\n{}"
 msgstr "Regler från .editorconfig:\n{}\n\nFiler:\n{}"
 
-#: src/export.rs:509
+#: src/export.rs:523
 #: src/keymapui.rs:160
 #: src/macros.rs:493
 msgid "Exportieren …"
 msgstr "Exporterar…"
 
-#: src/export.rs:530
+#: src/export.rs:544
 msgid "Export abgebrochen"
 msgstr "Exporten avbröts"
 
-#: src/export.rs:692
+#: src/export.rs:706
 msgid "Als RTF exportieren"
 msgstr "Exportera som RTF"
 
-#: src/export.rs:692
+#: src/export.rs:706
 msgid "Als HTML exportieren"
 msgstr "Exportera som HTML"
 
-#: src/export.rs:726
+#: src/export.rs:740
 msgid "die Quelldatei des Exports"
 msgstr "exportens källfil"
 
-#: src/export.rs:726
+#: src/export.rs:740
 msgid "in Kladde++ geöffnet"
 msgstr "öppen i Kladde++"
 
-#: src/export.rs:728
+#: src/export.rs:742
 msgid "Export abgelehnt"
 msgstr "Exporten nekades"
 
-#: src/export.rs:740
+#: src/export.rs:754
 msgid "Großes Dokument exportieren?"
 msgstr "Exportera ett stort dokument?"
 
-#: src/export.rs:744
+#: src/export.rs:758
 msgid "_Ohne Farben exportieren"
 msgstr "Exportera _utan färger"
 
-#: src/export.rs:745
+#: src/export.rs:759
 msgid "_Mit Farben exportieren"
 msgstr "Exportera _med färger"
 
-#: src/export.rs:800
+#: src/export.rs:815
 #: src/keymapui.rs:307
 #: src/macros.rs:609
 #: src/udleditor.rs:411
 msgid "Export fehlgeschlagen"
 msgstr "Exporten misslyckades"
 
-#: src/export.rs:947
+#: src/export.rs:962
 msgid "Zu groß für die Zwischenablage"
 msgstr "För stort för urklipp"
 
-#: src/export.rs:948
+#: src/export.rs:963
 msgid "Mehr als 20 Millionen Zeichen lassen sich nicht formatiert kopieren – bitte „Exportieren als HTML/RTF“ verwenden."
 msgstr "Fler än 20 miljoner tecken kan inte kopieras med formatering – använd ”Exportera som HTML/RTF”."
 
-#: src/export.rs:990
+#: src/export.rs:1005
 msgid "Als RTF kopiert"
 msgstr "Kopierat som RTF"
 
-#: src/export.rs:990
+#: src/export.rs:1005
 msgid "Als HTML kopiert"
 msgstr "Kopierat som HTML"
 
-#: src/export.rs:656
+#: src/export.rs:670
 #, rust-format
 msgid "Exportieren … {percent} %"
 msgstr "Exporterar … {percent} %"
 
-#: src/export.rs:729
+#: src/export.rs:743
 #, rust-format
 msgid "„{}“ ist {what} – der Export würde ihren Inhalt ersetzen. Bitte einen anderen Namen wählen."
 msgstr "”{}” är {what} – exporten skulle skriva över dess innehåll. Välj ett annat namn."
 
-#: src/export.rs:741
+#: src/export.rs:755
 #, rust-format
 msgid "Das Dokument hat {} Millionen Zeichen. Mit Farben braucht der Export eine Weile viel Arbeitsspeicher (etwa 30 Byte je Zeichen); ohne Farben fast keinen. Er läuft im Hintergrund, mit Fortschritt und „Abbrechen“."
 msgstr "Dokumentet har {} miljoner tecken. Med färger behöver exporten mycket minne en stund (cirka 30 byte per tecken); utan färger nästan inget. Den körs i bakgrunden, med förlopp och ”Avbryt”."
 
-#: src/export.rs:795
+#: src/export.rs:810
 #: src/udleditor.rs:410
 #, rust-format
 msgid "Exportiert: {}"
@@ -2009,253 +2010,257 @@ msgstr "Exporterat: {}"
 msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde nichts geschrieben."
 msgstr "Platsen svarade inte inom 5 sekunder; inget skrevs."
 
-#: src/fileio.rs:225
+#: src/fileio.rs:158
+#: src/hexview.rs:1527
+msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
+msgstr "Tidsgräns vid skrivning – platsen svarar inte"
+
+#: src/fileio.rs:163
+msgid "Interner Fehler beim Schreiben"
+msgstr "Internt fel vid skrivning"
+
+#: src/fileio.rs:292
 msgid "In diesem Lauf werden keine Dateien geschrieben (-fullReadOnlySavingForbidden)"
 msgstr "Inga filer skrivs i den här körningen (-fullReadOnlySavingForbidden)"
 
-#: src/fileio.rs:227
+#: src/fileio.rs:294
 msgid "In diesem Lauf werden keine Dateien verändert (-fullReadOnly)"
 msgstr "Inga filer ändras i den här körningen (-fullReadOnly)"
 
-#: src/fileio.rs:242
+#: src/fileio.rs:309
 msgid "Dies ist ein weiteres Fenster: Sprachen, Farbschemata und Einstellungen des Hauptfensters werden hier nicht geändert."
 msgstr "Det här är ett extra fönster: huvudfönstrets språk, färgscheman och inställningar ändras inte här."
 
-#: src/fileio.rs:443
+#: src/fileio.rs:510
 #: src/namedsession.rs:564
 msgid "Alle _öffnen"
 msgstr "_Öppna alla"
 
-#: src/fileio.rs:492
+#: src/fileio.rs:559
 msgid "Speicherort antwortet nicht"
 msgstr "Platsen svarar inte"
 
-#: src/fileio.rs:521
+#: src/fileio.rs:588
 msgid "Datei nicht zugänglich"
 msgstr "Filen kan inte nås"
 
-#: src/fileio.rs:529
+#: src/fileio.rs:596
 msgid "Datei nicht gefunden"
 msgstr "Filen hittades inte"
 
-#: src/fileio.rs:589
+#: src/fileio.rs:656
 #: src/replacefiles.rs:337
 msgid "Binärdatei"
 msgstr "binär fil"
 
-#: src/fileio.rs:593
+#: src/fileio.rs:660
 msgid "Keine Textdatei?"
 msgstr "Ingen textfil?"
 
-#: src/fileio.rs:595
-#: src/fileio.rs:770
+#: src/fileio.rs:662
+#: src/fileio.rs:837
 msgid "Als _Hex öffnen"
 msgstr "Öppna som _hex"
 
-#: src/fileio.rs:595
+#: src/fileio.rs:662
 msgid "Als _Text öffnen"
 msgstr "Öppna som _text"
 
-#: src/fileio.rs:603
-#: src/fileio.rs:610
-#: src/fileio.rs:636
+#: src/fileio.rs:670
+#: src/fileio.rs:677
+#: src/fileio.rs:703
 #: src/hexview.rs:1149
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "Filen kunde inte öppnas"
 
-#: src/fileio.rs:700
+#: src/fileio.rs:767
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "Dokumentet läses in; vänta en stund."
 
-#: src/fileio.rs:734
+#: src/fileio.rs:801
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "Filen finns inte (längre)."
 
-#: src/fileio.rs:761
+#: src/fileio.rs:828
 msgid "Sehr lange Zeile"
 msgstr "Mycket lång rad"
 
-#: src/fileio.rs:771
+#: src/fileio.rs:838
 msgid "_Trotzdem normal öffnen"
 msgstr "Öppna _normalt ändå"
 
-#: src/fileio.rs:772
+#: src/fileio.rs:839
 msgid "_Eingeschränkt öffnen"
 msgstr "Öppna _begränsat"
 
-#: src/fileio.rs:815
+#: src/fileio.rs:882
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Öppnad begränsat: skrivskyddad, utan radbrytning"
 
-#: src/fileio.rs:836
+#: src/fileio.rs:903
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Det här dokumentet har aldrig sparats."
 
-#: src/fileio.rs:1240
-#: src/fileio.rs:855
+#: src/fileio.rs:1307
+#: src/fileio.rs:922
 msgid "Neu laden fehlgeschlagen"
 msgstr "Det gick inte att läsa in igen"
 
-#: src/fileio.rs:862
+#: src/fileio.rs:929
 #: src/mcp_tools.rs:734
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Kassera osparade ändringar?"
 
-#: src/fileio.rs:1230
-#: src/fileio.rs:867
+#: src/fileio.rs:1297
+#: src/fileio.rs:934
 msgid "_Neu laden"
 msgstr "_Läs in igen"
 
-#: src/fileio.rs:890
+#: src/fileio.rs:957
 msgid "gelöscht oder verschoben"
 msgstr "borttagen eller flyttad"
 
-#: src/fileio.rs:890
+#: src/fileio.rs:957
 msgid "geändert"
 msgstr "ändrad"
 
-#: src/fileio.rs:951
+#: src/fileio.rs:1018
 msgid "Speichern nicht möglich"
 msgstr "Kan inte spara"
 
-#: src/fileio.rs:951
+#: src/fileio.rs:1018
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Den här filen kunde inte nås; dess innehåll lästes aldrig in."
 
-#: src/fileio.rs:956
+#: src/fileio.rs:1023
 msgid "Speichern unter"
 msgstr "Spara som"
 
-#: src/fileio.rs:1016
+#: src/fileio.rs:1083
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "Filen är öppen i en annan flik"
 
-#: src/fileio.rs:1020
+#: src/fileio.rs:1087
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – med osparade ändringar"
 
-#: src/fileio.rs:1022
-#: src/fileio.rs:1094
-#: src/fileio.rs:1231
+#: src/fileio.rs:1089
+#: src/fileio.rs:1161
+#: src/fileio.rs:1298
 #: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "Skriv _över"
 
-#: src/fileio.rs:1068
-#: src/fileio.rs:1075
-#: src/fileio.rs:1266
+#: src/fileio.rs:1135
+#: src/fileio.rs:1142
+#: src/fileio.rs:1333
 #: src/tabs.rs:678
 msgid "Nicht gespeichert"
 msgstr "Inte sparad"
 
-#: src/fileio.rs:1089
+#: src/fileio.rs:1156
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Skriva över det ursprungliga innehållet?"
 
-#: src/fileio.rs:1119
+#: src/fileio.rs:1186
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Tecken passar inte i kodningen"
 
-#: src/fileio.rs:1133
-#: src/fileio.rs:1140
+#: src/fileio.rs:1200
+#: src/fileio.rs:1207
 msgid "Als _UTF-8 speichern"
 msgstr "Spara som _UTF-8"
 
-#: src/fileio.rs:1134
+#: src/fileio.rs:1201
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Läs in igen med annan _kodning"
 
-#: src/fileio.rs:1151
+#: src/fileio.rs:1218
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Statusfältet → Kodning → grupp → ”Läs in igen med kodning”"
 
-#: src/fileio.rs:1186
+#: src/fileio.rs:1253
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "Filen lästes inte förlustfritt"
 
-#: src/fileio.rs:1188
+#: src/fileio.rs:1255
 msgid "_Trotzdem speichern"
 msgstr "_Spara ändå"
 
-#: src/fileio.rs:1208
+#: src/fileio.rs:1275
 msgid "Speicherort nicht erreichbar"
 msgstr "Platsen kan inte nås"
 
-#: src/fileio.rs:1223
+#: src/fileio.rs:1290
 #: src/hexview.rs:1408
 #: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "Filen har ändrats utifrån"
 
-#: src/fileio.rs:1284
-#: src/fileio.rs:1360
+#: src/fileio.rs:1351
+#: src/fileio.rs:1431
 msgid "Speichern fehlgeschlagen"
 msgstr "Sparningen misslyckades"
 
-#: src/fileio.rs:1301
+#: src/fileio.rs:1368
 #: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Tidsgräns vid säkerhetskopiering"
 
-#: src/fileio.rs:1306
+#: src/fileio.rs:1373
 #: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "Säkerhetskopia inte möjlig"
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1375
 #: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "_Spara utan säkerhetskopia"
 
-#: src/fileio.rs:1328
-#: src/hexview.rs:1527
-msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
-msgstr "Tidsgräns vid skrivning – platsen svarar inte"
-
-#: src/fileio.rs:1372
+#: src/fileio.rs:1437
 msgid "Änderungen speichern?"
 msgstr "Spara ändringarna?"
 
-#: src/fileio.rs:1372
+#: src/fileio.rs:1437
 msgid "Alle Änderungen speichern?"
 msgstr "Spara alla ändringar?"
 
-#: src/fileio.rs:1382
-#: src/hexview.rs:1644
+#: src/fileio.rs:1447
+#: src/hexview.rs:1638
 #: src/macros.rs:400
 #: src/mcp_tools.rs:709
 msgid "_Speichern"
 msgstr "_Spara"
 
-#: src/fileio.rs:1530
+#: src/fileio.rs:1595
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "Fliklistan ändras just nu"
 
-#: src/fileio.rs:1545
+#: src/fileio.rs:1610
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "Fliklistan var låst"
 
-#: src/fileio.rs:1576
+#: src/fileio.rs:1641
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Tidsgräns vid sparning av sessionen (20 s)"
 
-#: src/fileio.rs:1673
+#: src/fileio.rs:1738
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Osparade flikar räddade"
 
-#: src/fileio.rs:1674
+#: src/fileio.rs:1739
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Förra gången stängdes Kladde++ utan att fråga. De osparade flikarna har återställts."
 
-#: src/fileio.rs:1726
+#: src/fileio.rs:1791
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Filen har ändrats utanför Kladde++ sedan förra sessionen. Din osparade text behålls; Kladde++ frågar innan den sparas."
 
-#: src/fileio.rs:1734
+#: src/fileio.rs:1799
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Den här filen lästes inte förlustfritt; sparning bara efter fråga."
 
-#: src/fileio.rs:1877
+#: src/fileio.rs:1942
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Ingen stängd flik att återställa"
 
@@ -2264,143 +2269,153 @@ msgstr "Ingen stängd flik att återställa"
 msgid "Die Verknüpfung zeigt auf keine erreichbare Datei ({e})."
 msgstr "Länken pekar inte på någon nåbar fil ({e})."
 
-#: src/fileio.rs:265
-#, rust-format
-msgid "Sprache „{lang}“ ist unbekannt"
-msgstr "Språket ”{lang}” är okänt"
-
-#: src/fileio.rs:301
-#, rust-format
-msgid "„{}“ geladen in {ms} ms"
-msgstr "”{}” inläst på {ms} ms"
-
-#: src/fileio.rs:441
-#: src/main.rs:451
-#, rust-format
-msgid "{n} Dateien öffnen?"
-msgstr "Öppna {n} filer?"
-
-#: src/fileio.rs:442
-#, rust-format
-msgid "Es sollen {n} Dateien auf einmal geöffnet werden (z. B. von einem anderen Programm übergeben). Das kann viel Arbeitsspeicher brauchen."
-msgstr "{n} filer ska öppnas på en gång (t.ex. skickade från ett annat program). Det kan kräva mycket minne."
-
-#: src/fileio.rs:493
-#, rust-format
-msgid "{}\n\nDer Ort hat nicht innerhalb von 5 Sekunden geantwortet (Netzlaufwerk?)."
-msgstr "{}\n\nPlatsen svarade inte inom 5 sekunder (nätverksenhet?)."
-
-#: src/fileio.rs:522
-#, rust-format
-msgid "{}\n\nKladde++ läuft als Flatpak und sieht nur Dateien, die ihm übergeben werden. Öffnen Sie die Datei über „Öffnen …“, per Doppelklick im Dateimanager oder so:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ datei.txt @@"
-msgstr "{}\n\nKladde++ körs som Flatpak och ser bara filer som skickas till det. Öppna filen via ”Öppna…”, med dubbelklick i filhanteraren eller så här:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ fil.txt @@"
-
-#: src/fileio.rs:529
-#, rust-format
-msgid "{}\n\nDer Ordner existiert nicht."
-msgstr "{}\n\nMappen finns inte."
-
-#: src/fileio.rs:583
-#, rust-format
-msgid "„{}“ ist schon offen (dieselbe Datei)"
-msgstr "”{}” är redan öppen (samma fil)"
-
-#: src/fileio.rs:594
-#, rust-format
-msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
-msgstr "{}\n\n{e}\n\n”Öppna som hex” visar och redigerar själva byten – sparning skriver tillbaka exakt dem. ”Öppna som text” visar dem som text (NUL-byte som �), skrivskyddat – redigering först när ”Redigera → Skrivskyddad” är avstängt."
-
-#: src/fileio.rs:738
-#, rust-format
-msgid "Der Speicherort ist nicht erreichbar: {e}"
-msgstr "Platsen kan inte nås: {e}"
-
-#: src/fileio.rs:762
-#, rust-format
-msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
-msgstr "”{}” har en rad på {} KB (gräns: {} KB, går att ställa in under Inställningar → Filer). Mycket långa rader kräver mycket minne i redigeraren och gör den långsam.\n\n”Begränsat” öppnar den skrivskyddad och utan radbrytning, ”Som hex” visar bara byten."
-
-#: src/fileio.rs:863
-#, rust-format
-msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
-msgstr "”{}” läses in igen från disken. Du kan sedan få tillbaka dina ändringar med Ctrl+Z."
-
-#: src/fileio.rs:891
-#, rust-format
-msgid "Die Datei wurde außerhalb von Kladde++ {what}."
-msgstr "Filen har blivit {what} utanför Kladde++."
-
-#: src/fileio.rs:1017
-#, rust-format
-msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
-msgstr "”{}” är redan öppen i en annan flik{}. Om du sparar här skrivs filen över, och den andra fliken visar sedan ett inaktuellt läge."
-
-#: src/fileio.rs:1069
-#, rust-format
-msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
-msgstr "”{}” kunde inte nås; dess innehåll lästes aldrig in och skrivs därför inte över."
-
-#: src/fileio.rs:1090
-#, rust-format
-msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
-msgstr "”{}” visades som text via ”Öppna ändå”, fast det inte är en textfil. Sparning skriver den visade texten som UTF-8 (med � i stället för oläsliga byte) över filen – dess ursprungliga innehåll går förlorat och kan inte återställas."
-
-#: src/fileio.rs:1122
-#, rust-format
-msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
-msgstr "{e}\n\nKodningen gissades bara – kontrollera den. Om {} är fel, läs in filen igen med rätt kodning. Inget har sparats."
-
-#: src/fileio.rs:1127
-#, rust-format
-msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
-msgstr "{e}\n\nInget har sparats. I UTF-8 behålls alla tecken."
-
-#: src/fileio.rs:1181
-#, rust-format
-msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
-msgstr "När ”{}” öppnades kunde vissa tecken inte konverteras (de visas som �). Sparning ersätter de ursprungliga byten på dessa ställen för gott – de går förlorade.\n\nTips: ”Läs in igen med kodning” i statusfältet provar en annan kodning."
-
-#: src/fileio.rs:1209
-#, rust-format
-msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
-msgstr "{}\n\n{e}\n\nInget sparades; din text finns kvar i redigeraren."
-
-#: src/fileio.rs:1224
-#, rust-format
-msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
-msgstr "”{}” har ändrats sedan Kladde++ öppnade eller sparade den – kanske av ett annat program.\n\nSkriv över ersätter de andra ändringarna. Läs in igen hämtar dem till redigeraren (din version kan nås med Ctrl+Z)."
-
-#: src/fileio.rs:1285
-#, rust-format
-msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
-msgstr "{}\n\n{e}\n\nFilen på disken är oförändrad; din text finns kvar i redigeraren."
-
-#: src/fileio.rs:1307
-#, rust-format
-msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
-msgstr "Före sparningen skulle ”{}” säkerhetskopieras, men det misslyckades:\n\n{e}\n\nSpara utan säkerhetskopia?"
-
-#: src/fileio.rs:1361
+#: src/fileio.rs:135
 #, rust-format
 msgid "{}\n\n{}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{}\n\nFilen på disken är oförändrad; din text finns kvar i redigeraren."
 
-#: src/fileio.rs:1373
+#: src/fileio.rs:136
+#, rust-format
+msgid "{}\n\n{}\n\nDie Datei auf der Festplatte ist jetzt unvollständig – ihr alter Inhalt ließ sich nicht wiederherstellen. Ihr Text ist weiterhin im Editor; speichern Sie ihn mit „Speichern unter …“ an einem anderen Ort."
+msgstr "{}\n\n{}\n\nFilen på disken är nu ofullständig – dess gamla innehåll kunde inte återställas. Din text finns kvar i redigeraren; spara den någon annanstans med ”Spara som…”."
+
+#: src/fileio.rs:141
+#, rust-format
+msgid "{}\n\n{}\n\nOb die Datei auf der Festplatte ersetzt wurde, ist unklar (der Speicherort antwortet nicht). Ihr Text ist weiterhin im Editor."
+msgstr "{}\n\n{}\n\nDet är oklart om filen på disken ersattes (platsen svarar inte). Din text finns kvar i redigeraren."
+
+#: src/fileio.rs:332
+#, rust-format
+msgid "Sprache „{lang}“ ist unbekannt"
+msgstr "Språket ”{lang}” är okänt"
+
+#: src/fileio.rs:368
+#, rust-format
+msgid "„{}“ geladen in {ms} ms"
+msgstr "”{}” inläst på {ms} ms"
+
+#: src/fileio.rs:508
+#: src/main.rs:453
+#, rust-format
+msgid "{n} Dateien öffnen?"
+msgstr "Öppna {n} filer?"
+
+#: src/fileio.rs:509
+#, rust-format
+msgid "Es sollen {n} Dateien auf einmal geöffnet werden (z. B. von einem anderen Programm übergeben). Das kann viel Arbeitsspeicher brauchen."
+msgstr "{n} filer ska öppnas på en gång (t.ex. skickade från ett annat program). Det kan kräva mycket minne."
+
+#: src/fileio.rs:560
+#, rust-format
+msgid "{}\n\nDer Ort hat nicht innerhalb von 5 Sekunden geantwortet (Netzlaufwerk?)."
+msgstr "{}\n\nPlatsen svarade inte inom 5 sekunder (nätverksenhet?)."
+
+#: src/fileio.rs:589
+#, rust-format
+msgid "{}\n\nKladde++ läuft als Flatpak und sieht nur Dateien, die ihm übergeben werden. Öffnen Sie die Datei über „Öffnen …“, per Doppelklick im Dateimanager oder so:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ datei.txt @@"
+msgstr "{}\n\nKladde++ körs som Flatpak och ser bara filer som skickas till det. Öppna filen via ”Öppna…”, med dubbelklick i filhanteraren eller så här:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ fil.txt @@"
+
+#: src/fileio.rs:596
+#, rust-format
+msgid "{}\n\nDer Ordner existiert nicht."
+msgstr "{}\n\nMappen finns inte."
+
+#: src/fileio.rs:650
+#, rust-format
+msgid "„{}“ ist schon offen (dieselbe Datei)"
+msgstr "”{}” är redan öppen (samma fil)"
+
+#: src/fileio.rs:661
+#, rust-format
+msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
+msgstr "{}\n\n{e}\n\n”Öppna som hex” visar och redigerar själva byten – sparning skriver tillbaka exakt dem. ”Öppna som text” visar dem som text (NUL-byte som �), skrivskyddat – redigering först när ”Redigera → Skrivskyddad” är avstängt."
+
+#: src/fileio.rs:805
+#, rust-format
+msgid "Der Speicherort ist nicht erreichbar: {e}"
+msgstr "Platsen kan inte nås: {e}"
+
+#: src/fileio.rs:829
+#, rust-format
+msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
+msgstr "”{}” har en rad på {} KB (gräns: {} KB, går att ställa in under Inställningar → Filer). Mycket långa rader kräver mycket minne i redigeraren och gör den långsam.\n\n”Begränsat” öppnar den skrivskyddad och utan radbrytning, ”Som hex” visar bara byten."
+
+#: src/fileio.rs:930
+#, rust-format
+msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
+msgstr "”{}” läses in igen från disken. Du kan sedan få tillbaka dina ändringar med Ctrl+Z."
+
+#: src/fileio.rs:958
+#, rust-format
+msgid "Die Datei wurde außerhalb von Kladde++ {what}."
+msgstr "Filen har blivit {what} utanför Kladde++."
+
+#: src/fileio.rs:1084
+#, rust-format
+msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
+msgstr "”{}” är redan öppen i en annan flik{}. Om du sparar här skrivs filen över, och den andra fliken visar sedan ett inaktuellt läge."
+
+#: src/fileio.rs:1136
+#, rust-format
+msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
+msgstr "”{}” kunde inte nås; dess innehåll lästes aldrig in och skrivs därför inte över."
+
+#: src/fileio.rs:1157
+#, rust-format
+msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
+msgstr "”{}” visades som text via ”Öppna ändå”, fast det inte är en textfil. Sparning skriver den visade texten som UTF-8 (med � i stället för oläsliga byte) över filen – dess ursprungliga innehåll går förlorat och kan inte återställas."
+
+#: src/fileio.rs:1189
+#, rust-format
+msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
+msgstr "{e}\n\nKodningen gissades bara – kontrollera den. Om {} är fel, läs in filen igen med rätt kodning. Inget har sparats."
+
+#: src/fileio.rs:1194
+#, rust-format
+msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
+msgstr "{e}\n\nInget har sparats. I UTF-8 behålls alla tecken."
+
+#: src/fileio.rs:1248
+#, rust-format
+msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
+msgstr "När ”{}” öppnades kunde vissa tecken inte konverteras (de visas som �). Sparning ersätter de ursprungliga byten på dessa ställen för gott – de går förlorade.\n\nTips: ”Läs in igen med kodning” i statusfältet provar en annan kodning."
+
+#: src/fileio.rs:1276
+#, rust-format
+msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
+msgstr "{}\n\n{e}\n\nInget sparades; din text finns kvar i redigeraren."
+
+#: src/fileio.rs:1291
+#, rust-format
+msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
+msgstr "”{}” har ändrats sedan Kladde++ öppnade eller sparade den – kanske av ett annat program.\n\nSkriv över ersätter de andra ändringarna. Läs in igen hämtar dem till redigeraren (din version kan nås med Ctrl+Z)."
+
+#: src/fileio.rs:1352
+#, rust-format
+msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
+msgstr "{}\n\n{e}\n\nFilen på disken är oförändrad; din text finns kvar i redigeraren."
+
+#: src/fileio.rs:1374
+#, rust-format
+msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
+msgstr "Före sparningen skulle ”{}” säkerhetskopieras, men det misslyckades:\n\n{e}\n\nSpara utan säkerhetskopia?"
+
+#: src/fileio.rs:1438
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Annars går osparade ändringar förlorade.\n\n{}"
 
-#: src/fileio.rs:1588
+#: src/fileio.rs:1653
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nOsparade flikar finns just nu bara i redigeraren. Spara viktiga dokument."
 
-#: src/fileio.rs:1712
+#: src/fileio.rs:1777
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "”{}” finns inte just nu. Den osparade texten återställdes från sessionen; sparning skapar filen där igen."
 
-#: src/fileio.rs:1719
+#: src/fileio.rs:1784
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "”{}” kan inte nås just nu ({e}). Den osparade texten återställdes från sessionen."
@@ -3058,13 +3073,13 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "De ändrade byten har inte tillämpats eller sparats än."
 
 #: src/hexview.rs:1050
-#: src/hexview.rs:1643
+#: src/hexview.rs:1637
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "_Förkasta"
 
 #: src/hexview.rs:1245
-#: src/hexview.rs:1681
+#: src/hexview.rs:1675
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "Dokumentet är inte längre öppet"
 
@@ -3077,7 +3092,7 @@ msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht üb
 msgstr "Dokumentet eller bytena ändrades under tiden – inte verkställt. Försök igen."
 
 #: src/hexview.rs:1324
-#: src/hexview.rs:1714
+#: src/hexview.rs:1708
 msgid "Bytes übernommen"
 msgstr "Byte tillämpade"
 
@@ -3106,15 +3121,15 @@ msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen ha
 msgstr "Dokumentet har ändrats sedan hexvyn läste dess byte. ”Läs igen” hämtar det nya läget (ändringarna här går förlorade); ”Verkställ ändå” ersätter hela texten med de här byten (ändringarna i dokumentet går förlorade – Ctrl+Z i dokumentet tar tillbaka dem)."
 
 #: src/hexview.rs:1477
-#: src/hexview.rs:1694
+#: src/hexview.rs:1688
 msgid "Keine Änderungen"
 msgstr "Inga ändringar"
 
-#: src/hexview.rs:1639
+#: src/hexview.rs:1633
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Spara ändringarna i hexvyn?"
 
-#: src/hexview.rs:1736
+#: src/hexview.rs:1730
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "Byten innehåller nollbyte – inte tillämpade som text."
 
@@ -3154,24 +3169,18 @@ msgstr "Sparad: {}"
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "Sparad: {} – ändringar under sparandet är inte sparade än"
 
-#: src/hexview.rs:1554
-#: src/hexview.rs:1571
+#: src/hexview.rs:1565
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "”{}” är skrivskyddad (ingen skrivbehörighet) – inte sparad."
 
-#: src/hexview.rs:1556
-#, rust-format
-msgid "„{}“ wurde nicht gespeichert: {}"
-msgstr "”{}” sparades inte: {}"
-
-#: src/hexview.rs:1636
+#: src/hexview.rs:1630
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "Annars går de ändrade bytena förlorade.\n\n{}"
 
-#: src/hexview.rs:1734
-#: src/hexview.rs:1759
+#: src/hexview.rs:1728
+#: src/hexview.rs:1753
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "Byten är ingen giltig text i {} – inte tillämpade."
@@ -3834,7 +3843,7 @@ msgid "Abspielen"
 msgstr "Spela upp"
 
 #: src/macros.rs:527
-#: src/workspace.rs:526
+#: src/workspace.rs:527
 msgid "Umbenennen"
 msgstr "Byt namn"
 
@@ -3854,7 +3863,7 @@ msgstr "_Byt namn"
 
 #: src/macros.rs:555
 #: src/tabmenu.rs:76
-#: src/workspace.rs:451
+#: src/workspace.rs:452
 msgid "Nicht umbenannt"
 msgstr "Namnet ändrades inte"
 
@@ -3957,65 +3966,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro importerat – inte allt övertogs"
 msgstr[1] "{n} makron importerade – inte allt togs över"
 
-#: src/main.rs:453
+#: src/main.rs:455
 #: src/mcp_tools.rs:605
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Öppna"
 
-#: src/main.rs:582
+#: src/main.rs:584
 msgid "Einstellungen teilweise ungültig"
 msgstr "Inställningarna delvis ogiltiga"
 
-#: src/main.rs:585
+#: src/main.rs:587
 msgid "Einstellungen beschädigt"
 msgstr "Inställningarna är skadade"
 
-#: src/main.rs:586
+#: src/main.rs:588
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "”Skriv inte över”: ändringarna från den här sessionen hamnar i en egen fil (settings.json.ungespeichert) och går inte förlorade."
 
-#: src/main.rs:587
+#: src/main.rs:589
 msgid "_Nicht überschreiben"
 msgstr "Skriv _inte över"
 
-#: src/main.rs:587
+#: src/main.rs:589
 msgid "Einstellungen neu _speichern"
 msgstr "_Spara inställningarna igen"
 
-#: src/main.rs:1304
+#: src/main.rs:1306
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1652
+#: src/main.rs:1660
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ körs redan med den här inställningsmappen: detta är ett extra fönster – session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:1654
+#: src/main.rs:1662
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Extra Kladde++-fönster: huvudfönstrets session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:380
+#: src/main.rs:382
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Det användardefinierade språket ”{n}” importeras inte"
 
-#: src/main.rs:452
+#: src/main.rs:454
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "”-r” hittade {n} matchande filer{note}."
 
-#: src/main.rs:462
+#: src/main.rs:464
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "”-r”: sökningen avkortades{note}"
 
-#: src/main.rs:466
+#: src/main.rs:468
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "”-r”: inga matchande filer{note}"
 
-#: src/main.rs:600
+#: src/main.rs:602
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Ändringarna från den här sessionen sparas i ”{}” – settings.json lämnas orörd."
@@ -4106,23 +4115,23 @@ msgstr "Sök…"
 msgid "Markieren …"
 msgstr "Markera…"
 
-#: src/mcp.rs:213
+#: src/mcp.rs:214
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR saknas – MCP är inte möjligt här"
 
-#: src/mcp.rs:217
+#: src/mcp.rs:218
 msgid "ungültiger Socket-Pfad"
 msgstr "ogiltig socketsökväg"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:224
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "ett annat Kladde++-fönster tillhandahåller redan MCP-gränssnittet"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:228
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Socketsökvägen är en mapp"
 
-#: src/mcp.rs:359
+#: src/mcp.rs:361
 msgid "Die Verbindung wurde im Editor nicht zugelassen."
 msgstr "Anslutningen tilläts inte i redigeraren."
 
@@ -6270,41 +6279,41 @@ msgstr "skrivskyddad"
 msgid "Ordner schreibgeschützt"
 msgstr "mappen är skrivskyddad"
 
-#: src/replacefiles.rs:573
+#: src/replacefiles.rs:575
 msgid "kein freier Name für die Sicherung"
 msgstr "inget ledigt namn för säkerhetskopian"
 
-#: src/replacefiles.rs:582
+#: src/replacefiles.rs:585
 msgid "ist eine symbolische Verknüpfung"
 msgstr "är en symbolisk länk"
 
-#: src/replacefiles.rs:639
+#: src/replacefiles.rs:642
 msgid "ist jetzt eine symbolische Verknüpfung – übersprungen"
 msgstr "är nu en symbolisk länk – överhoppad"
 
-#: src/replacefiles.rs:642
-#: src/replacefiles.rs:649
-#: src/replacefiles.rs:688
+#: src/replacefiles.rs:645
+#: src/replacefiles.rs:652
+#: src/replacefiles.rs:691
 msgid "seit der Vorschau geändert – übersprungen"
 msgstr "ändrad sedan förhandsvisningen – överhoppad"
 
-#: src/replacefiles.rs:645
+#: src/replacefiles.rs:648
 msgid "Rechte seit der Vorschau geändert – übersprungen"
 msgstr "behörigheter ändrade sedan förhandsvisningen – överhoppad"
 
-#: src/replacefiles.rs:736
+#: src/replacefiles.rs:739
 msgid "Es gibt kein Ersetzen in Dateien, das rückgängig gemacht werden kann."
 msgstr "Det finns ingen ersättning i filer som kan ångras."
 
-#: src/replacefiles.rs:748
+#: src/replacefiles.rs:751
 msgid "ist jetzt eine symbolische Verknüpfung – nicht zurückgesetzt"
 msgstr "är nu en symbolisk länk – inte återställd"
 
-#: src/replacefiles.rs:752
+#: src/replacefiles.rs:755
 msgid "durch eine andere Datei ersetzt – nicht zurückgesetzt"
 msgstr "ersatt av en annan fil – inte återställd"
 
-#: src/replacefiles.rs:780
+#: src/replacefiles.rs:783
 msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "ändrad sedan dess – inte återställd"
 
@@ -6324,34 +6333,34 @@ msgstr "samma fil som ”{first}” (hård länk) – ersatt en gång"
 msgid "ließe sich in {} nicht Byte für Byte zurückschreiben"
 msgstr "kunde inte skrivas tillbaka byte för byte i {}"
 
-#: src/replacefiles.rs:624
+#: src/replacefiles.rs:627
 #, rust-format
 msgid "keine Sicherungskopie möglich ({e}) – nichts geändert"
 msgstr "ingen säkerhetskopia möjlig ({e}) – inget ändrat"
 
-#: src/replacefiles.rs:653
+#: src/replacefiles.rs:656
 #, rust-format
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "ersättningen kan inte representeras i {} ({e}) – överhoppad"
 
-#: src/replacefiles.rs:682
+#: src/replacefiles.rs:685
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
 msgstr "säkerhetskopielistan skrevs inte ({e}) – inget ändrat"
 
-#: src/replacefiles.rs:689
+#: src/replacefiles.rs:692
 #, rust-format
 msgid "nicht geschrieben: {e}"
 msgstr "inte skriven: {e}"
 
-#: src/replacefiles.rs:743
-#: src/replacefiles.rs:781
+#: src/replacefiles.rs:746
+#: src/replacefiles.rs:784
 #, rust-format
 msgid "nicht lesbar: {e}"
 msgstr "kan inte läsas: {e}"
 
-#: src/replacefiles.rs:766
-#: src/replacefiles.rs:776
+#: src/replacefiles.rs:769
+#: src/replacefiles.rs:779
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "inte tillbakaskriven: {e}"
@@ -6946,22 +6955,22 @@ msgstr "Inställningarna (settings.json) är skadade ({e}).{kept} Säkerhetskopi
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Inställningarna (settings.json) är skadade ({e}).{kept} Tills vidare gäller standardvärdena; den skadade filen skrivs bara över om du godkänner det."
 
-#: src/settings.rs:826
+#: src/settings.rs:831
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "Sessionsfilen saknades; säkerhetskopian ”{g}” återställdes."
 
-#: src/settings.rs:832
+#: src/settings.rs:837
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " Den behölls som ”{}”."
 
-#: src/settings.rs:837
+#: src/settings.rs:842
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "Sessionsfilen var skadad ({e}).{kept} Säkerhetskopian ”{g}” lästes in."
 
-#: src/settings.rs:841
+#: src/settings.rs:846
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "Sessionsfilen var skadad ({e}).{kept}"
@@ -7829,7 +7838,7 @@ msgid "; seine ungespeicherten Änderungen bleiben über „Zuletzt geschlossene
 msgstr "; dess osparade ändringar kan fortfarande nås med ”Öppna stängd flik igen” (Ctrl+Skift+T)"
 
 #: src/tabmenu.rs:119
-#: src/workspace.rs:780
+#: src/workspace.rs:781
 msgid "In den _Papierkorb"
 msgstr "Flytta till _papperskorgen"
 
@@ -7838,12 +7847,12 @@ msgid "In den Papierkorb verschoben"
 msgstr "Flyttad till papperskorgen"
 
 #: src/tabmenu.rs:130
-#: src/workspace.rs:785
+#: src/workspace.rs:786
 msgid "Nicht verschoben"
 msgstr "Inte flyttad"
 
 #: src/tabmenu.rs:184
-#: src/workspace.rs:527
+#: src/workspace.rs:528
 msgid "In den Papierkorb …"
 msgstr "Flytta till papperskorgen…"
 
@@ -7881,8 +7890,8 @@ msgid "„{old_name}“ wird auf der Platte umbenannt (im selben Ordner). Der Ta
 msgstr "”{old_name}” byter namn på disken (i samma mapp). Fliken behåller sitt innehåll{}."
 
 #: src/tabmenu.rs:95
-#: src/workspace.rs:607
-#: src/workspace.rs:614
+#: src/workspace.rs:608
+#: src/workspace.rs:615
 #, rust-format
 msgid "„{name}“ gibt es dort schon"
 msgstr "”{name}” finns redan där"
@@ -7903,7 +7912,7 @@ msgid "{} (es wird nie endgültig gelöscht)"
 msgstr "{} (inget raderas någonsin för gott)"
 
 #: src/tabmenu.rs:192
-#: src/workspace.rs:529
+#: src/workspace.rs:530
 msgid "Im Dateimanager zeigen"
 msgstr "Visa i filhanteraren"
 
@@ -8029,24 +8038,24 @@ msgstr "UTF-8 med BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "för många länkar i följd"
 
-#: src/textio.rs:787
+#: src/textio.rs:790
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "är en symbolisk länk – inte skriven"
 
-#: src/textio.rs:803
+#: src/textio.rs:840
 msgid "keine normale Datei"
 msgstr "ingen vanlig fil"
 
-#: src/textio.rs:921
+#: src/textio.rs:1040
 msgid "ungültiger Ordnername"
 msgstr "ogiltigt mappnamn"
 
-#: src/textio.rs:1085
+#: src/textio.rs:1208
 msgid "kein Dateiname"
 msgstr "inget filnamn"
 
-#: src/textio.rs:1107
-#: src/textio.rs:1153
+#: src/textio.rs:1230
+#: src/textio.rs:1276
 msgid "keine temporäre Datei möglich"
 msgstr "ingen temporär fil möjlig"
 
@@ -8100,7 +8109,7 @@ msgstr "målet ”{}” är ingen vanlig fil som tillhör dig"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "”{}” är en länk – inte skriven, den förblir som den är: {e}"
 
-#: src/textio.rs:939
+#: src/textio.rs:1058
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "”{}” är en länk eller ingen mapp – följs inte"
@@ -8462,19 +8471,19 @@ msgstr "Inget användardefinierat språk från Notepad++ (<UserLang> saknas)."
 msgid "Eine Sprache hat keinen Namen."
 msgstr "Ett språk har inget namn."
 
-#: src/udl.rs:1019
+#: src/udl.rs:1020
 msgid "Keine importierte Sprache"
 msgstr "Inget importerat språk"
 
-#: src/udl.rs:1185
+#: src/udl.rs:1186
 msgid "Vor Paket H importiert: nur Schlüsselwörter (in Liste 1), Kommentare, Farben, Endungen und Faltwörter sind erhalten."
 msgstr "Importerat med en äldre version av Kladde++: bara nyckelorden (i lista 1), kommentarer, färger, filändelser och vikningsord behålls."
 
-#: src/udl.rs:1197
+#: src/udl.rs:1198
 msgid "Die Sprache braucht einen Namen."
 msgstr "Språket behöver ett namn."
 
-#: src/udl.rs:1221
+#: src/udl.rs:1222
 msgid "Sprache nicht gefunden"
 msgstr "Språket hittades inte"
 
@@ -8508,32 +8517,32 @@ msgstr "Vikningsord: kortade till {} ({} togs inte över)."
 msgid "Muster „{}…“ ({} KB): {}"
 msgstr "Mönster ”{}…” ({} KB): {}"
 
-#: src/udl.rs:1201
+#: src/udl.rs:1202
 #, rust-format
 msgid "Zu viele Wörter ({words}; höchstens {MAX_WORDS})."
 msgstr "För många ord ({words}; högst {MAX_WORDS})."
 
-#: src/udl.rs:1205
+#: src/udl.rs:1206
 #, rust-format
 msgid "Zu viele Faltwörter ({folds}; höchstens {MAX_FOLD_WORDS})."
 msgstr "För många vikningsord ({folds}; högst {MAX_FOLD_WORDS})."
 
-#: src/udl.rs:1209
+#: src/udl.rs:1210
 #, rust-format
 msgid "Zu viele Kommentar- und Begrenzer-Anfänge ({coded})."
 msgstr "För många början på kommentarer och avgränsare ({coded})."
 
-#: src/udl.rs:1213
+#: src/udl.rs:1214
 #, rust-format
 msgid "Ein Ausdruck der erzeugten Sprache ist ungültig: {b}"
 msgstr "Ett uttryck i det genererade språket är ogiltigt: {b}"
 
-#: src/udl.rs:1224
+#: src/udl.rs:1225
 #, rust-format
 msgid "Eine Sprache „{new_name}“ gibt es schon."
 msgstr "Det finns redan ett språk ”{new_name}”."
 
-#: src/udl.rs:1406
+#: src/udl.rs:1407
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "”{}” kan inte färgas:\n{}"
@@ -8946,62 +8955,62 @@ msgstr "_Behåll blankstegen"
 msgid "Leerzeichen _entfernen"
 msgstr "_Ta bort blankstegen"
 
-#: src/workspace.rs:142
+#: src/workspace.rs:143
 msgid "Nullzeichen im Pfad"
 msgstr "Nolltecken i sökvägen"
 
-#: src/workspace.rs:482
+#: src/workspace.rs:483
 msgid "Verknüpfung"
 msgstr "Länk"
 
-#: src/workspace.rs:521
+#: src/workspace.rs:522
 msgid "Neue Datei …"
 msgstr "Ny fil…"
 
-#: src/workspace.rs:522
+#: src/workspace.rs:523
 msgid "Neuer Ordner …"
 msgstr "Ny mapp…"
 
-#: src/workspace.rs:530
+#: src/workspace.rs:531
 msgid "Pfad kopieren"
 msgstr "Kopiera sökväg"
 
-#: src/workspace.rs:539
+#: src/workspace.rs:540
 msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Ta bort från arbetsytan"
 
-#: src/workspace.rs:595
-#: src/workspace.rs:649
-#: src/workspace.rs:663
-#: src/workspace.rs:676
+#: src/workspace.rs:596
+#: src/workspace.rs:650
+#: src/workspace.rs:664
+#: src/workspace.rs:677
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Bara inuti arbetsytans mappar"
 
-#: src/workspace.rs:741
+#: src/workspace.rs:742
 msgid "Neue Datei"
 msgstr "Ny fil"
 
-#: src/workspace.rs:741
+#: src/workspace.rs:742
 msgid "neu.txt"
 msgstr "ny.txt"
 
-#: src/workspace.rs:745
+#: src/workspace.rs:746
 msgid "Datei nicht angelegt"
 msgstr "Filen skapades inte"
 
-#: src/workspace.rs:752
+#: src/workspace.rs:753
 msgid "Neuer Ordner"
 msgstr "Ny mapp"
 
-#: src/workspace.rs:756
+#: src/workspace.rs:757
 msgid "Ordner nicht angelegt"
 msgstr "Mappen skapades inte"
 
-#: src/workspace.rs:794
+#: src/workspace.rs:795
 msgid "Pfad kopiert"
 msgstr "Sökvägen kopierad"
 
-#: src/workspace.rs:798
+#: src/workspace.rs:799
 msgid "Name kopiert"
 msgstr "Namnet kopierat"
 
@@ -9025,43 +9034,43 @@ msgstr "”{shown}” innehåller osynliga tecken för skrivriktningen (� mark
 msgid "Der Name „{raw}“ beginnt oder endet mit Leerzeichen. Solche Namen sind leicht zu übersehen."
 msgstr "Namnet ”{raw}” börjar eller slutar med blanksteg. Sådana namn är lätta att missa."
 
-#: src/workspace.rs:680
+#: src/workspace.rs:681
 #, rust-format
 msgid "Nicht in den Papierkorb verschoben (es wird nie endgültig gelöscht): {}"
 msgstr "Inte flyttad till papperskorgen (inget raderas någonsin för gott): {}"
 
-#: src/workspace.rs:774
+#: src/workspace.rs:775
 #, rust-format
 msgid "„{name}“ in den Papierkorb verschieben?"
 msgstr "Flytta ”{name}” till papperskorgen?"
 
-#: src/workspace.rs:775
+#: src/workspace.rs:776
 #, rust-format
 msgid "{}\n\nSie lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig.{}"
 msgstr "{}\n\nDen kan återställas från papperskorgen – Kladde++ raderar aldrig för gott.{}"
 
-#: src/workspace.rs:778
+#: src/workspace.rs:779
 #, rust-format
 msgid "\n\nOffene Tabs bleiben offen (mit ihrem Text): {}"
 msgstr "\n\nÖppna flikar förblir öppna (med sin text): {}"
 
-#: src/workspace.rs:784
+#: src/workspace.rs:785
 #, rust-format
 msgid "„{name}“ ist im Papierkorb"
 msgstr "”{name}” ligger i papperskorgen"
 
-#: src/workspace.rs:504
+#: src/workspace.rs:505
 #, rust-format
 msgid "Arbeitsbereich ({n} Ordner)"
 msgid_plural "Arbeitsbereich ({n} Ordner)"
 msgstr[0] "Arbetsyta ({n} mapp)"
 msgstr[1] "Arbetsyta ({n} mappar)"
 
-#: src/workspace.rs:531
+#: src/workspace.rs:532
 msgid "Namen kopieren"
 msgstr "Kopiera namn"
 
-#: src/workspace.rs:537
+#: src/workspace.rs:538
 msgid "Aktualisieren"
 msgstr "Uppdatera"
 

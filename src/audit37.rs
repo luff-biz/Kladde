@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Unit tests of round 37 (Korrekturrunde P, the GitHub issues #11–#21). The GUI
+//! parts: checks37.rs.
+#![cfg(test)]
+
+use std::path::PathBuf;
+
+fn folder(name: &str) -> PathBuf {
+    let d = crate::testdir::root().join(format!("a37-{name}"));
+    let _ = std::fs::remove_dir_all(&d);
+    std::fs::create_dir_all(&d).unwrap();
+    d
+}
+
+/// Issue #11: a write into a file with hard links that breaks off in the
+/// middle (full disk) puts the old content back – both names see it, and
+/// the error says "unchanged" (not `left_damaged`).
+#[test]
+fn i11_in_place_failure_restores_the_old_content() {
+    use crate::textio::*;
+    let d = folder("inplace");
+    let (a, b) = (d.join("a.txt"), d.join("b.txt"));
+    std::fs::write(&a, b"alter Inhalt\n").unwrap();
+    std::fs::hard_link(&a, &b).unwrap();
+    FAIL_IN_PLACE_AFTER.with(|c| c.set(Some(5)));
+    let r = save_bytes(&a, b"ein viel laengerer neuer Inhalt\n");
+    FAIL_IN_PLACE_AFTER.with(|c| c.set(None));
+    let e = r.expect_err("the simulated full disk must fail");
+    assert!(!left_damaged(&e), "{e}");
+    assert_eq!(std::fs::read(&a).unwrap(), b"alter Inhalt\n");
+    assert_eq!(std::fs::read(&b).unwrap(), b"alter Inhalt\n");
+    // and a normal save afterwards writes in place (both names see it)
+    save_bytes(&a, b"neu\n").unwrap();
+    assert_eq!(std::fs::read(&b).unwrap(), b"neu\n");
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+/// Issue #11: when the old content can't be put back either, the error says
+/// so (`left_damaged`) – the message never claims "unchanged".
+#[test]
+fn i11_in_place_failure_without_restore_is_reported_as_damaged() {
+    use crate::textio::*;
+    let d = folder("damaged");
+    let (a, b) = (d.join("a.txt"), d.join("b.txt"));
+    std::fs::write(&a, b"alter Inhalt\n").unwrap();
+    std::fs::hard_link(&a, &b).unwrap();
+    FAIL_IN_PLACE_AFTER.with(|c| c.set(Some(3)));
+    FAIL_RESTORE.with(|c| c.set(true));
+    let r = save_bytes(&a, b"neuer Inhalt, laenger\n");
+    FAIL_IN_PLACE_AFTER.with(|c| c.set(None));
+    FAIL_RESTORE.with(|c| c.set(false));
+    let e = r.expect_err("must fail");
+    assert!(left_damaged(&e), "{e}");
+    let f = crate::fileio::WriteFailure { message: e.to_string(), unchanged: Some(!left_damaged(&e)) };
+    let text = f.text("a.txt");
+    assert!(!text.contains("unverändert"), "{text}");
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+/// Issue #11: a writable file in a folder without write permission is
+/// written in place (no temporary file possible there); a normal file
+/// atomically (a new inode, the permissions kept).
+#[test]
+fn i11_save_bytes_read_only_folder_and_permissions() {
+    use std::os::unix::fs::{MetadataExt, PermissionsExt};
+    let d = folder("rodir");
+    let sub = d.join("ro");
+    std::fs::create_dir(&sub).unwrap();
+    let f = sub.join("f.txt");
+    std::fs::write(&f, b"alt").unwrap();
+    std::fs::set_permissions(&sub, std::fs::Permissions::from_mode(0o555)).unwrap();
+    let r = crate::textio::save_bytes(&f, b"neu im schreibgeschuetzten Ordner");
+    std::fs::set_permissions(&sub, std::fs::Permissions::from_mode(0o755)).unwrap();
+    r.unwrap();
+    assert_eq!(std::fs::read(&f).unwrap(), b"neu im schreibgeschuetzten Ordner");
+    let n = d.join("n.txt");
+    std::fs::write(&n, b"alt").unwrap();
+    std::fs::set_permissions(&n, std::fs::Permissions::from_mode(0o640)).unwrap();
+    let ino = std::fs::metadata(&n).unwrap().ino();
+    crate::textio::save_bytes(&n, b"neu").unwrap();
+    let m = std::fs::metadata(&n).unwrap();
+    assert_eq!((m.mode() & 0o777, std::fs::read(&n).unwrap()), (0o640, b"neu".to_vec()));
+    assert_ne!(m.ino(), ino, "a normal file is replaced atomically");
+    let _ = std::fs::remove_dir_all(&d);
+}

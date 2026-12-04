@@ -795,22 +795,136 @@ pub fn atomic_write_if_nofollow(path: &Path, bytes: &[u8], still_wanted: &dyn Fn
     atomic_write_if(path, bytes, &check, None)
 }
 
+/// Issue #11: a write that failed AND left the file different from before
+/// (only possible when writing into the file itself); `left_damaged` tells.
+#[derive(Debug)]
+pub struct Damaged(pub String);
+impl std::fmt::Display for Damaged {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+impl std::error::Error for Damaged {}
+
+/// Whether a failed write left the file different from before (else it is unchanged).
+pub fn left_damaged(e: &std::io::Error) -> bool {
+    e.get_ref().is_some_and(|i| i.is::<Damaged>())
+}
+
+#[cfg(test)]
+thread_local! {
+    /// tests: the in-place write fails after this many bytes (simulated full disk)
+    pub static FAIL_IN_PLACE_AFTER: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
+    /// tests: the restore of the old content fails too
+    pub static FAIL_RESTORE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 /// Writes `bytes` into the existing file itself (same inode – for files with
-/// several hard links, whose other names must see the new content). Refuses
-/// links; the caller keeps a backup.
+/// several hard links, whose other names must see the new content; and for a
+/// writable file in a folder without write permission). Refuses links; the
+/// caller keeps a backup.
+///
+/// Issue #11: never half overwritten. First the whole new content goes into a
+/// temporary file next to it and is synced (there is room for it; where the
+/// folder allows no new file, this step is skipped), then the room is
+/// reserved in the file itself (fallocate), and only then the file is
+/// overwritten. Should that still fail, the old content is written back; an
+/// error after which the file is NOT the old one any more is a `Damaged`.
 pub fn write_in_place(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     // write-check(routine): the shared routine for files with several hard links
-    use std::io::Write;
+    use std::io::{Read, Seek, Write};
+    use std::os::fd::AsRawFd;
     use std::os::unix::fs::OpenOptionsExt;
-    let mut f = std::fs::OpenOptions::new().write(true).custom_flags(libc::O_NOFOLLOW).open(path)?;
+    let mut f = std::fs::OpenOptions::new().read(true).write(true).custom_flags(libc::O_NOFOLLOW).open(path)?;
     if !f.metadata()?.is_file() {
         return Err(std::io::Error::other(crate::i18n::t("keine normale Datei")));
     }
-    // round 22: the whole new content is written over the old one first and
-    // only then cut to its length (no empty file in between), then synced
-    f.write_all(bytes)?;
-    f.set_len(bytes.len() as u64)?;
-    f.sync_all()
+    let mut old = Vec::new();
+    f.read_to_end(&mut old)?;
+    // 1. the whole new content in a temporary file (proves the room; removed again)
+    let dir = path.parent().filter(|d| !d.as_os_str().is_empty()).map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
+    let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    for attempt in 0..100u32 {
+        let t = dir.join(format!(".{name}.kladde-{}-{attempt}.tmp", std::process::id()));
+        match std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&t) {
+            Ok(mut tf) => {
+                let r = tf.write_all(bytes).and_then(|_| tf.sync_all());
+                drop(tf);
+                let _ = std::fs::remove_file(&t);
+                r?;
+                break;
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            // a folder without write permission (the file itself is writable): step 2 only
+            Err(e) if matches!(e.raw_os_error(), Some(libc::EACCES) | Some(libc::EPERM) | Some(libc::EROFS)) => break,
+            Err(e) => return Err(e),
+        }
+    }
+    // 2. the room in the file itself (where the file system can reserve it)
+    if bytes.len() > old.len() {
+        // SAFETY: fallocate on an open fd
+        let r = unsafe { libc::fallocate(f.as_raw_fd(), libc::FALLOC_FL_KEEP_SIZE, 0, bytes.len() as libc::off_t) };
+        if r != 0 {
+            let e = std::io::Error::last_os_error();
+            if !matches!(e.raw_os_error(), Some(libc::EOPNOTSUPP) | Some(libc::ENOSYS) | Some(libc::EINVAL)) {
+                return Err(e);
+            }
+        }
+    }
+    // 3. overwrite: the whole new content first, then cut to its length, then synced
+    let write = |f: &mut std::fs::File, b: &[u8], fail_after: Option<usize>| -> std::io::Result<()> {
+        f.seek(std::io::SeekFrom::Start(0))?;
+        match fail_after {
+            Some(n) if n < b.len() => {
+                f.write_all(&b[..n])?;
+                return Err(std::io::Error::from_raw_os_error(libc::ENOSPC));
+            }
+            _ => f.write_all(b)?,
+        }
+        f.set_len(b.len() as u64)?;
+        f.sync_all()
+    };
+    #[cfg(test)]
+    let fail_after = FAIL_IN_PLACE_AFTER.with(|c| c.get());
+    #[cfg(not(test))]
+    let fail_after: Option<usize> = None;
+    let Err(e) = write(&mut f, bytes, fail_after) else { return Ok(()) };
+    // 4. it failed in the middle: the old content back, checked by reading it again
+    #[cfg(test)]
+    let restore_fails = FAIL_RESTORE.with(|c| c.get());
+    #[cfg(not(test))]
+    let restore_fails = false;
+    let restored = !restore_fails
+        && write(&mut f, &old, None).is_ok()
+        && std::fs::read(path).is_ok_and(|now| now == old);
+    if restored {
+        Err(e)
+    } else {
+        Err(std::io::Error::new(e.kind(), Damaged(e.to_string())))
+    }
+}
+
+/// Issue #11: the one safe way of saving a document's (or a copy's, or the
+/// hex view's) bytes to a local file. `path` is the file itself (links are
+/// resolved by the caller: the link stays, its target gets the content).
+/// A file with several hard links – or a writable file in a folder where no
+/// new file may be made – is written in place (`write_in_place`), every
+/// other one atomically (temporary file, fsync, rename). On an error the
+/// file is unchanged unless `left_damaged(&e)`.
+pub fn save_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    // write-check(routine): the shared routine for saving documents
+    use std::os::unix::fs::MetadataExt;
+    let m = std::fs::symlink_metadata(path);
+    let in_place = match &m {
+        Ok(m) if m.file_type().is_file() => {
+            m.nlink() > 1 || path.parent().is_some_and(|d| !d.as_os_str().is_empty() && !dir_writable(d))
+        }
+        _ => false,
+    };
+    if in_place {
+        return write_in_place(path, bytes);
+    }
+    atomic_write_if(path, bytes, &|| true, None).map(|_| ())
 }
 
 /// The extended attributes of `path` (ACLs, user.* …) – kept across saving.

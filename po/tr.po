@@ -48,7 +48,7 @@ msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Burada daraltılabilir bir blok başlamıyor"
 
 #: src/actions.rs:505
-#: src/fileio.rs:836
+#: src/fileio.rs:903
 msgid "Neu laden nicht möglich"
 msgstr "Yeniden yüklenemiyor"
 
@@ -160,16 +160,17 @@ msgid "Das Ziel ist die Datei dieses Tabs – sie wird normal gespeichert"
 msgstr "Hedef bu sekmenin dosyası – normal şekilde kaydedilir"
 
 #: src/actions24.rs:101
-#: src/actions24.rs:110
+#: src/actions24.rs:112
+#: src/actions24.rs:118
 msgid "Kopie nicht gespeichert"
 msgstr "Kopya kaydedilmedi"
 
-#: src/actions24.rs:127
+#: src/actions24.rs:135
 msgid "Keine zuletzt geöffneten Dateien vorhanden"
 msgstr "Son açılan dosya yok"
 
-#: src/actions24.rs:184
-#: src/actions24.rs:193
+#: src/actions24.rs:192
+#: src/actions24.rs:201
 #: src/tabmenu.rs:107
 #: src/tabmenu.rs:161
 msgid "Das Dokument hat keine Datei"
@@ -180,7 +181,7 @@ msgstr "Belgenin dosyası yok"
 msgid "Kopie – {base}"
 msgstr "Kopya – {base}"
 
-#: src/actions24.rs:109
+#: src/actions24.rs:117
 #, rust-format
 msgid "Kopie gespeichert: {}"
 msgstr "Kopya kaydedildi: {}"
@@ -349,7 +350,7 @@ msgstr "Bayt konumu"
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
 #: src/editor.rs:944
-#: src/export.rs:509
+#: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "_İptal"
 
@@ -453,7 +454,7 @@ msgid "API-Liste wird importiert …"
 msgstr "API listesi içe aktarılıyor …"
 
 #: src/acui.rs:565
-#: src/udl.rs:1394
+#: src/udl.rs:1395
 msgid "Import abgebrochen"
 msgstr "İçe aktarma iptal edildi"
 
@@ -521,24 +522,24 @@ msgstr "Liste hiç sözcük içermiyor (<KeyWord>)."
 msgid "Die Datei ist zu groß (höchstens {} MB)."
 msgstr "Dosya çok büyük (en fazla {} MB)."
 
-#: src/backup.rs:165
-#: src/backup.rs:207
-#: src/backup.rs:212
+#: src/backup.rs:166
+#: src/backup.rs:208
+#: src/backup.rs:213
 #, rust-format
 msgid "Sicherung „{}“: {e}"
 msgstr "Yedek “{}”: {e}"
 
-#: src/backup.rs:172
+#: src/backup.rs:173
 #, rust-format
 msgid "Sicherungsordner „{}“: ungültig"
 msgstr "Yedek klasörü “{}”: geçersiz"
 
-#: src/backup.rs:173
+#: src/backup.rs:174
 #, rust-format
 msgid "Sicherungsordner „{}“: {e}"
 msgstr "Yedek klasörü “{}”: {e}"
 
-#: src/backup.rs:210
+#: src/backup.rs:211
 #, rust-format
 msgid "Sicherung „{}“: kein freier Name"
 msgstr "Yedek “{}”: boş ad yok"
@@ -1209,7 +1210,7 @@ msgid "Allgemein"
 msgstr "Genel"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1632
+#: src/fileio.rs:1697
 msgid "Sitzung"
 msgstr "Oturum"
 
@@ -1663,7 +1664,7 @@ msgid "Kladde++"
 msgstr "Kladde++"
 
 #: src/editor.rs:238
-#: src/workspace.rs:519
+#: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "Aç"
 
@@ -1863,7 +1864,7 @@ msgid "Zwischenablage"
 msgstr "Pano"
 
 #: src/editor.rs:941
-#: src/fileio.rs:1587
+#: src/fileio.rs:1652
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Oturum kaydedilemedi"
 
@@ -1911,87 +1912,87 @@ msgstr "\"{}\": {w}"
 msgid "Regeln aus .editorconfig:\n{}\n\nDateien:\n{}"
 msgstr ".editorconfig kuralları:\n{}\n\nDosyalar:\n{}"
 
-#: src/export.rs:509
+#: src/export.rs:523
 #: src/keymapui.rs:160
 #: src/macros.rs:493
 msgid "Exportieren …"
 msgstr "Dışa aktarılıyor…"
 
-#: src/export.rs:530
+#: src/export.rs:544
 msgid "Export abgebrochen"
 msgstr "Dışa aktarma iptal edildi"
 
-#: src/export.rs:692
+#: src/export.rs:706
 msgid "Als RTF exportieren"
 msgstr "RTF olarak dışa aktar"
 
-#: src/export.rs:692
+#: src/export.rs:706
 msgid "Als HTML exportieren"
 msgstr "HTML olarak dışa aktar"
 
-#: src/export.rs:726
+#: src/export.rs:740
 msgid "die Quelldatei des Exports"
 msgstr "dışa aktarmanın kaynak dosyası"
 
-#: src/export.rs:726
+#: src/export.rs:740
 msgid "in Kladde++ geöffnet"
 msgstr "Kladde++'ta açık"
 
-#: src/export.rs:728
+#: src/export.rs:742
 msgid "Export abgelehnt"
 msgstr "Dışa aktarma reddedildi"
 
-#: src/export.rs:740
+#: src/export.rs:754
 msgid "Großes Dokument exportieren?"
 msgstr "Büyük bir belge dışa aktarılsın mı?"
 
-#: src/export.rs:744
+#: src/export.rs:758
 msgid "_Ohne Farben exportieren"
 msgstr "_Renksiz dışa aktar"
 
-#: src/export.rs:745
+#: src/export.rs:759
 msgid "_Mit Farben exportieren"
 msgstr "Renkl_i dışa aktar"
 
-#: src/export.rs:800
+#: src/export.rs:815
 #: src/keymapui.rs:307
 #: src/macros.rs:609
 #: src/udleditor.rs:411
 msgid "Export fehlgeschlagen"
 msgstr "Dışa aktarma başarısız oldu"
 
-#: src/export.rs:947
+#: src/export.rs:962
 msgid "Zu groß für die Zwischenablage"
 msgstr "Pano için çok büyük"
 
-#: src/export.rs:948
+#: src/export.rs:963
 msgid "Mehr als 20 Millionen Zeichen lassen sich nicht formatiert kopieren – bitte „Exportieren als HTML/RTF“ verwenden."
 msgstr "20 milyondan fazla karakter biçimlendirmeyle kopyalanamaz – \"HTML/RTF olarak dışa aktar\"ı kullanın."
 
-#: src/export.rs:990
+#: src/export.rs:1005
 msgid "Als RTF kopiert"
 msgstr "RTF olarak kopyalandı"
 
-#: src/export.rs:990
+#: src/export.rs:1005
 msgid "Als HTML kopiert"
 msgstr "HTML olarak kopyalandı"
 
-#: src/export.rs:656
+#: src/export.rs:670
 #, rust-format
 msgid "Exportieren … {percent} %"
 msgstr "Dışa aktarılıyor … %{percent}"
 
-#: src/export.rs:729
+#: src/export.rs:743
 #, rust-format
 msgid "„{}“ ist {what} – der Export würde ihren Inhalt ersetzen. Bitte einen anderen Namen wählen."
 msgstr "\"{}\" bir {what} – dışa aktarma içeriğinin üzerine yazardı. Başka bir ad seçin."
 
-#: src/export.rs:741
+#: src/export.rs:755
 #, rust-format
 msgid "Das Dokument hat {} Millionen Zeichen. Mit Farben braucht der Export eine Weile viel Arbeitsspeicher (etwa 30 Byte je Zeichen); ohne Farben fast keinen. Er läuft im Hintergrund, mit Fortschritt und „Abbrechen“."
 msgstr "Belgede {} milyon karakter var. Renklerle dışa aktarma bir süre çok bellek gerektirir (karakter başına yaklaşık 30 bayt); renksiz neredeyse hiç. Arka planda, ilerleme göstergesi ve \"İptal\" ile çalışır."
 
-#: src/export.rs:795
+#: src/export.rs:810
 #: src/udleditor.rs:410
 #, rust-format
 msgid "Exportiert: {}"
@@ -2001,253 +2002,257 @@ msgstr "Dışa aktarıldı: {}"
 msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde nichts geschrieben."
 msgstr "Konum 5 saniye içinde yanıt vermedi; hiçbir şey yazılmadı."
 
-#: src/fileio.rs:225
+#: src/fileio.rs:158
+#: src/hexview.rs:1527
+msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
+msgstr "Yazarken zaman aşımı – konum yanıt vermiyor"
+
+#: src/fileio.rs:163
+msgid "Interner Fehler beim Schreiben"
+msgstr "Yazma sırasında iç hata"
+
+#: src/fileio.rs:292
 msgid "In diesem Lauf werden keine Dateien geschrieben (-fullReadOnlySavingForbidden)"
 msgstr "Bu çalıştırmada hiçbir dosya yazılmaz (-fullReadOnlySavingForbidden)"
 
-#: src/fileio.rs:227
+#: src/fileio.rs:294
 msgid "In diesem Lauf werden keine Dateien verändert (-fullReadOnly)"
 msgstr "Bu çalıştırmada hiçbir dosya değiştirilmez (-fullReadOnly)"
 
-#: src/fileio.rs:242
+#: src/fileio.rs:309
 msgid "Dies ist ein weiteres Fenster: Sprachen, Farbschemata und Einstellungen des Hauptfensters werden hier nicht geändert."
 msgstr "Bu ek bir pencere: ana pencerenin dilleri, renk şemaları ve tercihleri burada değiştirilmez."
 
-#: src/fileio.rs:443
+#: src/fileio.rs:510
 #: src/namedsession.rs:564
 msgid "Alle _öffnen"
 msgstr "_Tümünü aç"
 
-#: src/fileio.rs:492
+#: src/fileio.rs:559
 msgid "Speicherort antwortet nicht"
 msgstr "Konum yanıt vermiyor"
 
-#: src/fileio.rs:521
+#: src/fileio.rs:588
 msgid "Datei nicht zugänglich"
 msgstr "Dosyaya erişilemiyor"
 
-#: src/fileio.rs:529
+#: src/fileio.rs:596
 msgid "Datei nicht gefunden"
 msgstr "Dosya bulunamadı"
 
-#: src/fileio.rs:589
+#: src/fileio.rs:656
 #: src/replacefiles.rs:337
 msgid "Binärdatei"
 msgstr "ikili dosya"
 
-#: src/fileio.rs:593
+#: src/fileio.rs:660
 msgid "Keine Textdatei?"
 msgstr "Metin dosyası değil mi?"
 
-#: src/fileio.rs:595
-#: src/fileio.rs:770
+#: src/fileio.rs:662
+#: src/fileio.rs:837
 msgid "Als _Hex öffnen"
 msgstr "_Onaltılık olarak aç"
 
-#: src/fileio.rs:595
+#: src/fileio.rs:662
 msgid "Als _Text öffnen"
 msgstr "_Metin olarak aç"
 
-#: src/fileio.rs:603
-#: src/fileio.rs:610
-#: src/fileio.rs:636
+#: src/fileio.rs:670
+#: src/fileio.rs:677
+#: src/fileio.rs:703
 #: src/hexview.rs:1149
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "Dosya açılamadı"
 
-#: src/fileio.rs:700
+#: src/fileio.rs:767
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "Belge yükleniyor; lütfen biraz bekleyin."
 
-#: src/fileio.rs:734
+#: src/fileio.rs:801
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "Dosya (artık) yok."
 
-#: src/fileio.rs:761
+#: src/fileio.rs:828
 msgid "Sehr lange Zeile"
 msgstr "Çok uzun satır"
 
-#: src/fileio.rs:771
+#: src/fileio.rs:838
 msgid "_Trotzdem normal öffnen"
 msgstr "Yine de _normal aç"
 
-#: src/fileio.rs:772
+#: src/fileio.rs:839
 msgid "_Eingeschränkt öffnen"
 msgstr "_Kısıtlı aç"
 
-#: src/fileio.rs:815
+#: src/fileio.rs:882
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Kısıtlı açıldı: salt okunur, satır kaydırma yok"
 
-#: src/fileio.rs:836
+#: src/fileio.rs:903
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Bu belge hiç kaydedilmedi."
 
-#: src/fileio.rs:1240
-#: src/fileio.rs:855
+#: src/fileio.rs:1307
+#: src/fileio.rs:922
 msgid "Neu laden fehlgeschlagen"
 msgstr "Yeniden yükleme başarısız oldu"
 
-#: src/fileio.rs:862
+#: src/fileio.rs:929
 #: src/mcp_tools.rs:734
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Kaydedilmemiş değişiklikler atılsın mı?"
 
-#: src/fileio.rs:1230
-#: src/fileio.rs:867
+#: src/fileio.rs:1297
+#: src/fileio.rs:934
 msgid "_Neu laden"
 msgstr "_Yeniden yükle"
 
-#: src/fileio.rs:890
+#: src/fileio.rs:957
 msgid "gelöscht oder verschoben"
 msgstr "silinmiş veya taşınmış"
 
-#: src/fileio.rs:890
+#: src/fileio.rs:957
 msgid "geändert"
 msgstr "değiştirilmiş"
 
-#: src/fileio.rs:951
+#: src/fileio.rs:1018
 msgid "Speichern nicht möglich"
 msgstr "Kaydetme mümkün değil"
 
-#: src/fileio.rs:951
+#: src/fileio.rs:1018
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Bu dosyaya erişilemedi; içeriği hiç yüklenmedi."
 
-#: src/fileio.rs:956
+#: src/fileio.rs:1023
 msgid "Speichern unter"
 msgstr "Farklı kaydet"
 
-#: src/fileio.rs:1016
+#: src/fileio.rs:1083
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "Dosya başka bir sekmede açık"
 
-#: src/fileio.rs:1020
+#: src/fileio.rs:1087
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – kaydedilmemiş değişikliklerle"
 
-#: src/fileio.rs:1022
-#: src/fileio.rs:1094
-#: src/fileio.rs:1231
+#: src/fileio.rs:1089
+#: src/fileio.rs:1161
+#: src/fileio.rs:1298
 #: src/hexview.rs:1412
 msgid "_Überschreiben"
 msgstr "Ü_zerine yaz"
 
-#: src/fileio.rs:1068
-#: src/fileio.rs:1075
-#: src/fileio.rs:1266
+#: src/fileio.rs:1135
+#: src/fileio.rs:1142
+#: src/fileio.rs:1333
 #: src/tabs.rs:678
 msgid "Nicht gespeichert"
 msgstr "Kaydedilmedi"
 
-#: src/fileio.rs:1089
+#: src/fileio.rs:1156
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Özgün içeriğin üzerine yazılsın mı?"
 
-#: src/fileio.rs:1119
+#: src/fileio.rs:1186
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Karakterler kodlamaya sığmıyor"
 
-#: src/fileio.rs:1133
-#: src/fileio.rs:1140
+#: src/fileio.rs:1200
+#: src/fileio.rs:1207
 msgid "Als _UTF-8 speichern"
 msgstr "_UTF-8 olarak kaydet"
 
-#: src/fileio.rs:1134
+#: src/fileio.rs:1201
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Başka bir _kodlamayla yeniden yükle"
 
-#: src/fileio.rs:1151
+#: src/fileio.rs:1218
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Durum çubuğu → Kodlama → grup → \"Kodlamayla yeniden yükle\""
 
-#: src/fileio.rs:1186
+#: src/fileio.rs:1253
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "Dosya kayıpsız okunmadı"
 
-#: src/fileio.rs:1188
+#: src/fileio.rs:1255
 msgid "_Trotzdem speichern"
 msgstr "Yine de _kaydet"
 
-#: src/fileio.rs:1208
+#: src/fileio.rs:1275
 msgid "Speicherort nicht erreichbar"
 msgstr "Konuma erişilemiyor"
 
-#: src/fileio.rs:1223
+#: src/fileio.rs:1290
 #: src/hexview.rs:1408
 #: src/hexview.rs:1421
 msgid "Datei wurde außerhalb geändert"
 msgstr "Dosya dışarıdan değiştirildi"
 
-#: src/fileio.rs:1284
-#: src/fileio.rs:1360
+#: src/fileio.rs:1351
+#: src/fileio.rs:1431
 msgid "Speichern fehlgeschlagen"
 msgstr "Kaydetme başarısız oldu"
 
-#: src/fileio.rs:1301
+#: src/fileio.rs:1368
 #: src/hexview.rs:1541
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Yedekleme sırasında zaman aşımı"
 
-#: src/fileio.rs:1306
+#: src/fileio.rs:1373
 #: src/hexview.rs:1429
 msgid "Sicherung nicht möglich"
 msgstr "Yedek alınamıyor"
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1375
 #: src/hexview.rs:1430
 msgid "_Ohne Sicherung speichern"
 msgstr "Yedeksiz _kaydet"
 
-#: src/fileio.rs:1328
-#: src/hexview.rs:1527
-msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
-msgstr "Yazarken zaman aşımı – konum yanıt vermiyor"
-
-#: src/fileio.rs:1372
+#: src/fileio.rs:1437
 msgid "Änderungen speichern?"
 msgstr "Değişiklikler kaydedilsin mi?"
 
-#: src/fileio.rs:1372
+#: src/fileio.rs:1437
 msgid "Alle Änderungen speichern?"
 msgstr "Tüm değişiklikler kaydedilsin mi?"
 
-#: src/fileio.rs:1382
-#: src/hexview.rs:1644
+#: src/fileio.rs:1447
+#: src/hexview.rs:1638
 #: src/macros.rs:400
 #: src/mcp_tools.rs:709
 msgid "_Speichern"
 msgstr "_Kaydet"
 
-#: src/fileio.rs:1530
+#: src/fileio.rs:1595
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "Sekme listesi şu anda değiştiriliyor"
 
-#: src/fileio.rs:1545
+#: src/fileio.rs:1610
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "Sekme listesi kilitliydi"
 
-#: src/fileio.rs:1576
+#: src/fileio.rs:1641
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Oturum kaydedilirken zaman aşımı (20 sn)"
 
-#: src/fileio.rs:1673
+#: src/fileio.rs:1738
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Kaydedilmemiş sekmeler kurtarıldı"
 
-#: src/fileio.rs:1674
+#: src/fileio.rs:1739
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Kladde++ geçen sefer sormadan kapatıldı. Kaydedilmemiş sekmeler geri yüklendi."
 
-#: src/fileio.rs:1726
+#: src/fileio.rs:1791
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Dosya son oturumdan beri Kladde++ dışında değiştirildi. Kaydedilmemiş metniniz korunur; Kladde++ kaydetmeden önce sorar."
 
-#: src/fileio.rs:1734
+#: src/fileio.rs:1799
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Bu dosya kayıpsız okunmadı; kaydetme yalnızca sorduktan sonra."
 
-#: src/fileio.rs:1877
+#: src/fileio.rs:1942
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Geri yüklenecek kapalı sekme yok"
 
@@ -2256,143 +2261,153 @@ msgstr "Geri yüklenecek kapalı sekme yok"
 msgid "Die Verknüpfung zeigt auf keine erreichbare Datei ({e})."
 msgstr "Bağlantı erişilebilir bir dosyayı göstermiyor ({e})."
 
-#: src/fileio.rs:265
-#, rust-format
-msgid "Sprache „{lang}“ ist unbekannt"
-msgstr "\"{lang}\" dili bilinmiyor"
-
-#: src/fileio.rs:301
-#, rust-format
-msgid "„{}“ geladen in {ms} ms"
-msgstr "\"{}\" {ms} ms içinde yüklendi"
-
-#: src/fileio.rs:441
-#: src/main.rs:451
-#, rust-format
-msgid "{n} Dateien öffnen?"
-msgstr "{n} dosya açılsın mı?"
-
-#: src/fileio.rs:442
-#, rust-format
-msgid "Es sollen {n} Dateien auf einmal geöffnet werden (z. B. von einem anderen Programm übergeben). Das kann viel Arbeitsspeicher brauchen."
-msgstr "Aynı anda {n} dosya açılacak (örn. başka bir program tarafından iletilen). Bu çok bellek gerektirebilir."
-
-#: src/fileio.rs:493
-#, rust-format
-msgid "{}\n\nDer Ort hat nicht innerhalb von 5 Sekunden geantwortet (Netzlaufwerk?)."
-msgstr "{}\n\nKonum 5 saniye içinde yanıt vermedi (ağ sürücüsü?)."
-
-#: src/fileio.rs:522
-#, rust-format
-msgid "{}\n\nKladde++ läuft als Flatpak und sieht nur Dateien, die ihm übergeben werden. Öffnen Sie die Datei über „Öffnen …“, per Doppelklick im Dateimanager oder so:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ datei.txt @@"
-msgstr "{}\n\nKladde++ Flatpak olarak çalışır ve yalnızca kendisine iletilen dosyaları görür. Dosyayı \"Aç…\" ile, dosya yöneticisinde çift tıklayarak ya da şöyle açın:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ dosya.txt @@"
-
-#: src/fileio.rs:529
-#, rust-format
-msgid "{}\n\nDer Ordner existiert nicht."
-msgstr "{}\n\nKlasör yok."
-
-#: src/fileio.rs:583
-#, rust-format
-msgid "„{}“ ist schon offen (dieselbe Datei)"
-msgstr "\"{}\" zaten açık (aynı dosya)"
-
-#: src/fileio.rs:594
-#, rust-format
-msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
-msgstr "{}\n\n{e}\n\n\"Onaltılık olarak aç\" baytların kendisini gösterir ve düzenler – kaydetmek tam olarak onları geri yazar. \"Metin olarak aç\" onları metin olarak gösterir (NUL baytları � olarak), salt okunur – düzenleme ancak \"Düzen → Salt okunur\" kapatıldıktan sonra."
-
-#: src/fileio.rs:738
-#, rust-format
-msgid "Der Speicherort ist nicht erreichbar: {e}"
-msgstr "Konuma erişilemiyor: {e}"
-
-#: src/fileio.rs:762
-#, rust-format
-msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
-msgstr "\"{}\" dosyasında {} KB'lık bir satır var (sınır: {} KB, Tercihler → Dosyalar altında ayarlanabilir). Çok uzun satırlar düzenleyicide çok bellek gerektirir ve onu yavaşlatır.\n\n\"Kısıtlı\" onu salt okunur ve satır kaydırmasız açar, \"Onaltılık\" yalnızca baytları gösterir."
-
-#: src/fileio.rs:863
-#, rust-format
-msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
-msgstr "\"{}\" diskten yeniden yükleniyor. Değişikliklerinizi sonra Ctrl+Z ile geri alabilirsiniz."
-
-#: src/fileio.rs:891
-#, rust-format
-msgid "Die Datei wurde außerhalb von Kladde++ {what}."
-msgstr "Dosya Kladde++ dışında {what}."
-
-#: src/fileio.rs:1017
-#, rust-format
-msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
-msgstr "\"{}\" zaten başka bir sekmede açık{}. Burada kaydederseniz bu dosyanın üzerine yazılır ve diğer sekme sonra eski bir durumu gösterir."
-
-#: src/fileio.rs:1069
-#, rust-format
-msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
-msgstr "\"{}\" erişilemezdi; içeriği hiç yüklenmedi ve bu yüzden üzerine yazılmıyor."
-
-#: src/fileio.rs:1090
-#, rust-format
-msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
-msgstr "\"{}\", metin dosyası olmamasına rağmen \"Yine de aç\" ile metin olarak gösterildi. Kaydetmek, gösterilen metni UTF-8 olarak (okunamayan baytlar yerine � ile) dosyanın üzerine yazar – özgün içerik kaybolur ve geri getirilemez."
-
-#: src/fileio.rs:1122
-#, rust-format
-msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
-msgstr "{e}\n\nKodlama yalnızca tahmin edildi – lütfen denetleyin. {} yanlışsa dosyayı doğru kodlamayla yeniden yükleyin. Hiçbir şey kaydedilmedi."
-
-#: src/fileio.rs:1127
-#, rust-format
-msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
-msgstr "{e}\n\nHiçbir şey kaydedilmedi. UTF-8'de tüm karakterler korunur."
-
-#: src/fileio.rs:1181
-#, rust-format
-msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
-msgstr "\"{}\" açılırken bazı karakterler dönüştürülemedi (� olarak görünüyorlar). Kaydetmek bu yerlerdeki özgün baytları kalıcı olarak değiştirir – kaybolurlar.\n\nİpucu: durum çubuğundaki \"Kodlamayla yeniden yükle\" başka bir kodlama dener."
-
-#: src/fileio.rs:1209
-#, rust-format
-msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
-msgstr "{}\n\n{e}\n\nHiçbir şey kaydedilmedi; metniniz hâlâ düzenleyicide."
-
-#: src/fileio.rs:1224
-#, rust-format
-msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
-msgstr "\"{}\", Kladde++ onu açtığından ya da kaydettiğinden beri değiştirildi – belki başka bir program tarafından.\n\nÜzerine yaz bu diğer değişiklikleri değiştirir. Yeniden yükle onları düzenleyiciye getirir (kendi sürümünüze Ctrl+Z ile ulaşabilirsiniz)."
-
-#: src/fileio.rs:1285
-#, rust-format
-msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
-msgstr "{}\n\n{e}\n\nDiskteki dosya değişmedi; metniniz hâlâ düzenleyicide."
-
-#: src/fileio.rs:1307
-#, rust-format
-msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
-msgstr "Kaydetmeden önce \"{}\" yedeklenmeliydi, ancak bu başarısız oldu:\n\n{e}\n\nYedeksiz kaydedilsin mi?"
-
-#: src/fileio.rs:1361
+#: src/fileio.rs:135
 #, rust-format
 msgid "{}\n\n{}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{}\n\nDiskteki dosya değişmedi; metniniz hâlâ düzenleyicide."
 
-#: src/fileio.rs:1373
+#: src/fileio.rs:136
+#, rust-format
+msgid "{}\n\n{}\n\nDie Datei auf der Festplatte ist jetzt unvollständig – ihr alter Inhalt ließ sich nicht wiederherstellen. Ihr Text ist weiterhin im Editor; speichern Sie ihn mit „Speichern unter …“ an einem anderen Ort."
+msgstr "{}\n\n{}\n\nDiskteki dosya artık eksik – eski içeriği geri yüklenemedi. Metniniz hâlâ düzenleyicide; “Farklı Kaydet…” ile başka bir yere kaydedin."
+
+#: src/fileio.rs:141
+#, rust-format
+msgid "{}\n\n{}\n\nOb die Datei auf der Festplatte ersetzt wurde, ist unklar (der Speicherort antwortet nicht). Ihr Text ist weiterhin im Editor."
+msgstr "{}\n\n{}\n\nDiskteki dosyanın değiştirilip değiştirilmediği belirsiz (konum yanıt vermiyor). Metniniz hâlâ düzenleyicide."
+
+#: src/fileio.rs:332
+#, rust-format
+msgid "Sprache „{lang}“ ist unbekannt"
+msgstr "\"{lang}\" dili bilinmiyor"
+
+#: src/fileio.rs:368
+#, rust-format
+msgid "„{}“ geladen in {ms} ms"
+msgstr "\"{}\" {ms} ms içinde yüklendi"
+
+#: src/fileio.rs:508
+#: src/main.rs:453
+#, rust-format
+msgid "{n} Dateien öffnen?"
+msgstr "{n} dosya açılsın mı?"
+
+#: src/fileio.rs:509
+#, rust-format
+msgid "Es sollen {n} Dateien auf einmal geöffnet werden (z. B. von einem anderen Programm übergeben). Das kann viel Arbeitsspeicher brauchen."
+msgstr "Aynı anda {n} dosya açılacak (örn. başka bir program tarafından iletilen). Bu çok bellek gerektirebilir."
+
+#: src/fileio.rs:560
+#, rust-format
+msgid "{}\n\nDer Ort hat nicht innerhalb von 5 Sekunden geantwortet (Netzlaufwerk?)."
+msgstr "{}\n\nKonum 5 saniye içinde yanıt vermedi (ağ sürücüsü?)."
+
+#: src/fileio.rs:589
+#, rust-format
+msgid "{}\n\nKladde++ läuft als Flatpak und sieht nur Dateien, die ihm übergeben werden. Öffnen Sie die Datei über „Öffnen …“, per Doppelklick im Dateimanager oder so:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ datei.txt @@"
+msgstr "{}\n\nKladde++ Flatpak olarak çalışır ve yalnızca kendisine iletilen dosyaları görür. Dosyayı \"Aç…\" ile, dosya yöneticisinde çift tıklayarak ya da şöyle açın:\n\nflatpak run --file-forwarding app.kladde.Kladde @@ dosya.txt @@"
+
+#: src/fileio.rs:596
+#, rust-format
+msgid "{}\n\nDer Ordner existiert nicht."
+msgstr "{}\n\nKlasör yok."
+
+#: src/fileio.rs:650
+#, rust-format
+msgid "„{}“ ist schon offen (dieselbe Datei)"
+msgstr "\"{}\" zaten açık (aynı dosya)"
+
+#: src/fileio.rs:661
+#, rust-format
+msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
+msgstr "{}\n\n{e}\n\n\"Onaltılık olarak aç\" baytların kendisini gösterir ve düzenler – kaydetmek tam olarak onları geri yazar. \"Metin olarak aç\" onları metin olarak gösterir (NUL baytları � olarak), salt okunur – düzenleme ancak \"Düzen → Salt okunur\" kapatıldıktan sonra."
+
+#: src/fileio.rs:805
+#, rust-format
+msgid "Der Speicherort ist nicht erreichbar: {e}"
+msgstr "Konuma erişilemiyor: {e}"
+
+#: src/fileio.rs:829
+#, rust-format
+msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
+msgstr "\"{}\" dosyasında {} KB'lık bir satır var (sınır: {} KB, Tercihler → Dosyalar altında ayarlanabilir). Çok uzun satırlar düzenleyicide çok bellek gerektirir ve onu yavaşlatır.\n\n\"Kısıtlı\" onu salt okunur ve satır kaydırmasız açar, \"Onaltılık\" yalnızca baytları gösterir."
+
+#: src/fileio.rs:930
+#, rust-format
+msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
+msgstr "\"{}\" diskten yeniden yükleniyor. Değişikliklerinizi sonra Ctrl+Z ile geri alabilirsiniz."
+
+#: src/fileio.rs:958
+#, rust-format
+msgid "Die Datei wurde außerhalb von Kladde++ {what}."
+msgstr "Dosya Kladde++ dışında {what}."
+
+#: src/fileio.rs:1084
+#, rust-format
+msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
+msgstr "\"{}\" zaten başka bir sekmede açık{}. Burada kaydederseniz bu dosyanın üzerine yazılır ve diğer sekme sonra eski bir durumu gösterir."
+
+#: src/fileio.rs:1136
+#, rust-format
+msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
+msgstr "\"{}\" erişilemezdi; içeriği hiç yüklenmedi ve bu yüzden üzerine yazılmıyor."
+
+#: src/fileio.rs:1157
+#, rust-format
+msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
+msgstr "\"{}\", metin dosyası olmamasına rağmen \"Yine de aç\" ile metin olarak gösterildi. Kaydetmek, gösterilen metni UTF-8 olarak (okunamayan baytlar yerine � ile) dosyanın üzerine yazar – özgün içerik kaybolur ve geri getirilemez."
+
+#: src/fileio.rs:1189
+#, rust-format
+msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
+msgstr "{e}\n\nKodlama yalnızca tahmin edildi – lütfen denetleyin. {} yanlışsa dosyayı doğru kodlamayla yeniden yükleyin. Hiçbir şey kaydedilmedi."
+
+#: src/fileio.rs:1194
+#, rust-format
+msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
+msgstr "{e}\n\nHiçbir şey kaydedilmedi. UTF-8'de tüm karakterler korunur."
+
+#: src/fileio.rs:1248
+#, rust-format
+msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
+msgstr "\"{}\" açılırken bazı karakterler dönüştürülemedi (� olarak görünüyorlar). Kaydetmek bu yerlerdeki özgün baytları kalıcı olarak değiştirir – kaybolurlar.\n\nİpucu: durum çubuğundaki \"Kodlamayla yeniden yükle\" başka bir kodlama dener."
+
+#: src/fileio.rs:1276
+#, rust-format
+msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
+msgstr "{}\n\n{e}\n\nHiçbir şey kaydedilmedi; metniniz hâlâ düzenleyicide."
+
+#: src/fileio.rs:1291
+#, rust-format
+msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
+msgstr "\"{}\", Kladde++ onu açtığından ya da kaydettiğinden beri değiştirildi – belki başka bir program tarafından.\n\nÜzerine yaz bu diğer değişiklikleri değiştirir. Yeniden yükle onları düzenleyiciye getirir (kendi sürümünüze Ctrl+Z ile ulaşabilirsiniz)."
+
+#: src/fileio.rs:1352
+#, rust-format
+msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
+msgstr "{}\n\n{e}\n\nDiskteki dosya değişmedi; metniniz hâlâ düzenleyicide."
+
+#: src/fileio.rs:1374
+#, rust-format
+msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
+msgstr "Kaydetmeden önce \"{}\" yedeklenmeliydi, ancak bu başarısız oldu:\n\n{e}\n\nYedeksiz kaydedilsin mi?"
+
+#: src/fileio.rs:1438
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Aksi halde kaydedilmemiş değişiklikler kaybolur.\n\n{}"
 
-#: src/fileio.rs:1588
+#: src/fileio.rs:1653
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nKaydedilmemiş sekmeler şu anda yalnızca düzenleyicide var. Lütfen önemli belgeleri kaydedin."
 
-#: src/fileio.rs:1712
+#: src/fileio.rs:1777
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "\"{}\" şu anda yok. Kaydedilmemiş metin oturumdan geri yüklendi; kaydetmek dosyayı orada yeniden oluşturur."
 
-#: src/fileio.rs:1719
+#: src/fileio.rs:1784
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "\"{}\" şu anda erişilemez ({e}). Kaydedilmemiş metin oturumdan geri yüklendi."
@@ -3046,13 +3061,13 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Değiştirilen baytlar henüz uygulanmadı veya kaydedilmedi."
 
 #: src/hexview.rs:1050
-#: src/hexview.rs:1643
+#: src/hexview.rs:1637
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "_At"
 
 #: src/hexview.rs:1245
-#: src/hexview.rs:1681
+#: src/hexview.rs:1675
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "Belge artık açık değil"
 
@@ -3065,7 +3080,7 @@ msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht üb
 msgstr "Belge veya baytlar bu arada değiştirildi – uygulanmadı. Lütfen yeniden deneyin."
 
 #: src/hexview.rs:1324
-#: src/hexview.rs:1714
+#: src/hexview.rs:1708
 msgid "Bytes übernommen"
 msgstr "Baytlar uygulandı"
 
@@ -3094,15 +3109,15 @@ msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen ha
 msgstr "Belge, onaltılık görünüm baytlarını okuduğundan beri değiştirildi. \"Yeniden oku\" yeni durumu getirir (buradaki değişiklikler kaybolur); \"Yine de uygula\" tüm metni bu baytlarla değiştirir (belgedeki değişiklikler kaybolur – belgede Ctrl+Z onları geri getirir)."
 
 #: src/hexview.rs:1477
-#: src/hexview.rs:1694
+#: src/hexview.rs:1688
 msgid "Keine Änderungen"
 msgstr "Değişiklik yok"
 
-#: src/hexview.rs:1639
+#: src/hexview.rs:1633
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Onaltılık görünümdeki değişiklikler kaydedilsin mi?"
 
-#: src/hexview.rs:1736
+#: src/hexview.rs:1730
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "Baytlar boş bayt içeriyor – metin olarak uygulanmadı."
 
@@ -3142,24 +3157,18 @@ msgstr "Kaydedildi: {}"
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "Kaydedildi: {} – kaydetme sırasında yapılan değişiklikler henüz kaydedilmedi"
 
-#: src/hexview.rs:1554
-#: src/hexview.rs:1571
+#: src/hexview.rs:1565
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "\"{}\" yazmaya karşı korumalı (yazma izni yok) – kaydedilmedi."
 
-#: src/hexview.rs:1556
-#, rust-format
-msgid "„{}“ wurde nicht gespeichert: {}"
-msgstr "\"{}\" kaydedilmedi: {}"
-
-#: src/hexview.rs:1636
+#: src/hexview.rs:1630
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "Aksi halde değiştirilen baytlar kaybolur.\n\n{}"
 
-#: src/hexview.rs:1734
-#: src/hexview.rs:1759
+#: src/hexview.rs:1728
+#: src/hexview.rs:1753
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "Baytlar {} içinde geçerli bir metin değil – uygulanmadı."
@@ -3819,7 +3828,7 @@ msgid "Abspielen"
 msgstr "Oynat"
 
 #: src/macros.rs:527
-#: src/workspace.rs:526
+#: src/workspace.rs:527
 msgid "Umbenennen"
 msgstr "Yeniden adlandır"
 
@@ -3839,7 +3848,7 @@ msgstr "_Yeniden adlandır"
 
 #: src/macros.rs:555
 #: src/tabmenu.rs:76
-#: src/workspace.rs:451
+#: src/workspace.rs:452
 msgid "Nicht umbenannt"
 msgstr "Yeniden adlandırılmadı"
 
@@ -3940,65 +3949,65 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro içe aktarıldı – her şey alınmadı"
 
-#: src/main.rs:453
+#: src/main.rs:455
 #: src/mcp_tools.rs:605
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Aç"
 
-#: src/main.rs:582
+#: src/main.rs:584
 msgid "Einstellungen teilweise ungültig"
 msgstr "Tercihler kısmen geçersiz"
 
-#: src/main.rs:585
+#: src/main.rs:587
 msgid "Einstellungen beschädigt"
 msgstr "Tercihler hasarlı"
 
-#: src/main.rs:586
+#: src/main.rs:588
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"Üzerine yazma\": bu oturumun değişiklikleri ayrı bir dosyaya gider (settings.json.ungespeichert) ve kaybolmaz."
 
-#: src/main.rs:587
+#: src/main.rs:589
 msgid "_Nicht überschreiben"
 msgstr "Üzerine _yazma"
 
-#: src/main.rs:587
+#: src/main.rs:589
 msgid "Einstellungen neu _speichern"
 msgstr "Tercihleri yeniden _kaydet"
 
-#: src/main.rs:1304
+#: src/main.rs:1306
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1652
+#: src/main.rs:1660
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ bu ayar klasörüyle zaten çalışıyor: bu ek bir pencere – oturum, son kullanılanlar listesi ve ayarlar değişmeden kalır"
 
-#: src/main.rs:1654
+#: src/main.rs:1662
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Ek Kladde++ penceresi: ana pencerenin oturumu, son kullanılanlar listesi ve ayarları değişmeden kalır"
 
-#: src/main.rs:380
+#: src/main.rs:382
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Kullanıcı tanımlı dil \"{n}\" içe aktarılmıyor"
 
-#: src/main.rs:452
+#: src/main.rs:454
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" {n} eşleşen dosya buldu{note}."
 
-#: src/main.rs:462
+#: src/main.rs:464
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": arama kısaltıldı{note}"
 
-#: src/main.rs:466
+#: src/main.rs:468
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": eşleşen dosya yok{note}"
 
-#: src/main.rs:600
+#: src/main.rs:602
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Bu oturumun değişiklikleri \"{}\" içinde tutulur – settings.json'a dokunulmaz."
@@ -4089,23 +4098,23 @@ msgstr "Bul…"
 msgid "Markieren …"
 msgstr "İşaretle…"
 
-#: src/mcp.rs:213
+#: src/mcp.rs:214
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR eksik – burada MCP mümkün değil"
 
-#: src/mcp.rs:217
+#: src/mcp.rs:218
 msgid "ungültiger Socket-Pfad"
 msgstr "geçersiz soket yolu"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:224
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "başka bir Kladde++ penceresi MCP arayüzünü zaten sunuyor"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:228
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Soket yolu bir klasör"
 
-#: src/mcp.rs:359
+#: src/mcp.rs:361
 msgid "Die Verbindung wurde im Editor nicht zugelassen."
 msgstr "Bağlantıya düzenleyicide izin verilmedi."
 
@@ -6241,41 +6250,41 @@ msgstr "salt okunur"
 msgid "Ordner schreibgeschützt"
 msgstr "klasör salt okunur"
 
-#: src/replacefiles.rs:573
+#: src/replacefiles.rs:575
 msgid "kein freier Name für die Sicherung"
 msgstr "yedek için boş ad yok"
 
-#: src/replacefiles.rs:582
+#: src/replacefiles.rs:585
 msgid "ist eine symbolische Verknüpfung"
 msgstr "sembolik bir bağlantı"
 
-#: src/replacefiles.rs:639
+#: src/replacefiles.rs:642
 msgid "ist jetzt eine symbolische Verknüpfung – übersprungen"
 msgstr "artık sembolik bir bağlantı – atlandı"
 
-#: src/replacefiles.rs:642
-#: src/replacefiles.rs:649
-#: src/replacefiles.rs:688
+#: src/replacefiles.rs:645
+#: src/replacefiles.rs:652
+#: src/replacefiles.rs:691
 msgid "seit der Vorschau geändert – übersprungen"
 msgstr "önizlemeden beri değişti – atlandı"
 
-#: src/replacefiles.rs:645
+#: src/replacefiles.rs:648
 msgid "Rechte seit der Vorschau geändert – übersprungen"
 msgstr "izinler önizlemeden beri değişti – atlandı"
 
-#: src/replacefiles.rs:736
+#: src/replacefiles.rs:739
 msgid "Es gibt kein Ersetzen in Dateien, das rückgängig gemacht werden kann."
 msgstr "Geri alınabilecek bir dosyalarda değiştirme yok."
 
-#: src/replacefiles.rs:748
+#: src/replacefiles.rs:751
 msgid "ist jetzt eine symbolische Verknüpfung – nicht zurückgesetzt"
 msgstr "artık sembolik bir bağlantı – geri yüklenmedi"
 
-#: src/replacefiles.rs:752
+#: src/replacefiles.rs:755
 msgid "durch eine andere Datei ersetzt – nicht zurückgesetzt"
 msgstr "başka bir dosyayla değiştirildi – geri yüklenmedi"
 
-#: src/replacefiles.rs:780
+#: src/replacefiles.rs:783
 msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "o zamandan beri değişti – geri yüklenmedi"
 
@@ -6295,34 +6304,34 @@ msgstr "\"{first}\" ile aynı dosya (sabit bağlantı) – bir kez değiştirild
 msgid "ließe sich in {} nicht Byte für Byte zurückschreiben"
 msgstr "{} içinde bayt bayt geri yazılamadı"
 
-#: src/replacefiles.rs:624
+#: src/replacefiles.rs:627
 #, rust-format
 msgid "keine Sicherungskopie möglich ({e}) – nichts geändert"
 msgstr "yedek alınamıyor ({e}) – hiçbir şey değişmedi"
 
-#: src/replacefiles.rs:653
+#: src/replacefiles.rs:656
 #, rust-format
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "değiştirme {} içinde gösterilemiyor ({e}) – atlandı"
 
-#: src/replacefiles.rs:682
+#: src/replacefiles.rs:685
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
 msgstr "yedek listesi yazılmadı ({e}) – hiçbir şey değişmedi"
 
-#: src/replacefiles.rs:689
+#: src/replacefiles.rs:692
 #, rust-format
 msgid "nicht geschrieben: {e}"
 msgstr "yazılmadı: {e}"
 
-#: src/replacefiles.rs:743
-#: src/replacefiles.rs:781
+#: src/replacefiles.rs:746
+#: src/replacefiles.rs:784
 #, rust-format
 msgid "nicht lesbar: {e}"
 msgstr "okunamıyor: {e}"
 
-#: src/replacefiles.rs:766
-#: src/replacefiles.rs:776
+#: src/replacefiles.rs:769
+#: src/replacefiles.rs:779
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "geri yazılmadı: {e}"
@@ -6908,22 +6917,22 @@ msgstr "Tercihler (settings.json) hasarlı ({e}).{kept} \"{g}\" yedeği kullanı
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Tercihler (settings.json) hasarlı ({e}).{kept} Şimdilik varsayılanlar geçerli; hasarlı dosyanın üzerine yalnızca onayınızla yazılır."
 
-#: src/settings.rs:826
+#: src/settings.rs:831
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "Oturum dosyası eksikti; \"{g}\" yedeği geri yüklendi."
 
-#: src/settings.rs:832
+#: src/settings.rs:837
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " \"{}\" olarak saklandı."
 
-#: src/settings.rs:837
+#: src/settings.rs:842
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "Oturum dosyası hasarlıydı ({e}).{kept} \"{g}\" yedeği yüklendi."
 
-#: src/settings.rs:841
+#: src/settings.rs:846
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "Oturum dosyası hasarlıydı ({e}).{kept}"
@@ -7790,7 +7799,7 @@ msgid "; seine ungespeicherten Änderungen bleiben über „Zuletzt geschlossene
 msgstr "; kaydedilmemiş değişikliklerine \"Kapatılan sekmeyi yeniden aç\" (Ctrl+Shift+T) ile ulaşılabilir"
 
 #: src/tabmenu.rs:119
-#: src/workspace.rs:780
+#: src/workspace.rs:781
 msgid "In den _Papierkorb"
 msgstr "_Çöpe taşı"
 
@@ -7799,12 +7808,12 @@ msgid "In den Papierkorb verschoben"
 msgstr "Çöpe taşındı"
 
 #: src/tabmenu.rs:130
-#: src/workspace.rs:785
+#: src/workspace.rs:786
 msgid "Nicht verschoben"
 msgstr "Taşınmadı"
 
 #: src/tabmenu.rs:184
-#: src/workspace.rs:527
+#: src/workspace.rs:528
 msgid "In den Papierkorb …"
 msgstr "Çöpe taşı…"
 
@@ -7842,8 +7851,8 @@ msgid "„{old_name}“ wird auf der Platte umbenannt (im selben Ordner). Der Ta
 msgstr "\"{old_name}\" diskte yeniden adlandırılıyor (aynı klasörde). Sekme içeriğini korur{}."
 
 #: src/tabmenu.rs:95
-#: src/workspace.rs:607
-#: src/workspace.rs:614
+#: src/workspace.rs:608
+#: src/workspace.rs:615
 #, rust-format
 msgid "„{name}“ gibt es dort schon"
 msgstr "\"{name}\" orada zaten var"
@@ -7864,7 +7873,7 @@ msgid "{} (es wird nie endgültig gelöscht)"
 msgstr "{} (hiçbir şey kalıcı olarak silinmez)"
 
 #: src/tabmenu.rs:192
-#: src/workspace.rs:529
+#: src/workspace.rs:530
 msgid "Im Dateimanager zeigen"
 msgstr "Dosya yöneticisinde göster"
 
@@ -7990,24 +7999,24 @@ msgstr "BOM'lu UTF-8"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "art arda çok fazla bağlantı"
 
-#: src/textio.rs:787
+#: src/textio.rs:790
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "sembolik bir bağlantı – yazılmadı"
 
-#: src/textio.rs:803
+#: src/textio.rs:840
 msgid "keine normale Datei"
 msgstr "normal dosya değil"
 
-#: src/textio.rs:921
+#: src/textio.rs:1040
 msgid "ungültiger Ordnername"
 msgstr "geçersiz klasör adı"
 
-#: src/textio.rs:1085
+#: src/textio.rs:1208
 msgid "kein Dateiname"
 msgstr "dosya adı yok"
 
-#: src/textio.rs:1107
-#: src/textio.rs:1153
+#: src/textio.rs:1230
+#: src/textio.rs:1276
 msgid "keine temporäre Datei möglich"
 msgstr "geçici dosya oluşturulamıyor"
 
@@ -8061,7 +8070,7 @@ msgstr "\"{}\" hedefi size ait normal bir dosya değil"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "\"{}\" bir bağlantı – yazılmadı, olduğu gibi kalıyor: {e}"
 
-#: src/textio.rs:939
+#: src/textio.rs:1058
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "\"{}\" bir bağlantı ya da klasör değil – izlenmedi"
@@ -8421,19 +8430,19 @@ msgstr "Notepad++ kullanıcı tanımlı dili değil (<UserLang> eksik)."
 msgid "Eine Sprache hat keinen Namen."
 msgstr "Bir dilin adı yok."
 
-#: src/udl.rs:1019
+#: src/udl.rs:1020
 msgid "Keine importierte Sprache"
 msgstr "İçe aktarılmış bir dil değil"
 
-#: src/udl.rs:1185
+#: src/udl.rs:1186
 msgid "Vor Paket H importiert: nur Schlüsselwörter (in Liste 1), Kommentare, Farben, Endungen und Faltwörter sind erhalten."
 msgstr "Kladde++'ın eski bir sürümüyle içe aktarıldı: yalnızca anahtar sözcükler (1. listede), yorumlar, renkler, uzantılar ve daraltma sözcükleri korunur."
 
-#: src/udl.rs:1197
+#: src/udl.rs:1198
 msgid "Die Sprache braucht einen Namen."
 msgstr "Dilin bir adı olmalı."
 
-#: src/udl.rs:1221
+#: src/udl.rs:1222
 msgid "Sprache nicht gefunden"
 msgstr "Dil bulunamadı"
 
@@ -8467,32 +8476,32 @@ msgstr "Daraltma sözcükleri: {} taneye kısaltıldı ({} tanesi alınmadı)."
 msgid "Muster „{}…“ ({} KB): {}"
 msgstr "Desen \"{}…\" ({} KB): {}"
 
-#: src/udl.rs:1201
+#: src/udl.rs:1202
 #, rust-format
 msgid "Zu viele Wörter ({words}; höchstens {MAX_WORDS})."
 msgstr "Çok fazla sözcük ({words}; en fazla {MAX_WORDS})."
 
-#: src/udl.rs:1205
+#: src/udl.rs:1206
 #, rust-format
 msgid "Zu viele Faltwörter ({folds}; höchstens {MAX_FOLD_WORDS})."
 msgstr "Çok fazla daraltma sözcüğü ({folds}; en fazla {MAX_FOLD_WORDS})."
 
-#: src/udl.rs:1209
+#: src/udl.rs:1210
 #, rust-format
 msgid "Zu viele Kommentar- und Begrenzer-Anfänge ({coded})."
 msgstr "Çok fazla yorum ve sınırlayıcı başlangıcı ({coded})."
 
-#: src/udl.rs:1213
+#: src/udl.rs:1214
 #, rust-format
 msgid "Ein Ausdruck der erzeugten Sprache ist ungültig: {b}"
 msgstr "Oluşturulan dilin bir ifadesi geçersiz: {b}"
 
-#: src/udl.rs:1224
+#: src/udl.rs:1225
 #, rust-format
 msgid "Eine Sprache „{new_name}“ gibt es schon."
 msgstr "\"{new_name}\" adlı bir dil zaten var."
 
-#: src/udl.rs:1406
+#: src/udl.rs:1407
 #, rust-format
 msgid "„{}“ kann nicht eingefärbt werden:\n{}"
 msgstr "\"{}\" renklendirilemiyor:\n{}"
@@ -8905,62 +8914,62 @@ msgstr "Boşlukları _koru"
 msgid "Leerzeichen _entfernen"
 msgstr "Boşlukları kal_dır"
 
-#: src/workspace.rs:142
+#: src/workspace.rs:143
 msgid "Nullzeichen im Pfad"
 msgstr "Yolda boş karakter"
 
-#: src/workspace.rs:482
+#: src/workspace.rs:483
 msgid "Verknüpfung"
 msgstr "Bağlantı"
 
-#: src/workspace.rs:521
+#: src/workspace.rs:522
 msgid "Neue Datei …"
 msgstr "Yeni dosya…"
 
-#: src/workspace.rs:522
+#: src/workspace.rs:523
 msgid "Neuer Ordner …"
 msgstr "Yeni klasör…"
 
-#: src/workspace.rs:530
+#: src/workspace.rs:531
 msgid "Pfad kopieren"
 msgstr "Yolu kopyala"
 
-#: src/workspace.rs:539
+#: src/workspace.rs:540
 msgid "Aus dem Arbeitsbereich entfernen"
 msgstr "Çalışma alanından kaldır"
 
-#: src/workspace.rs:595
-#: src/workspace.rs:649
-#: src/workspace.rs:663
-#: src/workspace.rs:676
+#: src/workspace.rs:596
+#: src/workspace.rs:650
+#: src/workspace.rs:664
+#: src/workspace.rs:677
 msgid "Nur innerhalb der Ordner des Arbeitsbereichs"
 msgstr "Yalnızca çalışma alanının klasörlerinin içinde"
 
-#: src/workspace.rs:741
+#: src/workspace.rs:742
 msgid "Neue Datei"
 msgstr "Yeni dosya"
 
-#: src/workspace.rs:741
+#: src/workspace.rs:742
 msgid "neu.txt"
 msgstr "yeni.txt"
 
-#: src/workspace.rs:745
+#: src/workspace.rs:746
 msgid "Datei nicht angelegt"
 msgstr "Dosya oluşturulmadı"
 
-#: src/workspace.rs:752
+#: src/workspace.rs:753
 msgid "Neuer Ordner"
 msgstr "Yeni klasör"
 
-#: src/workspace.rs:756
+#: src/workspace.rs:757
 msgid "Ordner nicht angelegt"
 msgstr "Klasör oluşturulmadı"
 
-#: src/workspace.rs:794
+#: src/workspace.rs:795
 msgid "Pfad kopiert"
 msgstr "Yol kopyalandı"
 
-#: src/workspace.rs:798
+#: src/workspace.rs:799
 msgid "Name kopiert"
 msgstr "Ad kopyalandı"
 
@@ -8984,42 +8993,42 @@ msgstr "\"{shown}\" yazı yönü için görünmez karakterler içeriyor (� onl
 msgid "Der Name „{raw}“ beginnt oder endet mit Leerzeichen. Solche Namen sind leicht zu übersehen."
 msgstr "\"{raw}\" adı boşlukla başlıyor veya bitiyor. Böyle adlar kolayca gözden kaçar."
 
-#: src/workspace.rs:680
+#: src/workspace.rs:681
 #, rust-format
 msgid "Nicht in den Papierkorb verschoben (es wird nie endgültig gelöscht): {}"
 msgstr "Çöpe taşınmadı (hiçbir şey kalıcı olarak silinmez): {}"
 
-#: src/workspace.rs:774
+#: src/workspace.rs:775
 #, rust-format
 msgid "„{name}“ in den Papierkorb verschieben?"
 msgstr "\"{name}\" çöpe taşınsın mı?"
 
-#: src/workspace.rs:775
+#: src/workspace.rs:776
 #, rust-format
 msgid "{}\n\nSie lässt sich aus dem Papierkorb zurückholen – Kladde++ löscht nie endgültig.{}"
 msgstr "{}\n\nÇöpten geri yüklenebilir – Kladde++ asla kalıcı olarak silmez.{}"
 
-#: src/workspace.rs:778
+#: src/workspace.rs:779
 #, rust-format
 msgid "\n\nOffene Tabs bleiben offen (mit ihrem Text): {}"
 msgstr "\n\nAçık sekmeler açık kalır (metinleriyle): {}"
 
-#: src/workspace.rs:784
+#: src/workspace.rs:785
 #, rust-format
 msgid "„{name}“ ist im Papierkorb"
 msgstr "\"{name}\" çöpte"
 
-#: src/workspace.rs:504
+#: src/workspace.rs:505
 #, rust-format
 msgid "Arbeitsbereich ({n} Ordner)"
 msgid_plural "Arbeitsbereich ({n} Ordner)"
 msgstr[0] "Çalışma alanı ({n} klasör)"
 
-#: src/workspace.rs:531
+#: src/workspace.rs:532
 msgid "Namen kopieren"
 msgstr "Adı kopyala"
 
-#: src/workspace.rs:537
+#: src/workspace.rs:538
 msgid "Aktualisieren"
 msgstr "Yenile"
 

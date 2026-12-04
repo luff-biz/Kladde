@@ -1,0 +1,280 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Developer checks of round 37 (Korrekturrunde P: the GitHub issues #11–#21) in
+//! the picture mode (debug builds, KLADDE_SCREENSHOT_ROUND37=<part>, inside
+//! tools/isolated.sh). One part per issue where the window is needed:
+//! fulldisk (#11, KLADDE_R37_DIR on a small tmpfs), clipboard (#12),
+//! deleted (#13), readonly (#14), badutf8 (#16), rtl (#21).
+#![allow(dead_code, unused_imports)]
+
+use std::cell::Cell;
+use std::collections::VecDeque;
+use std::path::{Path, PathBuf};
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+use adw::prelude::*;
+use gtk::{gio, glib};
+
+use crate::checks18::{doc, get, go, put, run, try_get, Step as S, W};
+use crate::editor::Editor;
+use crate::macro_rec::Origin;
+use crate::textio::{Enc, Eol};
+
+pub fn check(name: &str, ok: bool, detail: impl AsRef<str>) {
+    eprintln!("kladde-r37: {name} {} {}", if ok { "PASS" } else { "FAIL" }, detail.as_ref());
+}
+
+/// The working folder: KLADDE_R37_DIR (a small tmpfs for "fulldisk") or the isolated data folder.
+fn dir() -> PathBuf {
+    let d = std::env::var("KLADDE_R37_DIR").map(PathBuf::from).unwrap_or_else(|_| glib::user_data_dir().join("kladde-checks").join("r37"));
+    let _ = std::fs::create_dir_all(&d);
+    d
+}
+
+thread_local! {
+    static FLAG: Cell<u32> = const { Cell::new(0) };
+}
+fn flag() -> u32 {
+    FLAG.with(|f| f.get())
+}
+fn set_flag(v: u32) {
+    FLAG.with(|f| f.set(v));
+}
+
+fn close_dialogs(ed: &Editor) {
+    while let Some(d) = ed.window.visible_dialog() {
+        d.force_close();
+    }
+}
+
+/// The dialog on screen: heading, body and answer ids.
+fn dialog(ed: &Editor) -> Option<(String, String, Vec<String>)> {
+    let a = ed.window.visible_dialog()?.downcast::<adw::AlertDialog>().ok()?;
+    let ids = ["cancel", "discard", "save", "save-as", "reload", "force", "keep", "ok", "overwrite", "close", "edit", "readonly", "utf8"]
+        .iter()
+        .filter(|id| a.has_response(id))
+        .map(|s| s.to_string())
+        .collect();
+    Some((a.heading().unwrap_or_default().to_string(), a.body().to_string(), ids))
+}
+
+fn answer(ed: &Editor, id: &str) -> bool {
+    match ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AlertDialog>().ok()) {
+        Some(a) => {
+            a.emit_by_name::<()>("response", &[&id]);
+            a.force_close();
+            true
+        }
+        None => false,
+    }
+}
+
+fn open(ed: &Rc<Editor>, key: &'static str, p: &Path) {
+    ed.open_file(gio::File::for_path(p), move |r| match r {
+        Ok(d) => put(key, &d),
+        Err(e) => eprintln!("kladde-r37: open {key} ERR {e}"),
+    });
+}
+
+fn is_open(ed: &Editor, k: &str) -> bool {
+    try_get(k).is_some_and(|d| ed.docs.borrow().iter().any(|x| Rc::ptr_eq(x, &d)))
+}
+
+fn append(d: &crate::document::Document, s: &str) {
+    let _ = d.edit(Origin::Command, |b| b.insert(&mut b.end_iter(), s));
+}
+
+fn hexes_close() {
+    for _ in 0..40 {
+        let Some(h) = crate::hexview::last() else { break };
+        h.modified.set(false);
+        h.window.close();
+        if crate::hexview::last().is_some_and(|x| Rc::ptr_eq(&x, &h)) {
+            break;
+        }
+    }
+}
+
+pub fn round37_checks(ed: &Rc<Editor>) {
+    crate::hold_screenshot(true);
+    let part = std::env::var("KLADDE_SCREENSHOT_ROUND37").unwrap_or_default();
+    eprintln!("kladde-r37: part {part}");
+    let s = match part.as_str() {
+        "fulldisk" => fulldisk(),
+        _ => VecDeque::new(),
+    };
+    go(
+        ed.clone(),
+        s,
+        Box::new(|ed| {
+            close_dialogs(ed);
+            eprintln!("kladde-r37: done");
+            crate::hold_screenshot(false);
+        }),
+    );
+}
+
+// ------------------------------------------------------------------ #11 full disk
+
+const OLD: usize = 200_000;
+
+fn old_bytes() -> Vec<u8> {
+    "OLD-".repeat(OLD / 4).into_bytes()
+}
+
+/// Fills the file system of `dir()` (the small tmpfs) up to the last byte.
+fn fill() {
+    use std::io::Write;
+    if let Ok(mut f) = std::fs::File::create(dir().join("fill")) {
+        let buf = vec![b'x'; 4096];
+        while f.write_all(&buf).is_ok() {}
+        let _ = f.write_all(b"x");
+        let _ = f.sync_all();
+    }
+}
+
+fn unfill() {
+    let _ = std::fs::remove_file(dir().join("fill"));
+}
+
+fn describe(p: &Path) -> String {
+    match std::fs::read(p) {
+        Ok(b) => format!("size={} head={:?}", b.len(), String::from_utf8_lossy(&b[..b.len().min(8)])),
+        Err(e) => format!("ERR {e}"),
+    }
+}
+
+/// The dialog's body (or a toast-less "none") and closes it.
+fn take_dialog(ed: &Editor) -> String {
+    let d = dialog(ed).map(|(h, b, _)| format!("{h} | {b}")).unwrap_or_else(|| "no dialog".into());
+    close_dialogs(ed);
+    d
+}
+
+/// Whether the message tells the truth: "unchanged" exactly when the file is unchanged.
+fn truthful(msg: &str, intact: bool) -> bool {
+    let says_unchanged = msg.contains("unverändert") || msg.contains("unchanged");
+    msg != "no dialog" && says_unchanged == intact
+}
+
+fn fulldisk() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let d = dir();
+        eprintln!("kladde-r37: folder {}", d.display());
+        for n in ["single.txt", "hard.txt", "target.txt", "copy.txt", "hex.bin", "sess.json", "proj.workspace"] {
+            std::fs::write(d.join(n), old_bytes()).unwrap();
+        }
+        let _ = std::fs::hard_link(d.join("hard.txt"), d.join("hard2.txt"));
+        let _ = std::os::unix::fs::symlink(d.join("target.txt"), d.join("link.txt"));
+        open(ed, "s", &d.join("single.txt"));
+        open(ed, "h", &d.join("hard.txt"));
+        open(ed, "l", &d.join("link.txt"));
+        W::Until(Box::new(|| ["s", "h", "l"].iter().all(|k| try_get(k).is_some())), 10_000)
+    }));
+    // normal file, hard link, symbolic link: Ctrl+S on a full disk
+    for (k, name, other) in [("s", "single.txt", ""), ("h", "hard.txt", "hard2.txt"), ("l", "target.txt", "")] {
+        s.push_back(Box::new(move |ed| {
+            append(&get(k), &"NEU-".repeat(150_000));
+            fill();
+            set_flag(0);
+            ed.save_doc(&get(k), |ok| set_flag(if ok { 1 } else { 2 }));
+            W::Until(Box::new(|| flag() != 0), 20_000)
+        }));
+        s.push_back(Box::new(move |ed| {
+            let msg = take_dialog(ed);
+            let now = std::fs::read(dir().join(name)).unwrap_or_default();
+            let intact = now == old_bytes() && (other.is_empty() || std::fs::read(dir().join(other)).unwrap_or_default() == old_bytes());
+            check(
+                &format!("11-full-disk-{name}-stays-intact"),
+                flag() == 2 && intact && get(k).is_modified(),
+                format!("saved={} modified={} disk {}", flag() == 1, get(k).is_modified(), describe(&dir().join(name))),
+            );
+            check(&format!("11-full-disk-{name}-message-is-true"), truthful(&msg, intact), msg.chars().take(300).collect::<String>().replace('\n', " "));
+            unfill();
+            // with room again it is saved – the link stays a link, both hard-linked names see it
+            set_flag(0);
+            ed.save_doc(&get(k), |ok| set_flag(if ok { 1 } else { 2 }));
+            W::Until(Box::new(|| flag() != 0), 20_000)
+        }));
+        s.push_back(Box::new(move |ed| {
+            let msg = take_dialog(ed);
+            let now = std::fs::read(dir().join(name)).unwrap_or_default();
+            let mut ok = flag() == 1 && now.ends_with(b"NEU-") && !get(k).is_modified();
+            if !other.is_empty() {
+                use std::os::unix::fs::MetadataExt;
+                ok &= std::fs::read(dir().join(other)).unwrap_or_default() == now && std::fs::metadata(dir().join(name)).map(|m| m.nlink()).unwrap_or(0) == 2;
+            }
+            if k == "l" {
+                ok &= std::fs::symlink_metadata(dir().join("link.txt")).is_ok_and(|m| m.file_type().is_symlink());
+            }
+            check(&format!("11-with-room-{name}-is-saved"), ok, format!("saved={} disk {} {msg}", flag() == 1, describe(&dir().join(name))));
+            W::Ms(10)
+        }));
+    }
+    // "Kopie speichern unter …" onto an existing file
+    s.push_back(Box::new(|ed| {
+        fill();
+        crate::actions24::write_copy(ed, &get("s"), &gio::File::for_path(dir().join("copy.txt")));
+        W::Until(Box::new(|| false), 1500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let msg = take_dialog(ed);
+        let intact = std::fs::read(dir().join("copy.txt")).unwrap_or_default() == old_bytes();
+        check("11-full-disk-copy-stays-intact", intact, describe(&dir().join("copy.txt")));
+        check("11-full-disk-copy-message-is-true", truthful(&msg, intact), msg.chars().take(300).collect::<String>().replace('\n', " "));
+        unfill();
+        // the hex view of a file
+        let _ = crate::hexview::open_path(ed, &dir().join("hex.bin"));
+        W::Until(Box::new(|| crate::hexview::last().is_some()), 10_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let h = crate::hexview::last().unwrap();
+        h.set_cursor(10);
+        h.put(0xEE);
+        fill();
+        set_flag(0);
+        crate::hexview::commit_with_then(ed, &h, crate::hexview::Allow::default(), |ok| set_flag(if ok { 1 } else { 2 }));
+        W::Until(Box::new(|| flag() != 0), 20_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let _ = take_dialog(ed);
+        let intact = std::fs::read(dir().join("hex.bin")).unwrap_or_default() == old_bytes();
+        check("11-full-disk-hex-stays-intact", flag() == 2 && intact, format!("saved={} disk {}", flag() == 1, describe(&dir().join("hex.bin"))));
+        unfill();
+        hexes_close();
+        close_dialogs(ed);
+        // the session file and the workspace file (Kladde++'s own atomic writes)
+        fill();
+        let r = crate::namedsession::save_to(ed, &dir().join("sess.json"));
+        check("11-full-disk-session-file-stays-intact", r.is_err() && std::fs::read(dir().join("sess.json")).unwrap_or_default() == old_bytes(), format!("{:?} disk {}", r.as_ref().map(|_| "saved"), describe(&dir().join("sess.json"))));
+        unfill();
+        run(ed, "project-panel-1");
+        W::Ms(500)
+    }));
+    s.push_back(Box::new(|ed| {
+        use crate::projects::*;
+        let Some(p) = panel(0) else {
+            check("11-full-disk-workspace-file-stays-intact", false, "no panel");
+            return W::Ms(10);
+        };
+        add(&mut p.borrow_mut().ws, &[], PNode::Project { name: "Voll".repeat(20_000), children: vec![] });
+        fill();
+        let r = save(ed, 0, Some(dir().join("proj.workspace")));
+        check(
+            "11-full-disk-workspace-file-stays-intact",
+            r.is_err() && std::fs::read(dir().join("proj.workspace")).unwrap_or_default() == old_bytes(),
+            format!("{:?} disk {}", r.as_ref().map(|_| "saved"), describe(&dir().join("proj.workspace"))),
+        );
+        unfill();
+        p.borrow_mut().ws.clear();
+        p.borrow_mut().dirty = false;
+        for k in ["s", "h", "l"] {
+            get(k).buffer.set_modified(false);
+            ed.close_doc(&get(k));
+        }
+        close_dialogs(ed);
+        W::Ms(100)
+    }));
+    s
+}

@@ -102,7 +102,7 @@ pub async fn blocking<T: Send + 'static>(timeout: Duration, f: impl FnOnce() -> 
 /// For a symbolic link the file it points to is saved (the link stays).
 /// When this can't be found out in time (or the link points nowhere) the
 /// save stops with an error – it never writes over the link itself.
-async fn resolve_symlink_async(file: &gio::File) -> Result<gio::File, String> {
+pub(crate) async fn resolve_symlink_async(file: &gio::File) -> Result<gio::File, String> {
     let Some(p) = file.path() else { return Ok(file.clone()) };
     let r = blocking(Duration::from_secs(5), move || match std::fs::symlink_metadata(&p) {
         Ok(m) if m.file_type().is_symlink() => match std::fs::canonicalize(&p) {
@@ -121,6 +121,73 @@ async fn resolve_symlink_async(file: &gio::File) -> Result<gio::File, String> {
     }
 }
 
+/// Issue #11: why a write failed and what the file on disk is now.
+pub(crate) struct WriteFailure {
+    pub message: String,
+    /// Some(true): the old file is untouched; Some(false): it is incomplete; None: unknown (time-out)
+    pub unchanged: Option<bool>,
+}
+
+impl WriteFailure {
+    /// The sentence for the person: the error and the true state of the file.
+    pub fn text(&self, location: &str) -> String {
+        match self.unchanged {
+            Some(true) => crate::tr!("{}\n\n{}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor.", location, self.message),
+            Some(false) => crate::tr!(
+                "{}\n\n{}\n\nDie Datei auf der Festplatte ist jetzt unvollständig – ihr alter Inhalt ließ sich nicht wiederherstellen. Ihr Text ist weiterhin im Editor; speichern Sie ihn mit „Speichern unter …“ an einem anderen Ort.",
+                location,
+                self.message
+            ),
+            None => crate::tr!(
+                "{}\n\n{}\n\nOb die Datei auf der Festplatte ersetzt wurde, ist unklar (der Speicherort antwortet nicht). Ihr Text ist weiterhin im Editor.",
+                location,
+                self.message
+            ),
+        }
+    }
+}
+
+/// Issue #11: the one safe write of every save (document, copy, hex view):
+/// a local file through `textio::save_bytes` in a worker thread (atomic, or
+/// in place for hard links – never half written), a file without a local
+/// path through GIO's replace stream that is closed with a cancelled
+/// cancellable on any error (GIO then leaves the target as it was).
+/// `real` is the file itself (links resolved by the caller).
+pub(crate) async fn write_bytes(real: &gio::File, bytes: Vec<u8>) -> Result<(), WriteFailure> {
+    // write-check(caller: write_inner, write_copy, write_file): saving a document, a copy, a hex file
+    let timeout = || WriteFailure { message: crate::i18n::t("Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht").to_string(), unchanged: None };
+    if let Some(p) = real.path() {
+        return match glib::future_with_timeout(WRITE_TIMEOUT, gio::spawn_blocking(move || textio::save_bytes(&p, &bytes))).await {
+            Ok(Ok(Ok(()))) => Ok(()),
+            Ok(Ok(Err(e))) => Err(WriteFailure { unchanged: Some(!textio::left_damaged(&e)), message: e.to_string() }),
+            Ok(Err(_)) => Err(WriteFailure { message: crate::i18n::t("Interner Fehler beim Schreiben").to_string(), unchanged: None }),
+            Err(_) => Err(timeout()),
+        };
+    }
+    let gc = gio::Cancellable::new();
+    let work = async {
+        let stream = real.replace_future(None, false, gio::FileCreateFlags::NONE, glib::Priority::DEFAULT).await.map_err(|e| (None, e))?;
+        if let Err((_, e)) = stream.write_all_future(bytes, glib::Priority::DEFAULT).await {
+            return Err((Some(stream), e));
+        }
+        match stream.close_future(glib::Priority::DEFAULT).await {
+            Ok(()) => Ok(()),
+            Err(e) => Err((None, e)),
+        }
+    };
+    match glib::future_with_timeout(WRITE_TIMEOUT, work).await {
+        Ok(Ok(())) => Ok(()),
+        Ok(Err((stream, e))) => {
+            if let Some(s) = stream {
+                // closing with a cancelled cancellable: GIO leaves the target as it was
+                gc.cancel();
+                let _ = s.close(Some(&gc));
+            }
+            Err(WriteFailure { message: e.message().to_string(), unchanged: Some(true) })
+        }
+        Err(_) => Err(timeout()),
+    }
+}
 
 pub fn same_file(a: &gio::File, b: &gio::File) -> bool {
     a.equal(b)
@@ -1320,12 +1387,8 @@ impl Editor {
             }
             // round 20: extended attributes (ACLs, user.*) survive the replacement
             let xattrs = real.path().map(|p| crate::textio::read_xattrs(&p)).unwrap_or_default();
-            let written = glib::future_with_timeout(
-                WRITE_TIMEOUT,
-                real.replace_contents_future(bytes, None, false, gio::FileCreateFlags::NONE),
-            )
-            .await
-            .unwrap_or_else(|_| Err((Vec::new(), glib::Error::new(gio::IOErrorEnum::TimedOut, crate::i18n::t("Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht")))));
+            // issue #11: the one safe write (never a half-written or empty file)
+            let written = write_bytes(&real, bytes).await;
             match written {
                 Ok(_) => {
                     if let Some(p) = real.path() {
@@ -1355,15 +1418,17 @@ impl Editor {
                     ed.schedule_session_save();
                     then(true);
                 }
-                Err((_, e)) => {
-                    ed.show_error(
-                        crate::i18n::t("Speichern fehlgeschlagen"),
-                        &crate::tr!("{}\n\n{}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor.", doc.location(), e.message()),
-                    );
+                Err(f) => {
+                    ed.save_failed(&doc, &f.text(&doc.location()));
                     then(false);
                 }
             }
         });
+    }
+
+    /// A save failed: the error with the true state of the file on disk.
+    pub(crate) fn save_failed(self: &Rc<Self>, _doc: &Rc<Document>, body: &str) {
+        self.show_error(crate::i18n::t("Speichern fehlgeschlagen"), body);
     }
 
     /// Asks whether to save the given documents; `then(true)` when it's fine to go on.

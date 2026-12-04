@@ -104,10 +104,18 @@ pub fn write_copy(ed: &Rc<Editor>, d: &Rc<crate::document::Document>, f: &gio::F
     };
     let (ed2, f2) = (ed.clone(), f.clone());
     glib::spawn_future_local(async move {
-        let r = f2.replace_contents_future(bytes, None, false, gio::FileCreateFlags::NONE).await;
-        match r {
-            Ok(_) => ed2.toast(&crate::tr!("Kopie gespeichert: {}", f2.parse_name())),
-            Err((_, e)) => ed2.show_error(crate::i18n::t("Kopie nicht gespeichert"), e.message()),
+        // issue #11: the one safe write of saving (a link stays, its target gets
+        // the copy; never a half-written or empty file)
+        let real = match crate::fileio::resolve_symlink_async(&f2).await {
+            Ok(r) => r,
+            Err(e) => {
+                ed2.show_error(crate::i18n::t("Kopie nicht gespeichert"), &e);
+                return;
+            }
+        };
+        match crate::fileio::write_bytes(&real, bytes).await {
+            Ok(()) => ed2.toast(&crate::tr!("Kopie gespeichert: {}", f2.parse_name())),
+            Err(f) => ed2.show_error(crate::i18n::t("Kopie nicht gespeichert"), &f.text(&f2.parse_name())),
         }
     });
 }
