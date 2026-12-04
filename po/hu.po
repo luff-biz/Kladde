@@ -951,6 +951,10 @@ msgstr "{} makró"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "Futtatás: {} mentett parancs"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<mappa a ~ kívül>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling: nem található"
@@ -1802,7 +1806,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Fájl megnyitása (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Legutóbb megnyitott"
@@ -1898,7 +1902,7 @@ msgstr "Nyisson meg egy mappát, hogy itt lássa a fájljait."
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "Mappa megnyitása…"
 
@@ -2677,11 +2681,6 @@ msgstr "A keresés nem lehetséges"
 msgid " · abgebrochen"
 msgstr " · megszakítva"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · leállt 100 000 találat után"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2790,7 +2789,7 @@ msgstr "Keresés fájlokban"
 msgid "Ordner zum Durchsuchen"
 msgstr "A keresés mappája"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "A keresés fájlokban sikertelen"
 
@@ -2813,6 +2812,13 @@ msgstr "„{text}” keresése… {total} találat"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "„{text}”: {hits} {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · {} találat után leállt"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2840,7 +2846,7 @@ msgstr "„{text}”: {hits} {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · {} kihagyva (bináris/túl nagy)"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} hibával: {}"
@@ -2848,7 +2854,7 @@ msgstr " · {} hibával: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4406,15 +4412,15 @@ msgstr "Egy meglévő fájl felülíródik."
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Engedélyezi az MI-asszisztensnek a mentést?"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Megosztja ezt a mappát az MI-asszisztenssel?"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "Engedélyezés"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Mappa megosztva az MI-asszisztenssel (Beállítások → Általános)"
 
@@ -5846,8 +5852,8 @@ msgstr "A kiszolgáló ezzel az állapottal válaszol: {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ téma</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "A csere sikertelen"
@@ -5868,34 +5874,34 @@ msgstr "A \\0 nem lehetséges"
 msgid "Interner Fehler beim Zählen"
 msgstr "Belső hiba számolás közben"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "Nincs találat a kijelölésben"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "Nincs találat"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "A csere nem lehetséges"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Nincsenek legutóbb megnyitott fájlok"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "Lista ürítése"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "A „Kijelölésben” beállításhoz előbb jelöljön ki szöveget"
 
@@ -5949,27 +5955,27 @@ msgstr "Szóközök: {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "Tabulátorszélesség: {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "Érvénytelen kifejezés: {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "{} / {n} a kijelölésben"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "Több mint {} találat"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} / {count}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "{n} találat cserélve a kijelölésben"
@@ -6010,7 +6016,7 @@ msgid_plural "{} Zeilen"
 msgstr[0] "{} sor"
 msgstr[1] "{} sor"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6493,7 +6499,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "azóta módosult – nincs visszaállítva"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Érvénytelen szűrő: „{f}”: {e}"
@@ -7106,7 +7112,7 @@ msgstr "A keresett szöveg üres"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "A nulla karakter (\\0) nem kereshető"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "Keresés megszakítva: túl költséges kifejezés"
 
@@ -7115,17 +7121,17 @@ msgstr "Keresés megszakítva: túl költséges kifejezés"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Érvénytelen reguláris kifejezés: {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "Keresés megszakítva: {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Érvénytelen csere: {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} ({line}. sortól)"

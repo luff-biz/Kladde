@@ -36,7 +36,7 @@ fn outside_home(p: &std::path::Path) -> String {
     if OWN.iter().any(|o| p == std::path::Path::new(o) || p.starts_with(format!("{o}/"))) {
         return p.display().to_string();
     }
-    "<Ordner außerhalb von ~>".to_string()
+    crate::i18n::t("<Ordner außerhalb von ~>").to_string()
 }
 
 /// Round 31 (Korrekturrunde L, 4): the user name and the computer name never

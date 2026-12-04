@@ -979,6 +979,10 @@ msgstr "ماكرو {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "تشغيل: أمر محفوظ {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<مجلد خارج ~>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling: غير موجودة"
@@ -1842,7 +1846,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "فتح ملف (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "المفتوحة مؤخرًا"
@@ -1938,7 +1942,7 @@ msgstr "افتح مجلدًا لترى ملفاته هنا."
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "فتح مجلد…"
 
@@ -2717,11 +2721,6 @@ msgstr "البحث غير ممكن"
 msgid " · abgebrochen"
 msgstr " · أُلغي"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · توقف بعد 100 000 تطابق"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2830,7 +2829,7 @@ msgstr "البحث في الملفات"
 msgid "Ordner zum Durchsuchen"
 msgstr "المجلد المراد البحث فيه"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "فشل البحث في الملفات"
 
@@ -2853,6 +2852,13 @@ msgstr "جارٍ البحث عن “{text}”… {total} تطابق"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "“{text}”: {hits} {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · توقف بعد {} تطابق"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2880,7 +2886,7 @@ msgstr "“{text}”: {hits} {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · تُخطّي {} (ثنائي/كبير جدًا)"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} مع خطأ: {}"
@@ -2888,7 +2894,7 @@ msgstr " · {} مع خطأ: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4490,15 +4496,15 @@ msgstr "سيُكتب فوق ملف موجود."
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "السماح لمساعد الذكاء الاصطناعي بالحفظ؟"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "مشاركة هذا المجلد مع مساعد الذكاء الاصطناعي؟"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "سماح"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "شُورك المجلد مع مساعد الذكاء الاصطناعي (التفضيلات ← عام)"
 
@@ -5950,8 +5956,8 @@ msgstr "يجيب الخادم بالحالة {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – سمة Notepad++</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "فشل الاستبدال"
@@ -5972,34 +5978,34 @@ msgstr "\\0 غير ممكن"
 msgid "Interner Fehler beim Zählen"
 msgstr "خطأ داخلي أثناء العد"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "لا توجد تطابقات في التحديد"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "لا توجد تطابقات"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "الاستبدال غير ممكن"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "لا توجد ملفات مفتوحة مؤخرًا"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "إفراغ القائمة"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "لـ “في التحديد” حدّد بعض النص أولًا"
 
@@ -6053,27 +6059,27 @@ msgstr "مسافات: {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "عرض الجدولة: {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "تعبير غير صالح: {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "{} من {n} في التحديد"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "أكثر من {} تطابق"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} من {count}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "استُبدل {n} تطابقًا في التحديد"
@@ -6134,7 +6140,7 @@ msgstr[3] "{} أسطر"
 msgstr[4] "{} سطرًا"
 msgstr[5] "{} سطر"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6625,7 +6631,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "تغيّر منذ ذلك الحين – لم يُستعد"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "مرشّح غير صالح “{f}”: {e}"
@@ -7274,7 +7280,7 @@ msgstr "نص البحث فارغ"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "لا يمكن البحث عن المحرف الفارغ (\\0)"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "أُلغي البحث: التعبير مكلف جدًا"
 
@@ -7283,17 +7289,17 @@ msgstr "أُلغي البحث: التعبير مكلف جدًا"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "تعبير نمطي غير صالح: {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "أُلغي البحث: {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "استبدال غير صالح: {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (من السطر {line})"

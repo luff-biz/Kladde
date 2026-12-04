@@ -873,7 +873,7 @@ impl Editor {
                             msg.push_str(crate::i18n::t(" · abgebrochen"));
                         }
                         if ed.results.truncated.get() || total >= MAX_RESULTS {
-                            msg.push_str(crate::i18n::t(" · nach 100 000 Treffern beendet"));
+                            msg.push_str(&crate::tr!(" · nach {} Treffern beendet", MAX_RESULTS));
                         }
                         if !errors.is_empty() {
                             msg.push_str(&format!(" · {}", errors.join(" · ")));
@@ -1148,8 +1148,12 @@ impl Editor {
                                 if s.cancelled {
                                     msg.push_str(crate::i18n::t(" · abgebrochen"));
                                 }
-                                if s.limit_reached || ed.results.truncated.get() {
-                                    msg.push_str(crate::i18n::t(" · nach 100 000 Treffern beendet"));
+                                // issue #36: the limit of the file search (20 000), not that of
+                                // the result list (100 000)
+                                if s.limit_reached {
+                                    msg.push_str(&crate::tr!(" · nach {} Treffern beendet", searchcore::MAX_MATCHES));
+                                } else if ed.results.truncated.get() {
+                                    msg.push_str(&crate::tr!(" · nach {} Treffern beendet", MAX_RESULTS));
                                 }
                                 if !s.errors.is_empty() {
                                     msg.push_str(&crate::tr!(" · {} mit Fehler: {}", s.errors.len(), s.errors.join(" · ")));

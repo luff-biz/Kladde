@@ -951,6 +951,10 @@ msgstr "मैक्रो {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "चलाएँ: सहेजा गया कमांड {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<~ के बाहर का फ़ोल्डर>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling: नहीं मिला"
@@ -1802,7 +1806,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "फ़ाइल खोलें (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "हाल ही में खोली गईं"
@@ -1898,7 +1902,7 @@ msgstr "यहाँ फ़ाइलें देखने के लिए क�
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "फ़ोल्डर खोलें…"
 
@@ -2677,11 +2681,6 @@ msgstr "खोज संभव नहीं"
 msgid " · abgebrochen"
 msgstr " · रद्द"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · 100 000 मिलानों के बाद रोकी गई"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2790,7 +2789,7 @@ msgstr "फ़ाइलों में खोजें"
 msgid "Ordner zum Durchsuchen"
 msgstr "खोजने का फ़ोल्डर"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "फ़ाइलों में खोज विफल हुई"
 
@@ -2813,6 +2812,13 @@ msgstr "\"{text}\" खोजा जा रहा है… {total} मिला�
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "“{text}”: {hits} {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · {} मिलानों के बाद रोका गया"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2840,7 +2846,7 @@ msgstr "“{text}”: {hits} {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · {} छोड़ी गईं (बाइनरी/बहुत बड़ी)"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} में त्रुटि: {}"
@@ -2848,7 +2854,7 @@ msgstr " · {} में त्रुटि: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4406,15 +4412,15 @@ msgstr "एक मौजूदा फ़ाइल अधिलेखित ह�
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "एआई सहायक को सहेजने दें?"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "यह फ़ोल्डर एआई सहायक के साथ साझा करें?"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "अनुमति दें"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "फ़ोल्डर एआई सहायक के साथ साझा किया गया (प्राथमिकताएँ → सामान्य)"
 
@@ -5846,8 +5852,8 @@ msgstr "सर्वर स्थिति {status} के साथ उत्�
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "बदलना विफल हुआ"
@@ -5868,34 +5874,34 @@ msgstr "\\0 संभव नहीं"
 msgid "Interner Fehler beim Zählen"
 msgstr "गिनते समय आंतरिक त्रुटि"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "चयन में कोई मिलान नहीं"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "कोई मिलान नहीं"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "बदलना संभव नहीं"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "हाल ही में खोली गई कोई फ़ाइल नहीं"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "सूची खाली करें"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"चयन में\" के लिए पहले कुछ टेक्स्ट चुनें"
 
@@ -5949,27 +5955,27 @@ msgstr "रिक्त स्थान: {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "टैब चौड़ाई: {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "अमान्य एक्सप्रेशन: {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "चयन में {n} में से {}"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "{} से अधिक मिलान"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{count} में से {pos}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "चयन में {n} मिलान बदले गए"
@@ -6010,7 +6016,7 @@ msgid_plural "{} Zeilen"
 msgstr[0] "{} पंक्ति"
 msgstr[1] "{} पंक्तियाँ"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6493,7 +6499,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "तब से बदली – पुनर्स्थापित नहीं"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "अमान्य फ़िल्टर \"{f}\": {e}"
@@ -7106,7 +7112,7 @@ msgstr "खोज टेक्स्ट खाली है"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "शून्य वर्ण (\\0) खोजा नहीं जा सकता"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "खोज रद्द: एक्सप्रेशन बहुत महँगा"
 
@@ -7115,17 +7121,17 @@ msgstr "खोज रद्द: एक्सप्रेशन बहुत म�
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "अमान्य रेगुलर एक्सप्रेशन: {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "खोज रद्द: {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "अमान्य बदलाव: {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (पंक्ति {line} से)"

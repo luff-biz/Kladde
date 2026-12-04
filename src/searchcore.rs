@@ -261,6 +261,15 @@ fn literal_pattern(t: &str) -> String {
 }
 
 /// The message for a PCRE2 error while matching (match/depth/heap limit …).
+/// Issue #36: whether a GRegex error is a failed match (PCRE2 gave up: match
+/// limit, too costly) – not an invalid expression.
+pub fn is_match_error(e: &glib::Error) -> bool {
+    use glib::translate::ToGlibPtr;
+    let raw: *const glib::ffi::GError = e.to_glib_none().0;
+    // SAFETY: a valid GError of the glib::Error; g_regex_error_quark is a plain query
+    unsafe { (*raw).domain == glib::ffi::g_regex_error_quark() && (*raw).code == glib::ffi::G_REGEX_ERROR_MATCH }
+}
+
 pub fn match_error_text(message: &str) -> String {
     let m = message.to_lowercase();
     if m.contains("limit") || m.contains("recursion") || m.contains("stack") || m.contains("heap") {
@@ -578,7 +587,7 @@ pub struct Summary {
 }
 
 const MAX_FILE: u64 = 16 * 1024 * 1024;
-const MAX_MATCHES: usize = 20_000;
+pub const MAX_MATCHES: usize = 20_000;
 
 /// A file for "In Dateien suchen": only a regular file (a FIFO that took its
 /// place never blocks), at most `max` bytes (round 19).

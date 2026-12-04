@@ -90,6 +90,7 @@ pub fn round39_checks(ed: &Rc<Editor>) {
         "replace" => replace_ways(),
         "big" => big(),
         "raw35" => raw35(),
+        "small36" => small36(),
         _ => VecDeque::new(),
     };
     go(
@@ -502,6 +503,93 @@ fn raw35() -> VecDeque<S> {
             ed.close_doc(&x);
         }
         W::Ms(200)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #36 small things
+
+thread_local! {
+    static R36: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+fn bad36(s: String) {
+    R36.with(|r| r.borrow_mut().push(s));
+}
+
+/// Issue #36 (KLADDE_LANG=en): compare_documents names the mode in English;
+/// "[" in the search bar is an invalid expression, not a cancelled search;
+/// "In Dateien suchen" says its own limit (20 000); replace_range with the end
+/// before the start is an error; the debug info's placeholder is translated.
+fn small36() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let d = doc(ed, "eins\nzwei\ndrei\n", Eol::Lf);
+        put("d36", &d);
+        ed.select_doc(&d);
+        // 1. compare_documents with other_path, mode "edit open tabs"
+        ed.settings.borrow_mut().mcp_mode = 1;
+        ed.mcp_call_for_checks("compare_documents", &serde_json::json!({ "document_id": d.id as i64, "other_path": "/tmp/x.txt" }), |r| {
+            let e = r.err().unwrap_or_default();
+            if e.contains("Dateien") || !e.contains("open and save files") {
+                bad36(format!("compare_documents error {e:?}"));
+            }
+        });
+        // 4. replace_range: end before start
+        ed.mcp_call_for_checks(
+            "replace_range",
+            &serde_json::json!({ "document_id": d.id as i64, "text": "X", "start_line": 3, "start_column": 1, "end_line": 1, "end_column": 1 }),
+            |r| {
+                if r.is_ok() {
+                    bad36(format!("replace_range end before start accepted: {r:?}"));
+                }
+            },
+        );
+        // 2. "[" as a regular expression
+        ed.show_search(false);
+        crate::actions::set_search_state(ed, "[", true, true, false, false, false);
+        ed.apply_search_text();
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|ed| {
+        ed.update_search_info();
+        let l = ed.search_info.label().to_string();
+        let invalid = crate::tr!("Ungültiger Ausdruck: {m}", m = "");
+        if !l.starts_with(invalid.trim_end()) {
+            bad36(format!("search bar label for \"[\": {l:?}"));
+        }
+        if get("d36").text() != "eins\nzwei\ndrei\n" {
+            bad36(format!("replace_range changed the text: {:?}", get("d36").text()));
+        }
+        // 5. the debug info
+        let t = crate::debuginfo::tilde(Path::new("/srv/kunde/akte"));
+        if t != crate::i18n::t("<Ordner außerhalb von ~>") || t.contains("Ordner") {
+            bad36(format!("debug info placeholder {t:?}"));
+        }
+        // 3. "In Dateien suchen" stops at its limit and says which
+        let dir = crate::checks18::dir().join("r39-fif36");
+        let _ = std::fs::create_dir_all(&dir);
+        std::fs::write(dir.join("viele.txt"), "x\n".repeat(25_000)).unwrap();
+        let q = crate::searchcore::Query { text: "x".into(), mode: crate::searchcore::Mode::Normal, case_sensitive: true, whole_word: false, dot_all: false };
+        let opts = crate::searchcore::FolderOptions { subfolders: false, hidden: false, gitignore: false, filters: vec!["viele.txt".into()] };
+        ed.run_find_in_files(dir, q, opts);
+        W::Ms(500)
+    }));
+    s.push_back(Box::new(|ed| W::Until(Box::new({
+        let ed = ed.clone();
+        move || !ed.results.stop.is_visible()
+    }), 30_000)));
+    s.push_back(Box::new(|ed| {
+        let l = ed.results.info.label().to_string();
+        if !l.contains("20000") || l.contains("100") {
+            bad36(format!("find in files summary {l:?}"));
+        }
+        let bad = R36.with(|r| r.borrow().clone());
+        check("36-small-things", bad.is_empty(), format!("{bad:?}"));
+        let d = get("d36");
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        W::Ms(100)
     }));
     s
 }

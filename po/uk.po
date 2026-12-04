@@ -958,6 +958,10 @@ msgstr "Макрос {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "Виконати: збережена команда {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<тека поза ~>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling: не знайдено"
@@ -1812,7 +1816,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Відкрити файл (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Нещодавно відкриті"
@@ -1908,7 +1912,7 @@ msgstr "Відкрийте теку, щоб побачити тут її фай�
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "Відкрити теку…"
 
@@ -2687,11 +2691,6 @@ msgstr "Пошук неможливий"
 msgid " · abgebrochen"
 msgstr " · скасовано"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · зупинено після 100 000 збігів"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2800,7 +2799,7 @@ msgstr "Знайти у файлах"
 msgid "Ordner zum Durchsuchen"
 msgstr "Тека для пошуку"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "Пошук у файлах не вдався"
 
@@ -2823,6 +2822,13 @@ msgstr "Пошук «{text}»… збігів: {total}"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "«{text}»: {hits} {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · зупинено після {} збігів"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2850,7 +2856,7 @@ msgstr "«{text}»: {hits} {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · пропущено: {} (двійкові/завеликі)"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · з помилкою: {}: {}"
@@ -2858,7 +2864,7 @@ msgstr " · з помилкою: {}: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4427,15 +4433,15 @@ msgstr "Наявний файл буде перезаписано."
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Дозволити ШІ-асистенту зберегти?"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Надати ШІ-асистенту доступ до цієї теки?"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "Дозволити"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Доступ до теки надано ШІ-асистенту (Налаштування → Загальні)"
 
@@ -5872,8 +5878,8 @@ msgstr "Сервер відповідає зі статусом {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "Заміна не вдалася"
@@ -5894,34 +5900,34 @@ msgstr "\\0 неможливо"
 msgid "Interner Fehler beim Zählen"
 msgstr "Внутрішня помилка під час підрахунку"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "Немає збігів у виділенні"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "Немає збігів"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Заміна неможлива"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Немає нещодавніх файлів"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "Очистити список"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Для «У виділенні» спершу виділіть текст"
 
@@ -5975,27 +5981,27 @@ msgstr "Пробіли: {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "Ширина табуляції: {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "Неправильний вираз: {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "{} з {n} у виділенні"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "Понад {} збігів"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} з {count}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "Замінено у виділенні: {n}"
@@ -6041,7 +6047,7 @@ msgstr[0] "{} рядок"
 msgstr[1] "{} рядки"
 msgstr[2] "{} рядків"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6526,7 +6532,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "відтоді змінено – не відновлено"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Неправильний фільтр «{f}»: {e}"
@@ -7148,7 +7154,7 @@ msgstr "Текст пошуку порожній"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Нульовий символ (\\0) не можна шукати"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "Пошук перервано: вираз надто складний"
 
@@ -7157,17 +7163,17 @@ msgstr "Пошук перервано: вираз надто складний"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Неправильний регулярний вираз: {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "Пошук перервано: {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Неправильна заміна: {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (з рядка {line})"

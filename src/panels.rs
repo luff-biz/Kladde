@@ -475,7 +475,10 @@ impl Editor {
         // PCRE2 gave up (match limit …) or the expression is invalid: say so
         if let Some(err) = d.search.regex_error() {
             let m = err.message();
-            let text = if self.search_settings.is_regex_enabled() && !m.to_lowercase().contains("compil") {
+            // issue #36: GLib says what kind of error it is – only a failed match
+            // (PCRE2 gave up) is "Suche abgebrochen"; before, a message without the
+            // word "compil" ("missing terminating ]") counted as one
+            let text = if crate::searchcore::is_match_error(&err) {
                 crate::searchcore::match_error_text(m)
             } else {
                 crate::tr!("Ungültiger Ausdruck: {m}")

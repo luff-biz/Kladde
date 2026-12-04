@@ -839,7 +839,11 @@ impl Editor {
         let (ta, name_a) = (a.text(), a.title());
         if let Some(raw) = arg_str(args, "other_path") {
             if self.mcp_access() != Access::Files {
-                return Outcome::Done(Err("other_path needs the access mode 'Dateien' (the user sets it in Kladde++'s preferences); use other_document_id instead.".into()));
+                // issue #36: the mode in English like every MCP answer
+                return Outcome::Done(Err(format!(
+                    "other_path needs the access mode '{}' (the user sets it in Kladde++'s preferences); use other_document_id instead.",
+                    Access::Files.label_en()
+                )));
             }
             let folders = self.settings.borrow().mcp_folders.clone();
             return in_background(move || {
@@ -1006,10 +1010,18 @@ impl Editor {
                 let d = self.editable_doc(args)?;
                 let text = in_doc_eol(&d, &text_arg(args, "text")?);
                 let get = |k: &str| arg_i(args, k).ok_or_else(|| format!("{k} is required"));
-                let mut s = d.iter_at(get("start_line")?, get("start_column")?);
-                let mut e = d.iter_at(get("end_line")?, get("end_column")?);
+                let s = d.iter_at(get("start_line")?, get("start_column")?);
+                let e = d.iter_at(get("end_line")?, get("end_column")?);
+                // issue #36: a range that ends before it starts is a mistake of the
+                // client – before, the two ends were swapped without a word
                 if e.offset() < s.offset() {
-                    std::mem::swap(&mut s, &mut e);
+                    return Err(format!(
+                        "The range ends before it starts ({}:{} is after {}:{}); nothing was changed.",
+                        s.line() + 1,
+                        s.line_offset() + 1,
+                        e.line() + 1,
+                        e.line_offset() + 1
+                    ));
                 }
                 let (removed, truncated) = cut_bytes(&crate::rawbytes::visible_from(&d.buffer, &d.buffer.text(&s, &e, true)), MAX_TEXT_BYTES);
                 let (so, eo) = (s.offset(), e.offset());

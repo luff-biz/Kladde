@@ -944,6 +944,10 @@ msgstr "매크로 {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "실행: 저장된 명령 {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<~ 밖의 폴더>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling: 찾을 수 없음"
@@ -1792,7 +1796,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "파일 열기 (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "최근에 연 파일"
@@ -1888,7 +1892,7 @@ msgstr "폴더를 열면 여기에 파일이 표시됩니다."
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "폴더 열기…"
 
@@ -2667,11 +2671,6 @@ msgstr "검색할 수 없음"
 msgid " · abgebrochen"
 msgstr " · 취소됨"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · 일치 항목 100 000개 후 중지"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2780,7 +2779,7 @@ msgstr "파일에서 찾기"
 msgid "Ordner zum Durchsuchen"
 msgstr "검색할 폴더"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "파일에서 찾기에 실패했습니다"
 
@@ -2803,6 +2802,13 @@ msgstr "\"{text}\" 검색 중… 일치 {total}개"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "\"{text}\": {hits}, {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · {}개 일치 후 중단"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2830,7 +2836,7 @@ msgstr "\"{text}\": {hits}, {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · {}개 건너뜀 (이진/너무 큼)"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {}개 오류: {}"
@@ -2838,7 +2844,7 @@ msgstr " · {}개 오류: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4385,15 +4391,15 @@ msgstr "기존 파일을 덮어씁니다."
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "AI 도우미가 저장하도록 허용할까요?"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "이 폴더를 AI 도우미와 공유할까요?"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "허용"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "폴더를 AI 도우미와 공유했습니다 (환경설정 → 일반)"
 
@@ -5820,8 +5826,8 @@ msgstr "서버가 상태 {status}로 응답했습니다"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "바꾸기에 실패했습니다"
@@ -5842,34 +5848,34 @@ msgstr "\\0 불가"
 msgid "Interner Fehler beim Zählen"
 msgstr "세는 중 내부 오류"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "선택 영역에 일치 항목 없음"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "일치 항목 없음"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "바꿀 수 없음"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "최근에 연 파일 없음"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "목록 비우기"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"선택 영역에서\"를 쓰려면 먼저 텍스트를 선택하십시오"
 
@@ -5923,27 +5929,27 @@ msgstr "공백: {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "탭 너비: {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "잘못된 식: {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "선택 영역에서 {}/{n}"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "{}개가 넘는 일치"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos}/{count}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "선택 영역에서 일치 항목 {n}개를 바꿈"
@@ -5979,7 +5985,7 @@ msgid "{} Zeile"
 msgid_plural "{} Zeilen"
 msgstr[0] "{}줄"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6460,7 +6466,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "그 뒤로 바뀜 – 복원 안 함"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "잘못된 필터 \"{f}\": {e}"
@@ -7064,7 +7070,7 @@ msgstr "검색할 텍스트가 비어 있습니다"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "널 문자 (\\0)는 검색할 수 없습니다"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "검색 취소됨: 식이 너무 복잡함"
 
@@ -7073,17 +7079,17 @@ msgstr "검색 취소됨: 식이 너무 복잡함"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "잘못된 정규 표현식: {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "검색 취소됨: {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "잘못된 바꿀 내용: {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} ({line}번째 줄부터)"

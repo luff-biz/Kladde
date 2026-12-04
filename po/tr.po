@@ -944,6 +944,10 @@ msgstr "Makro {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "Çalıştır: kaydedilmiş komut {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<~ dışındaki klasör>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling: bulunamadı"
@@ -1792,7 +1796,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Bir dosya aç (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Son açılanlar"
@@ -1888,7 +1892,7 @@ msgstr "Dosyalarını burada görmek için bir klasör açın."
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "Klasör aç…"
 
@@ -2667,11 +2671,6 @@ msgstr "Arama yapılamıyor"
 msgid " · abgebrochen"
 msgstr " · iptal edildi"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · 100 000 eşleşmeden sonra durduruldu"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2780,7 +2779,7 @@ msgstr "Dosyalarda bul"
 msgid "Ordner zum Durchsuchen"
 msgstr "Aranacak klasör"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "Dosyalarda arama başarısız oldu"
 
@@ -2803,6 +2802,13 @@ msgstr "\"{text}\" aranıyor… {total} eşleşme"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "\"{text}\": {hits}, {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · {} eşleşmeden sonra durdu"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2830,7 +2836,7 @@ msgstr "\"{text}\": {hits}, {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · {} atlandı (ikili/çok büyük)"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} hatalı: {}"
@@ -2838,7 +2844,7 @@ msgstr " · {} hatalı: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4385,15 +4391,15 @@ msgstr "Var olan bir dosyanın üzerine yazılacak."
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Yapay zekâ asistanının kaydetmesine izin verilsin mi?"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Bu klasör yapay zekâ asistanıyla paylaşılsın mı?"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "İzin ver"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Klasör yapay zekâ asistanıyla paylaşıldı (Tercihler → Genel)"
 
@@ -5820,8 +5826,8 @@ msgstr "Sunucu {status} durumuyla yanıt veriyor"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "Değiştirme başarısız oldu"
@@ -5842,34 +5848,34 @@ msgstr "\\0 mümkün değil"
 msgid "Interner Fehler beim Zählen"
 msgstr "Sayma sırasında iç hata"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "Seçimde eşleşme yok"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "Eşleşme yok"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Değiştirme yapılamıyor"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Son açılan dosya yok"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "Listeyi temizle"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"Seçimde\" için önce biraz metin seçin"
 
@@ -5923,27 +5929,27 @@ msgstr "Boşluk: {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "Sekme genişliği: {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "Geçersiz ifade: {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "Seçimde {}/{n}"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "{} eşleşmeden fazla"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos}/{count}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "Seçimde {n} eşleşme değiştirildi"
@@ -5979,7 +5985,7 @@ msgid "{} Zeile"
 msgid_plural "{} Zeilen"
 msgstr[0] "{} satır"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6460,7 +6466,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "o zamandan beri değişti – geri yüklenmedi"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Geçersiz süzgeç \"{f}\": {e}"
@@ -7064,7 +7070,7 @@ msgstr "Arama metni boş"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Boş karakter (\\0) aranamaz"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "Arama iptal edildi: ifade çok maliyetli"
 
@@ -7073,17 +7079,17 @@ msgstr "Arama iptal edildi: ifade çok maliyetli"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Geçersiz düzenli ifade: {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "Arama iptal edildi: {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Geçersiz değiştirme: {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} ({line}. satırdan itibaren)"

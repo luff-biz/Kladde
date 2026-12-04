@@ -951,6 +951,10 @@ msgstr "Macro {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "Exécuter : commande enregistrée {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<dossier hors de ~>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling : introuvable"
@@ -1802,7 +1806,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Ouvrir un fichier (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Ouverts récemment"
@@ -1898,7 +1902,7 @@ msgstr "Ouvrez un dossier pour voir ses fichiers ici."
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "Ouvrir un dossier…"
 
@@ -2677,11 +2681,6 @@ msgstr "Recherche impossible"
 msgid " · abgebrochen"
 msgstr " · annulé"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · arrêtée après 100 000 correspondances"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2790,7 +2789,7 @@ msgstr "Rechercher dans les fichiers"
 msgid "Ordner zum Durchsuchen"
 msgstr "Dossier à parcourir"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "La recherche dans les fichiers a échoué"
 
@@ -2813,6 +2812,13 @@ msgstr "Recherche de « {text} »… {total} correspondances"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "« {text} » : {hits} {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · arrêté après {} résultats"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2840,7 +2846,7 @@ msgstr "« {text} » : {hits} {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · {} ignorés (binaires/trop gros)"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} avec une erreur : {}"
@@ -2848,7 +2854,7 @@ msgstr " · {} avec une erreur : {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4406,15 +4412,15 @@ msgstr "Un fichier existant sera écrasé."
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Autoriser l'assistant IA à enregistrer ?"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Partager ce dossier avec l'assistant IA ?"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "Autoriser"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Dossier partagé avec l'assistant IA (Préférences → Général)"
 
@@ -5846,8 +5852,8 @@ msgstr "Le serveur répond avec le statut {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "Le remplacement a échoué"
@@ -5868,34 +5874,34 @@ msgstr "\\0 impossible"
 msgid "Interner Fehler beim Zählen"
 msgstr "Erreur interne lors du comptage"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "Aucune correspondance dans la sélection"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "Aucune correspondance"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Remplacement impossible"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Aucun fichier récent"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "Vider la liste"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Pour « Dans la sélection », sélectionnez d'abord du texte"
 
@@ -5949,27 +5955,27 @@ msgstr "Espaces : {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "Largeur de tabulation : {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "Expression invalide : {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "{} sur {n} dans la sélection"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "Plus de {} résultats"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} sur {count}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "{n} correspondances remplacées dans la sélection"
@@ -6010,7 +6016,7 @@ msgid_plural "{} Zeilen"
 msgstr[0] "{} ligne"
 msgstr[1] "{} lignes"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6493,7 +6499,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "modifié depuis – non restauré"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Filtre invalide « {f} » : {e}"
@@ -7106,7 +7112,7 @@ msgstr "Le texte recherché est vide"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "Le caractère nul (\\0) ne peut pas être recherché"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "Recherche annulée : expression trop coûteuse"
 
@@ -7115,17 +7121,17 @@ msgstr "Recherche annulée : expression trop coûteuse"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "Expression régulière invalide : {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "Recherche annulée : {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Remplacement invalide : {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (à partir de la ligne {line})"

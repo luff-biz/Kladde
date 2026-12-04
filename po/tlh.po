@@ -951,6 +951,10 @@ msgstr "ra'wI' tlhegh {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "ruch: ra' pollu'pu'bogh {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<~ Hur yerDaq>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling: tu'lu'be'"
@@ -1802,7 +1806,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "De'wI' teywI' yIpoSmoH (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "ret poSmoHlu'pu'bogh"
@@ -1898,7 +1902,7 @@ msgstr "naDev De'wI' teywI'mey leghmeH ngaSwI' yIpoSmoH."
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "ngaSwI' yIpoSmoH…"
 
@@ -2677,11 +2681,6 @@ msgstr "nejlaHbe'lu'"
 msgid " · abgebrochen"
 msgstr " · qIllu'"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · 100 000 tu'lu'DI' mevlu'"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2790,7 +2789,7 @@ msgstr "De'wI' teywI'mey Daq yInej"
 msgid "Ordner zum Durchsuchen"
 msgstr "nejmeH ngaSwI'"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "De'wI' teywI'mey Daq nej luj"
 
@@ -2813,6 +2812,13 @@ msgstr "\"{text}\" nejlu'taH… {total} tu'lu'"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "“{text}”: {hits} {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · {} tu'lu'DI' mevpu'"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2840,7 +2846,7 @@ msgstr "“{text}”: {hits} {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · {} buSHa'lu' (cha' mI'/tIn law')"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} Qagh ghaj: {}"
@@ -2848,7 +2854,7 @@ msgstr " · {} Qagh ghaj: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4406,15 +4412,15 @@ msgstr "De'wI' teywI' tu'lu'bogh ghIQlu'."
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "De'wI' boQ pol chaw''a'?"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "De'wI' boQ ngaSwI'vam yInob'a'?"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "yIchaw'"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "De'wI' boQ ngaSwI' noblu' (DuHmey → Hoch)"
 
@@ -5846,8 +5852,8 @@ msgstr "Dotlh {status} lo'DI' jang jabwI'"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "tam luj"
@@ -5868,34 +5874,34 @@ msgstr "\\0 lo'laHbe'lu'"
 msgid "Interner Fehler beim Zählen"
 msgstr "toghDI' Qagh qoD"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "wIvghach Daq pagh tu'lu'"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "pagh tu'lu'"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "tamlaHbe'lu'"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "ret poSmoHlu'pu'bogh De'wI' teywI' tu'lu'be'"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "tetlh yIchImmoH"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"wIvghach Daq\" lo'meH wa'DIch ghItlh yIwIv"
 
@@ -5949,27 +5955,27 @@ msgstr "chIm Daqmey: {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "Tab juch: {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "mu'tlhegh mIw muj: {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "wIvghach Daq {}/{n}"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "{} tu'lu'bogh latlh"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos}/{count}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "wIvghach Daq {n} tamlu'"
@@ -6010,7 +6016,7 @@ msgid_plural "{} Zeilen"
 msgstr[0] "{} tlhegh"
 msgstr[1] "{} tlhegh"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6493,7 +6499,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "ret choHlu' – chenqa'moHlu'be'"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "wIvwI' muj \"{f}\": {e}"
@@ -7106,7 +7112,7 @@ msgstr "nej ghItlh chIm"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "pagh ngutlh (\\0) nejlaHbe'lu'"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "nej qIllu': mu'tlhegh Qatlh law'"
 
@@ -7115,17 +7121,17 @@ msgstr "nej qIllu': mu'tlhegh Qatlh law'"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "mu'tlhegh mIw muj: {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "nej qIllu': {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "tam muj: {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (tlhegh {line} vo')"

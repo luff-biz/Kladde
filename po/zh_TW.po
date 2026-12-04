@@ -944,6 +944,10 @@ msgstr "巨集 {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "執行：已儲存的指令 {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<~ 之外的資料夾>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling：找不到"
@@ -1792,7 +1796,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "開啟檔案（Ctrl+O）"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "最近開啟"
@@ -1888,7 +1892,7 @@ msgstr "開啟資料夾即可在此看到其中的檔案。"
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "開啟資料夾…"
 
@@ -2667,11 +2671,6 @@ msgstr "無法搜尋"
 msgid " · abgebrochen"
 msgstr " · 已取消"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · 在 100 000 個符合項目後停止"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2780,7 +2779,7 @@ msgstr "在檔案中搜尋"
 msgid "Ordner zum Durchsuchen"
 msgstr "要搜尋的資料夾"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "在檔案中搜尋失敗"
 
@@ -2803,6 +2802,13 @@ msgstr "正在搜尋「{text}」… {total} 個符合項目"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "「{text}」：{hits} {in_docs}"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · 在 {} 個相符項目後停止"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2830,7 +2836,7 @@ msgstr "「{text}」：{hits} {in_files}"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · 略過 {} 個（二進位/太大）"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} 個發生錯誤：{}"
@@ -2838,7 +2844,7 @@ msgstr " · {} 個發生錯誤：{}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4385,15 +4391,15 @@ msgstr "將會覆寫現有的檔案。"
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "要允許 AI 助理儲存嗎？"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "要與 AI 助理共用此資料夾嗎？"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "允許"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "已與 AI 助理共用資料夾（偏好設定 → 一般）"
 
@@ -5820,8 +5826,8 @@ msgstr "伺服器回應狀態 {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ 佈景主題</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "取代失敗"
@@ -5842,34 +5848,34 @@ msgstr "無法使用 \\0"
 msgid "Interner Fehler beim Zählen"
 msgstr "計數時發生內部錯誤"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "選取範圍中沒有符合項目"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "沒有符合項目"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "無法取代"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "沒有最近開啟的檔案"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "清除清單"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "使用「在選取範圍內」前請先選取一些文字"
 
@@ -5923,27 +5929,27 @@ msgstr "空格：{}{}"
 msgid "Tabbreite: {}{}"
 msgstr "定位字元寬度：{}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "無效的運算式：{m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "選取範圍中的第 {} 個，共 {n} 個"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "超過 {} 個相符項目"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "第 {pos} 個，共 {count} 個"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "已在選取範圍中取代 {n} 個符合項目"
@@ -5979,7 +5985,7 @@ msgid "{} Zeile"
 msgid_plural "{} Zeilen"
 msgstr[0] "{} 行"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6460,7 +6466,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "之後已變更 – 未還原"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "無效的篩選條件「{f}」：{e}"
@@ -7064,7 +7070,7 @@ msgstr "搜尋文字為空白"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "無法搜尋空字元（\\0）"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "搜尋已取消：運算式成本過高"
 
@@ -7073,17 +7079,17 @@ msgstr "搜尋已取消：運算式成本過高"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "無效的正規表示式：{}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "搜尋已取消：{message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "無效的取代內容：{}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg}（自第 {line} 行）"

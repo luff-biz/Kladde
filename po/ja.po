@@ -944,6 +944,10 @@ msgstr "マクロ {}"
 msgid "Ausführen: gespeicherter Befehl {}"
 msgstr "実行: 保存済みコマンド {}"
 
+#: src/debuginfo.rs:39
+msgid "<Ordner außerhalb von ~>"
+msgstr "<~ の外のフォルダー>"
+
 #: src/debuginfo.rs:185
 msgid "libspelling: nicht gefunden"
 msgstr "libspelling: 見つかりません"
@@ -1792,7 +1796,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "ファイルを開く (Ctrl+O)"
 
 #: src/editor.rs:251
-#: src/panels.rs:645
+#: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "最近開いたファイル"
@@ -1888,7 +1892,7 @@ msgstr "フォルダーを開くと、ここにファイルが表示されます
 #: src/editor.rs:410
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:647
+#: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "フォルダーを開く…"
 
@@ -2667,11 +2671,6 @@ msgstr "検索できません"
 msgid " · abgebrochen"
 msgstr " · 中止"
 
-#: src/findui.rs:1152
-#: src/findui.rs:876
-msgid " · nach 100 000 Treffern beendet"
-msgstr " · 100,000 件で停止しました"
-
 #: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
@@ -2780,7 +2779,7 @@ msgstr "ファイル内検索"
 msgid "Ordner zum Durchsuchen"
 msgstr "検索するフォルダー"
 
-#: src/findui.rs:1163
+#: src/findui.rs:1167
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "ファイル内検索に失敗しました"
 
@@ -2803,6 +2802,13 @@ msgstr "「{text}」を検索中… {total} 件"
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "「{text}」: {hits} ({in_docs})"
+
+#: src/findui.rs:1154
+#: src/findui.rs:1156
+#: src/findui.rs:876
+#, rust-format
+msgid " · nach {} Treffern beendet"
+msgstr " · {} 件で終了"
 
 #: src/findui.rs:1103
 #, rust-format
@@ -2830,7 +2836,7 @@ msgstr "「{text}」: {hits} ({in_files})"
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · {} 個をスキップ (バイナリ/大きすぎ)"
 
-#: src/findui.rs:1155
+#: src/findui.rs:1159
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} 個でエラー: {}"
@@ -2838,7 +2844,7 @@ msgstr " · {} 個でエラー: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:540
+#: src/panels.rs:543
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4385,15 +4391,15 @@ msgstr "既存のファイルが上書きされます。"
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "AI アシスタントに保存を許可しますか?"
 
-#: src/mcp_tools.rs:1201
+#: src/mcp_tools.rs:1213
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "このフォルダーを AI アシスタントと共有しますか?"
 
-#: src/mcp_tools.rs:1202
+#: src/mcp_tools.rs:1214
 msgid "Freigeben"
 msgstr "許可"
 
-#: src/mcp_tools.rs:1209
+#: src/mcp_tools.rs:1221
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "フォルダーを AI アシスタントと共有しました (設定 → 全般)"
 
@@ -5820,8 +5826,8 @@ msgstr "サーバーがステータス {status} を返しました"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:574
-#: src/panels.rs:602
+#: src/panels.rs:577
+#: src/panels.rs:605
 #: src/panels.rs:64
 msgid "Ersetzen fehlgeschlagen"
 msgstr "置換に失敗しました"
@@ -5842,34 +5848,34 @@ msgstr "\\0 は使えません"
 msgid "Interner Fehler beim Zählen"
 msgstr "カウント中の内部エラー"
 
-#: src/panels.rs:495
+#: src/panels.rs:498
 msgid "Keine Treffer in der Auswahl"
 msgstr "選択範囲内に一致はありません"
 
-#: src/panels.rs:522
+#: src/panels.rs:525
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:527
+#: src/panels.rs:530
 msgid "Keine Treffer"
 msgstr "一致はありません"
 
-#: src/panels.rs:552
-#: src/panels.rs:586
+#: src/panels.rs:555
+#: src/panels.rs:589
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "置換できません"
 
-#: src/panels.rs:643
+#: src/panels.rs:646
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "最近開いたファイルはありません"
 
-#: src/panels.rs:648
+#: src/panels.rs:651
 msgid "Liste leeren"
 msgstr "一覧を消去"
 
-#: src/panels.rs:755
+#: src/panels.rs:758
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "「選択範囲内」を使うには、先にテキストを選択してください"
 
@@ -5923,27 +5929,27 @@ msgstr "空白: {}{}"
 msgid "Tabbreite: {}{}"
 msgstr "タブ幅: {}{}"
 
-#: src/panels.rs:481
+#: src/panels.rs:484
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "無効な式: {m}"
 
-#: src/panels.rs:501
+#: src/panels.rs:504
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "選択範囲内 {} / {n}"
 
-#: src/panels.rs:512
+#: src/panels.rs:515
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "{} 件を超える一致"
 
-#: src/panels.rs:538
+#: src/panels.rs:541
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} / {count}"
 
-#: src/panels.rs:601
+#: src/panels.rs:604
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "選択範囲内で {n} 件置換しました"
@@ -5979,7 +5985,7 @@ msgid "{} Zeile"
 msgid_plural "{} Zeilen"
 msgstr[0] "{} 行"
 
-#: src/panels.rs:502
+#: src/panels.rs:505
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6460,7 +6466,7 @@ msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "その後変更されました – 復元していません"
 
 #: src/replacefiles.rs:254
-#: src/searchcore.rs:622
+#: src/searchcore.rs:631
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "無効なフィルター「{f}」: {e}"
@@ -7064,7 +7070,7 @@ msgstr "検索する文字列が空です"
 msgid "Das Nullzeichen (\\0) kann nicht gesucht werden"
 msgstr "ヌル文字 (\\0) は検索できません"
 
-#: src/searchcore.rs:267
+#: src/searchcore.rs:276
 msgid "Suche abgebrochen: Ausdruck zu aufwendig"
 msgstr "検索を中止: 式の負荷が大きすぎます"
 
@@ -7073,17 +7079,17 @@ msgstr "検索を中止: 式の負荷が大きすぎます"
 msgid "Ungültiger regulärer Ausdruck: {}"
 msgstr "無効な正規表現: {}"
 
-#: src/searchcore.rs:269
+#: src/searchcore.rs:278
 #, rust-format
 msgid "Suche abgebrochen: {message}"
 msgstr "検索を中止: {message}"
 
-#: src/searchcore.rs:443
+#: src/searchcore.rs:452
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "無効な置換文字列: {}"
 
-#: src/searchcore.rs:547
+#: src/searchcore.rs:556
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} ({line} 行目から)"
