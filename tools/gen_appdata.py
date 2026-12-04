@@ -7,7 +7,19 @@ The first translations were made by machine; corrections are welcome (TRANSLATIN
 import re
 from xml.sax.saxutils import escape
 
-REPO = re.search(r'^repository\s*=\s*"([^"]+)"', open("Cargo.toml", encoding="utf-8").read(), re.M).group(1)
+CARGO = open("Cargo.toml", encoding="utf-8").read()
+REPO = re.search(r'^repository\s*=\s*"([^"]+)"', CARGO, re.M).group(1)
+
+
+def release():
+    """Issue #17: ONE source for the release – the version from Cargo.toml, its date
+    from the CHANGELOG heading "## <version> – YYYY-MM-DD" (never typed here)."""
+    version = re.search(r'^version\s*=\s*"([^"]+)"', CARGO, re.M).group(1)
+    log = open("CHANGELOG.md", encoding="utf-8").read()
+    m = re.search(r"^## " + re.escape(version) + r"\s+[–-]\s+(\d{4}-\d{2}-\d{2})\b", log, re.M)
+    if not m:
+        raise SystemExit(f"gen_appdata: CHANGELOG.md has no heading \"## {version} – YYYY-MM-DD\" for the version of Cargo.toml")
+    return version, m.group(1)
 RAW = REPO.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main"
 
 # summary, first paragraph, 7 list items, 2 captions, metainfo keywords, desktop GenericName,
@@ -409,7 +421,7 @@ def metainfo():
           "  <requires>", '    <display_length compare="ge">360</display_length>', "  </requires>",
           "  <supports>", "    <control>keyboard</control>", "    <control>pointing</control>", "  </supports>",
           "  <provides>", "    <binary>kladde</binary>", "  </provides>",
-          "  <releases>", '    <release version="0.1.0" date="2026-12-03">', "      <description>"]
+          "  <releases>", '    <release version="{}" date="{}">'.format(*release()), "      <description>"]
     for l in ORDER:
         o.append(f"        <p{attr(l)}>{x(T[l]['rel'])}</p>")
     o += ["      </description>", "    </release>", "  </releases>", "</component>"]
@@ -431,9 +443,18 @@ def desktop():
 
 
 if __name__ == "__main__":
+    import argparse
     import sys
+    # issue #17: unknown arguments are refused (before, "--help" or a typo rewrote the files)
+    ap = argparse.ArgumentParser(
+        prog="tools/gen_appdata.py",
+        description="Writes data/app.kladde.Kladde.metainfo.xml and data/app.kladde.Kladde.desktop "
+        "(version from Cargo.toml, release date from CHANGELOG.md). Run from app/.",
+    )
+    ap.add_argument("--check", action="store_true", help="only compare with the files in data/; exit 1 when they are out of date")
+    args = ap.parse_args()
     m, d = metainfo(), desktop()
-    if "--check" in sys.argv:
+    if args.check:
         ok = open("data/app.kladde.Kladde.metainfo.xml", encoding="utf-8").read() == m and \
              open("data/app.kladde.Kladde.desktop", encoding="utf-8").read() == d
         print("gen_appdata: up to date" if ok else "gen_appdata: OUT OF DATE – run python3 tools/gen_appdata.py")
