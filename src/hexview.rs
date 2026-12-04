@@ -331,6 +331,8 @@ pub struct Hex {
     /// Issues #2, #3: counts every change of the bytes (edit, undo, redo, reading
     /// again) – a save or an „Übernehmen“ that ran meanwhile knows its bytes are old
     edits: Cell<u64>,
+    /// Issue #4: the window went (closed, „Verwerfen“) – a running job applies nothing
+    gone: Cell<bool>,
     /// (N3) the hint of a file window: unsaved bytes have no emergency copy
     no_rescue: gtk::Label,
 }
@@ -360,6 +362,8 @@ pub enum Problem {
     /// (N9) the file itself was replaced (saved atomically by another program:
     /// a new inode under the same name)
     Replaced,
+    /// (issue #4) stopped on purpose (the window was closed with „Verwerfen“) – no message
+    Cancelled,
     /// (N9) the backup before saving failed (the reason)
     NoBackup(String),
     Fail(String),
@@ -373,6 +377,7 @@ impl Problem {
             Problem::Missing => crate::i18n::t("Die Datei gibt es nicht mehr. Nicht gespeichert.").into(),
             Problem::Swapped(t) => crate::tr!("An der Stelle der Datei steht jetzt eine andere („{t}“) – eine Verknüpfung oder eine ersetzte Datei. Nicht gespeichert."),
             Problem::Replaced => crate::i18n::t("Ein anderes Programm hat die Datei inzwischen durch eine neue ersetzt (neu gespeichert). Nicht gespeichert.").into(),
+            Problem::Cancelled => String::new(),
             Problem::NoBackup(e) => crate::tr!("Vor dem Speichern sollte die Datei gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"),
             Problem::Fail(m) => m.clone(),
         }
@@ -800,6 +805,7 @@ fn open_window(ed: &Rc<Editor>, title: &str, bytes: Vec<u8>, source: Source) -> 
         file_stamp: Cell::new(None),
         saving: Cell::new(false),
         edits: Cell::new(0),
+        gone: Cell::new(false),
         no_rescue: no_rescue.clone(),
     });
     {
@@ -1061,6 +1067,8 @@ fn open_window(ed: &Rc<Editor>, title: &str, bytes: Vec<u8>, source: Source) -> 
 
 /// A hex window goes: it no longer follows its document.
 fn forget(h: &Rc<Hex>) {
+    // (issue #4) a job still running for this window applies nothing any more
+    h.gone.set(true);
     if let (Some(id), Source::Doc(wd)) = (h.changed_handler.borrow_mut().take(), &h.source) {
         if let Some(d) = wd.upgrade() {
             d.buffer.disconnect(id);
@@ -1165,8 +1173,10 @@ pub fn commit(ed: &Rc<Editor>, h: &Rc<Hex>) -> Result<String, String> {
 pub fn commit_any(ed: &Rc<Editor>, h: &Rc<Hex>, allow: Allow, done: impl FnOnce(Result<String, Problem>) + 'static) {
     match &h.source {
         Source::Doc(_) => {
+            // (issue #4) a job is running: this one follows when it is done
             if h.saving.get() {
-                done(Err(Problem::Fail(crate::i18n::t("Die Bytes werden gerade übernommen.").to_string())));
+                let (ed2, h2) = (ed.clone(), h.clone());
+                after_job(h, move || commit_any(&ed2, &h2, allow, done));
                 return;
             }
             match big_doc_commit(h, allow) {
@@ -1176,6 +1186,25 @@ pub fn commit_any(ed: &Rc<Editor>, h: &Rc<Hex>, allow: Allow, done: impl FnOnce(
         }
         Source::File(_) => commit_file(ed, h, allow, Box::new(done)),
     }
+}
+
+/// Issue #4: runs `f` once the running save or „Übernehmen“ of `h` is done
+/// (unless the window went meanwhile).
+fn after_job(h: &Rc<Hex>, f: impl FnOnce() + 'static) {
+    let wh = Rc::downgrade(h);
+    let mut f = Some(f);
+    glib::timeout_add_local(std::time::Duration::from_millis(50), move || {
+        let Some(h) = wh.upgrade() else { return glib::ControlFlow::Break };
+        if h.saving.get() {
+            return glib::ControlFlow::Continue;
+        }
+        if !h.gone.get() {
+            if let Some(f) = f.take() {
+                f();
+            }
+        }
+        glib::ControlFlow::Break
+    });
 }
 
 /// The changed part that is still applied at once (bigger: in the background).
@@ -1257,6 +1286,11 @@ fn commit_doc_in_background(ed: &Rc<Editor>, h: &Rc<Hex>, made_in: Enc, done: Bo
         // 2. what differs (worker thread)
         let r = gio::spawn_blocking(move || prepare_edits(&text, &bytes, made_in)).await.unwrap_or_else(|_| Err(Problem::Fail("thread".into())));
         let (Some(d), Some(h), Some(ed)) = (wd.upgrade(), wh.upgrade(), we.upgrade()) else { return };
+        // (issue #4) the window was closed („Verwerfen“): nothing goes into the document
+        if h.gone.get() {
+            h.saving.set(false);
+            return done(Err(Problem::Cancelled));
+        }
         let (edits, new_bom) = match r {
             Ok(x) => x,
             Err(e) => return finish(&h, Err(e), done),
@@ -1349,6 +1383,10 @@ fn answer_problem(ed: &Rc<Editor>, h: &Rc<Hex>, allow: Allow, r: Result<String, 
             then(false);
             return;
         }
+        Err(Problem::Cancelled) => {
+            then(false);
+            return;
+        }
         Err(p) => p,
     };
     let (heading, answers): (&str, Vec<(&str, &str, Option<adw::ResponseAppearance>)>) = match &p {
@@ -1433,10 +1471,13 @@ fn commit_file(ed: &Rc<Editor>, h: &Rc<Hex>, allow: Allow, done: Box<dyn FnOnce(
         done(Ok(crate::i18n::t("Keine Änderungen").to_string()));
         return;
     }
-    if h.saving.replace(true) {
-        done(Err(Problem::Fail(crate::i18n::t("Die Datei wird gerade gespeichert.").to_string())));
+    // (issue #4) a save is running: this one follows when it is done
+    if h.saving.get() {
+        let (ed2, h2) = (ed.clone(), h.clone());
+        after_job(h, move || commit_file(&ed2, &h2, allow, done));
         return;
     }
+    h.saving.set(true);
     // (issue #2) what is written is the bytes of this generation
     let edits0 = h.edits.get();
     let p = p.clone();

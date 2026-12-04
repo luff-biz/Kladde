@@ -1540,7 +1540,7 @@ msgstr "활성화"
 
 #: src/docpanel.rs:204
 #: src/editor.rs:265
-#: src/hexview.rs:953
+#: src/hexview.rs:959
 #: src/menus.rs:261
 msgid "Speichern"
 msgstr "저장"
@@ -2050,7 +2050,7 @@ msgstr "텍스트로 열기(_T)"
 #: src/fileio.rs:589
 #: src/fileio.rs:596
 #: src/fileio.rs:622
-#: src/hexview.rs:1141
+#: src/hexview.rs:1149
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "파일을 열 수 없습니다"
 
@@ -2112,7 +2112,7 @@ msgstr " – 저장하지 않은 변경 사항 있음"
 #: src/fileio.rs:1029
 #: src/fileio.rs:1166
 #: src/fileio.rs:957
-#: src/hexview.rs:1366
+#: src/hexview.rs:1406
 msgid "_Überschreiben"
 msgstr "덮어쓰기(_O)"
 
@@ -2157,8 +2157,8 @@ msgid "Speicherort nicht erreichbar"
 msgstr "위치에 접근할 수 없습니다"
 
 #: src/fileio.rs:1158
-#: src/hexview.rs:1362
-#: src/hexview.rs:1375
+#: src/hexview.rs:1402
+#: src/hexview.rs:1415
 msgid "Datei wurde außerhalb geändert"
 msgstr "파일이 외부에서 변경되었습니다"
 
@@ -2168,22 +2168,22 @@ msgid "Speichern fehlgeschlagen"
 msgstr "저장에 실패했습니다"
 
 #: src/fileio.rs:1236
-#: src/hexview.rs:1492
+#: src/hexview.rs:1535
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "백업하는 동안 시간 초과"
 
 #: src/fileio.rs:1241
-#: src/hexview.rs:1383
+#: src/hexview.rs:1423
 msgid "Sicherung nicht möglich"
 msgstr "백업할 수 없음"
 
 #: src/fileio.rs:1243
-#: src/hexview.rs:1384
+#: src/hexview.rs:1424
 msgid "_Ohne Sicherung speichern"
 msgstr "백업 없이 저장(_S)"
 
 #: src/fileio.rs:1263
-#: src/hexview.rs:1478
+#: src/hexview.rs:1521
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "쓰는 동안 시간 초과 – 위치가 응답하지 않습니다"
 
@@ -2196,7 +2196,7 @@ msgid "Alle Änderungen speichern?"
 msgstr "모든 변경 사항을 저장할까요?"
 
 #: src/fileio.rs:1317
-#: src/hexview.rs:1595
+#: src/hexview.rs:1638
 #: src/macros.rs:400
 #: src/mcp_tools.rs:678
 msgid "_Speichern"
@@ -2908,249 +2908,241 @@ msgstr "Through the Model Context Protocol an AI assistant can work with Kladde+
 msgid "Der Assistent sieht nur freigegebene Ordner und offene Tabs. Er kann nicht ausführen, keine Makros abspielen, nicht in Dateien ersetzen und keine Sitzungen laden."
 msgstr "The assistant only sees shared folders and open tabs. It can't run commands, play macros, replace in files or load sessions."
 
-#: src/hexview.rs:371
+#: src/hexview.rs:375
 msgid "Das Dokument wurde inzwischen geändert – die Bytes der Hex-Ansicht sind veraltet. Nicht übernommen."
 msgstr "그동안 문서가 바뀌었습니다 – 16진수 보기의 바이트가 오래되었습니다. 적용하지 않았습니다."
 
-#: src/hexview.rs:372
+#: src/hexview.rs:376
 msgid "Die Datei wurde außerhalb geändert, seit die Hex-Ansicht sie gelesen hat. Nicht gespeichert."
 msgstr "16진수 보기가 파일을 읽은 뒤 외부에서 파일이 변경되었습니다. 저장하지 않았습니다."
 
-#: src/hexview.rs:373
+#: src/hexview.rs:377
 msgid "Die Datei gibt es nicht mehr. Nicht gespeichert."
 msgstr "파일이 더 이상 없습니다. 저장하지 않았습니다."
 
-#: src/hexview.rs:375
+#: src/hexview.rs:379
 msgid "Ein anderes Programm hat die Datei inzwischen durch eine neue ersetzt (neu gespeichert). Nicht gespeichert."
 msgstr "다른 프로그램이 그 사이에 파일을 새 파일로 바꾸었습니다(다시 저장). 저장하지 않았습니다."
 
-#: src/hexview.rs:413
+#: src/hexview.rs:418
 msgid " · geändert"
 msgstr " · 변경됨"
 
-#: src/hexview.rs:1090
-#: src/hexview.rs:1346
-#: src/hexview.rs:692
-#: src/hexview.rs:711
+#: src/hexview.rs:1098
+#: src/hexview.rs:1382
+#: src/hexview.rs:697
+#: src/hexview.rs:716
 msgid "Hex-Ansicht"
 msgstr "16진수 보기"
 
-#: src/hexview.rs:725
+#: src/hexview.rs:730
 msgid "Die Datei gibt es nicht mehr."
 msgstr "파일이 더 이상 없습니다."
 
-#: src/hexview.rs:742
+#: src/hexview.rs:747
 msgid "Bytes"
 msgstr "바이트"
 
-#: src/hexview.rs:756
+#: src/hexview.rs:761
 msgid "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "그동안 문서가 바뀌었습니다 – 이 바이트는 오래되었습니다."
 
-#: src/hexview.rs:757
+#: src/hexview.rs:762
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "그동안 파일이 바뀌었습니다 – 이 바이트는 오래되었습니다."
 
-#: src/hexview.rs:1357
-#: src/hexview.rs:1365
-#: src/hexview.rs:1378
-#: src/hexview.rs:1386
+#: src/hexview.rs:1397
+#: src/hexview.rs:1405
+#: src/hexview.rs:1418
+#: src/hexview.rs:1426
 msgid "_Neu einlesen"
 msgstr "다시 읽기(_R)"
 
-#: src/hexview.rs:765
+#: src/hexview.rs:770
 msgid "Geänderte Bytes einer Datei werden nicht notfallgesichert – bei einem Absturz gehen sie verloren. Bald speichern."
 msgstr "파일의 변경된 바이트에는 비상 사본이 없습니다 – 충돌 시 사라집니다. 곧 저장하십시오."
 
-#: src/hexview.rs:914
-#: src/hexview.rs:915
+#: src/hexview.rs:920
+#: src/hexview.rs:921
 msgid "Bytes je Zeile"
 msgstr "줄당 바이트 수"
 
-#: src/hexview.rs:930
-#: src/hexview.rs:932
+#: src/hexview.rs:936
+#: src/hexview.rs:938
 msgid "Rückgängig (Strg+Z)"
 msgstr "실행 취소 (Ctrl+Z)"
 
-#: src/hexview.rs:931
-#: src/hexview.rs:933
+#: src/hexview.rs:937
+#: src/hexview.rs:939
 msgid "Wiederholen (Strg+Umschalt+Z)"
 msgstr "다시 실행 (Ctrl+Shift+Z)"
 
-#: src/hexview.rs:952
+#: src/hexview.rs:958
 msgid "Übernehmen"
 msgstr "적용"
 
-#: src/hexview.rs:966
+#: src/hexview.rs:972
 msgid "Gehe zu Offset (z. B. 1024 oder 0x400)"
 msgstr "오프셋으로 이동 (예: 1024 또는 0x400)"
 
-#: src/hexview.rs:967
+#: src/hexview.rs:973
 msgid "Bytefolge suchen (de ad be ef oder \"Text\")"
 msgstr "바이트 시퀀스 검색 (de ad be ef 또는 \"텍스트\")"
 
-#: src/hexview.rs:968
+#: src/hexview.rs:974
 msgid "Gehe zu Offset"
 msgstr "오프셋으로 이동"
 
-#: src/hexview.rs:969
+#: src/hexview.rs:975
 msgid "Bytefolge suchen"
 msgstr "바이트 시퀀스 검색"
 
-#: src/hexview.rs:984
+#: src/hexview.rs:990
 msgid "Ungültige Bytefolge (Paare von Hex-Ziffern oder \"Text\")"
 msgstr "잘못된 바이트 시퀀스 (16진수 두 자리 쌍 또는 \"텍스트\")"
 
-#: src/hexview.rs:987
+#: src/hexview.rs:993
 msgid "Bytefolge nicht gefunden"
 msgstr "바이트 시퀀스를 찾지 못했습니다"
 
-#: src/hexview.rs:993
-#: src/hexview.rs:995
+#: src/hexview.rs:1001
+#: src/hexview.rs:999
 msgid "Byte einfügen (Einfg)"
 msgstr "바이트 삽입 (Insert)"
 
-#: src/hexview.rs:994
-#: src/hexview.rs:996
+#: src/hexview.rs:1000
+#: src/hexview.rs:1002
 msgid "Byte löschen (Entf)"
 msgstr "바이트 삭제 (Delete)"
 
-#: src/hexview.rs:1042
+#: src/hexview.rs:1048
 msgid "Änderungen verwerfen?"
 msgstr "변경 사항을 버릴까요?"
 
-#: src/hexview.rs:1043
+#: src/hexview.rs:1049
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "변경한 바이트를 아직 적용하거나 저장하지 않았습니다."
 
-#: src/hexview.rs:1044
-#: src/hexview.rs:1594
+#: src/hexview.rs:1050
+#: src/hexview.rs:1637
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "버리기(_D)"
 
-#: src/hexview.rs:1169
-msgid "Die Bytes werden gerade übernommen."
-msgstr "바이트를 지금 적용하는 중입니다."
-
-#: src/hexview.rs:1216
-#: src/hexview.rs:1632
+#: src/hexview.rs:1245
+#: src/hexview.rs:1675
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "문서가 더 이상 열려 있지 않습니다"
 
-#: src/hexview.rs:1221
+#: src/hexview.rs:1250
 msgid "Übernehmen wird vorbereitet …"
 msgstr "적용을 준비하는 중 …"
 
-#: src/hexview.rs:1227
+#: src/hexview.rs:1258
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "그 사이에 문서 또는 바이트가 변경되었습니다 – 적용하지 않았습니다. 다시 시도하십시오."
 
-#: src/hexview.rs:1287
-#: src/hexview.rs:1665
+#: src/hexview.rs:1323
+#: src/hexview.rs:1708
 msgid "Bytes übernommen"
 msgstr "바이트를 적용했습니다"
 
-#: src/hexview.rs:1354
+#: src/hexview.rs:1394
 msgid "Dokument inzwischen geändert"
 msgstr "그동안 문서가 바뀌었습니다"
 
-#: src/hexview.rs:1358
+#: src/hexview.rs:1398
 msgid "_Trotzdem übernehmen"
 msgstr "그래도 적용(_A)"
 
-#: src/hexview.rs:1370
+#: src/hexview.rs:1410
 msgid "Datei gibt es nicht mehr"
 msgstr "파일이 더 이상 없습니다"
 
-#: src/hexview.rs:1371
+#: src/hexview.rs:1411
 msgid "Neu _anlegen"
 msgstr "다시 만들기(_C)"
 
-#: src/hexview.rs:1386
+#: src/hexview.rs:1426
 msgid "Datei wurde ersetzt"
 msgstr "파일이 바뀌었습니다"
 
-#: src/hexview.rs:1389
+#: src/hexview.rs:1429
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "16진수 보기가 바이트를 읽은 뒤 문서가 바뀌었습니다. \"다시 읽기\"는 새 상태를 가져옵니다 (여기서 한 변경은 사라짐). \"그래도 적용\"은 전체 텍스트를 이 바이트로 바꿉니다 (문서의 변경은 사라짐 – 문서에서 Ctrl+Z로 되돌릴 수 있음)."
 
-#: src/hexview.rs:1431
-#: src/hexview.rs:1645
+#: src/hexview.rs:1471
+#: src/hexview.rs:1688
 msgid "Keine Änderungen"
 msgstr "변경 사항 없음"
 
-#: src/hexview.rs:1435
-msgid "Die Datei wird gerade gespeichert."
-msgstr "파일을 지금 저장하는 중입니다."
-
-#: src/hexview.rs:1590
+#: src/hexview.rs:1633
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "16진수 보기의 변경 사항을 저장하시겠습니까?"
 
-#: src/hexview.rs:1687
+#: src/hexview.rs:1730
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "바이트에 널 바이트가 있습니다 – 텍스트로 적용하지 않았습니다."
 
-#: src/hexview.rs:374
+#: src/hexview.rs:378
 #, rust-format
 msgid "An der Stelle der Datei steht jetzt eine andere („{t}“) – eine Verknüpfung oder eine ersetzte Datei. Nicht gespeichert."
 msgstr "파일 위치에 이제 다른 파일 (\"{t}\")이 있습니다 – 링크 또는 바뀐 파일입니다. 저장하지 않았습니다."
 
-#: src/hexview.rs:376
+#: src/hexview.rs:381
 #, rust-format
 msgid "Vor dem Speichern sollte die Datei gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "저장하기 전에 파일을 백업해야 했지만 실패했습니다:\n\n{e}\n\n백업 없이 저장하시겠습니까?"
 
-#: src/hexview.rs:413
+#: src/hexview.rs:418
 #, rust-format
 msgid "Offset {c} (0x{c:X}) · Wert {val} · {bytes}{}"
 msgstr "오프셋 {c} (0x{c:X}) · 값 {val} · {bytes}{}"
 
-#: src/hexview.rs:1090
-#: src/hexview.rs:692
+#: src/hexview.rs:1098
+#: src/hexview.rs:697
 #, rust-format
 msgid "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgstr "텍스트를 {}의 바이트로 쓸 수 없습니다: {e:?}"
 
-#: src/hexview.rs:747
+#: src/hexview.rs:752
 #, rust-format
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1460
+#: src/hexview.rs:1503
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "저장함: {}"
 
-#: src/hexview.rs:1465
+#: src/hexview.rs:1508
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "저장함: {} – 저장하는 동안의 변경 사항은 아직 저장되지 않았습니다"
 
-#: src/hexview.rs:1505
-#: src/hexview.rs:1522
+#: src/hexview.rs:1548
+#: src/hexview.rs:1565
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "\"{}\"은(는) 쓰기 금지되어 있습니다 (쓰기 권한 없음) – 저장하지 않았습니다."
 
-#: src/hexview.rs:1507
+#: src/hexview.rs:1550
 #, rust-format
 msgid "„{}“ wurde nicht gespeichert: {}"
 msgstr "\"{}\"을(를) 저장하지 못했습니다: {}"
 
-#: src/hexview.rs:1587
+#: src/hexview.rs:1630
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "그렇지 않으면 변경된 바이트가 사라집니다.\n\n{}"
 
-#: src/hexview.rs:1685
-#: src/hexview.rs:1710
+#: src/hexview.rs:1728
+#: src/hexview.rs:1753
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "바이트가 {}에서 올바른 텍스트가 아닙니다 – 적용하지 않았습니다."
 
-#: src/hexview.rs:413
+#: src/hexview.rs:418
 #: src/tools_ui.rs:270
 #, rust-format
 msgid "{} Byte"

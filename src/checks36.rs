@@ -106,6 +106,7 @@ pub fn round36_checks(ed: &Rc<Editor>) {
         "reload" => reload(),
         "filerace" => filerace(),
         "race" => race(),
+        "quit" => quit(),
         _ => VecDeque::new(),
     };
     go(
@@ -285,4 +286,66 @@ fn race() -> VecDeque<S> {
         W::Ms(300)
     }));
     s
+}
+
+// ------------------------------------------------------------------ #4
+fn quit() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        bigdoc(ed, "q1");
+        W::Ms(1500)
+    }));
+    // quitting while an „Übernehmen“ runs: „Speichern“ waits for it and goes on
+    s.push_back(Box::new(|ed| {
+        let h = crate::hexview::open_doc(ed).unwrap();
+        start_bg(ed, &h);
+        let n = Rc::new(Cell::new(0u32));
+        let n2 = n.clone();
+        let go_on = ed.ask_before_close(move || n2.set(n2.get() + 1));
+        let q = dialog(ed);
+        answer(ed, "save");
+        put_n(n);
+        check("4-quit-during-apply-asks", !go_on && q.is_some(), format!("{q:?}"));
+        W::Until(Box::new(|| get_n() > 0), 30000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("q1");
+        check("4-save-waits-for-the-job-then-quits", get_n() == 1 && crate::hexview::unsaved(None).is_empty() && start(&d, 4) == "012Y", format!("went on {} times, unsaved {}, doc {:?}, dialog {:?}", get_n(), crate::hexview::unsaved(None).len(), start(&d, 4), dialog(ed)));
+        close_dialogs(ed);
+        hexes_close();
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        bigdoc(ed, "q2");
+        W::Ms(1500)
+    }));
+    // closing the tab during the job, „Verwerfen“: the job writes nothing
+    s.push_back(Box::new(|ed| {
+        let d = get("q2");
+        let h = crate::hexview::open_doc(ed).unwrap();
+        start_bg(ed, &h);
+        ed.close_doc(&d);
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        answer(ed, "discard");
+        W::Ms(5000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("q2");
+        let open = ed.docs.borrow().iter().any(|x| Rc::ptr_eq(x, &d));
+        check("4-discard-cancels-the-job", start(&d, 4) == "0123" && !d.buffer.is_modified(), format!("doc {:?} modified {} still open {open} dialog {:?}", start(&d, 4), d.buffer.is_modified(), dialog(ed)));
+        close_dialogs(ed);
+        W::Ms(10)
+    }));
+    s
+}
+
+thread_local! {
+    static N: std::cell::RefCell<Option<Rc<Cell<u32>>>> = const { std::cell::RefCell::new(None) };
+}
+fn put_n(n: Rc<Cell<u32>>) {
+    N.with(|x| *x.borrow_mut() = Some(n));
+}
+fn get_n() -> u32 {
+    N.with(|x| x.borrow().as_ref().map(|n| n.get()).unwrap_or(0))
 }
