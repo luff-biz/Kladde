@@ -249,10 +249,12 @@ pub(crate) fn char_of_byte(bytes: &[u8], at: usize, enc: Enc) -> usize {
     starts(bytes, end, enc).saturating_sub(1 + bom_chars)
 }
 
-/// The byte offset of character `ch` of `text` in `enc`.
-fn byte_of_char(text: &str, ch: usize, enc: Enc, bom: bool) -> usize {
+/// The byte offset of character `ch` of `text` in `enc` (`raw`: the
+/// document holds invalid bytes – issue #29: each placeholder is ONE byte;
+/// before, it counted as the three of U+EFxx).
+fn byte_of_char(text: &str, ch: usize, enc: Enc, bom: bool, raw: bool) -> usize {
     let prefix: String = text.chars().take(ch).collect();
-    crate::textio::encode(&prefix, enc, bom).map(|b| b.len()).unwrap_or(0)
+    crate::textio::encode_raw(&prefix, enc, bom, raw).map(|b| b.len()).unwrap_or(0)
 }
 
 /// The length in bytes of the UTF-8 character with lead byte `b`.
@@ -1097,11 +1099,13 @@ pub fn open_doc(ed: &Rc<Editor>) -> Option<Rc<Hex>> {
     let bytes = match crate::textio::encode_raw(&text, d.encoding.get(), d.bom.get(), d.raw_bytes.get()) {
         Ok(b) => b,
         Err(e) => {
+            // (the message, not the structure)
+            let e = e.to_string();
             ed.show_error(crate::i18n::t("Hex-Ansicht"), &crate::tr!("Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}", d.encoding.get().label()));
             return None;
         }
     };
-    let at = byte_of_char(&text, crate::selection::cursor(&d).offset() as usize, d.encoding.get(), d.bom.get());
+    let at = byte_of_char(&text, crate::selection::cursor(&d).offset() as usize, d.encoding.get(), d.bom.get(), d.raw_bytes.get());
     drop(text);
     let h = open_window(ed, &d.title(), bytes, Source::Doc(Rc::downgrade(&d)));
     h.gen.set(d.generation());
@@ -1907,7 +1911,9 @@ mod tests {
         assert_eq!(find(&b, &[0, 1], 5), Some(0));
         assert_eq!(find(&b, b"xyz", 0), None);
         assert_eq!(char_of_byte("aä€b".as_bytes(), 6, Enc::Utf8), 3);
-        assert_eq!(byte_of_char("aä€b", 3, Enc::Utf8, false), 6);
+        assert_eq!(byte_of_char("aä€b", 3, Enc::Utf8, false, false), 6);
+        // issue #29: a placeholder of an invalid byte is one byte
+        assert_eq!(byte_of_char("a\u{EFFF}b", 2, Enc::Utf8, false, true), 2);
     }
 
     /// Issue #5: bytes made before a change of the line ending get the

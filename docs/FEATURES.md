@@ -1079,13 +1079,24 @@ Switched on in Preferences → Ausführen (see **Security** below). Then:
   group with „Speichern als“ and „Mit Kodierung neu laden“. Sessions store the name.
 - Without a BOM and when the bytes aren't valid UTF-8 the encoding is **guessed with
   chardetng** (as in Firefox; Windows-1252 when it can't tell); the status bar then shows
-  e.g. „Shift_JIS (erkannt)“.
-- Issue #16: bytes that are valid UTF-8 apart from a few broken bytes (at least three valid
-  non-ASCII characters per broken byte, or one or two broken bytes) open as **UTF-8**, not
-  as a guessed legacy encoding. Each broken byte is shown as a private-use character
-  (U+EF80–U+EFFF, a box with EFxx) and written back as exactly that byte; a notice says so
-  and offers „Neu laden als …“. „Mit Kodierung neu laden → UTF-8“ keeps broken bytes the
-  same way. Typed text is UTF-8, so the file never mixes two encodings.
+  e.g. „Shift_JIS (erkannt)“, and (issue #28) a notice names the guessed encoding. For a
+  legacy encoding its button is „Als UTF-8 neu laden (kaputte Bytes behalten)“; for UTF-16
+  without BOM „Neu laden als …“.
+- Issue #16/#28: bytes that are valid UTF-8 apart from a few broken bytes (one or two broken
+  bytes next to a valid non-ASCII character, or at least one valid non-ASCII character per
+  two broken bytes) open as **UTF-8**, not as a guessed legacy encoding. Each broken byte
+  is shown as a private-use character (U+EF80–U+EFFF, a box with EFxx) and written back as
+  exactly that byte; a notice says so and offers „Neu laden als …“. „Mit Kodierung neu
+  laden → UTF-8“ keeps broken bytes the same way. Typed text is UTF-8, so the file never
+  mixes two encodings.
+- Issue #29: in such a document a character of U+EF80–U+EFFF only comes from the file
+  itself (loading, undo/redo, text the same edit step took out – sorting, moving lines,
+  replacing). Typed, pasted, dropped or from MCP, it becomes U+FFFD and a message says so –
+  a Nerd Font icon is never saved as a raw byte. Copying out of the document (clipboard,
+  middle-click selection, Kladde++'s copy commands) gives U+FFFD for the broken bytes, so no
+  other document gets a placeholder. Choosing another encoding warns; saving in it asks
+  (like any character the encoding can't hold). Not covered: copying lines from the search
+  results panel, and MCP reading the text (it sees the placeholders).
 - Saving into an encoding that can't hold a character: nothing is written; the message
   names the first such character with line and column („Zur Stelle springen“ selects it)
   and offers UTF-8 – never a silent replacement.

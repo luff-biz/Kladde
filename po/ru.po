@@ -51,68 +51,68 @@ msgstr "Для сворачивания нужен язык (Вид → Язык
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Здесь не начинается сворачиваемый блок"
 
-#: src/actions.rs:508
+#: src/actions.rs:515
 #: src/fileio.rs:914
 msgid "Neu laden nicht möglich"
 msgstr "Перезагрузка невозможна"
 
-#: src/actions.rs:508
+#: src/actions.rs:515
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "Только сохранённые файлы можно перезагрузить с другой кодировкой."
 
-#: src/actions.rs:551
+#: src/actions.rs:558
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "Идёт запись макроса – остановите её сочетанием Ctrl+Shift+R"
 
-#: src/actions.rs:656
+#: src/actions.rs:663
 msgid "Kein weiteres Vorkommen"
 msgstr "Больше вхождений нет"
 
-#: src/actions.rs:743
+#: src/actions.rs:750
 #: src/document.rs:518
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
 msgstr "Обычный текст"
 
-#: src/actions.rs:744
+#: src/actions.rs:751
 #: src/editor.rs:504
 msgid "Sprache suchen"
 msgstr "Найти язык"
 
-#: src/actions.rs:770
+#: src/actions.rs:777
 #: src/acui.rs:87
 #: src/menus.rs:623
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "Язык"
 
-#: src/actions.rs:802
+#: src/actions.rs:809
 msgid "Dateipfad kopiert"
 msgstr "Путь к файлу скопирован"
 
-#: src/actions.rs:804
+#: src/actions.rs:811
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "Этот документ ещё не сохранён"
 
-#: src/actions.rs:809
+#: src/actions.rs:816
 msgid "Dateien öffnen"
 msgstr "Открыть файлы"
 
-#: src/actions.rs:828
+#: src/actions.rs:835
 #: src/editor.rs:367
 msgid "Ordner öffnen"
 msgstr "Открыть папку"
 
-#: src/actions.rs:846
-#: src/actions.rs:862
+#: src/actions.rs:853
+#: src/actions.rs:869
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "Сначала остановите запись (Ctrl+Shift+R)"
 
-#: src/actions.rs:852
+#: src/actions.rs:859
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
@@ -124,6 +124,11 @@ msgstr "Макрос не записан"
 msgid "{n} {what} entfernt"
 msgstr "Удалено: {n} {what}"
 
+#: src/actions.rs:495
+#, rust-format
+msgid "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
+msgstr "Внимание: недопустимые байты этого файла (U+EF80–U+EFFF) нельзя сохранить в {} – при сохранении будет вопрос."
+
 #: src/actions.rs:413
 #, rust-format
 msgid "{n} Block wieder eingeblendet"
@@ -132,7 +137,7 @@ msgstr[0] "{n} блок снова показан"
 msgstr[1] "{n} блока снова показаны"
 msgstr[2] "{n} блоков снова показано"
 
-#: src/actions.rs:548
+#: src/actions.rs:555
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
@@ -140,7 +145,7 @@ msgstr[0] "Макрос записан (шагов: {n}) – воспроизв�
 msgstr[1] "Макрос записан (шагов: {n}) – воспроизведите его сочетанием {key}"
 msgstr[2] "Макрос записан (шагов: {n}) – воспроизведите его сочетанием {key}"
 
-#: src/actions.rs:629
+#: src/actions.rs:636
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
@@ -148,7 +153,7 @@ msgstr[0] "Мест, отмеченных стилем {style}: {n}"
 msgstr[1] "Мест, отмеченных стилем {style}: {n}"
 msgstr[2] "Мест, отмеченных стилем {style}: {n}"
 
-#: src/actions.rs:665
+#: src/actions.rs:672
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -506,7 +511,7 @@ msgid "Vorschläge"
 msgstr "Подсказки"
 
 #: src/acui.rs:597
-#: src/tabs.rs:585
+#: src/tabs.rs:598
 msgid "Wörter im Dokument"
 msgstr "Слова в документе"
 
@@ -609,34 +614,34 @@ msgstr "возвращено к исходному состоянию"
 msgid "Änderungsverlauf: orange geändert, grün gespeichert, gelbgrün auf Gespeichertes zurückgenommen, blau auf Original zurückgenommen"
 msgstr "История изменений: оранжевый – изменено, зелёный – сохранено, жёлто-зелёный – возвращено к сохранённому тексту, синий – возвращено к оригиналу"
 
-#: src/cliphist.rs:116
+#: src/cliphist.rs:121
 msgid "Noch nichts kopiert"
 msgstr "Пока ничего не скопировано"
 
-#: src/cliphist.rs:116
+#: src/cliphist.rs:121
 msgid "Kopierter und ausgeschnittener Text erscheint hier (nur in dieser Sitzung)"
 msgstr "Скопированный и вырезанный текст появляется здесь (только в этом сеансе)"
 
-#: src/cliphist.rs:123
-#: src/cliphist.rs:124
+#: src/cliphist.rs:128
+#: src/cliphist.rs:129
 msgid "Eintrag entfernen"
 msgstr "Удалить запись"
 
-#: src/cliphist.rs:147
+#: src/cliphist.rs:152
 #: src/menus.rs:335
 #: src/shortcuts.rs:15
 msgid "Zwischenablage-Verlauf"
 msgstr "Журнал буфера обмена"
 
-#: src/cliphist.rs:154
+#: src/cliphist.rs:159
 msgid "Alle entfernen"
 msgstr "Удалить все"
 
-#: src/cliphist.rs:156
+#: src/cliphist.rs:161
 msgid "Doppelklick fügt ein"
 msgstr "Двойной щелчок вставляет"
 
-#: src/cliphist.rs:103
+#: src/cliphist.rs:108
 #, rust-format
 msgid "{first} … ({lines} Zeile)"
 msgid_plural "{first} … ({lines} Zeilen)"
@@ -1634,7 +1639,7 @@ msgstr "Активировать"
 
 #: src/docpanel.rs:204
 #: src/editor.rs:269
-#: src/hexview.rs:961
+#: src/hexview.rs:963
 #: src/menus.rs:261
 msgid "Speichern"
 msgstr "Сохранить"
@@ -1698,38 +1703,38 @@ msgid "Texteditor"
 msgstr "Текстовый редактор"
 
 #: src/document.rs:351
-#: src/document.rs:913
+#: src/document.rs:920
 msgid "Ausblenden"
 msgstr "Скрыть"
 
-#: src/document.rs:816
+#: src/document.rs:823
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Не удалось принять всё содержимое – документ доступен только для чтения, чтобы ничего не потерялось."
 
-#: src/document.rs:818
+#: src/document.rs:825
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Не удалось полностью передать содержимое файла в редактор."
 
-#: src/document.rs:907
+#: src/document.rs:914
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Перезагрузить"
 
-#: src/document.rs:908
+#: src/document.rs:915
 msgid "Erneut versuchen"
 msgstr "Повторить"
 
-#: src/document.rs:909
+#: src/document.rs:916
 msgid "Trotzdem bearbeiten"
 msgstr "Всё равно редактировать"
 
-#: src/document.rs:910
+#: src/document.rs:917
 msgid "Neu laden als …"
 msgstr "Перезагрузить как…"
 
-#: src/document.rs:911
+#: src/document.rs:918
 msgid "Als UTF-8 neu laden (kaputte Bytes behalten)"
 msgstr "Перезагрузить как UTF-8 (сохранить испорченные байты)"
 
@@ -1738,38 +1743,38 @@ msgstr "Перезагрузить как UTF-8 (сохранить испорч
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "В строке более 100 000 символов: язык «{}» не применяется к этому документу (иначе окно зависло бы)"
 
-#: src/document.rs:839
+#: src/document.rs:846
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Некоторые последовательности байтов этого файла при сохранении были бы записаны в {} иначе (неоднозначные символы). Сохранение изменит файл – только после вопроса."
 
-#: src/document.rs:847
+#: src/document.rs:854
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "При чтении как {} некоторые символы не удалось преобразовать (заменены на �). Сохранение изменило бы файл – только после вопроса."
 
-#: src/document.rs:855
+#: src/document.rs:862
 #, rust-format
 msgid "Die Kodierung {} wurde erraten – die Datei hat keine BOM und ist kein gültiges UTF-8. Sieht der Text falsch aus, laden Sie sie mit der richtigen Kodierung neu."
 msgstr "Кодировка {} определена наугад – у файла нет BOM, и он не является корректным UTF-8. Если текст выглядит неправильно, перезагрузите его с правильной кодировкой."
 
-#: src/document.rs:862
-#: src/document.rs:872
+#: src/document.rs:869
+#: src/document.rs:879
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Смешанные концы строк ({}). Они сохраняются при записи; новые строки получают {}. Чтобы унифицировать: строка состояния → конец строки."
 
-#: src/document.rs:889
+#: src/document.rs:896
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Внимание: файл содержит {n} невидимых символов, меняющих направление письма (первый в строке {line}). Из-за них текст и код могут выглядеть не так, как есть на самом деле («Trojan Source»). Чтобы их увидеть: Вид → Показать символы → Непечатаемые символы."
 
-#: src/document.rs:998
+#: src/document.rs:1005
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "«{}» сейчас недоступен ({why}). Вкладка остаётся; ничего не перезаписывается."
 
-#: src/document.rs:829
+#: src/document.rs:836
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -1778,7 +1783,7 @@ msgstr[1] "Открыт как UTF-8, хотя {} байта не являютс
 msgstr[2] "Открыт как UTF-8, хотя {} байт не являются корректным UTF-8 (показаны как квадраты с EFxx). При сохранении они не изменятся. Если файл в другой кодировке, перезагрузите его в ней."
 
 #: src/editor.rs:220
-#: src/tabs.rs:704
+#: src/tabs.rs:717
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2122,7 +2127,7 @@ msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde 
 msgstr "Расположение не ответило за 5 секунд; ничего не записано."
 
 #: src/fileio.rs:158
-#: src/hexview.rs:1529
+#: src/hexview.rs:1533
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "Время ожидания записи истекло – расположение не отвечает"
 
@@ -2180,7 +2185,7 @@ msgstr "Открыть как _текст"
 #: src/fileio.rs:670
 #: src/fileio.rs:677
 #: src/fileio.rs:703
-#: src/hexview.rs:1151
+#: src/hexview.rs:1155
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "Не удалось открыть файл"
 
@@ -2258,14 +2263,14 @@ msgstr " – с несохранёнными изменениями"
 #: src/fileio.rs:1120
 #: src/fileio.rs:1192
 #: src/fileio.rs:1329
-#: src/hexview.rs:1414
+#: src/hexview.rs:1418
 msgid "_Überschreiben"
 msgstr "Пере_записать"
 
 #: src/fileio.rs:1166
 #: src/fileio.rs:1173
 #: src/fileio.rs:1364
-#: src/tabs.rs:697
+#: src/tabs.rs:710
 msgid "Nicht gespeichert"
 msgstr "Не сохранено"
 
@@ -2293,7 +2298,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "Перезагрузить в другой _кодировке"
 
 #: src/fileio.rs:1249
-#: src/tabs.rs:270
+#: src/tabs.rs:281
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Строка состояния → Кодировка → группа → «Перезагрузить в кодировке»"
 
@@ -2310,8 +2315,8 @@ msgid "Speicherort nicht erreichbar"
 msgstr "Расположение недоступно"
 
 #: src/fileio.rs:1321
-#: src/hexview.rs:1410
-#: src/hexview.rs:1423
+#: src/hexview.rs:1414
+#: src/hexview.rs:1427
 msgid "Datei wurde außerhalb geändert"
 msgstr "Файл изменён извне"
 
@@ -2321,17 +2326,17 @@ msgid "Speichern fehlgeschlagen"
 msgstr "Сохранение не удалось"
 
 #: src/fileio.rs:1399
-#: src/hexview.rs:1543
+#: src/hexview.rs:1547
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Время ожидания истекло при создании резервной копии"
 
 #: src/fileio.rs:1404
-#: src/hexview.rs:1431
+#: src/hexview.rs:1435
 msgid "Sicherung nicht möglich"
 msgstr "Резервная копия невозможна"
 
 #: src/fileio.rs:1406
-#: src/hexview.rs:1432
+#: src/hexview.rs:1436
 msgid "_Ohne Sicherung speichern"
 msgstr "_Сохранить без резервной копии"
 
@@ -2353,14 +2358,14 @@ msgid "Alle Änderungen speichern?"
 msgstr "Сохранить все изменения?"
 
 #: src/fileio.rs:1493
-#: src/hexview.rs:1052
-#: src/hexview.rs:1639
+#: src/hexview.rs:1054
+#: src/hexview.rs:1643
 #: src/mcp_tools.rs:788
 msgid "_Verwerfen"
 msgstr "_Отбросить"
 
 #: src/fileio.rs:1494
-#: src/hexview.rs:1640
+#: src/hexview.rs:1644
 #: src/macros.rs:400
 #: src/mcp_tools.rs:758
 msgid "_Speichern"
@@ -2429,7 +2434,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "«{}» загружен за {ms} мс"
 
 #: src/fileio.rs:508
-#: src/main.rs:458
+#: src/main.rs:459
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Открыть файлы ({n})?"
@@ -3115,229 +3120,229 @@ msgstr "Through the Model Context Protocol an AI assistant can work with Kladde+
 msgid "Der Assistent sieht nur freigegebene Ordner und offene Tabs. Er kann nicht ausführen, keine Makros abspielen, nicht in Dateien ersetzen und keine Sitzungen laden."
 msgstr "The assistant only sees shared folders and open tabs. It can't run commands, play macros, replace in files or load sessions."
 
-#: src/hexview.rs:375
+#: src/hexview.rs:377
 msgid "Das Dokument wurde inzwischen geändert – die Bytes der Hex-Ansicht sind veraltet. Nicht übernommen."
 msgstr "Документ тем временем изменился – байты шестнадцатеричного вида устарели. Не применено."
 
-#: src/hexview.rs:376
+#: src/hexview.rs:378
 msgid "Die Datei wurde außerhalb geändert, seit die Hex-Ansicht sie gelesen hat. Nicht gespeichert."
 msgstr "Файл был изменён извне после того, как шестнадцатеричный вид его прочитал. Не сохранено."
 
-#: src/hexview.rs:377
+#: src/hexview.rs:379
 msgid "Die Datei gibt es nicht mehr. Nicht gespeichert."
 msgstr "Файл больше не существует. Не сохранено."
 
-#: src/hexview.rs:379
+#: src/hexview.rs:381
 msgid "Ein anderes Programm hat die Datei inzwischen durch eine neue ersetzt (neu gespeichert). Nicht gespeichert."
 msgstr "Другая программа тем временем заменила файл новым (сохранила его заново). Не сохранено."
 
-#: src/hexview.rs:418
+#: src/hexview.rs:420
 msgid " · geändert"
 msgstr " · изменён"
 
-#: src/hexview.rs:1100
-#: src/hexview.rs:1390
-#: src/hexview.rs:697
-#: src/hexview.rs:716
+#: src/hexview.rs:1104
+#: src/hexview.rs:1394
+#: src/hexview.rs:699
+#: src/hexview.rs:718
 msgid "Hex-Ansicht"
 msgstr "Шестнадцатеричный вид"
 
-#: src/hexview.rs:730
+#: src/hexview.rs:732
 msgid "Die Datei gibt es nicht mehr."
 msgstr "Файл больше не существует."
 
-#: src/hexview.rs:749
+#: src/hexview.rs:751
 msgid "Bytes"
 msgstr "Байты"
 
-#: src/hexview.rs:763
+#: src/hexview.rs:765
 msgid "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "Документ тем временем изменился – эти байты устарели."
 
-#: src/hexview.rs:764
+#: src/hexview.rs:766
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "Файл тем временем изменился – эти байты устарели."
 
-#: src/hexview.rs:1405
-#: src/hexview.rs:1413
-#: src/hexview.rs:1426
-#: src/hexview.rs:1434
+#: src/hexview.rs:1409
+#: src/hexview.rs:1417
+#: src/hexview.rs:1430
+#: src/hexview.rs:1438
 msgid "_Neu einlesen"
 msgstr "_Прочитать заново"
 
-#: src/hexview.rs:772
+#: src/hexview.rs:774
 msgid "Geänderte Bytes einer Datei werden nicht notfallgesichert – bei einem Absturz gehen sie verloren. Bald speichern."
 msgstr "У изменённых байтов файла нет аварийной копии – при сбое они потеряются. Сохраните поскорее."
 
-#: src/hexview.rs:922
-#: src/hexview.rs:923
+#: src/hexview.rs:924
+#: src/hexview.rs:925
 msgid "Bytes je Zeile"
 msgstr "Байтов в строке"
 
-#: src/hexview.rs:938
 #: src/hexview.rs:940
+#: src/hexview.rs:942
 msgid "Rückgängig (Strg+Z)"
 msgstr "Отменить (Ctrl+Z)"
 
-#: src/hexview.rs:939
 #: src/hexview.rs:941
+#: src/hexview.rs:943
 msgid "Wiederholen (Strg+Umschalt+Z)"
 msgstr "Повторить (Ctrl+Shift+Z)"
 
-#: src/hexview.rs:960
+#: src/hexview.rs:962
 msgid "Übernehmen"
 msgstr "Применить"
 
-#: src/hexview.rs:974
+#: src/hexview.rs:976
 msgid "Gehe zu Offset (z. B. 1024 oder 0x400)"
 msgstr "Перейти к смещению (напр. 1024 или 0x400)"
 
-#: src/hexview.rs:975
+#: src/hexview.rs:977
 msgid "Bytefolge suchen (de ad be ef oder \"Text\")"
 msgstr "Искать последовательность байтов (de ad be ef или \"текст\")"
 
-#: src/hexview.rs:976
+#: src/hexview.rs:978
 msgid "Gehe zu Offset"
 msgstr "Перейти к смещению"
 
-#: src/hexview.rs:977
+#: src/hexview.rs:979
 msgid "Bytefolge suchen"
 msgstr "Искать последовательность байтов"
 
-#: src/hexview.rs:992
+#: src/hexview.rs:994
 msgid "Ungültige Bytefolge (Paare von Hex-Ziffern oder \"Text\")"
 msgstr "Неверная последовательность байтов (пары шестнадцатеричных цифр или \"текст\")"
 
-#: src/hexview.rs:995
+#: src/hexview.rs:997
 msgid "Bytefolge nicht gefunden"
 msgstr "Последовательность байтов не найдена"
 
-#: src/hexview.rs:1001
 #: src/hexview.rs:1003
+#: src/hexview.rs:1005
 msgid "Byte einfügen (Einfg)"
 msgstr "Вставить байт (Insert)"
 
-#: src/hexview.rs:1002
 #: src/hexview.rs:1004
+#: src/hexview.rs:1006
 msgid "Byte löschen (Entf)"
 msgstr "Удалить байт (Delete)"
 
-#: src/hexview.rs:1050
+#: src/hexview.rs:1052
 msgid "Änderungen verwerfen?"
 msgstr "Отбросить изменения?"
 
-#: src/hexview.rs:1051
+#: src/hexview.rs:1053
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Изменённые байты ещё не применены и не сохранены."
 
-#: src/hexview.rs:1247
-#: src/hexview.rs:1677
+#: src/hexview.rs:1251
+#: src/hexview.rs:1681
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "Документ больше не открыт"
 
-#: src/hexview.rs:1253
+#: src/hexview.rs:1257
 msgid "Übernehmen wird vorbereitet …"
 msgstr "Подготовка применения …"
 
-#: src/hexview.rs:1261
+#: src/hexview.rs:1265
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "Документ или байты тем временем изменились – не применено. Попробуйте ещё раз."
 
-#: src/hexview.rs:1326
-#: src/hexview.rs:1710
+#: src/hexview.rs:1330
+#: src/hexview.rs:1714
 msgid "Bytes übernommen"
 msgstr "Байты применены"
 
-#: src/hexview.rs:1402
+#: src/hexview.rs:1406
 msgid "Dokument inzwischen geändert"
 msgstr "Документ тем временем изменён"
 
-#: src/hexview.rs:1406
+#: src/hexview.rs:1410
 msgid "_Trotzdem übernehmen"
 msgstr "_Всё равно применить"
 
-#: src/hexview.rs:1418
+#: src/hexview.rs:1422
 msgid "Datei gibt es nicht mehr"
 msgstr "Файл больше не существует"
 
-#: src/hexview.rs:1419
+#: src/hexview.rs:1423
 msgid "Neu _anlegen"
 msgstr "_Создать заново"
 
-#: src/hexview.rs:1434
+#: src/hexview.rs:1438
 msgid "Datei wurde ersetzt"
 msgstr "Файл был заменён"
 
-#: src/hexview.rs:1437
+#: src/hexview.rs:1441
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "Документ изменился после того, как шестнадцатеричный вид прочитал его байты. «Прочитать заново» загружает новое состояние (изменения здесь теряются); «Всё равно применить» заменяет весь текст этими байтами (изменения в документе теряются – Ctrl+Z в документе вернёт их)."
 
-#: src/hexview.rs:1479
-#: src/hexview.rs:1690
+#: src/hexview.rs:1483
+#: src/hexview.rs:1694
 msgid "Keine Änderungen"
 msgstr "Нет изменений"
 
-#: src/hexview.rs:1635
+#: src/hexview.rs:1639
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Сохранить изменения шестнадцатеричного вида?"
 
-#: src/hexview.rs:1732
+#: src/hexview.rs:1736
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "Байты содержат нулевые байты – не применены как текст."
 
-#: src/hexview.rs:378
+#: src/hexview.rs:380
 #, rust-format
 msgid "An der Stelle der Datei steht jetzt eine andere („{t}“) – eine Verknüpfung oder eine ersetzte Datei. Nicht gespeichert."
 msgstr "На месте файла теперь другой файл («{t}») – ссылка или заменённый файл. Не сохранено."
 
-#: src/hexview.rs:381
+#: src/hexview.rs:383
 #, rust-format
 msgid "Vor dem Speichern sollte die Datei gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Перед сохранением файл нужно было скопировать, это не удалось:\n\n{e}\n\nСохранить без резервной копии?"
 
-#: src/hexview.rs:418
+#: src/hexview.rs:420
 #, rust-format
 msgid "Offset {c} (0x{c:X}) · Wert {val} · {bytes}{}"
 msgstr "Смещение {c} (0x{c:X}) · значение {val} · {bytes}{}"
 
-#: src/hexview.rs:1100
-#: src/hexview.rs:697
+#: src/hexview.rs:1104
+#: src/hexview.rs:699
 #, rust-format
 msgid "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgstr "Текст нельзя записать в байтах в {}: {e:?}"
 
-#: src/hexview.rs:754
+#: src/hexview.rs:756
 #, rust-format
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1511
+#: src/hexview.rs:1515
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "Сохранено: {}"
 
-#: src/hexview.rs:1516
+#: src/hexview.rs:1520
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "Сохранено: {} – изменения, сделанные во время сохранения, ещё не сохранены"
 
-#: src/hexview.rs:1567
+#: src/hexview.rs:1571
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "«{}» защищён от записи (нет прав на запись) – не сохранено."
 
-#: src/hexview.rs:1632
+#: src/hexview.rs:1636
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "Иначе изменённые байты будут потеряны.\n\n{}"
 
-#: src/hexview.rs:1730
-#: src/hexview.rs:1755
+#: src/hexview.rs:1734
+#: src/hexview.rs:1759
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "Байты не являются допустимым текстом в {} – не применены."
 
-#: src/hexview.rs:418
+#: src/hexview.rs:420
 #: src/tools_ui.rs:270
 #, rust-format
 msgid "{} Byte"
@@ -4153,65 +4158,65 @@ msgstr[0] "Импортировано макросов: {n} – перенесе
 msgstr[1] "Импортировано макросов: {n} – перенесено не всё"
 msgstr[2] "Импортировано макросов: {n} – перенесено не всё"
 
-#: src/main.rs:460
+#: src/main.rs:461
 #: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Открыть"
 
-#: src/main.rs:591
+#: src/main.rs:592
 msgid "Einstellungen teilweise ungültig"
 msgstr "Параметры частично неверны"
 
-#: src/main.rs:594
+#: src/main.rs:595
 msgid "Einstellungen beschädigt"
 msgstr "Параметры повреждены"
 
-#: src/main.rs:595
+#: src/main.rs:596
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "«Не перезаписывать»: изменения этого сеанса попадут в отдельный файл (settings.json.ungespeichert) и не потеряются."
 
-#: src/main.rs:596
+#: src/main.rs:597
 msgid "_Nicht überschreiben"
 msgstr "_Не перезаписывать"
 
-#: src/main.rs:596
+#: src/main.rs:597
 msgid "Einstellungen neu _speichern"
 msgstr "Сохранить параметры _заново"
 
-#: src/main.rs:1313
+#: src/main.rs:1314
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1673
+#: src/main.rs:1674
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ уже работает с этой папкой настроек: это дополнительное окно – сеанс, список недавних и настройки не меняются"
 
-#: src/main.rs:1675
+#: src/main.rs:1676
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Дополнительное окно Kladde++: сеанс, список недавних и настройки главного окна не меняются"
 
-#: src/main.rs:387
+#: src/main.rs:388
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Пользовательский язык «{n}» не импортируется"
 
-#: src/main.rs:459
+#: src/main.rs:460
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "«-r» нашёл подходящих файлов: {n}{note}."
 
-#: src/main.rs:469
+#: src/main.rs:470
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "«-r»: поиск сокращён{note}"
 
-#: src/main.rs:473
+#: src/main.rs:474
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "«-r»: нет подходящих файлов{note}"
 
-#: src/main.rs:609
+#: src/main.rs:610
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Изменения этого сеанса хранятся в «{}» – settings.json не затрагивается."
@@ -8157,54 +8162,62 @@ msgstr "Оранжевый"
 msgid "Rosa"
 msgstr "Розовый"
 
-#: src/tabs.rs:639
+#: src/tabs.rs:652
 msgid "Datei nicht erreichbar"
 msgstr "Файл недоступен"
 
-#: src/tabs.rs:641
+#: src/tabs.rs:654
 msgid "Ungespeicherte Änderungen"
 msgstr "Несохранённые изменения"
 
-#: src/tabs.rs:644
+#: src/tabs.rs:657
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Файл удалён или перемещён — текст теперь только в редакторе"
 
-#: src/tabs.rs:657
+#: src/tabs.rs:670
 msgid "Wird überwacht (tail -f)"
 msgstr "Отслеживается (tail -f)"
 
-#: src/tabs.rs:659
+#: src/tabs.rs:672
 msgid "Schreibgeschützt"
 msgstr "Только для чтения"
 
-#: src/tabs.rs:683
+#: src/tabs.rs:696
 msgid "Noch nicht gespeichert"
 msgstr "Ещё не сохранено"
 
-#: src/tabs.rs:672
+#: src/tabs.rs:685
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:673
+#: src/tabs.rs:686
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:679
+#: src/tabs.rs:692
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Текстовый редактор – {label}"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:713
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:736
+#: src/tabs.rs:749
 #, rust-format
 msgid "Neu {n}"
 msgstr "Новый {n}"
+
+#: src/tabs.rs:21
+#, rust-format
+msgid "{n} Zeichen aus U+EF80–U+EFFF wurde durch � ersetzt – in diesem Dokument stehen diese Zeichen für ungültige Bytes der Datei."
+msgid_plural "{n} Zeichen aus U+EF80–U+EFFF wurden durch � ersetzt – in diesem Dokument stehen diese Zeichen für ungültige Bytes der Datei."
+msgstr[0] "{n} символ из U+EF80–U+EFFF заменён на � – в этом документе такие символы обозначают недопустимые байты файла."
+msgstr[1] "{n} символа из U+EF80–U+EFFF заменены на � – в этом документе такие символы обозначают недопустимые байты файла."
+msgstr[2] "{n} символов из U+EF80–U+EFFF заменены на � – в этом документе такие символы обозначают недопустимые байты файла."
 
 #: src/tags.rs:437
 msgid "Nur in XML- und HTML-Dokumenten"
@@ -8259,28 +8272,28 @@ msgstr "Тайская"
 msgid "UTF-8 mit BOM"
 msgstr "UTF-8 с BOM"
 
-#: src/textio.rs:824
+#: src/textio.rs:845
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "слишком много ссылок подряд"
 
-#: src/textio.rs:889
+#: src/textio.rs:910
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "является символической ссылкой – не записано"
 
-#: src/textio.rs:939
+#: src/textio.rs:960
 msgid "keine normale Datei"
 msgstr "не обычный файл"
 
-#: src/textio.rs:1177
+#: src/textio.rs:1198
 msgid "ungültiger Ordnername"
 msgstr "неверное имя папки"
 
-#: src/textio.rs:1353
+#: src/textio.rs:1374
 msgid "kein Dateiname"
 msgstr "нет имени файла"
 
-#: src/textio.rs:1375
-#: src/textio.rs:1421
+#: src/textio.rs:1396
+#: src/textio.rs:1442
 msgid "keine temporäre Datei möglich"
 msgstr "временный файл невозможен"
 
@@ -8302,39 +8315,39 @@ msgstr "Символ «{}» (U+{:04X}) в строке {}, столбце {} н�
 msgid " – insgesamt {} solche Zeichen"
 msgstr " – всего таких символов: {}"
 
-#: src/textio.rs:774
+#: src/textio.rs:795
 #, rust-format
 msgid "der Weg zum Ziel führt durch „{}“, in den auch andere schreiben dürfen"
 msgstr "путь к цели проходит через «{}», куда могут писать и другие"
 
-#: src/textio.rs:810
-#: src/textio.rs:844
+#: src/textio.rs:831
+#: src/textio.rs:865
 #, rust-format
 msgid "der Ordner des Ziels „{}“ fehlt"
 msgstr "нет папки цели «{}»"
 
-#: src/textio.rs:814
+#: src/textio.rs:835
 #, rust-format
 msgid "das Ziel „{}“ liegt in einem Ordner, in den auch andere schreiben dürfen"
 msgstr "цель «{}» находится в папке, куда могут писать и другие"
 
-#: src/textio.rs:820
+#: src/textio.rs:841
 #, rust-format
 msgid "die Verknüpfung „{}“ gehört nicht Ihnen"
 msgstr "ссылка «{}» не принадлежит вам"
 
-#: src/textio.rs:839
-#: src/textio.rs:848
+#: src/textio.rs:860
+#: src/textio.rs:869
 #, rust-format
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "цель «{}» – не ваш обычный файл"
 
-#: src/textio.rs:856
+#: src/textio.rs:877
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "«{}» – ссылка; не записано, остаётся как есть: {e}"
 
-#: src/textio.rs:1195
+#: src/textio.rs:1216
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "«{}» – ссылка или не папка; не используется"

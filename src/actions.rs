@@ -490,6 +490,13 @@ pub fn install(ed: &Rc<Editor>) {
                 if matches!(d.notice.get(), crate::document::Notice::Guessed | crate::document::Notice::GuessedUtf16) {
                     d.show_notice(crate::document::Notice::None, "");
                 }
+                if d.raw_bytes.get() && enc != Enc::Utf8 {
+                    // issue #29: the invalid bytes have no place in another encoding
+                    ed.toast(&crate::tr!(
+                        "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach.",
+                        enc.label()
+                    ));
+                }
                 d.bom.set(bom);
                 d.buffer.set_modified(true);
             }

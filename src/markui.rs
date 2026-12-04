@@ -191,7 +191,7 @@ pub fn copy_marked(ed: &Rc<Editor>) -> usize {
         ed.toast(crate::i18n::t("Nichts markiert"));
         return 0;
     }
-    crate::cliphist::copy_text(&ed.window, &d.marked_text());
+    crate::cliphist::copy_text(&ed.window, &crate::rawbytes::visible_from(&d.buffer, &d.marked_text()));
     n
 }
 
@@ -256,7 +256,7 @@ pub fn bookmark_command(ed: &Rc<Editor>, d: &Document, op: BookmarkOp, clip: &st
         }
     }
     if let Some(t) = &r.copied {
-        crate::cliphist::copy_text(&ed.window, t);
+        crate::cliphist::copy_text(&ed.window, &crate::rawbytes::visible_from(&d.buffer, t));
     }
     if op != BookmarkOp::Copy {
         d.clear_bookmarks();

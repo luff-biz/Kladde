@@ -14,6 +14,17 @@ use crate::macro_rec::{Origin, Step};
 impl Editor {
     pub fn add_document(self: &Rc<Self>, doc: Document) -> Rc<Document> {
         let doc = Rc::new(doc);
+        // issue #29: placeholders of invalid bytes only from the file itself
+        let (we, wd) = (Rc::downgrade(self), Rc::downgrade(&doc));
+        crate::rawbytes::attach(&doc, move |n| {
+            if let (Some(ed), Some(_d)) = (we.upgrade(), wd.upgrade()) {
+                ed.toast(&crate::trn!(
+                    n,
+                    "{n} Zeichen aus U+EF80–U+EFFF wurde durch � ersetzt – in diesem Dokument stehen diese Zeichen für ungültige Bytes der Datei.",
+                    "{n} Zeichen aus U+EF80–U+EFFF wurden durch � ersetzt – in diesem Dokument stehen diese Zeichen für ungültige Bytes der Datei."
+                ));
+            }
+        });
         crate::folding::attach_fold_margin(&doc);
         let (numbers, _) = crate::folding::attach_gutter(&doc, &doc.view, true);
         *doc.line_numbers.borrow_mut() = Some(numbers);
@@ -312,6 +323,8 @@ impl Editor {
         crate::multicursor::watch_commit(view);
         // round 27: copy/cut go into the clipboard history where they happen
         crate::cliphist::attach_view(view);
+        // issue #29: copied placeholders of invalid bytes become U+FFFD
+        crate::rawbytes::attach_view(view);
         // "Ansicht synchronisieren" / comparing: scrolling coupled to the other view
         crate::splitview::watch_scrolling(self, view);
         let keys = gtk::EventControllerKey::new();

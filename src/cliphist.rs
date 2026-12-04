@@ -60,8 +60,13 @@ pub fn note_own(text: &str) {
 
 /// Puts `text` on the clipboard (Kladde++'s own copy) and into the history.
 pub fn copy_text(w: &impl IsA<gtk::Widget>, text: &str) {
-    w.clipboard().set_text(text);
-    note_own(text);
+    // issue #29: from a document with invalid bytes, their placeholders go as U+FFFD
+    let text = match w.as_ref().downcast_ref::<gtk::TextView>() {
+        Some(v) => crate::rawbytes::visible_from(&v.buffer(), text),
+        None => std::borrow::Cow::Borrowed(text),
+    };
+    w.clipboard().set_text(&text);
+    note_own(&text);
 }
 
 /// Copy and cut in a text view go into the history (the selection is
@@ -71,7 +76,7 @@ pub fn attach_view(view: &sourceview5::View) {
         let b = v.buffer();
         if let Some((s, e)) = b.selection_bounds() {
             if ((e.offset() - s.offset()) as usize) <= MAX_BYTES {
-                note_own(&b.text(&s, &e, true));
+                note_own(&crate::rawbytes::visible_from(&b, &b.text(&s, &e, true)));
             }
         }
     };

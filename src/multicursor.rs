@@ -1422,6 +1422,8 @@ pub fn copy(view: &sourceview5::View, d: &Document, cut: bool) -> bool {
 }
 
 fn set_clipboard(view: &sourceview5::View, text: &str, block: bool) {
+    // issue #29: placeholders of invalid bytes leave the document as U+FFFD
+    let text = &*crate::rawbytes::visible_from(&view.buffer(), text);
     let bytes = glib::Bytes::from(text.as_bytes());
     let mut providers = vec![
         gdk::ContentProvider::for_bytes("text/plain;charset=utf-8", &bytes),

@@ -99,6 +99,7 @@ mod checks36;
 mod checks37;
 mod checks38;
 mod primary;
+mod rawbytes;
 mod testdir;
 mod a11y;
 mod help;

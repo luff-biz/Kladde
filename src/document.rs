@@ -581,6 +581,13 @@ impl Document {
         }
     }
 
+    /// Issue #16/#29: the document holds invalid bytes of its UTF-8 file (as
+    /// U+EF80–U+EFFF); its buffer knows it too (rawbytes.rs).
+    pub fn set_raw_bytes(&self, raw: bool) {
+        self.raw_bytes.set(raw);
+        crate::rawbytes::set_raw(&self.buffer, raw);
+    }
+
     /// Read-only by the person's choice or because the file is monitored.
     pub fn locked(&self) -> bool {
         self.user_readonly.get() || self.monitoring.get() || full_readonly()
@@ -801,7 +808,7 @@ impl Document {
         self.encoding.set(d.enc.split().0);
         self.bom.set(d.bom || d.enc == Enc::Utf8Bom);
         self.enc_guessed.set(d.guessed);
-        self.raw_bytes.set(d.raw_bytes > 0);
+        self.set_raw_bytes(d.raw_bytes > 0);
         self.eol.set(d.eol);
         self.lossy.set(d.lossy);
         self.missing.set(false);

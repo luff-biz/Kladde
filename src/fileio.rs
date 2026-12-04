@@ -1811,7 +1811,7 @@ impl Editor {
                     doc.bom.set(t.bom || bom_from_variant);
                     doc.eol.set(t.eol);
                     doc.lossy.set(t.lossy);
-                    doc.raw_bytes.set(t.raw_bytes);
+                    doc.set_raw_bytes(t.raw_bytes);
                     if let (Some(m), Some(s)) = (t.disk_mtime, t.disk_size) {
                         doc.stamp.set(Some(Stamp { mtime_us: m, size: s }));
                     }
@@ -1998,7 +1998,7 @@ impl Editor {
                 let d = self.new_document();
                 d.set_initial_text(&t.restored_text(text));
                 d.encoding.set(t.encoding);
-                d.raw_bytes.set(t.raw_bytes);
+                d.set_raw_bytes(t.raw_bytes);
                 d.bom.set(t.bom);
                 d.eol.set(t.eol);
                 let f = gio::File::for_uri(uri);

@@ -126,7 +126,8 @@ fn publish(buffer: &gtk::TextBuffer) {
     let Some(clip) = primary() else { return };
     match buffer.selection_bounds() {
         Some((s, e)) => {
-            let text = buffer.text(&s, &e, true).to_string();
+            // (issue #29: placeholders of invalid bytes as U+FFFD)
+            let text = crate::rawbytes::visible_from(buffer, &buffer.text(&s, &e, true)).into_owned();
             let p = gdk::ContentProvider::for_value(&text.to_value());
             clip.set_content(Some(&p)).ok();
             OURS.with(|o| *o.borrow_mut() = Some((buffer.downgrade(), p)));

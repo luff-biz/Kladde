@@ -677,6 +677,27 @@ impl std::fmt::Display for EncodeError {
 /// Issue #16: `encode` of a document that holds invalid bytes of its UTF-8 file
 /// (`raw`): each `raw_byte_char` goes back to disk as its byte, unchanged.
 pub fn encode_raw(text: &str, enc: Enc, bom: bool, raw: bool) -> Result<Vec<u8>, EncodeError> {
+    if raw && !matches!(enc.split().0, Enc::Utf8) {
+        // issue #29: another encoding can't hold the invalid bytes – before, they
+        // went into it as U+EF80–U+EFFF (UTF-16: U+EFFF instead of the byte FF)
+        let (mut first, mut count) = (None, 0usize);
+        let (mut line, mut col) = (1usize, 1usize);
+        for c in text.chars() {
+            if raw_byte_of(c).is_some() {
+                count += 1;
+                first.get_or_insert((c, line, col));
+            }
+            if c == '\n' {
+                line += 1;
+                col = 1;
+            } else {
+                col += 1;
+            }
+        }
+        if let Some((ch, line, column)) = first {
+            return Err(EncodeError { enc: enc.split().0, ch, line, column, count });
+        }
+    }
     if !raw || !matches!(enc.split().0, Enc::Utf8) {
         return encode(text, enc, bom);
     }

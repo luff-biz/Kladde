@@ -57,6 +57,7 @@ pub fn round38_checks(ed: &Rc<Editor>) {
         "macro" => macro_search(),
         "primary" => primary(),
         "guess" => guess(),
+        "raw" => raw(),
         _ => VecDeque::new(),
     };
     go(
@@ -581,6 +582,131 @@ fn guess() -> VecDeque<S> {
             && d.notice.get() == crate::document::Notice::RawBytes
             && bytes.as_deref() == Some(&b"M\xfcller ist gr\xf6\xdfer\n"[..]);
         check("28-reload-as-utf8-keeps-the-bytes", ok, format!("{:?} raw={} {} bytes={bytes:?}", d.encoding.get(), d.raw_bytes.get(), banner(&d)));
+        let all = ed.docs.borrow().clone();
+        for x in all {
+            x.buffer.set_modified(false);
+            ed.close_doc(&x);
+        }
+        W::Ms(300)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #29 placeholders of invalid bytes
+
+const RAWFILE: &[u8] = b"Gr\xc3\xbc\xc3\x9fe \xa0 Ende\nzweite Zeile\n";
+
+thread_local! {
+    static RCLIP: RefCell<Option<String>> = const { RefCell::new(None) };
+}
+
+fn read_rclip(ed: &Editor) {
+    RCLIP.with(|c| *c.borrow_mut() = None);
+    ed.window.clipboard().read_text_async(None::<&gio::Cancellable>, |r| {
+        let t = r.ok().flatten().map(|s| s.to_string()).unwrap_or_else(|| "<none>".into());
+        RCLIP.with(|c| *c.borrow_mut() = Some(t));
+    });
+}
+
+fn rclip() -> Option<String> {
+    RCLIP.with(|c| c.borrow().clone())
+}
+
+/// like typing: GTK's own interactive insert at the cursor (no origin)
+fn type_like(d: &crate::document::Document, text: &str) {
+    d.buffer.begin_user_action();
+    d.buffer.insert_interactive_at_cursor(text, true);
+    d.buffer.end_user_action();
+}
+
+/// Issue #29: in a document with a kept invalid byte (A0), a typed U+EFA0 (a
+/// Nerd Font icon) is not saved as the byte A0 but becomes U+FFFD; moving a
+/// line and undo keep the real byte; copying gives U+FFFD (also pasted into
+/// another document); another encoding refuses to save instead of writing
+/// U+EFA0; in a normal document U+EFA0 stays itself.
+fn raw() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let dir = crate::checks18::dir().join("r38-raw");
+        let _ = std::fs::create_dir_all(&dir);
+        std::fs::write(dir.join("raw.txt"), RAWFILE).unwrap();
+        gopen(ed, "r", &dir.join("raw.txt"));
+        W::Until(Box::new(|| try_get("r").is_some()), 8000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r");
+        ed.select_doc(&d);
+        eprintln!("kladde-r38: (opened {:?} raw={} {:?})", d.encoding.get(), d.raw_bytes.get(), d.text());
+        // typed at the end of line 1: the icon U+EFA0
+        let it = d.iter_at(1, 13);
+        d.buffer.place_cursor(&it);
+        type_like(&d, "\u{EFA0}");
+        let bytes = d.disk_bytes().ok();
+        let want: &[u8] = b"Gr\xc3\xbc\xc3\x9fe \xa0 Ende\xef\xbf\xbd\nzweite Zeile\n";
+        check("29-typed-icon-is-not-saved-as-a-raw-byte", bytes.as_deref() == Some(want), format!("{:?} bytes={bytes:?}", d.text()));
+        // pasted from another program: the same
+        ed.window.clipboard().set_text("[\u{EFA0}]");
+        W::Ms(100)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let d = get("r");
+        d.buffer.place_cursor(&d.buffer.end_iter());
+        d.view.emit_paste_clipboard();
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r");
+        let t = d.text();
+        check("29-pasted-icon-is-not-saved-as-a-raw-byte", t.ends_with("[\u{FFFD}]") && t.matches('\u{EFA0}').count() == 1, format!("{t:?}"));
+        // back to the file, then: moving a line and undo keep the real byte
+        d.set_initial_text(&crate::textio::decode(RAWFILE, None).unwrap().text);
+        crate::checks18::run(ed, "move-line-down");
+        let moved = d.disk_bytes().ok();
+        let want: &[u8] = b"zweite Zeile\nGr\xc3\xbc\xc3\x9fe \xa0 Ende\n";
+        let ok_move = moved.as_deref() == Some(want);
+        d.buffer.undo();
+        let undone = d.disk_bytes().ok();
+        check("29-moving-and-undo-keep-the-byte", ok_move && undone.as_deref() == Some(RAWFILE), format!("moved={moved:?} undone={undone:?}"));
+        // copy the line with the byte
+        d.buffer.select_range(&d.iter_at(1, 1), &d.iter_at(1, 13));
+        d.view.emit_copy_clipboard();
+        W::Ms(200)
+    }));
+    s.push_back(Box::new(|ed| {
+        read_rclip(ed);
+        W::Until(Box::new(|| rclip().is_some()), 3000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let c = rclip().unwrap_or_default();
+        check("29-copy-gives-fffd", c == "Grüße \u{FFFD} Ende", format!("{c:?}"));
+        let n = doc(ed, "", Eol::Lf);
+        put("n", &n);
+        ed.select_doc(&n);
+        n.view.emit_paste_clipboard();
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|ed| {
+        let n = get("n");
+        let bytes = n.disk_bytes().ok();
+        check("29-pasted-into-another-document-visibly", bytes.as_deref() == Some("Grüße \u{FFFD} Ende".as_bytes()), format!("{:?}", n.text()));
+        // a real icon in a normal document stays itself
+        n.set_initial_text("");
+        type_like(&n, "\u{EFA0}");
+        check("29-icon-in-a-normal-document-stays", n.disk_bytes().ok().as_deref() == Some("\u{EFA0}".as_bytes()), format!("{:?}", n.text()));
+        // another encoding: saving can't hold the byte – an error, not U+EFA0
+        let d = get("r");
+        ed.select_doc(&d);
+        let _ = gtk::prelude::WidgetExt::activate_action(&ed.window, "win.encoding", Some(&"utf16le".to_variant()));
+        W::Ms(200)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r");
+        let r = d.disk_bytes();
+        check(
+            "29-other-encoding-refuses-the-byte",
+            d.encoding.get() == crate::textio::Enc::Utf16Le && r.as_ref().is_err_and(|e| e.ch == '\u{EFA0}' && e.line == 1),
+            format!("{:?} {:?}", d.encoding.get(), r.as_ref().map(|b| b.len()).map_err(|e| e.to_string())),
+        );
         let all = ed.docs.borrow().clone();
         for x in all {
             x.buffer.set_modified(false);
