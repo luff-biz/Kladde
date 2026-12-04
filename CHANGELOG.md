@@ -4,6 +4,43 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
+## Unreleased
+
+Korrekturrunde P – the GitHub issues #11–#21, one commit per issue; each bug has a test that
+fails on v0.1.0 (ROUND37 parts in `tools/run-r37.sh`, unit tests `i11_`–`i21_` in
+`src/audit37.rs`, `tools/check-appdata37.sh`, `tools/check-env37.sh`).
+
+- #11 Saving on a full disk never empties or half-overwrites a file any more: one safe write
+  (atomic, or in place for hard links after the new content was written to a temporary file
+  and room reserved; the old content is put back if writing still breaks off) for saving,
+  "Save a Copy" and the hex view. The message says the truth – unchanged, incomplete
+  (save elsewhere), or unclear after a time-out.
+- #12 MCP `run_command` has an explicit allow-list without any clipboard command
+  (`cut-line`, `bookmark-cut/-copy/-paste` left out); a test tries every command of the
+  window through MCP and compares the clipboard.
+- #13 A file deleted outside Kladde++ counts as unsaved: notice, closing and quitting ask
+  ("file deleted or moved"), the session and closed tabs keep the text.
+- #14 Write-protected files open read-only with a notice and "Edit Anyway"; every save error
+  offers "Save As…"; a write-protected file is never replaced by a rename.
+- #15 `$&` in a regex replacement is the whole match (like Notepad++).
+- #16 A UTF-8 file with a few broken bytes opens as UTF-8 (not Windows-1252); the broken
+  bytes stay byte for byte when saving, a notice offers "Reload As…".
+- #17 `tools/gen_appdata.py` takes version and date from Cargo.toml and CHANGELOG.md and
+  refuses unknown arguments (before, `--help` rewrote the files).
+- #18 The tests no longer depend on where the cache folder lies (below /tmp, with ".."),
+  regress.sh runs `cargo test --no-fail-fast` and ends with 1 on any failure, no real user
+  name in the code, the guard checks work with a cache below /tmp.
+- #19 MCP answers are English throughout (path checks, decoding, limits, invalid regular
+  expressions); the interface stays localised.
+- #20 README/README.de: a comparison with Notepadqq 2.1.1 and NotepadNext 0.15, every cell
+  linked to its source; rows that could not be backed are left out and named.
+- #21 New interface languages Arabic (right to left; the text area stays left to right),
+  Chinese (Traditional), Hungarian and Greek – 26 in total, machine translated and marked as
+  such (also in the About dialog).
+- Limits: the comparison table (#20) is a snapshot of 4 December 2026. The four new
+  catalogues (#21) were checked automatically and in the GUI (untranslated texts, cut-off
+  buttons, right-to-left layout), not by native speakers.
+
 ## 0.1.0 – 2026-12-04 (first public release)
 
 Since the project is on GitHub, every change goes through an issue
