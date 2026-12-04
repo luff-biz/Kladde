@@ -1009,9 +1009,12 @@ pub fn save_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     // write-check(routine): the shared routine for saving documents
     use std::os::unix::fs::MetadataExt;
     let m = std::fs::symlink_metadata(path);
+    // issue #24: a file whose owner or group a new file of this process could not
+    // get (another user's file, a group we are not in) is written in place like
+    // GIO does – a replacement would make it ours
     let in_place = match &m {
         Ok(m) if m.file_type().is_file() => {
-            m.nlink() > 1 || path.parent().is_some_and(|d| !d.as_os_str().is_empty() && !dir_writable(d))
+            m.nlink() > 1 || path.parent().is_some_and(|d| !d.as_os_str().is_empty() && !dir_writable(d)) || !owner_keepable(m)
         }
         _ => false,
     };
@@ -1024,6 +1027,36 @@ pub fn save_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
         return write_in_place(path, bytes);
     }
     atomic_write_if(path, bytes, &|| true, None).map(|_| ())
+}
+
+/// Issue #24: whether a new file of this process can get the owner and group of
+/// `m` (fchown: the owner must be us – or we are root –, the group one of ours).
+pub fn owner_keepable(m: &std::fs::Metadata) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    // SAFETY: plain id queries
+    let (euid, egid) = unsafe { (libc::geteuid(), libc::getegid()) };
+    if euid == 0 {
+        return true;
+    }
+    if m.uid() != euid {
+        return false;
+    }
+    m.gid() == egid || own_groups().contains(&m.gid())
+}
+
+/// The supplementary groups of this process.
+fn own_groups() -> Vec<libc::gid_t> {
+    // SAFETY: getgroups with a buffer of the size it reported
+    unsafe {
+        let n = libc::getgroups(0, std::ptr::null_mut());
+        if n <= 0 {
+            return Vec::new();
+        }
+        let mut v = vec![0 as libc::gid_t; n as usize];
+        let n = libc::getgroups(n, v.as_mut_ptr());
+        v.truncate(n.max(0) as usize);
+        v
+    }
 }
 
 /// The extended attributes of `path` (ACLs, user.* …) – kept across saving.

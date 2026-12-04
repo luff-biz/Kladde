@@ -90,12 +90,14 @@ mod audit31;
 mod audit33;
 mod audit36;
 mod audit37;
+mod audit38;
 mod checks31;
 mod checks32;
 mod checks33;
 mod checks35;
 mod checks36;
 mod checks37;
+mod checks38;
 mod testdir;
 mod a11y;
 mod help;
@@ -222,6 +224,8 @@ fn early_ui_language() -> Option<String> {
 pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 
 fn main() -> glib::ExitCode {
+    // (debug builds, issue #24) the save of tools/check-owner38.sh
+    checks38::cli_hook();
     // write-check(cli): the folder given with -settingsDir on the command line
     // a library looping on a warning must not fill the disk with log output
     loglimit::install();
@@ -1485,6 +1489,12 @@ fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>
                             e3.apply_settings_to_all();
                         }
                     });
+                });
+            }
+            if dev_env("KLADDE_SCREENSHOT_ROUND38").is_ok() {
+                let ed2 = ed.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+                    checks38::round38_checks(&ed2);
                 });
             }
             if dev_env("KLADDE_SCREENSHOT_ROUND37").is_ok() {
