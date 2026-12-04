@@ -2197,6 +2197,7 @@ msgid "Die Datei existiert nicht (mehr)."
 msgstr "文件不存在（或已不存在）。"
 
 #: src/fileio.rs:830
+#: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "非常长的行"
 
@@ -2222,7 +2223,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "重新加载失败"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:813
+#: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "要丢弃未保存的更改吗？"
 
@@ -2359,14 +2360,14 @@ msgstr "要保存所有更改吗？"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:818
+#: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "丢弃(_D)"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "保存(_S)"
 
@@ -4145,7 +4146,7 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "已导入 {n} 个宏——并非全部采用"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "打开(_O)"
@@ -4371,35 +4372,39 @@ msgstr "连接 AI 助手？"
 msgid "_Zulassen"
 msgstr "允许(_A)"
 
-#: src/mcp_tools.rs:679
+#: src/mcp_tools.rs:634
+msgid "_Trotzdem schreiben"
+msgstr "仍然写入(_W)"
+
+#: src/mcp_tools.rs:730
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "要为 AI 助手打开该文件吗？"
 
-#: src/mcp_tools.rs:726
+#: src/mcp_tools.rs:777
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "该位置不在共享文件夹中。"
 
-#: src/mcp_tools.rs:729
+#: src/mcp_tools.rs:780
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "文档将以新名称保存。"
 
-#: src/mcp_tools.rs:731
+#: src/mcp_tools.rs:782
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "将覆盖一个现有文件。"
 
-#: src/mcp_tools.rs:781
+#: src/mcp_tools.rs:832
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "要允许 AI 助手保存吗？"
 
-#: src/mcp_tools.rs:1213
+#: src/mcp_tools.rs:1239
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "要与 AI 助手共享此文件夹吗？"
 
-#: src/mcp_tools.rs:1214
+#: src/mcp_tools.rs:1240
 msgid "Freigeben"
 msgstr "允许"
 
-#: src/mcp_tools.rs:1221
+#: src/mcp_tools.rs:1247
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "已与 AI 助手共享文件夹（首选项 → 常规）"
 
@@ -4418,17 +4423,22 @@ msgstr " · 最后操作：{last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "有程序想通过 MCP 接口访问 Kladde++。\n\n程序：{}（PID {}）\n模式：{}\n\n只有在你刚刚亲自启动了 AI 助手时才允许。该权限只在此程序运行期间对它有效。随时可以用横幅中的“断开连接”结束连接。"
 
-#: src/mcp_tools.rs:680
+#: src/mcp_tools.rs:629
+#, rust-format
+msgid "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam."
+msgstr "一个 AI 助手想在文档中写入一行 {} KB 的文本（上限：{} KB，可在“首选项 → 文件”中调整）。非常长的行在编辑器中需要大量内存，并会使其变慢。"
+
+#: src/mcp_tools.rs:731
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "AI 助手想打开并读取此文件：\n\n{}\n\n它不在共享文件夹中。"
 
-#: src/mcp_tools.rs:782
+#: src/mcp_tools.rs:833
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "AI 助手想把“{}”保存到磁盘：\n\n{}\n\n{}\n\n此操作无法用 Ctrl+Z 撤销。"
 
-#: src/mcp_tools.rs:814
+#: src/mcp_tools.rs:865
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "AI 助手想关闭“{}”并丢弃未保存的更改。"

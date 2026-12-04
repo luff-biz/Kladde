@@ -2207,6 +2207,7 @@ msgid "Die Datei existiert nicht (mehr)."
 msgstr "A fájl nem létezik (már)."
 
 #: src/fileio.rs:830
+#: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "Nagyon hosszú sor"
 
@@ -2232,7 +2233,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Az újratöltés sikertelen"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:813
+#: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Elveti a nem mentett módosításokat?"
 
@@ -2369,14 +2370,14 @@ msgstr "Menti az összes módosítást?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:818
+#: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "_Elvetés"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "_Mentés"
 
@@ -4165,7 +4166,7 @@ msgstr[0] "{n} makró importálva – nem minden került át"
 msgstr[1] "{n} makró importálva – nem minden került át"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Megnyitás"
@@ -4392,35 +4393,39 @@ msgstr "Csatlakoztatja az MI-asszisztenst?"
 msgid "_Zulassen"
 msgstr "_Engedélyezés"
 
-#: src/mcp_tools.rs:679
+#: src/mcp_tools.rs:634
+msgid "_Trotzdem schreiben"
+msgstr "Í_rás mégis"
+
+#: src/mcp_tools.rs:730
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Megnyitja a fájlt az MI-asszisztensnek?"
 
-#: src/mcp_tools.rs:726
+#: src/mcp_tools.rs:777
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "A hely nem megosztott mappában van."
 
-#: src/mcp_tools.rs:729
+#: src/mcp_tools.rs:780
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "A dokumentum új néven mentődik."
 
-#: src/mcp_tools.rs:731
+#: src/mcp_tools.rs:782
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Egy meglévő fájl felülíródik."
 
-#: src/mcp_tools.rs:781
+#: src/mcp_tools.rs:832
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Engedélyezi az MI-asszisztensnek a mentést?"
 
-#: src/mcp_tools.rs:1213
+#: src/mcp_tools.rs:1239
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Megosztja ezt a mappát az MI-asszisztenssel?"
 
-#: src/mcp_tools.rs:1214
+#: src/mcp_tools.rs:1240
 msgid "Freigeben"
 msgstr "Engedélyezés"
 
-#: src/mcp_tools.rs:1221
+#: src/mcp_tools.rs:1247
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Mappa megosztva az MI-asszisztenssel (Beállítások → Általános)"
 
@@ -4439,17 +4444,22 @@ msgstr " · Utolsó művelet: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Egy program az MCP-felületen keresztül szeretne hozzáférni a Kladde++-hoz.\n\nProgram: {} (PID {})\nMód: {}\n\nCsak akkor engedélyezze, ha éppen Ön indította el az MI-asszisztenst. Az engedély csak erre a programra érvényes, amíg fut. A sáv „Kapcsolat bontása” gombjával bármikor befejezheti a kapcsolatot."
 
-#: src/mcp_tools.rs:680
+#: src/mcp_tools.rs:629
+#, rust-format
+msgid "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam."
+msgstr "Egy MI-asszisztens egy {} KB-os sort szeretne írni a dokumentumba (korlát: {} KB, módosítható: Beállítások → Fájlok). A nagyon hosszú sorok sok memóriát igényelnek a szerkesztőben, és lelassítják."
+
+#: src/mcp_tools.rs:731
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "Az MI-asszisztens meg szeretné nyitni és olvasni ezt a fájlt:\n\n{}\n\nNem megosztott mappában van."
 
-#: src/mcp_tools.rs:782
+#: src/mcp_tools.rs:833
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "Az MI-asszisztens szeretné lemezre menteni ezt: „{}”:\n\n{}\n\n{}\n\nEz nem vonható vissza a Ctrl+Z billentyűvel."
 
-#: src/mcp_tools.rs:814
+#: src/mcp_tools.rs:865
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "Az MI-asszisztens be szeretné zárni ezt: „{}”, és elvetné a nem mentett módosításokat."

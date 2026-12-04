@@ -2207,6 +2207,7 @@ msgid "Die Datei existiert nicht (mehr)."
 msgstr "Filen findes ikke (længere)."
 
 #: src/fileio.rs:830
+#: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "Meget lang linje"
 
@@ -2232,7 +2233,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Genindlæsning mislykkedes"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:813
+#: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Kassér ændringer, der ikke er gemt?"
 
@@ -2369,14 +2370,14 @@ msgstr "Gem alle ændringer?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:818
+#: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "_Kassér"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "_Gem"
 
@@ -4165,7 +4166,7 @@ msgstr[0] "{n} makro importeret – ikke alt blev overtaget"
 msgstr[1] "{n} makroer importeret – ikke alt blev overtaget"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Åbn"
@@ -4392,35 +4393,39 @@ msgstr "Forbind AI-assistenten?"
 msgid "_Zulassen"
 msgstr "_Tillad"
 
-#: src/mcp_tools.rs:679
+#: src/mcp_tools.rs:634
+msgid "_Trotzdem schreiben"
+msgstr "_Skriv alligevel"
+
+#: src/mcp_tools.rs:730
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Åbn filen for AI-assistenten?"
 
-#: src/mcp_tools.rs:726
+#: src/mcp_tools.rs:777
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Placeringen ligger ikke i en delt mappe."
 
-#: src/mcp_tools.rs:729
+#: src/mcp_tools.rs:780
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Dokumentet gemmes under et nyt navn."
 
-#: src/mcp_tools.rs:731
+#: src/mcp_tools.rs:782
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "En eksisterende fil bliver overskrevet."
 
-#: src/mcp_tools.rs:781
+#: src/mcp_tools.rs:832
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Tillad AI-assistenten at gemme?"
 
-#: src/mcp_tools.rs:1213
+#: src/mcp_tools.rs:1239
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Del denne mappe med AI-assistenten?"
 
-#: src/mcp_tools.rs:1214
+#: src/mcp_tools.rs:1240
 msgid "Freigeben"
 msgstr "Tillad"
 
-#: src/mcp_tools.rs:1221
+#: src/mcp_tools.rs:1247
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Mappe delt med AI-assistenten (Indstillinger → Generelt)"
 
@@ -4439,17 +4444,22 @@ msgstr " · Seneste handling: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Et program vil have adgang til Kladde++ via MCP-grænsefladen.\n\nProgram: {} (PID {})\nTilstand: {}\n\nTillad det kun, hvis du selv lige har startet AI-assistenten. Tilladelsen gælder kun dette program, så længe det kører. Med »Afbryd forbindelse« i banneret kan du til enhver tid afslutte forbindelsen."
 
-#: src/mcp_tools.rs:680
+#: src/mcp_tools.rs:629
+#, rust-format
+msgid "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam."
+msgstr "En AI-assistent vil skrive en linje på {} KB i dokumentet (grænse: {} KB, kan ændres under Indstillinger → Filer). Meget lange linjer kræver meget hukommelse i editoren og gør den langsom."
+
+#: src/mcp_tools.rs:731
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "AI-assistenten vil åbne og læse denne fil:\n\n{}\n\nDen ligger ikke i en delt mappe."
 
-#: src/mcp_tools.rs:782
+#: src/mcp_tools.rs:833
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "AI-assistenten vil gemme »{}« på disken:\n\n{}\n\n{}\n\nDet kan ikke fortrydes med Ctrl+Z."
 
-#: src/mcp_tools.rs:814
+#: src/mcp_tools.rs:865
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "AI-assistenten vil lukke »{}« og kassere ændringer, der ikke er gemt."

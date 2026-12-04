@@ -2207,6 +2207,7 @@ msgid "Die Datei existiert nicht (mehr)."
 msgstr "O ficheiro não existe (ou já não existe)."
 
 #: src/fileio.rs:830
+#: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "Linha muito longa"
 
@@ -2232,7 +2233,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "O recarregamento falhou"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:813
+#: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Descartar as alterações não guardadas?"
 
@@ -2369,14 +2370,14 @@ msgstr "Guardar todas as alterações?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:818
+#: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "_Descartar"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "_Guardar"
 
@@ -4165,7 +4166,7 @@ msgstr[0] "{n} macro importada – nem tudo foi adotado"
 msgstr[1] "{n} macros importadas – nem tudo foi adotado"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Abrir"
@@ -4392,35 +4393,39 @@ msgstr "Ligar o assistente de IA?"
 msgid "_Zulassen"
 msgstr "_Permitir"
 
-#: src/mcp_tools.rs:679
+#: src/mcp_tools.rs:634
+msgid "_Trotzdem schreiben"
+msgstr "_Escrever mesmo assim"
+
+#: src/mcp_tools.rs:730
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Abrir o ficheiro para o assistente de IA?"
 
-#: src/mcp_tools.rs:726
+#: src/mcp_tools.rs:777
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "A localização não está numa pasta partilhada."
 
-#: src/mcp_tools.rs:729
+#: src/mcp_tools.rs:780
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "O documento é guardado com um nome novo."
 
-#: src/mcp_tools.rs:731
+#: src/mcp_tools.rs:782
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Um ficheiro existente vai ser substituído."
 
-#: src/mcp_tools.rs:781
+#: src/mcp_tools.rs:832
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Permitir que o assistente de IA guarde?"
 
-#: src/mcp_tools.rs:1213
+#: src/mcp_tools.rs:1239
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Partilhar esta pasta com o assistente de IA?"
 
-#: src/mcp_tools.rs:1214
+#: src/mcp_tools.rs:1240
 msgid "Freigeben"
 msgstr "Permitir"
 
-#: src/mcp_tools.rs:1221
+#: src/mcp_tools.rs:1247
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Pasta partilhada com o assistente de IA (Preferências → Geral)"
 
@@ -4439,17 +4444,22 @@ msgstr " · Última ação: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Um programa quer aceder ao Kladde++ através da interface MCP.\n\nPrograma: {} (PID {})\nModo: {}\n\nPermita-o apenas se acabou de iniciar o assistente de IA. A permissão vale só para este programa enquanto estiver a correr. Com «Desligar» na faixa pode terminar a ligação a qualquer momento."
 
-#: src/mcp_tools.rs:680
+#: src/mcp_tools.rs:629
+#, rust-format
+msgid "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam."
+msgstr "Um assistente de IA quer escrever uma linha de {} KB no documento (limite: {} KB, ajustável em Preferências → Ficheiros). Linhas muito longas precisam de muita memória no editor e tornam-no lento."
+
+#: src/mcp_tools.rs:731
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "O assistente de IA quer abrir e ler este ficheiro:\n\n{}\n\nNão está numa pasta partilhada."
 
-#: src/mcp_tools.rs:782
+#: src/mcp_tools.rs:833
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "O assistente de IA quer guardar «{}» no disco:\n\n{}\n\n{}\n\nIsto não pode ser anulado com Ctrl+Z."
 
-#: src/mcp_tools.rs:814
+#: src/mcp_tools.rs:865
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "O assistente de IA quer fechar «{}» e descartar as alterações não guardadas."

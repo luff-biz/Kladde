@@ -2197,6 +2197,7 @@ msgid "Die Datei existiert nicht (mehr)."
 msgstr "Dosya (artık) yok."
 
 #: src/fileio.rs:830
+#: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "Çok uzun satır"
 
@@ -2222,7 +2223,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Yeniden yükleme başarısız oldu"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:813
+#: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Kaydedilmemiş değişiklikler atılsın mı?"
 
@@ -2359,14 +2360,14 @@ msgstr "Tüm değişiklikler kaydedilsin mi?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:818
+#: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "_At"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "_Kaydet"
 
@@ -4145,7 +4146,7 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro içe aktarıldı – her şey alınmadı"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Aç"
@@ -4371,35 +4372,39 @@ msgstr "Yapay zekâ asistanı bağlansın mı?"
 msgid "_Zulassen"
 msgstr "İ_zin ver"
 
-#: src/mcp_tools.rs:679
+#: src/mcp_tools.rs:634
+msgid "_Trotzdem schreiben"
+msgstr "Yine de _yaz"
+
+#: src/mcp_tools.rs:730
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Dosya yapay zekâ asistanı için açılsın mı?"
 
-#: src/mcp_tools.rs:726
+#: src/mcp_tools.rs:777
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Konum paylaşılan bir klasörde değil."
 
-#: src/mcp_tools.rs:729
+#: src/mcp_tools.rs:780
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Belge yeni bir adla kaydediliyor."
 
-#: src/mcp_tools.rs:731
+#: src/mcp_tools.rs:782
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Var olan bir dosyanın üzerine yazılacak."
 
-#: src/mcp_tools.rs:781
+#: src/mcp_tools.rs:832
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Yapay zekâ asistanının kaydetmesine izin verilsin mi?"
 
-#: src/mcp_tools.rs:1213
+#: src/mcp_tools.rs:1239
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Bu klasör yapay zekâ asistanıyla paylaşılsın mı?"
 
-#: src/mcp_tools.rs:1214
+#: src/mcp_tools.rs:1240
 msgid "Freigeben"
 msgstr "İzin ver"
 
-#: src/mcp_tools.rs:1221
+#: src/mcp_tools.rs:1247
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Klasör yapay zekâ asistanıyla paylaşıldı (Tercihler → Genel)"
 
@@ -4418,17 +4423,22 @@ msgstr " · Son işlem: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Bir program MCP arayüzü üzerinden Kladde++'a erişmek istiyor.\n\nProgram: {} (PID {})\nKip: {}\n\nBuna yalnızca yapay zekâ asistanını az önce kendiniz başlattıysanız izin verin. İzin yalnızca bu program çalıştığı sürece geçerlidir. Şeritteki \"Bağlantıyı kes\" ile bağlantıyı istediğiniz zaman sonlandırabilirsiniz."
 
-#: src/mcp_tools.rs:680
+#: src/mcp_tools.rs:629
+#, rust-format
+msgid "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam."
+msgstr "Bir yapay zekâ yardımcısı belgeye {} KB'lık bir satır yazmak istiyor (sınır: {} KB, Tercihler → Dosyalar altında ayarlanabilir). Çok uzun satırlar düzenleyicide çok bellek gerektirir ve onu yavaşlatır."
+
+#: src/mcp_tools.rs:731
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "Yapay zekâ asistanı bu dosyayı açıp okumak istiyor:\n\n{}\n\nDosya paylaşılan bir klasörde değil."
 
-#: src/mcp_tools.rs:782
+#: src/mcp_tools.rs:833
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "Yapay zekâ asistanı \"{}\" dosyasını diske kaydetmek istiyor:\n\n{}\n\n{}\n\nBu, Ctrl+Z ile geri alınamaz."
 
-#: src/mcp_tools.rs:814
+#: src/mcp_tools.rs:865
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "Yapay zekâ asistanı \"{}\" dosyasını kapatıp kaydedilmemiş değişiklikleri atmak istiyor."

@@ -2207,6 +2207,7 @@ msgid "Die Datei existiert nicht (mehr)."
 msgstr "Het bestand bestaat niet (meer)."
 
 #: src/fileio.rs:830
+#: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "Zeer lange regel"
 
@@ -2232,7 +2233,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Herladen mislukt"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:813
+#: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Niet-opgeslagen wijzigingen verwerpen?"
 
@@ -2369,14 +2370,14 @@ msgstr "Alle wijzigingen opslaan?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:818
+#: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "_Verwerpen"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "_Opslaan"
 
@@ -4165,7 +4166,7 @@ msgstr[0] "{n} macro geïmporteerd – niet alles overgenomen"
 msgstr[1] "{n} macro's geïmporteerd – niet alles overgenomen"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Openen"
@@ -4392,35 +4393,39 @@ msgstr "AI-assistent verbinden?"
 msgid "_Zulassen"
 msgstr "_Toestaan"
 
-#: src/mcp_tools.rs:679
+#: src/mcp_tools.rs:634
+msgid "_Trotzdem schreiben"
+msgstr "_Toch schrijven"
+
+#: src/mcp_tools.rs:730
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Het bestand openen voor de AI-assistent?"
 
-#: src/mcp_tools.rs:726
+#: src/mcp_tools.rs:777
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "De locatie ligt niet in een gedeelde map."
 
-#: src/mcp_tools.rs:729
+#: src/mcp_tools.rs:780
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Het document wordt onder een nieuwe naam opgeslagen."
 
-#: src/mcp_tools.rs:731
+#: src/mcp_tools.rs:782
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Een bestaand bestand wordt overschreven."
 
-#: src/mcp_tools.rs:781
+#: src/mcp_tools.rs:832
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "De AI-assistent laten opslaan?"
 
-#: src/mcp_tools.rs:1213
+#: src/mcp_tools.rs:1239
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Deze map delen met de AI-assistent?"
 
-#: src/mcp_tools.rs:1214
+#: src/mcp_tools.rs:1240
 msgid "Freigeben"
 msgstr "Toestaan"
 
-#: src/mcp_tools.rs:1221
+#: src/mcp_tools.rs:1247
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Map gedeeld met de AI-assistent (Voorkeuren → Algemeen)"
 
@@ -4439,17 +4444,22 @@ msgstr " · Laatste actie: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Een programma wil via de MCP-interface toegang tot Kladde++.\n\nProgramma: {} (PID {})\nModus: {}\n\nSta dit alleen toe als u de AI-assistent zojuist zelf hebt gestart. De toestemming geldt alleen voor dit programma zolang het draait. Met ‘Verbreken’ in de banner kunt u de verbinding op elk moment beëindigen."
 
-#: src/mcp_tools.rs:680
+#: src/mcp_tools.rs:629
+#, rust-format
+msgid "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam."
+msgstr "Een AI-assistent wil een regel van {} KB in het document schrijven (grens: {} KB, instelbaar onder Voorkeuren → Bestanden). Zeer lange regels vragen veel geheugen in de editor en maken hem traag."
+
+#: src/mcp_tools.rs:731
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "De AI-assistent wil dit bestand openen en lezen:\n\n{}\n\nHet ligt niet in een gedeelde map."
 
-#: src/mcp_tools.rs:782
+#: src/mcp_tools.rs:833
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "De AI-assistent wil ‘{}’ op schijf opslaan:\n\n{}\n\n{}\n\nDit kan niet met Ctrl+Z ongedaan worden gemaakt."
 
-#: src/mcp_tools.rs:814
+#: src/mcp_tools.rs:865
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "De AI-assistent wil ‘{}’ sluiten en niet-opgeslagen wijzigingen verwerpen."

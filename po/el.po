@@ -2207,6 +2207,7 @@ msgid "Die Datei existiert nicht (mehr)."
 msgstr "Το αρχείο δεν υπάρχει (πια)."
 
 #: src/fileio.rs:830
+#: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "Πολύ μεγάλη γραμμή"
 
@@ -2232,7 +2233,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Η επαναφόρτωση απέτυχε"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:813
+#: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Απόρριψη μη αποθηκευμένων αλλαγών;"
 
@@ -2369,14 +2370,14 @@ msgstr "Αποθήκευση όλων των αλλαγών;"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:818
+#: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "Απόρριψη(_D)"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "Αποθήκευση(_S)"
 
@@ -4165,7 +4166,7 @@ msgstr[0] "{n} μακροεντολή εισήχθη – δεν μεταφέρθ
 msgstr[1] "{n} μακροεντολές εισήχθησαν – δεν μεταφέρθηκαν όλα"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "Άνοιγμα(_O)"
@@ -4392,35 +4393,39 @@ msgstr "Σύνδεση του βοηθού ΤΝ;"
 msgid "_Zulassen"
 msgstr "Αποδοχή(_A)"
 
-#: src/mcp_tools.rs:679
+#: src/mcp_tools.rs:634
+msgid "_Trotzdem schreiben"
+msgstr "Εγγραφή ούτως ή άλλως (_W)"
+
+#: src/mcp_tools.rs:730
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Άνοιγμα του αρχείου για τον βοηθό ΤΝ;"
 
-#: src/mcp_tools.rs:726
+#: src/mcp_tools.rs:777
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Η τοποθεσία δεν είναι σε κοινόχρηστο φάκελο."
 
-#: src/mcp_tools.rs:729
+#: src/mcp_tools.rs:780
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Το έγγραφο αποθηκεύεται με νέο όνομα."
 
-#: src/mcp_tools.rs:731
+#: src/mcp_tools.rs:782
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Ένα υπάρχον αρχείο θα αντικατασταθεί."
 
-#: src/mcp_tools.rs:781
+#: src/mcp_tools.rs:832
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Να επιτραπεί στον βοηθό ΤΝ να αποθηκεύσει;"
 
-#: src/mcp_tools.rs:1213
+#: src/mcp_tools.rs:1239
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Κοινή χρήση αυτού του φακέλου με τον βοηθό ΤΝ;"
 
-#: src/mcp_tools.rs:1214
+#: src/mcp_tools.rs:1240
 msgid "Freigeben"
 msgstr "Να επιτραπεί"
 
-#: src/mcp_tools.rs:1221
+#: src/mcp_tools.rs:1247
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Ο φάκελος κοινοποιήθηκε στον βοηθό ΤΝ (Προτιμήσεις → Γενικά)"
 
@@ -4439,17 +4444,22 @@ msgstr " · Τελευταία ενέργεια: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Ένα πρόγραμμα θέλει πρόσβαση στο Kladde++ μέσω της διεπαφής MCP.\n\nΠρόγραμμα: {} (PID {})\nΛειτουργία: {}\n\nΕπιτρέψτε το μόνο αν μόλις ξεκινήσατε εσείς τον βοηθό ΤΝ. Η άδεια ισχύει μόνο για αυτό το πρόγραμμα όσο εκτελείται. Με το “Αποσύνδεση” στη λωρίδα μπορείτε να τερματίσετε τη σύνδεση οποτεδήποτε."
 
-#: src/mcp_tools.rs:680
+#: src/mcp_tools.rs:629
+#, rust-format
+msgid "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam."
+msgstr "Ένας βοηθός ΤΝ θέλει να γράψει μια γραμμή {} KB στο έγγραφο (όριο: {} KB, ρυθμίζεται στις Προτιμήσεις → Αρχεία). Οι πολύ μεγάλες γραμμές χρειάζονται πολλή μνήμη στον επεξεργαστή και τον καθυστερούν."
+
+#: src/mcp_tools.rs:731
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "Ο βοηθός ΤΝ θέλει να ανοίξει και να διαβάσει αυτό το αρχείο:\n\n{}\n\nΔεν είναι σε κοινόχρηστο φάκελο."
 
-#: src/mcp_tools.rs:782
+#: src/mcp_tools.rs:833
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "Ο βοηθός ΤΝ θέλει να αποθηκεύσει το “{}” στον δίσκο:\n\n{}\n\n{}\n\nΑυτό δεν αναιρείται με Ctrl+Z."
 
-#: src/mcp_tools.rs:814
+#: src/mcp_tools.rs:865
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "Ο βοηθός ΤΝ θέλει να κλείσει το “{}” και να απορρίψει μη αποθηκευμένες αλλαγές."

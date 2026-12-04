@@ -533,6 +533,40 @@ impl Editor {
         })
     }
 
+    /// Issue #37: the length in bytes of the longest line a text tool would
+    /// leave in the document, when it is above the limit of Einstellungen →
+    /// Dateien (None: below, or no text tool). The line the text goes into
+    /// counts with it (as a whole – a little more than exactly).
+    fn mcp_long_line(&self, name: &str, args: &Value) -> Option<usize> {
+        let limit = self.settings.borrow().long_line_warn_kb as usize * 1024;
+        if limit == 0 {
+            return None;
+        }
+        let text = match name {
+            "set_document_text" | "insert_text" | "replace_range" | "replace_selection" | "new_document" => arg_str(args, "text")?,
+            _ => return None,
+        };
+        let mut longest = crate::fileio::longest_line(text.as_bytes());
+        // the line around the place it goes in
+        let line = match name {
+            "insert_text" | "replace_range" | "replace_selection" => self.target_doc(args).ok().map(|d| {
+                let l = match name {
+                    "insert_text" => arg_i(args, "line").map(|l| l - 1).unwrap_or_else(|| crate::selection::cursor(&d).line()),
+                    "replace_range" => arg_i(args, "start_line").map(|l| l - 1).unwrap_or(0),
+                    _ => crate::selection::cursor(&d).line(),
+                };
+                d.line_text(l.max(0)).len()
+            }),
+            _ => None,
+        };
+        if let Some(n) = line {
+            let first = text.find(['\n', '\r']).unwrap_or(text.len());
+            let last = text.rfind(['\n', '\r']).map(|i| text.len() - i - 1).unwrap_or(text.len());
+            longest = longest.max(n + first.max(last));
+        }
+        (longest > limit).then_some(longest)
+    }
+
     /// `find` with the engine of "Alle ersetzen" in the text as MCP reads it.
     fn mcp_find_text(&self, d: &Document, args: &Value) -> Result<Value, String> {
         let q = crate::searchcore::Query {
@@ -584,6 +618,23 @@ impl Editor {
     }
 
     fn mcp_call(self: &Rc<Self>, name: &str, args: &Value) -> Outcome {
+        // issue #37: a very long line costs the text view much memory (a line of 4 MB:
+        // over 700 MB, 14 MB: more than 1.5 GB) – like opening a file (#7), the
+        // person decides first
+        if let Some(longest) = self.mcp_long_line(name, args) {
+            let limit = self.settings.borrow().long_line_warn_kb as usize;
+            let (name, args) = (name.to_string(), args.clone());
+            return Outcome::Confirm {
+                heading: crate::i18n::t("Sehr lange Zeile").to_string(),
+                body: crate::tr!(
+                    "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.",
+                    longest / 1024,
+                    limit
+                ),
+                accept: crate::i18n::t("_Trotzdem schreiben"),
+                run: Box::new(move |ed: &Rc<Editor>, reply: Reply, _guard: Guard| reply(ed.mcp_simple(&name, &args))),
+            };
+        }
         match name {
             "open_file" => self.mcp_open_file(args),
             "save_document" => self.mcp_save_document(args),
@@ -1046,38 +1097,13 @@ impl Editor {
             "find" => {
                 let d = self.target_doc(args)?;
                 let ctx = Self::search_context(&d, args)?;
-                if d.raw_bytes.get() {
-                    // issue #35: searched in the text as MCP reads it (U+FFFD for invalid bytes;
-                    // one character each, the positions are the same)
-                    return self.mcp_find_text(&d, args);
-                }
-                let max = arg_i(args, "max_results").unwrap_or(200).clamp(1, MAX_FIND_RESULTS) as usize; // 1..=1000, cast is exact
-                let mut matches = Vec::new();
-                let mut it = d.buffer.start_iter();
-                let mut total = 0usize;
-                while let Some((s, e, wrapped)) = ctx.forward(&it) {
-                    if wrapped || e.offset() < it.offset() {
-                        break;
-                    }
-                    total += 1;
-                    if matches.len() < max {
-                        let m = d.buffer.text(&s, &e, true);
-                        matches.push(json!({
-                            "start": pos(&s), "end": pos(&e),
-                            "match": shorten(&m, MAX_LINE_TEXT_CHARS),
-                            "line_text": shorten(&d.line_text(s.line()), MAX_LINE_TEXT_CHARS),
-                        }));
-                    }
-                    it = e;
-                    if s.offset() == e.offset() && !it.forward_char() {
-                        break;
-                    }
-                    if total > 100_000 {
-                        break;
-                    }
-                }
-                Ok(json!({ "notice": DATA_NOTICE, "document_id": d.id, "count": total,
-                           "returned": matches.len(), "matches": matches }))
+                // issue #37: the engine of "Alle ersetzen" – a search PCRE2 gives up says so
+                // ("too costly", like replace_all; before: "count 0"), and its memory stays
+                // bounded in very long lines (GtkSourceView's search over one line of 14 MB
+                // went above 1.5 GB). Issue #35: in the text as MCP reads it (U+FFFD for
+                // invalid bytes; one character each, the positions are the same)
+                drop(ctx);
+                self.mcp_find_text(&d, args)
             }
             "replace_all" => {
                 let d = self.editable_doc(args)?;

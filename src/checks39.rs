@@ -91,6 +91,7 @@ pub fn round39_checks(ed: &Rc<Editor>) {
         "big" => big(),
         "raw35" => raw35(),
         "small36" => small36(),
+        "mcp37" => mcp37(),
         _ => VecDeque::new(),
     };
     go(
@@ -587,6 +588,107 @@ fn small36() -> VecDeque<S> {
         let bad = R36.with(|r| r.borrow().clone());
         check("36-small-things", bad.is_empty(), format!("{bad:?}"));
         let d = get("d36");
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #37 MCP limits
+
+thread_local! {
+    static R37: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    static REPLY37: RefCell<Option<Result<serde_json::Value, String>>> = const { RefCell::new(None) };
+}
+
+fn bad37(s: String) {
+    R37.with(|r| r.borrow_mut().push(s));
+}
+
+fn call37(ed: &Rc<Editor>, name: &str, args: serde_json::Value) {
+    REPLY37.with(|r| *r.borrow_mut() = None);
+    ed.mcp_call_for_checks(name, &args, |r| REPLY37.with(|x| *x.borrow_mut() = Some(r)));
+}
+
+fn reply37() -> Option<Result<serde_json::Value, String>> {
+    REPLY37.with(|r| r.borrow().clone())
+}
+
+/// The heading of the dialog on screen; answers it with `id`.
+fn answer37(ed: &Editor, id: &str) -> Option<String> {
+    let a = ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AlertDialog>().ok())?;
+    let h = a.heading().unwrap_or_default().to_string();
+    a.emit_by_name::<()>("response", &[&id]);
+    a.force_close();
+    Some(h)
+}
+
+/// Issue #37: MCP find says when PCRE2 gives up (like replace_all); a text
+/// with a line above the long-line limit (1024 KB) asks the person first
+/// (set_document_text, insert_text) – declined, nothing changes; allowed, it
+/// goes in.
+fn mcp37() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        ed.settings.borrow_mut().long_line_warn_kb = 1024;
+        let d = doc(ed, &"x".repeat(1_000_000), Eol::Lf);
+        put("d37", &d);
+        ed.select_doc(&d);
+        call37(ed, "find", serde_json::json!({ "document_id": d.id as i64, "query": "(x+x+)+y", "regex": true }));
+        W::Until(Box::new(|| reply37().is_some()), 30_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        match reply37() {
+            Some(Err(e)) if e.contains("too costly") => {}
+            other => bad37(format!("find with a catastrophic expression: {:?}", other.map(|r| r.map(|v| v["count"].clone())))),
+        }
+        let id = get("d37").id as i64;
+        call37(ed, "set_document_text", serde_json::json!({ "document_id": id, "text": "y".repeat(2_000_000) }));
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let h = answer37(ed, "deny");
+        if h.as_deref() != Some(crate::i18n::t("Sehr lange Zeile")) {
+            bad37(format!("set_document_text of a 2 MB line: no question ({h:?}, reply {:?})", reply37().map(|r| r.is_ok())));
+        }
+        W::Until(Box::new(|| reply37().is_some()), 5000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let n = get("d37").buffer.char_count();
+        if reply37().is_some_and(|r| r.is_ok()) || n != 1_000_000 {
+            bad37(format!("declined set_document_text changed the text ({n} characters)"));
+        }
+        // the line it goes into counts: 1 MB + 300 KB
+        let id = get("d37").id as i64;
+        call37(ed, "insert_text", serde_json::json!({ "document_id": id, "text": "z".repeat(300_000), "line": 1, "column": 1 }));
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let h = answer37(ed, "deny");
+        if h.as_deref() != Some(crate::i18n::t("Sehr lange Zeile")) {
+            bad37(format!("insert_text making a 1.3 MB line: no question ({h:?})"));
+        }
+        W::Until(Box::new(|| reply37().is_some()), 5000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let id = get("d37").id as i64;
+        call37(ed, "set_document_text", serde_json::json!({ "document_id": id, "text": "w".repeat(1_200_000) }));
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let h = answer37(ed, "allow");
+        let _ = h;
+        W::Until(Box::new(|| reply37().is_some()), 10_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let n = get("d37").buffer.char_count();
+        if n != 1_200_000 {
+            bad37(format!("allowed set_document_text: {n} characters"));
+        }
+        let bad = R37.with(|r| r.borrow().clone());
+        check("37-mcp-limits", bad.is_empty(), format!("{bad:?}"));
+        let d = get("d37");
         d.buffer.set_modified(false);
         ed.close_doc(&d);
         W::Ms(100)

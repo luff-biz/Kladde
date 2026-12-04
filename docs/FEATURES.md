@@ -1341,6 +1341,12 @@ may do:
 | Offene Tabs bearbeiten | + `set_document_text`, `insert_text`, `replace_range`, `replace_selection`, `replace_all`, `goto_line`, `new_document`, `activate_document`, `set_language`, `run_command`, `close_document` |
 | Dateien öffnen und speichern | + `list_shared_folders`, `list_directory`, `open_file`, `save_document` |
 
+- Issue #37: a text tool (`set_document_text`, `insert_text`, `replace_range`,
+  `replace_selection`, `new_document`) that would leave a line above the long-line limit
+  (Einstellungen → Dateien, 1024 KB) asks the person first, like opening such a file;
+  declined, nothing changes. `find` uses the engine of „Alle ersetzen“: an expression
+  PCRE2 gives up on is an error („too costly“, as for `replace_all`) instead of 0 matches,
+  and very long lines cost no more memory than the text itself.
 - `list_views` lists the two views with their tabs (which is selected, which are clones),
   the active view and a running comparison. Text that MCP inserts (`insert_text`,
   `replace_range`, `set_document_text`, the replacement of `replace_all`, also `\n` of a

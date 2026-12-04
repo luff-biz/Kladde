@@ -2247,6 +2247,7 @@ msgid "Die Datei existiert nicht (mehr)."
 msgstr "الملف غير موجود (بعد الآن)."
 
 #: src/fileio.rs:830
+#: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "سطر طويل جدًا"
 
@@ -2272,7 +2273,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "فشلت إعادة التحميل"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:813
+#: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "تجاهل التغييرات غير المحفوظة؟"
 
@@ -2409,14 +2410,14 @@ msgstr "حفظ كل التغييرات؟"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:818
+#: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "تجاهل(_D)"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "حفظ(_S)"
 
@@ -4245,7 +4246,7 @@ msgstr[4] "استُورد {n} ماكرو – لم يؤخذ كل شيء"
 msgstr[5] "استُورد {n} ماكرو – لم يؤخذ كل شيء"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:684
+#: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "فتح(_O)"
@@ -4476,35 +4477,39 @@ msgstr "ربط مساعد الذكاء الاصطناعي؟"
 msgid "_Zulassen"
 msgstr "سماح(_A)"
 
-#: src/mcp_tools.rs:679
+#: src/mcp_tools.rs:634
+msgid "_Trotzdem schreiben"
+msgstr "اكتب على أي حال (_W)"
+
+#: src/mcp_tools.rs:730
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "فتح الملف لمساعد الذكاء الاصطناعي؟"
 
-#: src/mcp_tools.rs:726
+#: src/mcp_tools.rs:777
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "الموقع ليس في مجلد مشترك."
 
-#: src/mcp_tools.rs:729
+#: src/mcp_tools.rs:780
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "يُحفظ المستند باسم جديد."
 
-#: src/mcp_tools.rs:731
+#: src/mcp_tools.rs:782
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "سيُكتب فوق ملف موجود."
 
-#: src/mcp_tools.rs:781
+#: src/mcp_tools.rs:832
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "السماح لمساعد الذكاء الاصطناعي بالحفظ؟"
 
-#: src/mcp_tools.rs:1213
+#: src/mcp_tools.rs:1239
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "مشاركة هذا المجلد مع مساعد الذكاء الاصطناعي؟"
 
-#: src/mcp_tools.rs:1214
+#: src/mcp_tools.rs:1240
 msgid "Freigeben"
 msgstr "سماح"
 
-#: src/mcp_tools.rs:1221
+#: src/mcp_tools.rs:1247
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "شُورك المجلد مع مساعد الذكاء الاصطناعي (التفضيلات ← عام)"
 
@@ -4523,17 +4528,22 @@ msgstr " · آخر إجراء: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "يريد برنامج الوصول إلى Kladde++ عبر واجهة MCP.\n\nالبرنامج: {} (PID {})\nالوضع: {}\n\nلا تسمح بذلك إلا إن كنت قد شغّلت مساعد الذكاء الاصطناعي بنفسك للتو. يسري الإذن على هذا البرنامج فقط ما دام يعمل. وبـ “قطع الاتصال” في الشريط يمكنك إنهاء الاتصال في أي وقت."
 
-#: src/mcp_tools.rs:680
+#: src/mcp_tools.rs:629
+#, rust-format
+msgid "Ein KI-Assistent möchte eine Zeile mit {} KB in das Dokument schreiben (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam."
+msgstr "يريد مساعد ذكاء اصطناعي كتابة سطر بحجم {} ك.ب في المستند (الحد: {} ك.ب، قابل للتعديل في التفضيلات ← الملفات). تحتاج الأسطر الطويلة جدًا إلى ذاكرة كثيرة في المحرر وتبطئه."
+
+#: src/mcp_tools.rs:731
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "يريد مساعد الذكاء الاصطناعي فتح هذا الملف وقراءته:\n\n{}\n\nوهو ليس في مجلد مشترك."
 
-#: src/mcp_tools.rs:782
+#: src/mcp_tools.rs:833
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "يريد مساعد الذكاء الاصطناعي حفظ “{}” على القرص:\n\n{}\n\n{}\n\nلا يمكن التراجع عن ذلك بـ Ctrl+Z."
 
-#: src/mcp_tools.rs:814
+#: src/mcp_tools.rs:865
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "يريد مساعد الذكاء الاصطناعي إغلاق “{}” وتجاهل التغييرات غير المحفوظة."
