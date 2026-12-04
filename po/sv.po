@@ -642,44 +642,44 @@ msgid_plural "{first} … ({lines} Zeilen)"
 msgstr[0] "{first} … ({lines} rad)"
 msgstr[1] "{first} … ({lines} rader)"
 
-#: src/cmdline.rs:265
+#: src/cmdline.rs:268
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "--screenshot kräver ett filnamn"
 
-#: src/cmdline.rs:285
+#: src/cmdline.rs:288
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "-settingsDir= kräver en mapp (t.ex. -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:301
+#: src/cmdline.rs:304
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "-openSession kräver en sessionsfil"
 
-#: src/cmdline.rs:104
+#: src/cmdline.rs:106
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "stoppade efter {max_dirs} mappar"
 
-#: src/cmdline.rs:109
+#: src/cmdline.rs:111
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "stoppade efter {} s"
 
-#: src/cmdline.rs:127
+#: src/cmdline.rs:129
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "stoppade efter {} filer"
 
-#: src/cmdline.rs:292
+#: src/cmdline.rs:295
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "”{a}”: -p kräver en byteposition som tal från 0 (t.ex. -p1500)"
 
-#: src/cmdline.rs:307
+#: src/cmdline.rs:310
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "Okänd flagga ”{a}” (ignoreras)"
 
-#: src/cmdline.rs:325
+#: src/cmdline.rs:328
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "Användning: kladde [FLAGGOR] [FILER …]\n\n  fil:rad[:kolumn]      öppna filen och gå till raden (och kolumnen)\n  -n<rad>               gå till raden (t.ex. -n120)\n  -c<kolumn>            gå till kolumnen (t.ex. -c5)\n  -l<språk>             språk för syntaxmarkeringen (t.ex. -lpython)\n  -p<position>          gå till bytepositionen (t.ex. -p1500)\n  -ro                   öppna filerna skrivskyddade\n  -fullReadOnly         alla filer i denna körning skrivskyddade (även de som öppnas senare)\n  -fullReadOnlySavingForbidden\n                        som -fullReadOnly, och sparande är helt spärrat\n  -udl=NAMN             importerat (användardefinierat) språk efter namn\n  -titleAdd=TEXT        lägg till text i fönstertiteln\n  -settingsDir=MAPP     hela konfigurationen i MAPP (portabel; ett eget\n                        fönster, huvudfönstrets session lämnas orörd)\n  -r                    sök filnamnsmönstren även i undermappar\n                        (t.ex. -r \"src/*.rs\"; frågar från 50 filer; högst\n                        1000 filer, 20 000 mappar, 5 s; inga länkade mappar)\n  -monitor              bevaka filerna (som ”tail -f”)\n  -quickPrint           skriv ut – utan dialog om en skrivare redan valts\n  -notabbar             utan flikrad\n  -loadingTime          visa hur lång tid öppnandet tog\n  --new                 öppna en ny tom flik\n  -nosession            varken läs in eller skriv över den senaste sessionen\n  -multiInst            ett eget Kladde++-fönster i stället för det som körs\n  -openSession FIL      läs in en namngiven session (Kladde++ eller Notepad++ session.xml);\n                        den automatiska sessionen lämnas orörd\n  --                    allt efteråt är filnamn\n  --mcp                 MCP-server via stdin/stdout (ansluter till redigeraren som körs)\n  --screenshot FIL      rita fönstret, spara det som PNG och avsluta\n  --help                denna hjälp\n  --version             visa versionen\n\nOm Kladde++ redan körs öppnas filerna där. Dessa flaggor startar i stället\nett eget fönster och lämnar det som körs oförändrat: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Utom -settingsDir (en egen mapp) varken läser eller skriver\ndessa fönster huvudfönstrets session, nödkopior, lista över senaste filer eller\ninställningar.\nOm en annan Kladde++ redan använder samma inställningsmapp (även via en länk eller\nutan sessionsbuss) är även detta fönster ett extra fönster: det skriver ingenting där."
 
@@ -2444,7 +2444,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "”{}” inläst på {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:465
+#: src/main.rs:507
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Öppna {n} filer?"
@@ -4165,65 +4165,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro importerat – inte allt övertogs"
 msgstr[1] "{n} makron importerade – inte allt togs över"
 
-#: src/main.rs:467
+#: src/main.rs:230
+msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
+msgstr "  --paths               visa var inställningar, session, data och översättningar finns"
+
+#: src/main.rs:509
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Öppna"
 
-#: src/main.rs:598
+#: src/main.rs:640
 msgid "Einstellungen teilweise ungültig"
 msgstr "Inställningarna delvis ogiltiga"
 
-#: src/main.rs:601
+#: src/main.rs:643
 msgid "Einstellungen beschädigt"
 msgstr "Inställningarna är skadade"
 
-#: src/main.rs:602
+#: src/main.rs:644
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "”Skriv inte över”: ändringarna från den här sessionen hamnar i en egen fil (settings.json.ungespeichert) och går inte förlorade."
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "_Nicht überschreiben"
 msgstr "Skriv _inte över"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "Einstellungen neu _speichern"
 msgstr "_Spara inställningarna igen"
 
-#: src/main.rs:1322
+#: src/main.rs:1364
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1688
+#: src/main.rs:1730
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ körs redan med den här inställningsmappen: detta är ett extra fönster – session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:1690
+#: src/main.rs:1732
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Extra Kladde++-fönster: huvudfönstrets session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:394
+#: src/main.rs:436
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Det användardefinierade språket ”{n}” importeras inte"
 
-#: src/main.rs:466
+#: src/main.rs:508
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "”-r” hittade {n} matchande filer{note}."
 
-#: src/main.rs:476
+#: src/main.rs:518
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "”-r”: sökningen avkortades{note}"
 
-#: src/main.rs:480
+#: src/main.rs:522
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "”-r”: inga matchande filer{note}"
 
-#: src/main.rs:616
+#: src/main.rs:658
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Ändringarna från den här sessionen sparas i ”{}” – settings.json lämnas orörd."
@@ -4347,28 +4351,28 @@ msgid_plural "{n} Treffer markiert"
 msgstr[0] "{n} träff markerad"
 msgstr[1] "{n} träffar markerade"
 
-#: src/mcp.rs:173
-#: src/mcp.rs:179
+#: src/mcp.rs:186
+#: src/mcp.rs:192
 msgid "unbekannt"
 msgstr "okänd"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:236
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR saknas – MCP är inte möjligt här"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:240
 msgid "ungültiger Socket-Pfad"
 msgstr "ogiltig socketsökväg"
 
-#: src/mcp.rs:233
+#: src/mcp.rs:246
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "ett annat Kladde++-fönster tillhandahåller redan MCP-gränssnittet"
 
-#: src/mcp.rs:237
+#: src/mcp.rs:250
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Socketsökvägen är en mapp"
 
-#: src/mcp.rs:177
+#: src/mcp.rs:190
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (via {me})"
@@ -8283,26 +8287,26 @@ msgstr "UTF-8 med BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "för många länkar i följd"
 
-#: src/textio.rs:1169
+#: src/textio.rs:1165
 #: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "är en symbolisk länk – inte skriven"
 
-#: src/textio.rs:1016
+#: src/textio.rs:1006
 msgid "keine normale Datei"
 msgstr "ingen vanlig fil"
 
-#: src/textio.rs:1034
-#: src/textio.rs:1535
-#: src/textio.rs:1581
+#: src/textio.rs:1024
+#: src/textio.rs:1531
+#: src/textio.rs:1577
 msgid "keine temporäre Datei möglich"
 msgstr "ingen temporär fil möjlig"
 
-#: src/textio.rs:1337
+#: src/textio.rs:1333
 msgid "ungültiger Ordnername"
 msgstr "ogiltigt mappnamn"
 
-#: src/textio.rs:1513
+#: src/textio.rs:1509
 msgid "kein Dateiname"
 msgstr "inget filnamn"
 
@@ -8356,7 +8360,7 @@ msgstr "målet ”{}” är ingen vanlig fil som tillhör dig"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "”{}” är en länk – inte skriven, den förblir som den är: {e}"
 
-#: src/textio.rs:1355
+#: src/textio.rs:1351
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "”{}” är en länk eller ingen mapp – följs inte"

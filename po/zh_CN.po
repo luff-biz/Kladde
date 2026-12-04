@@ -635,44 +635,44 @@ msgid "{first} … ({lines} Zeile)"
 msgid_plural "{first} … ({lines} Zeilen)"
 msgstr[0] "{first} …（{lines} 行）"
 
-#: src/cmdline.rs:265
+#: src/cmdline.rs:268
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "--screenshot 需要文件名"
 
-#: src/cmdline.rs:285
+#: src/cmdline.rs:288
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "-settingsDir= 需要文件夹（例如 -settingsDir=~/kladde-portable）"
 
-#: src/cmdline.rs:301
+#: src/cmdline.rs:304
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "-openSession 需要会话文件"
 
-#: src/cmdline.rs:104
+#: src/cmdline.rs:106
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "在 {max_dirs} 个文件夹后停止"
 
-#: src/cmdline.rs:109
+#: src/cmdline.rs:111
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "在 {} 秒后停止"
 
-#: src/cmdline.rs:127
+#: src/cmdline.rs:129
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "在 {} 个文件后停止"
 
-#: src/cmdline.rs:292
+#: src/cmdline.rs:295
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "“{a}”：-p 需要从 0 开始的数字作为字节位置（例如 -p1500）"
 
-#: src/cmdline.rs:307
+#: src/cmdline.rs:310
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "未知选项“{a}”（已忽略）"
 
-#: src/cmdline.rs:325
+#: src/cmdline.rs:328
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "用法：kladde [选项] [文件 …]\n\n  文件:行[:列]          打开文件并转到该行（和列）\n  -n<行>                转到该行（例如 -n120）\n  -c<列>                转到该列（例如 -c5）\n  -l<语言>              语法高亮的语言（例如 -lpython）\n  -p<位置>              转到字节位置（例如 -p1500）\n  -ro                   以只读方式打开文件\n  -fullReadOnly         本次运行的所有文件均为只读（包括之后打开的）\n  -fullReadOnlySavingForbidden\n                        同 -fullReadOnly，并且完全禁止保存\n  -udl=名称             按名称指定导入的（用户自定义）语言\n  -titleAdd=文本        在窗口标题后添加文本\n  -settingsDir=文件夹   全部配置放在该文件夹中（便携；独立\n                        窗口，不影响主窗口的会话）\n  -r                    也在子文件夹中查找文件名模式\n                        （例如 -r \"src/*.rs\"；50 个文件起会询问；最多\n                        1000 个文件、20 000 个文件夹、5 秒；不含链接的文件夹）\n  -monitor              监视文件（类似“tail -f”）\n  -quickPrint           打印 – 如已选过打印机则不显示对话框\n  -notabbar             不显示标签栏\n  -loadingTime          显示打开所用的时间\n  --new                 打开新的空白标签页\n  -nosession            既不加载也不覆盖上次的会话\n  -multiInst            使用独立的 Kladde++ 窗口，而不是正在运行的窗口\n  -openSession 文件     加载命名会话（Kladde++ 或 Notepad++ 的 session.xml）；\n                        不影响自动会话\n  --                    之后的所有内容都是文件名\n  --mcp                 通过 stdin/stdout 的 MCP 服务器（连接到正在运行的编辑器）\n  --screenshot 文件     绘制窗口，保存为 PNG 并退出\n  --help                此帮助\n  --version             显示版本\n\n如果 Kladde++ 已在运行，则在那里打开文件。下列选项则会启动\n独立的窗口，不改变正在运行的窗口：-nosession、-multiInst、\n-openSession、-settingsDir、-fullReadOnly、-fullReadOnlySavingForbidden、\n-notabbar、-titleAdd。除 -settingsDir（独立文件夹）外，这些窗口\n既不读取也不写入主窗口的会话、应急副本、最近文件列表和\n首选项。\n如果另一个 Kladde++ 已在使用相同的首选项文件夹（包括通过链接或\n没有会话总线时），此窗口同样是附加窗口：不会在那里写入任何内容。"
 
@@ -2434,7 +2434,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "“{}”已在 {ms} 毫秒内加载"
 
 #: src/fileio.rs:509
-#: src/main.rs:465
+#: src/main.rs:507
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "要打开 {n} 个文件吗？"
@@ -4145,65 +4145,69 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "已导入 {n} 个宏——并非全部采用"
 
-#: src/main.rs:467
+#: src/main.rs:230
+msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
+msgstr "  --paths               显示设置、会话、数据和翻译所在的位置"
+
+#: src/main.rs:509
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "打开(_O)"
 
-#: src/main.rs:598
+#: src/main.rs:640
 msgid "Einstellungen teilweise ungültig"
 msgstr "首选项部分无效"
 
-#: src/main.rs:601
+#: src/main.rs:643
 msgid "Einstellungen beschädigt"
 msgstr "首选项已损坏"
 
-#: src/main.rs:602
+#: src/main.rs:644
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“不覆盖”：本次会话的更改会写入单独的文件（settings.json.ungespeichert），不会丢失。"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "_Nicht überschreiben"
 msgstr "不覆盖(_D)"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "Einstellungen neu _speichern"
 msgstr "重新保存首选项(_A)"
 
-#: src/main.rs:1322
+#: src/main.rs:1364
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1688
+#: src/main.rs:1730
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ 已在使用此设置文件夹运行：这是一个附加窗口——会话、最近列表和设置保持不变"
 
-#: src/main.rs:1690
+#: src/main.rs:1732
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "附加的 Kladde++ 窗口：主窗口的会话、最近列表和设置保持不变"
 
-#: src/main.rs:394
+#: src/main.rs:436
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "未导入用户自定义语言“{n}”"
 
-#: src/main.rs:466
+#: src/main.rs:508
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "“-r”找到 {n} 个匹配文件{note}。"
 
-#: src/main.rs:476
+#: src/main.rs:518
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”：搜索已截断{note}"
 
-#: src/main.rs:480
+#: src/main.rs:522
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”：没有匹配的文件{note}"
 
-#: src/main.rs:616
+#: src/main.rs:658
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "本次会话的更改保存在“{}”中——settings.json 保持不变。"
@@ -4326,28 +4330,28 @@ msgid "{n} Treffer markiert"
 msgid_plural "{n} Treffer markiert"
 msgstr[0] "已标记 {n} 处匹配"
 
-#: src/mcp.rs:173
-#: src/mcp.rs:179
+#: src/mcp.rs:186
+#: src/mcp.rs:192
 msgid "unbekannt"
 msgstr "未知"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:236
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "缺少 XDG_RUNTIME_DIR——此处无法使用 MCP"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:240
 msgid "ungültiger Socket-Pfad"
 msgstr "无效的套接字路径"
 
-#: src/mcp.rs:233
+#: src/mcp.rs:246
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "另一个 Kladde++ 窗口已在提供 MCP 接口"
 
-#: src/mcp.rs:237
+#: src/mcp.rs:250
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "套接字路径是一个文件夹"
 
-#: src/mcp.rs:177
+#: src/mcp.rs:190
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p}（通过 {me}）"
@@ -8239,26 +8243,26 @@ msgstr "UTF-8（带 BOM）"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "连续的链接太多"
 
-#: src/textio.rs:1169
+#: src/textio.rs:1165
 #: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "是符号链接——未写入"
 
-#: src/textio.rs:1016
+#: src/textio.rs:1006
 msgid "keine normale Datei"
 msgstr "不是普通文件"
 
-#: src/textio.rs:1034
-#: src/textio.rs:1535
-#: src/textio.rs:1581
+#: src/textio.rs:1024
+#: src/textio.rs:1531
+#: src/textio.rs:1577
 msgid "keine temporäre Datei möglich"
 msgstr "无法创建临时文件"
 
-#: src/textio.rs:1337
+#: src/textio.rs:1333
 msgid "ungültiger Ordnername"
 msgstr "无效的文件夹名称"
 
-#: src/textio.rs:1513
+#: src/textio.rs:1509
 msgid "kein Dateiname"
 msgstr "没有文件名"
 
@@ -8312,7 +8316,7 @@ msgstr "目标“{}”不是你自己的普通文件"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "“{}”是一个链接——未写入，保持原样：{e}"
 
-#: src/textio.rs:1355
+#: src/textio.rs:1351
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "“{}”是链接或不是文件夹——未跟随"

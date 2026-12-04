@@ -14,6 +14,8 @@
 #    touched. If mutter does not start, the run STOPS with an error (round 19: it used
 #    to fall back to the real display, and test windows appeared on the desktop).
 #    Only KLADDE_ISOLATED_DISPLAY=real uses the real display, on purpose.
+#    Issue #41: KLADDE_ISOLATED_X11=1 adds an X11 display (Xwayland inside that
+#    headless compositor, :90 or the next free one, no TCP) – DISPLAY is set.
 #  * the runtime folder (Wayland and bus sockets) is a short /tmp/kl.XXXXXX – unix
 #    socket paths are limited to 108 bytes and the project path is long.
 #  * GIO/GTK without gvfs and portals, no accessibility bus.
@@ -183,9 +185,30 @@ else
     fi
     export WAYLAND_DISPLAY=kwl
     export KLADDE_ISOLATED_COMPOSITOR=mutter
+    # issue #41: KLADDE_ISOLATED_X11=1 – an X11 display too: Xwayland (rootful, one
+    # window in the headless compositor), a free number from :90, no TCP
+    if [ "${KLADDE_ISOLATED_X11:-}" = 1 ]; then
+        n=90
+        while [ $n -lt 120 ] && { [ -e "/tmp/.X11-unix/X$n" ] || [ -e "/tmp/.X$n-lock" ]; }; do n=$((n + 1)); done
+        Xwayland ":$n" -geometry "${KLADDE_TEST_MONITOR:-1400x900}" -noreset -nolisten tcp > "$KLADDE_ISOLATED/xwayland.log" 2>&1 &
+        xpid=$!
+        i=0
+        while [ ! -S "/tmp/.X11-unix/X$n" ] && [ $i -lt 100 ]; do sleep 0.1; i=$((i + 1)); done
+        if [ ! -S "/tmp/.X11-unix/X$n" ]; then
+            echo "isolated: ABORT – Xwayland did not start:" >&2
+            tail -n 10 "$KLADDE_ISOLATED/xwayland.log" 2>/dev/null | sed 's/^/  xwayland: /' >&2
+            kill "$xpid" "$mpid" 2>/dev/null
+            exit 3
+        fi
+        export DISPLAY=":$n"
+    fi
 fi
 "$@"
 rc=$?
+if [ -n "${xpid:-}" ]; then
+    kill "$xpid" 2>/dev/null
+    wait "$xpid" 2>/dev/null
+fi
 if [ -n "$mpid" ]; then
     kill "$mpid" 2>/dev/null
     wait "$mpid" 2>/dev/null

@@ -50,6 +50,7 @@ fn active() -> &'static Catalog {
                 lang: "en".into(),
                 map: parse_po(po).into_iter().filter(|(i, s)| !i.is_empty() && !s.is_empty()).collect(),
                 plurals: parse_po_plurals(po),
+                source: None,
             }
         });
     }
@@ -129,6 +130,8 @@ pub struct Catalog {
     /// Korrekturrunde N (9): the plural forms (msgstr[0], msgstr[1], …) by the
     /// singular msgid – ngettext
     pub plurals: HashMap<String, Vec<String>>,
+    /// issue #41: the .mo file it was read from (None: built in, or German)
+    pub source: Option<PathBuf>,
 }
 
 /// The language for the person: "de" or "en".
@@ -469,13 +472,14 @@ pub fn init() {
 pub fn catalog() -> &'static Catalog {
     CATALOG.get_or_init(|| {
         let lang = wanted_language();
-        let mut c = Catalog { lang: lang.clone(), map: HashMap::new(), plurals: HashMap::new() };
+        let mut c = Catalog { lang: lang.clone(), map: HashMap::new(), plurals: HashMap::new(), source: None };
         if lang != "de" {
             for d in locale_dirs() {
                 let p = d.join(&lang).join("LC_MESSAGES").join(format!("{DOMAIN}.mo"));
                 if let Some((m, pl)) = std::fs::read(&p).ok().and_then(|b| read_mo(&b).map(|m| (m, read_mo_plurals(&b)))) {
                     c.map = m;
                     c.plurals = pl;
+                    c.source = Some(p);
                     break;
                 }
             }

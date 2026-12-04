@@ -33,6 +33,8 @@ pub struct Cmd {
     pub new_tab: bool,
     pub help: bool,
     pub version: bool,
+    /// issue #41: `--paths` – where settings, session, data and translations are
+    pub paths: bool,
     pub mcp: bool,
     pub screenshot: Option<String>,
     /// unknown options (reported, otherwise ignored)
@@ -258,6 +260,7 @@ pub fn parse(args: &[String], exists: impl Fn(&str) -> bool) -> Cmd {
                 "--mcp" => c.mcp = true,
                 "--help" | "-h" | "-help" | "--hilfe" => c.help = true,
                 "--version" | "-v" => c.version = true,
+                "--paths" => c.paths = true,
                 "--screenshot" => {
                     c.screenshot = args.get(i).cloned();
                     i += 1;

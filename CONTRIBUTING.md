@@ -98,6 +98,32 @@ What that does and does not cover:
 3. `python3 tools/gen_crate_licenses.py --check` and `python3 tools/gen_appdata.py --check`
    say "up to date"; the version in `Cargo.toml` and the metainfo `<releases>` match.
 4. The screenshots in `data/screenshots/` are current (`tools/make-screenshots.sh`).
+5. Tag the release (`git tag vX.Y.Z`, pushed with the commit), then make every artifact
+   in one folder – nothing is uploaded by the script (issue #41):
+
+   ```sh
+   sh tools/make-release.sh --ref vX.Y.Z --out ~/kladde-release-X.Y.Z
+   ```
+
+   It writes, reproducibly (the same tag gives the same bytes):
+   - `kladde-X.Y.Z.tar.gz` (source) and `kladde-X.Y.Z-vendor.tar.xz` (the vendored crates –
+     RPM, AUR package and AppImage build offline with them),
+   - `kladde-X.Y.Z-1.fcNN.src.rpm` and the RPM built from it **without network**,
+   - `Kladde-X.Y.Z-x86_64.AppImage` and `Kladde-X.Y.Z-x86_64.AppImage.zsync`,
+   - `aur/PKGBUILD` and `aur/.SRCINFO` with the checksums of the two tarballs,
+   - `SHA256SUMS`.
+6. Check the packages in containers (rootless podman; nothing is installed on the host):
+   `sh tools/check-packages41.sh ~/kladde-release-X.Y.Z` (Fedora 43 and 45: offline
+   rebuild, rpmlint, install, upgrade, removal; Arch: makepkg) and
+   `sh tools/check-paths41.sh ~/kladde-release-X.Y.Z/Kladde-X.Y.Z-x86_64.AppImage`.
+7. Attach to the GitHub release: both tarballs, the RPM, the AppImage and its `.zsync`,
+   `SHA256SUMS`. (The AppImage finds updates through the `.zsync` of the latest release.)
+8. COPR: `copr-cli build lufi77/kladde ~/kladde-release-X.Y.Z/kladde-X.Y.Z-1.fcNN.src.rpm`
+   (or let COPR build from the tag with `.copr/Makefile`, "make srpm"). Fedora users of
+   `dnf copr enable lufi77/kladde` – and of the release RPM, which brings the same
+   repository file – get the update with `dnf upgrade` / GNOME Software.
+9. AUR: copy `aur/PKGBUILD` and `aur/.SRCINFO` into the AUR repository of `kladde`, commit,
+   push.
 
 By contributing you agree that your contribution is published under the
 GPL-3.0-or-later, like the rest of Kladde++.

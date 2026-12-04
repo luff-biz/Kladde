@@ -642,44 +642,44 @@ msgid_plural "{first} … ({lines} Zeilen)"
 msgstr[0] "{first} … ({lines} γραμμή)"
 msgstr[1] "{first} … ({lines} γραμμές)"
 
-#: src/cmdline.rs:265
+#: src/cmdline.rs:268
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "Το --screenshot χρειάζεται όνομα αρχείου"
 
-#: src/cmdline.rs:285
+#: src/cmdline.rs:288
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "Το -settingsDir= χρειάζεται φάκελο (π.χ. -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:301
+#: src/cmdline.rs:304
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "Το -openSession χρειάζεται αρχείο συνεδρίας"
 
-#: src/cmdline.rs:104
+#: src/cmdline.rs:106
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "σταμάτησε μετά από {max_dirs} φακέλους"
 
-#: src/cmdline.rs:109
+#: src/cmdline.rs:111
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "σταμάτησε μετά από {} δ"
 
-#: src/cmdline.rs:127
+#: src/cmdline.rs:129
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "σταμάτησε μετά από {} αρχεία"
 
-#: src/cmdline.rs:292
+#: src/cmdline.rs:295
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "“{a}”: το -p χρειάζεται θέση byte ως αριθμό από 0 (π.χ. -p1500)"
 
-#: src/cmdline.rs:307
+#: src/cmdline.rs:310
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "Άγνωστη επιλογή “{a}” (αγνοήθηκε)"
 
-#: src/cmdline.rs:325
+#: src/cmdline.rs:328
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "Χρήση: kladde [OPTIONS] [FILES …]\n\n  file:line[:column]    άνοιγμα του αρχείου και μετάβαση στη γραμμή (και στήλη)\n  -n<line>              μετάβαση στη γραμμή (π.χ. -n120)\n  -c<column>            μετάβαση στη στήλη (π.χ. -c5)\n  -l<language>          γλώσσα επισήμανσης σύνταξης (π.χ. -lpython)\n  -p<position>          μετάβαση στη θέση byte (π.χ. -p1500)\n  -ro                   άνοιγμα των αρχείων μόνο για ανάγνωση\n  -fullReadOnly         κάθε αρχείο αυτής της εκτέλεσης μόνο για ανάγνωση (και όσα ανοίγουν αργότερα)\n  -fullReadOnlySavingForbidden\n                        όπως το -fullReadOnly, και η αποθήκευση κλειδώνει εντελώς\n  -udl=NAME             εισαγμένη γλώσσα (ορισμένη από τον χρήστη) με το όνομά της\n  -titleAdd=TEXT        προσθήκη κειμένου στον τίτλο του παραθύρου\n  -settingsDir=FOLDER   όλες οι ρυθμίσεις στον FOLDER (φορητό· δικό του\n                        παράθυρο, η συνεδρία του κύριου παραθύρου μένει ανέγγιχτη)\n  -r                    αναζήτηση των μοτίβων ονομάτων αρχείων και σε υποφακέλους\n                        (π.χ. -r \"src/*.rs\"· ρωτά από 50 αρχεία· το πολύ\n                        1000 αρχεία, 20 000 φάκελοι, 5 δ· χωρίς συνδεδεμένους φακέλους)\n  -monitor              παρακολούθηση των αρχείων (όπως “tail -f”)\n  -quickPrint           εκτύπωση – χωρίς τον διάλογο αν είχε επιλεγεί εκτυπωτής\n  -notabbar             χωρίς τη γραμμή καρτελών\n  -loadingTime          εμφάνιση του χρόνου ανοίγματος\n  --new                 άνοιγμα νέας κενής καρτέλας\n  -nosession            ούτε φόρτωση ούτε αντικατάσταση της τελευταίας συνεδρίας\n  -multiInst            δικό του παράθυρο Kladde++ αντί για το τρέχον\n  -openSession FILE     φόρτωση ονομασμένης συνεδρίας (Kladde++ ή session.xml του Notepad++)·\n                        η αυτόματη συνεδρία μένει ανέγγιχτη\n  --                    ό,τι ακολουθεί είναι όνομα αρχείου\n  --mcp                 διακομιστής MCP μέσω stdin/stdout (συνδέεται με τον τρέχοντα επεξεργαστή)\n  --screenshot FILE     σχεδίαση του παραθύρου, αποθήκευση ως PNG και έξοδος\n  --help                αυτή η βοήθεια\n  --version             εμφάνιση της έκδοσης\n\nΑν το Kladde++ εκτελείται ήδη, ανοίγει τα αρχεία εκεί. Αυτές οι επιλογές ξεκινούν\nαντίθετα δικό τους παράθυρο και αφήνουν το τρέχον αμετάβλητο: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Εκτός από το -settingsDir (δικός του φάκελος), αυτά τα παράθυρα\nούτε διαβάζουν ούτε γράφουν τη συνεδρία, τα αντίγραφα έκτακτης ανάγκης, τη λίστα πρόσφατων ή τις\nρυθμίσεις του κύριου παραθύρου.\nΑν άλλο Kladde++ χρησιμοποιεί ήδη τον ίδιο φάκελο ρυθμίσεων (και μέσω συνδέσμου ή\nχωρίς δίαυλο συνεδρίας), αυτό το παράθυρο είναι επίσης πρόσθετο: δεν γράφει τίποτα εκεί."
 
@@ -2444,7 +2444,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "Το “{}” φορτώθηκε σε {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:465
+#: src/main.rs:507
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Άνοιγμα {n} αρχείων;"
@@ -4165,65 +4165,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} μακροεντολή εισήχθη – δεν μεταφέρθηκαν όλα"
 msgstr[1] "{n} μακροεντολές εισήχθησαν – δεν μεταφέρθηκαν όλα"
 
-#: src/main.rs:467
+#: src/main.rs:230
+msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
+msgstr "  --paths               εμφάνιση του πού βρίσκονται ρυθμίσεις, συνεδρία, δεδομένα και μεταφράσεις"
+
+#: src/main.rs:509
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "Άνοιγμα(_O)"
 
-#: src/main.rs:598
+#: src/main.rs:640
 msgid "Einstellungen teilweise ungültig"
 msgstr "Οι προτιμήσεις είναι εν μέρει άκυρες"
 
-#: src/main.rs:601
+#: src/main.rs:643
 msgid "Einstellungen beschädigt"
 msgstr "Οι προτιμήσεις είναι κατεστραμμένες"
 
-#: src/main.rs:602
+#: src/main.rs:644
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“Χωρίς αντικατάσταση”: οι αλλαγές αυτής της συνεδρίας πηγαίνουν σε δικό τους αρχείο (settings.json.ungespeichert) και δεν χάνονται."
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "_Nicht überschreiben"
 msgstr "Χωρίς αντικατάσταση(_D)"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "Einstellungen neu _speichern"
 msgstr "Αποθήκευση των προτιμήσεων ξανά(_A)"
 
-#: src/main.rs:1322
+#: src/main.rs:1364
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1688
+#: src/main.rs:1730
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Το Kladde++ εκτελείται ήδη με αυτόν τον φάκελο ρυθμίσεων: αυτό είναι πρόσθετο παράθυρο – συνεδρία, λίστα πρόσφατων και ρυθμίσεις μένουν αμετάβλητα"
 
-#: src/main.rs:1690
+#: src/main.rs:1732
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Πρόσθετο παράθυρο Kladde++: η συνεδρία, η λίστα πρόσφατων και οι ρυθμίσεις του κύριου παραθύρου μένουν αμετάβλητες"
 
-#: src/main.rs:394
+#: src/main.rs:436
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Η γλώσσα χρήστη “{n}” δεν έχει εισαχθεί"
 
-#: src/main.rs:466
+#: src/main.rs:508
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "Το “-r” βρήκε {n} αντίστοιχα αρχεία{note}."
 
-#: src/main.rs:476
+#: src/main.rs:518
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: η αναζήτηση περικόπηκε{note}"
 
-#: src/main.rs:480
+#: src/main.rs:522
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: κανένα αντίστοιχο αρχείο{note}"
 
-#: src/main.rs:616
+#: src/main.rs:658
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Οι αλλαγές αυτής της συνεδρίας κρατιούνται στο “{}” – το settings.json μένει ανέγγιχτο."
@@ -4347,28 +4351,28 @@ msgid_plural "{n} Treffer markiert"
 msgstr[0] "Σημειώθηκε {n} αποτέλεσμα"
 msgstr[1] "Σημειώθηκαν {n} αποτελέσματα"
 
-#: src/mcp.rs:173
-#: src/mcp.rs:179
+#: src/mcp.rs:186
+#: src/mcp.rs:192
 msgid "unbekannt"
 msgstr "άγνωστο"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:236
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "Λείπει το XDG_RUNTIME_DIR – το MCP δεν είναι δυνατό εδώ"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:240
 msgid "ungültiger Socket-Pfad"
 msgstr "μη έγκυρη διαδρομή υποδοχής"
 
-#: src/mcp.rs:233
+#: src/mcp.rs:246
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "άλλο παράθυρο του Kladde++ παρέχει ήδη τη διεπαφή MCP"
 
-#: src/mcp.rs:237
+#: src/mcp.rs:250
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Η διαδρομή υποδοχής είναι φάκελος"
 
-#: src/mcp.rs:177
+#: src/mcp.rs:190
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (μέσω {me})"
@@ -8283,26 +8287,26 @@ msgstr "UTF-8 με BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "πάρα πολλοί σύνδεσμοι στη σειρά"
 
-#: src/textio.rs:1169
+#: src/textio.rs:1165
 #: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "είναι συμβολικός σύνδεσμος – δεν γράφτηκε"
 
-#: src/textio.rs:1016
+#: src/textio.rs:1006
 msgid "keine normale Datei"
 msgstr "όχι κανονικό αρχείο"
 
-#: src/textio.rs:1034
-#: src/textio.rs:1535
-#: src/textio.rs:1581
+#: src/textio.rs:1024
+#: src/textio.rs:1531
+#: src/textio.rs:1577
 msgid "keine temporäre Datei möglich"
 msgstr "δεν είναι δυνατό προσωρινό αρχείο"
 
-#: src/textio.rs:1337
+#: src/textio.rs:1333
 msgid "ungültiger Ordnername"
 msgstr "μη έγκυρο όνομα φακέλου"
 
-#: src/textio.rs:1513
+#: src/textio.rs:1509
 msgid "kein Dateiname"
 msgstr "κανένα όνομα αρχείου"
 
@@ -8356,7 +8360,7 @@ msgstr "ο στόχος “{}” δεν είναι δικό σας κανονι�
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "Το “{}” είναι σύνδεσμος – δεν γράφτηκε, μένει ως έχει: {e}"
 
-#: src/textio.rs:1355
+#: src/textio.rs:1351
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "Το “{}” είναι σύνδεσμος ή όχι φάκελος – δεν ακολουθήθηκε"

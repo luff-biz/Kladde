@@ -18,6 +18,42 @@ einige Farbschemata sind aus Notepad++ bzw. nppThemes umgewandelt – Lizenzen i
 
 ## Installation
 
+Kladde++ braucht **libadwaita 1.8 oder neuer** (GNOME 49 und später): Fedora 43+, Arch
+Linux, aktuelles openSUSE Tumbleweed. Ubuntu 24.04 und andere ältere Systeme sind für die
+Pakete zu alt – dort das Flatpak nehmen, es bringt seine eigene GNOME-Laufzeit mit.
+
+### Fedora (bevorzugt)
+
+```sh
+sudo dnf copr enable lufi77/kladde
+sudo dnf install kladde
+```
+
+Updates kommen dann mit `dnf upgrade` und in GNOME Software. Lieber per Doppelklick? Das RPM
+von der [Release-Seite](https://github.com/luff-biz/Kladde/releases) herunterladen und
+öffnen – es bringt dieselbe Update-Quelle mit (die Repository-Datei, die `dnf copr enable`
+schreibt), spätere Updates kommen also genauso.
+
+### Arch Linux (AUR)
+
+Das AUR-Paket `kladde` mit dem AUR-Helfer installieren (z. B. `paru -S kladde`) oder aus
+`packaging/aur/PKGBUILD` mit `makepkg -si` bauen.
+
+### AppImage (andere Distributionen)
+
+`Kladde-<Version>-x86_64.AppImage` von der Release-Seite laden (etwa 50 MB: GTK 4,
+libadwaita, GtkSourceView 5 und libspelling sind enthalten), ausführbar machen und starten –
+Wayland und X11 funktionieren beide.
+[AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) findet neue Versionen
+über die `.zsync`-Datei des neuesten Releases.
+
+```sh
+chmod +x Kladde-*-x86_64.AppImage
+./Kladde-*-x86_64.AppImage
+```
+
+### Flatpak
+
 Kladde++ ist noch nicht auf Flathub. Das Flatpak wird aus diesem Repository gebaut und
 installiert:
 

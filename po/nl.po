@@ -642,44 +642,44 @@ msgid_plural "{first} … ({lines} Zeilen)"
 msgstr[0] "{first} … ({lines} regel)"
 msgstr[1] "{first} … ({lines} regels)"
 
-#: src/cmdline.rs:265
+#: src/cmdline.rs:268
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "--screenshot heeft een bestandsnaam nodig"
 
-#: src/cmdline.rs:285
+#: src/cmdline.rs:288
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "-settingsDir= heeft een map nodig (bijv. -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:301
+#: src/cmdline.rs:304
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "-openSession heeft een sessiebestand nodig"
 
-#: src/cmdline.rs:104
+#: src/cmdline.rs:106
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "gestopt na {max_dirs} mappen"
 
-#: src/cmdline.rs:109
+#: src/cmdline.rs:111
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "gestopt na {} s"
 
-#: src/cmdline.rs:127
+#: src/cmdline.rs:129
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "gestopt na {} bestanden"
 
-#: src/cmdline.rs:292
+#: src/cmdline.rs:295
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "„{a}”: -p heeft een bytepositie als getal vanaf 0 nodig (bijv. -p1500)"
 
-#: src/cmdline.rs:307
+#: src/cmdline.rs:310
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "Onbekende optie „{a}” (genegeerd)"
 
-#: src/cmdline.rs:325
+#: src/cmdline.rs:328
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "Gebruik: kladde [OPTIES] [BESTANDEN …]\n\n  bestand:regel[:kolom]  het bestand openen en naar de regel (en kolom) gaan\n  -n<regel>             naar de regel gaan (bijv. -n120)\n  -c<kolom>             naar de kolom gaan (bijv. -c5)\n  -l<taal>              taal van de syntaxiskleuring (bijv. -lpython)\n  -p<positie>           naar de bytepositie gaan (bijv. -p1500)\n  -ro                   de bestanden alleen-lezen openen\n  -fullReadOnly         alle bestanden van deze sessie alleen-lezen (ook later geopende)\n  -fullReadOnlySavingForbidden\n                        zoals -fullReadOnly, en opslaan is volledig geblokkeerd\n  -udl=NAAM             geïmporteerde (gebruikergedefinieerde) taal op naam\n  -titleAdd=TEKST       tekst aan de venstertitel toevoegen\n  -settingsDir=MAP      de hele configuratie in MAP (draagbaar; een eigen\n                        venster, de sessie van het hoofdvenster blijft onaangeroerd)\n  -r                    de bestandsnaampatronen ook in submappen zoeken\n                        (bijv. -r \"src/*.rs\"; vraagt vanaf 50 bestanden; hoogstens\n                        1000 bestanden, 20 000 mappen, 5 s; geen gekoppelde mappen)\n  -monitor              de bestanden volgen (zoals „tail -f”)\n  -quickPrint           afdrukken – zonder dialoog als al een printer gekozen is\n  -notabbar             zonder tabbladbalk\n  -loadingTime          tonen hoe lang het openen duurde\n  --new                 een nieuw leeg tabblad openen\n  -nosession            de laatste sessie niet laden en niet overschrijven\n  -multiInst            een eigen Kladde++-venster in plaats van het lopende\n  -openSession BESTAND  een benoemde sessie laden (Kladde++ of session.xml van Notepad++);\n                        de automatische sessie blijft onaangeroerd\n  --                    alles daarna is een bestandsnaam\n  --mcp                 MCP-server via stdin/stdout (verbindt met de lopende editor)\n  --screenshot BESTAND  het venster tekenen, als PNG opslaan en afsluiten\n  --help                deze hulp\n  --version             de versie tonen\n\nAls Kladde++ al loopt, opent het de bestanden daar. Deze opties starten in plaats\ndaarvan een eigen venster en laten het lopende ongewijzigd: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Behalve -settingsDir (een eigen map) lezen en schrijven\ndeze vensters de sessie, de noodkopieën, de lijst met recente bestanden en de\nvoorkeuren van het hoofdvenster niet.\nGebruikt een andere Kladde++ al dezelfde voorkeurenmap (ook via een koppeling of\nzonder sessiebus), dan is dit venster ook een extra venster: het schrijft daar niets."
 
@@ -2444,7 +2444,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}” geladen in {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:465
+#: src/main.rs:507
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} bestanden openen?"
@@ -4165,65 +4165,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro geïmporteerd – niet alles overgenomen"
 msgstr[1] "{n} macro's geïmporteerd – niet alles overgenomen"
 
-#: src/main.rs:467
+#: src/main.rs:230
+msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
+msgstr "  --paths               tonen waar instellingen, sessie, gegevens en vertalingen staan"
+
+#: src/main.rs:509
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Openen"
 
-#: src/main.rs:598
+#: src/main.rs:640
 msgid "Einstellungen teilweise ungültig"
 msgstr "Voorkeuren deels ongeldig"
 
-#: src/main.rs:601
+#: src/main.rs:643
 msgid "Einstellungen beschädigt"
 msgstr "Voorkeuren beschadigd"
 
-#: src/main.rs:602
+#: src/main.rs:644
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "‘Niet overschrijven’: de wijzigingen van deze sessie gaan naar een eigen bestand (settings.json.ungespeichert) en gaan niet verloren."
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "_Nicht überschreiben"
 msgstr "_Niet overschrijven"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "Einstellungen neu _speichern"
 msgstr "Voorkeuren _opnieuw opslaan"
 
-#: src/main.rs:1322
+#: src/main.rs:1364
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1688
+#: src/main.rs:1730
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ draait al met deze instellingenmap: dit is een extra venster – sessie, recente lijst en instellingen blijven ongewijzigd"
 
-#: src/main.rs:1690
+#: src/main.rs:1732
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Extra Kladde++-venster: de sessie, de recente lijst en de instellingen van het hoofdvenster blijven ongewijzigd"
 
-#: src/main.rs:394
+#: src/main.rs:436
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Gebruikergedefinieerde taal ‘{n}’ wordt niet geïmporteerd"
 
-#: src/main.rs:466
+#: src/main.rs:508
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "‘-r’ vond {n} passende bestanden{note}."
 
-#: src/main.rs:476
+#: src/main.rs:518
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "‘-r’: zoeken ingekort{note}"
 
-#: src/main.rs:480
+#: src/main.rs:522
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "‘-r’: geen passende bestanden{note}"
 
-#: src/main.rs:616
+#: src/main.rs:658
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Wijzigingen van deze sessie worden bewaard in ‘{}’ – settings.json blijft onaangeroerd."
@@ -4347,28 +4351,28 @@ msgid_plural "{n} Treffer markiert"
 msgstr[0] "{n} overeenkomst gemarkeerd"
 msgstr[1] "{n} overeenkomsten gemarkeerd"
 
-#: src/mcp.rs:173
-#: src/mcp.rs:179
+#: src/mcp.rs:186
+#: src/mcp.rs:192
 msgid "unbekannt"
 msgstr "onbekend"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:236
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR ontbreekt – MCP is hier niet mogelijk"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:240
 msgid "ungültiger Socket-Pfad"
 msgstr "ongeldig socketpad"
 
-#: src/mcp.rs:233
+#: src/mcp.rs:246
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "een ander Kladde++-venster biedt de MCP-interface al aan"
 
-#: src/mcp.rs:237
+#: src/mcp.rs:250
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Het socketpad is een map"
 
-#: src/mcp.rs:177
+#: src/mcp.rs:190
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (via {me})"
@@ -8283,26 +8287,26 @@ msgstr "UTF-8 met BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "te veel koppelingen achter elkaar"
 
-#: src/textio.rs:1169
+#: src/textio.rs:1165
 #: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "is een symbolische koppeling – niet geschreven"
 
-#: src/textio.rs:1016
+#: src/textio.rs:1006
 msgid "keine normale Datei"
 msgstr "geen gewoon bestand"
 
-#: src/textio.rs:1034
-#: src/textio.rs:1535
-#: src/textio.rs:1581
+#: src/textio.rs:1024
+#: src/textio.rs:1531
+#: src/textio.rs:1577
 msgid "keine temporäre Datei möglich"
 msgstr "geen tijdelijk bestand mogelijk"
 
-#: src/textio.rs:1337
+#: src/textio.rs:1333
 msgid "ungültiger Ordnername"
 msgstr "ongeldige mapnaam"
 
-#: src/textio.rs:1513
+#: src/textio.rs:1509
 msgid "kein Dateiname"
 msgstr "geen bestandsnaam"
 
@@ -8356,7 +8360,7 @@ msgstr "het doel ‘{}’ is geen gewoon bestand van uzelf"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "‘{}’ is een koppeling – niet geschreven, blijft zoals het is: {e}"
 
-#: src/textio.rs:1355
+#: src/textio.rs:1351
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "‘{}’ is een koppeling of geen map – niet gevolgd"

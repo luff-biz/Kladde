@@ -649,44 +649,44 @@ msgstr[0] "{first} … ({lines} řádek)"
 msgstr[1] "{first} … ({lines} řádky)"
 msgstr[2] "{first} … ({lines} řádků)"
 
-#: src/cmdline.rs:265
+#: src/cmdline.rs:268
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "--screenshot vyžaduje název souboru"
 
-#: src/cmdline.rs:285
+#: src/cmdline.rs:288
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "-settingsDir= vyžaduje složku (např. -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:301
+#: src/cmdline.rs:304
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "-openSession vyžaduje soubor relace"
 
-#: src/cmdline.rs:104
+#: src/cmdline.rs:106
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "zastaveno po {max_dirs} složkách"
 
-#: src/cmdline.rs:109
+#: src/cmdline.rs:111
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "zastaveno po {} s"
 
-#: src/cmdline.rs:127
+#: src/cmdline.rs:129
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "zastaveno po {} souborech"
 
-#: src/cmdline.rs:292
+#: src/cmdline.rs:295
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "„{a}“: -p vyžaduje pozici bajtu jako číslo od 0 (např. -p1500)"
 
-#: src/cmdline.rs:307
+#: src/cmdline.rs:310
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "Neznámá volba „{a}“ (ignorována)"
 
-#: src/cmdline.rs:325
+#: src/cmdline.rs:328
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "Použití: kladde [VOLBY] [SOUBORY …]\n\n  soubor:řádek[:sloupec]  otevřít soubor a přejít na řádek (a sloupec)\n  -n<řádek>             přejít na řádek (např. -n120)\n  -c<sloupec>           přejít na sloupec (např. -c5)\n  -l<jazyk>             jazyk zvýrazňování syntaxe (např. -lpython)\n  -p<pozice>            přejít na pozici bajtu (např. -p1500)\n  -ro                   otevřít soubory jen pro čtení\n  -fullReadOnly         všechny soubory tohoto spuštění jen pro čtení (i později otevřené)\n  -fullReadOnlySavingForbidden\n                        jako -fullReadOnly a navíc je ukládání zcela zablokováno\n  -udl=NÁZEV            importovaný (uživatelsky definovaný) jazyk podle názvu\n  -titleAdd=TEXT        přidat text k titulku okna\n  -settingsDir=SLOŽKA   celá konfigurace ve SLOŽCE (přenosná; vlastní okno,\n                        relace hlavního okna zůstane nedotčena)\n  -r                    hledat vzory názvů souborů i v podsložkách\n                        (např. -r \"src/*.rs\"; od 50 souborů se ptá; nejvýše\n                        1000 souborů, 20 000 složek, 5 s; bez propojených složek)\n  -monitor              sledovat soubory (jako „tail -f“)\n  -quickPrint           tisknout – bez dialogu, pokud už byla tiskárna zvolena\n  -notabbar             bez lišty karet\n  -loadingTime          ukázat, jak dlouho trvalo otevření\n  --new                 otevřít novou prázdnou kartu\n  -nosession            nenačítat ani nepřepisovat poslední relaci\n  -multiInst            vlastní okno Kladde++ místo běžícího\n  -openSession SOUBOR   načíst pojmenovanou relaci (Kladde++ nebo session.xml z Notepad++);\n                        automatická relace zůstane nedotčena\n  --                    vše další jsou názvy souborů\n  --mcp                 server MCP přes stdin/stdout (připojí se k běžícímu editoru)\n  --screenshot SOUBOR   vykreslit okno, uložit jako PNG a skončit\n  --help                tato nápověda\n  --version             zobrazit verzi\n\nPokud Kladde++ už běží, otevře soubory tam. Tyto volby místo toho spustí\nvlastní okno a běžící nechají beze změny: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Kromě -settingsDir (vlastní složka) tato okna\nnečtou ani nezapisují relaci, nouzové kopie, seznam nedávných souborů ani\npředvolby hlavního okna.\nPokud jiný Kladde++ už používá stejnou složku předvoleb (i přes odkaz nebo\nbez sběrnice relace), je toto okno také další: nic tam nezapisuje."
 
@@ -2454,7 +2454,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}“ načten za {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:465
+#: src/main.rs:507
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Otevřít {n} souborů?"
@@ -4185,65 +4185,69 @@ msgstr[0] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[1] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[2] "Importovaná makra: {n} – nepřevzato vše"
 
-#: src/main.rs:467
+#: src/main.rs:230
+msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
+msgstr "  --paths               ukázat, kde jsou nastavení, relace, data a překlady"
+
+#: src/main.rs:509
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Otevřít"
 
-#: src/main.rs:598
+#: src/main.rs:640
 msgid "Einstellungen teilweise ungültig"
 msgstr "Předvolby částečně neplatné"
 
-#: src/main.rs:601
+#: src/main.rs:643
 msgid "Einstellungen beschädigt"
 msgstr "Předvolby poškozeny"
 
-#: src/main.rs:602
+#: src/main.rs:644
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Nepřepisovat“: změny z této relace jdou do vlastního souboru (settings.json.ungespeichert) a neztratí se."
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "_Nicht überschreiben"
 msgstr "_Nepřepisovat"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "Einstellungen neu _speichern"
 msgstr "Uložit předvolby _znovu"
 
-#: src/main.rs:1322
+#: src/main.rs:1364
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1688
+#: src/main.rs:1730
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ už běží s touto složkou nastavení: toto je další okno – relace, seznam nedávných a nastavení zůstávají beze změny"
 
-#: src/main.rs:1690
+#: src/main.rs:1732
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Další okno Kladde++: relace, seznam nedávných a nastavení hlavního okna zůstávají beze změny"
 
-#: src/main.rs:394
+#: src/main.rs:436
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Uživatelsky definovaný jazyk „{n}“ se neimportuje"
 
-#: src/main.rs:466
+#: src/main.rs:508
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "„-r“ našel odpovídající soubory: {n}{note}."
 
-#: src/main.rs:476
+#: src/main.rs:518
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r“: hledání zkráceno{note}"
 
-#: src/main.rs:480
+#: src/main.rs:522
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r“: žádné odpovídající soubory{note}"
 
-#: src/main.rs:616
+#: src/main.rs:658
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Změny z této relace se uchovávají v „{}“ – settings.json zůstává nedotčen."
@@ -4368,28 +4372,28 @@ msgstr[0] "Označen {n} výskyt"
 msgstr[1] "Označeny {n} výskyty"
 msgstr[2] "Označeno {n} výskytů"
 
-#: src/mcp.rs:173
-#: src/mcp.rs:179
+#: src/mcp.rs:186
+#: src/mcp.rs:192
 msgid "unbekannt"
 msgstr "neznámý"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:236
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "Chybí XDG_RUNTIME_DIR – MCP zde není možné"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:240
 msgid "ungültiger Socket-Pfad"
 msgstr "neplatná cesta k soketu"
 
-#: src/mcp.rs:233
+#: src/mcp.rs:246
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "rozhraní MCP už poskytuje jiné okno Kladde++"
 
-#: src/mcp.rs:237
+#: src/mcp.rs:250
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Cesta k soketu je složka"
 
-#: src/mcp.rs:177
+#: src/mcp.rs:190
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (přes {me})"
@@ -8327,26 +8331,26 @@ msgstr "UTF-8 s BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "příliš mnoho odkazů za sebou"
 
-#: src/textio.rs:1169
+#: src/textio.rs:1165
 #: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "je symbolický odkaz – nezapsáno"
 
-#: src/textio.rs:1016
+#: src/textio.rs:1006
 msgid "keine normale Datei"
 msgstr "není běžný soubor"
 
-#: src/textio.rs:1034
-#: src/textio.rs:1535
-#: src/textio.rs:1581
+#: src/textio.rs:1024
+#: src/textio.rs:1531
+#: src/textio.rs:1577
 msgid "keine temporäre Datei möglich"
 msgstr "dočasný soubor není možný"
 
-#: src/textio.rs:1337
+#: src/textio.rs:1333
 msgid "ungültiger Ordnername"
 msgstr "neplatný název složky"
 
-#: src/textio.rs:1513
+#: src/textio.rs:1509
 msgid "kein Dateiname"
 msgstr "bez názvu souboru"
 
@@ -8400,7 +8404,7 @@ msgstr "cíl „{}“ není váš běžný soubor"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "„{}“ je odkaz – nezapsáno, zůstává, jak je: {e}"
 
-#: src/textio.rs:1355
+#: src/textio.rs:1351
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "„{}“ je odkaz nebo to není složka – nenásledováno"

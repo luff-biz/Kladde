@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Kladde++ – Arch Linux package (issue #41). Builds offline from the release
+# tarball and the tarball of vendored crates. tools/make-release.sh fills in the
+# version and the checksums (and writes .SRCINFO) for each release.
+pkgname=kladde
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Native GNOME text and code editor inspired by Notepad++'
+arch=('x86_64' 'aarch64')
+url='https://github.com/luff-biz/Kladde'
+license=('GPL-3.0-or-later' 'MIT' 'Apache-2.0' 'Unlicense' 'Zlib' 'BSD-3-Clause' 'Unicode-3.0')
+depends=('gtk4' 'libadwaita' 'gtksourceview5' 'libspelling' 'glib2' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+makedepends=('cargo' 'gettext')
+options=('!lto')
+source=("$url/releases/download/v$pkgver/kladde-$pkgver.tar.gz"
+        "$url/releases/download/v$pkgver/kladde-$pkgver-vendor.tar.xz")
+sha256sums=('SKIP'
+            'SKIP')
+
+prepare() {
+  cd "kladde-$pkgver"
+  ln -sfn "$srcdir/vendor" vendor
+  mkdir -p .cargo
+  cat > .cargo/config.toml << 'EOF'
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+EOF
+}
+
+build() {
+  cd "kladde-$pkgver"
+  export CARGO_TARGET_DIR=target
+  cargo build --release --locked --offline
+}
+
+check() {
+  cd "kladde-$pkgver"
+  ./target/release/kladde-gtk --version | grep -qx "kladde $pkgver"
+}
+
+package() {
+  cd "kladde-$pkgver"
+  sh packaging/install.sh --destdir "$pkgdir" --prefix /usr --bindir target/release
+}

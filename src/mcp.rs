@@ -129,9 +129,24 @@ pub struct Server {
 
 /// The JSON snippet an MCP client needs to use this editor.
 pub fn client_config() -> String {
+    let (cmd, args) = mcp_command();
+    serde_json::to_string_pretty(&json!({
+        "mcpServers": { "kladde": { "command": cmd, "args": args } }
+    }))
+    .unwrap_or_default()
+}
+
+/// The command an MCP client starts: `flatpak run …` in the Flatpak, the
+/// AppImage file itself from an AppImage (issue #41: the program inside lives
+/// in a mount that changes with every start), else the launcher next to this
+/// program.
+pub fn mcp_command() -> (String, Vec<String>) {
     let in_flatpak = std::env::var("FLATPAK_ID").map(|s| !s.is_empty()).unwrap_or(false);
-    let (cmd, args) = if in_flatpak {
+    let appimage = std::env::var("APPIMAGE").ok().filter(|p| !p.is_empty() && std::path::Path::new(p).is_file());
+    if in_flatpak {
         ("flatpak".to_string(), vec!["run".to_string(), "app.kladde.Kladde".to_string(), "--mcp".to_string()])
+    } else if let Some(a) = appimage {
+        (a, vec!["--mcp".to_string()])
     } else {
         // the small launcher next to this program handles --mcp without loading GTK
         let exe = std::env::current_exe()
@@ -147,9 +162,7 @@ pub fn client_config() -> String {
             .map(|p| p.display().to_string())
             .unwrap_or_else(|| "kladde".into());
         (exe, vec!["--mcp".to_string()])
-    };
-    let v = json!({ "mcpServers": { "kladde": { "command": cmd, "args": args } } });
-    serde_json::to_string_pretty(&v).unwrap_or_default()
+    }
 }
 
 fn proc_comm(pid: i32) -> Option<String> {

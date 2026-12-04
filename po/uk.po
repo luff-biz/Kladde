@@ -649,44 +649,44 @@ msgstr[0] "{first} … (рядків: {lines})"
 msgstr[1] "{first} … (рядків: {lines})"
 msgstr[2] "{first} … (рядків: {lines})"
 
-#: src/cmdline.rs:265
+#: src/cmdline.rs:268
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "Для --screenshot потрібна назва файлу"
 
-#: src/cmdline.rs:285
+#: src/cmdline.rs:288
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "Для -settingsDir= потрібна тека (наприклад, -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:301
+#: src/cmdline.rs:304
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "Для -openSession потрібен файл сеансу"
 
-#: src/cmdline.rs:104
+#: src/cmdline.rs:106
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "зупинено після тек: {max_dirs}"
 
-#: src/cmdline.rs:109
+#: src/cmdline.rs:111
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "зупинено через {} с"
 
-#: src/cmdline.rs:127
+#: src/cmdline.rs:129
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "зупинено після файлів: {}"
 
-#: src/cmdline.rs:292
+#: src/cmdline.rs:295
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "«{a}»: для -p потрібна позиція байта як число від 0 (наприклад, -p1500)"
 
-#: src/cmdline.rs:307
+#: src/cmdline.rs:310
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "Невідомий параметр «{a}» (пропущено)"
 
-#: src/cmdline.rs:325
+#: src/cmdline.rs:328
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "Використання: kladde [ПАРАМЕТРИ] [ФАЙЛИ …]\n\n  файл:рядок[:стовпець]  відкрити файл і перейти до рядка (і стовпця)\n  -n<рядок>             перейти до рядка (наприклад, -n120)\n  -c<стовпець>          перейти до стовпця (наприклад, -c5)\n  -l<мова>              мова підсвічування синтаксису (наприклад, -lpython)\n  -p<позиція>           перейти до позиції байта (наприклад, -p1500)\n  -ro                   відкрити файли лише для читання\n  -fullReadOnly         усі файли цього запуску лише для читання (і відкриті пізніше)\n  -fullReadOnlySavingForbidden\n                        як -fullReadOnly, і збереження повністю заборонене\n  -udl=НАЗВА            імпортована (користувацька) мова за назвою\n  -titleAdd=ТЕКСТ       додати текст до заголовка вікна\n  -settingsDir=ТЕКА     уся конфігурація в ТЕЦІ (переносна; окреме\n                        вікно, сеанс головного вікна не зачіпається)\n  -r                    шукати шаблони назв файлів і у вкладених теках\n                        (наприклад, -r \"src/*.rs\"; питає від 50 файлів; не більше\n                        1000 файлів, 20 000 тек, 5 с; без пов'язаних тек)\n  -monitor              стежити за файлами (як «tail -f»)\n  -quickPrint           друк – без діалогу, якщо принтер уже вибрано\n  -notabbar             без панелі вкладок\n  -loadingTime          показати, скільки тривало відкриття\n  --new                 відкрити нову порожню вкладку\n  -nosession            не завантажувати й не перезаписувати останній сеанс\n  -multiInst            окреме вікно Kladde++ замість запущеного\n  -openSession ФАЙЛ     завантажити іменований сеанс (Kladde++ або session.xml з Notepad++);\n                        автоматичний сеанс не зачіпається\n  --                    усе подальше – назви файлів\n  --mcp                 сервер MCP через stdin/stdout (під'єднується до запущеного редактора)\n  --screenshot ФАЙЛ     намалювати вікно, зберегти як PNG і завершити роботу\n  --help                ця довідка\n  --version             показати версію\n\nЯкщо Kladde++ уже запущено, файли відкриваються там. Ці параметри натомість\nзапускають окреме вікно й не змінюють запущене: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Крім -settingsDir (власна тека), ці вікна\nне читають і не записують сеанс, аварійні копії, список нещодавніх файлів і\nналаштування головного вікна.\nЯкщо інший Kladde++ уже використовує ту саму теку налаштувань (також через посилання або\nбез сеансової шини), це вікно теж додаткове: воно нічого туди не записує."
 
@@ -2454,7 +2454,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "«{}» завантажено за {ms} мс"
 
 #: src/fileio.rs:509
-#: src/main.rs:465
+#: src/main.rs:507
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Відкрити файли ({n})?"
@@ -4185,65 +4185,69 @@ msgstr[0] "Імпортовано макросів: {n} – перенесено
 msgstr[1] "Імпортовано макросів: {n} – перенесено не все"
 msgstr[2] "Імпортовано макросів: {n} – перенесено не все"
 
-#: src/main.rs:467
+#: src/main.rs:230
+msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
+msgstr "  --paths               показати, де лежать налаштування, сеанс, дані та переклади"
+
+#: src/main.rs:509
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Відкрити"
 
-#: src/main.rs:598
+#: src/main.rs:640
 msgid "Einstellungen teilweise ungültig"
 msgstr "Налаштування частково неправильні"
 
-#: src/main.rs:601
+#: src/main.rs:643
 msgid "Einstellungen beschädigt"
 msgstr "Налаштування пошкоджено"
 
-#: src/main.rs:602
+#: src/main.rs:644
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "«Не перезаписувати»: зміни цього сеансу потраплять в окремий файл (settings.json.ungespeichert) і не загубляться."
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "_Nicht überschreiben"
 msgstr "_Не перезаписувати"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "Einstellungen neu _speichern"
 msgstr "Зберегти налаштування _знову"
 
-#: src/main.rs:1322
+#: src/main.rs:1364
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1688
+#: src/main.rs:1730
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ уже працює з цією текою налаштувань: це додаткове вікно – сеанс, список нещодавніх і налаштування не змінюються"
 
-#: src/main.rs:1690
+#: src/main.rs:1732
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Додаткове вікно Kladde++: сеанс, список нещодавніх і налаштування головного вікна не змінюються"
 
-#: src/main.rs:394
+#: src/main.rs:436
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Мову користувача «{n}» не імпортовано"
 
-#: src/main.rs:466
+#: src/main.rs:508
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "«-r» знайшов відповідних файлів: {n}{note}."
 
-#: src/main.rs:476
+#: src/main.rs:518
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "«-r»: пошук скорочено{note}"
 
-#: src/main.rs:480
+#: src/main.rs:522
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "«-r»: немає відповідних файлів{note}"
 
-#: src/main.rs:616
+#: src/main.rs:658
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Зміни цього сеансу зберігаються в «{}» – settings.json не змінюється."
@@ -4368,28 +4372,28 @@ msgstr[0] "Позначено {n} збіг"
 msgstr[1] "Позначено {n} збіги"
 msgstr[2] "Позначено {n} збігів"
 
-#: src/mcp.rs:173
-#: src/mcp.rs:179
+#: src/mcp.rs:186
+#: src/mcp.rs:192
 msgid "unbekannt"
 msgstr "невідомо"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:236
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "Немає XDG_RUNTIME_DIR – MCP тут неможливий"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:240
 msgid "ungültiger Socket-Pfad"
 msgstr "неправильний шлях до сокета"
 
-#: src/mcp.rs:233
+#: src/mcp.rs:246
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "інтерфейс MCP уже надає інше вікно Kladde++"
 
-#: src/mcp.rs:237
+#: src/mcp.rs:250
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Шлях до сокета – це тека"
 
-#: src/mcp.rs:177
+#: src/mcp.rs:190
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (через {me})"
@@ -8327,26 +8331,26 @@ msgstr "UTF-8 з BOM"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "забагато посилань поспіль"
 
-#: src/textio.rs:1169
+#: src/textio.rs:1165
 #: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "є символічним посиланням – не записано"
 
-#: src/textio.rs:1016
+#: src/textio.rs:1006
 msgid "keine normale Datei"
 msgstr "не звичайний файл"
 
-#: src/textio.rs:1034
-#: src/textio.rs:1535
-#: src/textio.rs:1581
+#: src/textio.rs:1024
+#: src/textio.rs:1531
+#: src/textio.rs:1577
 msgid "keine temporäre Datei möglich"
 msgstr "тимчасовий файл неможливий"
 
-#: src/textio.rs:1337
+#: src/textio.rs:1333
 msgid "ungültiger Ordnername"
 msgstr "неправильна назва теки"
 
-#: src/textio.rs:1513
+#: src/textio.rs:1509
 msgid "kein Dateiname"
 msgstr "немає назви файлу"
 
@@ -8400,7 +8404,7 @@ msgstr "ціль «{}» – не ваш звичайний файл"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "«{}» – посилання; не записано, залишається як є: {e}"
 
-#: src/textio.rs:1355
+#: src/textio.rs:1351
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "«{}» – посилання або не тека; не використовується"

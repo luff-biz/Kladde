@@ -199,8 +199,43 @@ fn main() {
 
 const SAMPLE_NOTES: &str = "Einkaufsliste\n- Brot\n- Käse\n- Äpfel\n";
 
+/// Issue #41: `kladde --paths` – the folders of this installation (Flatpak,
+/// /usr, AppImage, -settingsDir), one "key: value" per line.
+fn print_paths() {
+    let c = i18n::catalog();
+    let source = match (&c.source, c.lang.as_str()) {
+        (_, "de") => "built-in (source language)".to_string(),
+        (Some(p), _) => p.display().to_string(),
+        (None, _) => "built-in".to_string(),
+    };
+    let (cmd, args) = mcp::mcp_command();
+    println!("version: {}", env!("CARGO_PKG_VERSION"));
+    println!("program: {}", std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default());
+    println!("flatpak: {}", if runner::in_flatpak() { "yes" } else { "no" });
+    println!("appimage: {}", std::env::var("APPIMAGE").unwrap_or_else(|_| "-".into()));
+    println!("settings: {}", settings::config_dir().join("settings.json").display());
+    println!("session: {}", settings::config_dir().join(settings::SESSION).display());
+    println!("data: {}", glib::user_data_dir().join("kladde").display());
+    println!("cache: {}", glib::user_cache_dir().join("kladde").display());
+    println!("language: {}", c.lang);
+    println!("translations: {source}");
+    println!("translation-folders: {}", i18n::locale_dirs().iter().map(|d| d.display().to_string()).collect::<Vec<_>>().join(":"));
+    println!("mcp-command: {} {}", cmd, args.join(" "));
+}
+
 fn print_help() {
-    println!("Kladde++ {}\n\n{}", env!("CARGO_PKG_VERSION"), crate::i18n::t(cmdline::HELP));
+    // issue #41: the line of --paths after the one of --version (the help text
+    // itself stays one translated text)
+    let help = crate::i18n::t(cmdline::HELP);
+    let paths = crate::i18n::t("  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen");
+    let help = match help.find("\n  --version") {
+        Some(i) => {
+            let end = help[i + 1..].find('\n').map(|j| i + 1 + j).unwrap_or(help.len());
+            format!("{}\n{paths}{}", &help[..end], &help[end..])
+        }
+        None => format!("{help}\n{paths}"),
+    };
+    println!("Kladde++ {}\n\n{}", env!("CARGO_PKG_VERSION"), help);
 }
 
 /// Paket I: "ui_language" of settings.json – of -settingsDir when given –
@@ -280,6 +315,13 @@ fn main() -> glib::ExitCode {
             }
             std::env::set_var(var, &p);
         }
+    }
+
+    // issue #41: where this installation keeps and finds its files (after
+    // -settingsDir, which moves them; GTK does not start)
+    if cmd.paths {
+        print_paths();
+        return glib::ExitCode::SUCCESS;
     }
 
     if opts_screenshot.is_some() {

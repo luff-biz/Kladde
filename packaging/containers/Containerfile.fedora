@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Issue #41: the Fedora build environment of tools/make-release.sh and
+# tools/check-packages41.sh – everything the RPM (and the AppImage) needs to
+# build, so that the build itself can run without network (podman --network=none).
+#   podman build --build-arg FEDORA=43 -f packaging/containers/Containerfile.fedora -t kladde-build-f43 .
+ARG FEDORA=43
+FROM registry.fedoraproject.org/fedora:${FEDORA}
+RUN dnf -y --setopt=install_weak_deps=False install \
+        rpm-build rpmlint createrepo_c cargo-rpm-macros cargo rust gcc \
+        'pkgconfig(gtk4)' 'pkgconfig(libadwaita-1)' 'pkgconfig(gtksourceview-5)' \
+        libspelling gettext desktop-file-utils appstream \
+        xorg-x11-server-Xvfb zsync file findutils tar xz gzip which patchelf \
+        librsvg2 adwaita-icon-theme hicolor-icon-theme \
+    && dnf clean all

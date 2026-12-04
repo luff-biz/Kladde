@@ -642,44 +642,44 @@ msgid_plural "{first} … ({lines} Zeilen)"
 msgstr[0] "{first} … ({lines} rivi)"
 msgstr[1] "{first} … ({lines} riviä)"
 
-#: src/cmdline.rs:265
+#: src/cmdline.rs:268
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "--screenshot vaatii tiedostonimen"
 
-#: src/cmdline.rs:285
+#: src/cmdline.rs:288
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "-settingsDir= vaatii kansion (esim. -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:301
+#: src/cmdline.rs:304
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "-openSession vaatii istuntotiedoston"
 
-#: src/cmdline.rs:104
+#: src/cmdline.rs:106
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "pysäytetty {max_dirs} kansion jälkeen"
 
-#: src/cmdline.rs:109
+#: src/cmdline.rs:111
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "pysäytetty {} s jälkeen"
 
-#: src/cmdline.rs:127
+#: src/cmdline.rs:129
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "pysäytetty {} tiedoston jälkeen"
 
-#: src/cmdline.rs:292
+#: src/cmdline.rs:295
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "”{a}”: -p vaatii tavun sijainnin lukuna 0:sta alkaen (esim. -p1500)"
 
-#: src/cmdline.rs:307
+#: src/cmdline.rs:310
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "Tuntematon valitsin ”{a}” (ohitettu)"
 
-#: src/cmdline.rs:325
+#: src/cmdline.rs:328
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "Käyttö: kladde [VALITSIMET] [TIEDOSTOT …]\n\n  tiedosto:rivi[:sarake]  avaa tiedosto ja siirry riville (ja sarakkeeseen)\n  -n<rivi>              siirry riville (esim. -n120)\n  -c<sarake>            siirry sarakkeeseen (esim. -c5)\n  -l<kieli>             syntaksin korostuksen kieli (esim. -lpython)\n  -p<sijainti>          siirry tavun sijaintiin (esim. -p1500)\n  -ro                   avaa tiedostot vain luku -tilassa\n  -fullReadOnly         kaikki tämän ajokerran tiedostot vain luku -tilassa (myös myöhemmin avatut)\n  -fullReadOnlySavingForbidden\n                        kuten -fullReadOnly, ja lisäksi tallennus on kokonaan estetty\n  -udl=NIMI             tuotu (käyttäjän määrittämä) kieli nimen mukaan\n  -titleAdd=TEKSTI      lisää tekstiä ikkunan otsikkoon\n  -settingsDir=KANSIO   koko kokoonpano KANSIOssa (siirrettävä; oma\n                        ikkuna, pääikkunan istunto pysyy koskemattomana)\n  -r                    etsi tiedostonimimalleja myös alikansioista\n                        (esim. -r \"src/*.rs\"; kysyy 50 tiedostosta alkaen; enintään\n                        1000 tiedostoa, 20 000 kansiota, 5 s; ei linkitettyjä kansioita)\n  -monitor              seuraa tiedostoja (kuten ”tail -f”)\n  -quickPrint           tulosta – ilman valintaikkunaa, jos tulostin on jo valittu\n  -notabbar             ilman välilehtipalkkia\n  -loadingTime          näytä, kauanko avaaminen kesti\n  --new                 avaa uusi tyhjä välilehti\n  -nosession            älä lataa äläkä korvaa viimeisintä istuntoa\n  -multiInst            oma Kladde++-ikkuna käynnissä olevan sijaan\n  -openSession TIEDOSTO  lataa nimetty istunto (Kladde++ tai Notepad++:n session.xml);\n                        automaattinen istunto pysyy koskemattomana\n  --                    kaikki sen jälkeen ovat tiedostonimiä\n  --mcp                 MCP-palvelin stdin/stdout-kautta (yhdistää käynnissä olevaan editoriin)\n  --screenshot TIEDOSTO  piirrä ikkuna, tallenna se PNG:nä ja lopeta\n  --help                tämä ohje\n  --version             näytä versio\n\nJos Kladde++ on jo käynnissä, se avaa tiedostot siellä. Nämä valitsimet käynnistävät\nsen sijaan oman ikkunan ja jättävät käynnissä olevan ennalleen: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Paitsi -settingsDir (oma kansio) nämä ikkunat\neivät lue eivätkä kirjoita pääikkunan istuntoa, hätäkopioita, viimeisimpien luetteloa eivätkä\nasetuksia.\nJos toinen Kladde++ käyttää jo samaa asetuskansiota (myös linkin kautta tai\nilman istuntoväylää), tämäkin ikkuna on lisäikkuna: se ei kirjoita sinne mitään."
 
@@ -2444,7 +2444,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "”{}” ladattu {ms} ms:ssa"
 
 #: src/fileio.rs:509
-#: src/main.rs:465
+#: src/main.rs:507
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Avataanko {n} tiedostoa?"
@@ -4165,65 +4165,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro tuotu – kaikkea ei otettu mukaan"
 msgstr[1] "{n} makroa tuotu – kaikkea ei otettu käyttöön"
 
-#: src/main.rs:467
+#: src/main.rs:230
+msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
+msgstr "  --paths               näytä, missä asetukset, istunto, tiedot ja käännökset ovat"
+
+#: src/main.rs:509
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Avaa"
 
-#: src/main.rs:598
+#: src/main.rs:640
 msgid "Einstellungen teilweise ungültig"
 msgstr "Asetukset osittain virheelliset"
 
-#: src/main.rs:601
+#: src/main.rs:643
 msgid "Einstellungen beschädigt"
 msgstr "Asetukset vahingoittuneet"
 
-#: src/main.rs:602
+#: src/main.rs:644
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "”Älä korvaa”: tämän istunnon muutokset menevät omaan tiedostoonsa (settings.json.ungespeichert) eivätkä katoa."
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "_Nicht überschreiben"
 msgstr "_Älä korvaa"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "Einstellungen neu _speichern"
 msgstr "Tallenna asetukset _uudelleen"
 
-#: src/main.rs:1322
+#: src/main.rs:1364
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1688
+#: src/main.rs:1730
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ on jo käynnissä tällä asetuskansiolla: tämä on lisäikkuna – istunto, viimeisimpien luettelo ja asetukset pysyvät ennallaan"
 
-#: src/main.rs:1690
+#: src/main.rs:1732
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Kladde++:n lisäikkuna: pääikkunan istunto, viimeisimpien luettelo ja asetukset pysyvät ennallaan"
 
-#: src/main.rs:394
+#: src/main.rs:436
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Käyttäjän määrittämää kieltä ”{n}” ei tuoda"
 
-#: src/main.rs:466
+#: src/main.rs:508
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "”-r” löysi {n} vastaavaa tiedostoa{note}."
 
-#: src/main.rs:476
+#: src/main.rs:518
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "”-r”: haku katkaistu{note}"
 
-#: src/main.rs:480
+#: src/main.rs:522
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "”-r”: ei vastaavia tiedostoja{note}"
 
-#: src/main.rs:616
+#: src/main.rs:658
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Tämän istunnon muutokset säilytetään tiedostossa ”{}” – settings.json pysyy koskemattomana."
@@ -4347,28 +4351,28 @@ msgid_plural "{n} Treffer markiert"
 msgstr[0] "{n} osuma merkitty"
 msgstr[1] "{n} osumaa merkitty"
 
-#: src/mcp.rs:173
-#: src/mcp.rs:179
+#: src/mcp.rs:186
+#: src/mcp.rs:192
 msgid "unbekannt"
 msgstr "tuntematon"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:236
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR puuttuu – MCP ei ole täällä mahdollinen"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:240
 msgid "ungültiger Socket-Pfad"
 msgstr "virheellinen pistokepolku"
 
-#: src/mcp.rs:233
+#: src/mcp.rs:246
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "toinen Kladde++-ikkuna tarjoaa jo MCP-liittymän"
 
-#: src/mcp.rs:237
+#: src/mcp.rs:250
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "Pistokepolku on kansio"
 
-#: src/mcp.rs:177
+#: src/mcp.rs:190
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} (kautta {me})"
@@ -8283,26 +8287,26 @@ msgstr "UTF-8 BOM:in kanssa"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "liian monta linkkiä peräkkäin"
 
-#: src/textio.rs:1169
+#: src/textio.rs:1165
 #: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "on symbolinen linkki – ei kirjoitettu"
 
-#: src/textio.rs:1016
+#: src/textio.rs:1006
 msgid "keine normale Datei"
 msgstr "ei tavallinen tiedosto"
 
-#: src/textio.rs:1034
-#: src/textio.rs:1535
-#: src/textio.rs:1581
+#: src/textio.rs:1024
+#: src/textio.rs:1531
+#: src/textio.rs:1577
 msgid "keine temporäre Datei möglich"
 msgstr "väliaikainen tiedosto ei mahdollinen"
 
-#: src/textio.rs:1337
+#: src/textio.rs:1333
 msgid "ungültiger Ordnername"
 msgstr "virheellinen kansion nimi"
 
-#: src/textio.rs:1513
+#: src/textio.rs:1509
 msgid "kein Dateiname"
 msgstr "ei tiedostonimeä"
 
@@ -8356,7 +8360,7 @@ msgstr "kohde ”{}” ei ole oma tavallinen tiedostosi"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "”{}” on linkki – ei kirjoitettu, se pysyy ennallaan: {e}"
 
-#: src/textio.rs:1355
+#: src/textio.rs:1351
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "”{}” on linkki tai ei kansio – ei seurattu"

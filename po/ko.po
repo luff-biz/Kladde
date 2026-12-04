@@ -635,44 +635,44 @@ msgid "{first} … ({lines} Zeile)"
 msgid_plural "{first} … ({lines} Zeilen)"
 msgstr[0] "{first} … ({lines}줄)"
 
-#: src/cmdline.rs:265
+#: src/cmdline.rs:268
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "--screenshot에는 파일 이름이 필요합니다"
 
-#: src/cmdline.rs:285
+#: src/cmdline.rs:288
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "-settingsDir=에는 폴더가 필요합니다 (예: -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:301
+#: src/cmdline.rs:304
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "-openSession에는 세션 파일이 필요합니다"
 
-#: src/cmdline.rs:104
+#: src/cmdline.rs:106
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "폴더 {max_dirs}개 후 중지됨"
 
-#: src/cmdline.rs:109
+#: src/cmdline.rs:111
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "{}초 후 중지됨"
 
-#: src/cmdline.rs:127
+#: src/cmdline.rs:129
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "파일 {}개 후 중지됨"
 
-#: src/cmdline.rs:292
+#: src/cmdline.rs:295
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "“{a}”: -p에는 0부터 시작하는 숫자로 된 바이트 위치가 필요합니다 (예: -p1500)"
 
-#: src/cmdline.rs:307
+#: src/cmdline.rs:310
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "알 수 없는 옵션 “{a}” (무시함)"
 
-#: src/cmdline.rs:325
+#: src/cmdline.rs:328
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "사용법: kladde [옵션] [파일 …]\n\n  파일:줄[:열]          파일을 열고 해당 줄(과 열)로 이동\n  -n<줄>                줄로 이동 (예: -n120)\n  -c<열>                열로 이동 (예: -c5)\n  -l<언어>              구문 강조 언어 (예: -lpython)\n  -p<위치>              바이트 위치로 이동 (예: -p1500)\n  -ro                   파일을 읽기 전용으로 열기\n  -fullReadOnly         이번 실행의 모든 파일을 읽기 전용으로 (나중에 연 파일 포함)\n  -fullReadOnlySavingForbidden\n                        -fullReadOnly와 같으며, 저장도 완전히 막음\n  -udl=이름             가져온 (사용자 정의) 언어를 이름으로 지정\n  -titleAdd=텍스트      창 제목에 텍스트 추가\n  -settingsDir=폴더     모든 구성을 폴더에 둠 (포터블. 별도\n                        창이며 주 창의 세션은 건드리지 않음)\n  -r                    파일 이름 패턴을 하위 폴더에서도 찾기\n                        (예: -r \"src/*.rs\". 50개 파일부터 확인. 최대\n                        파일 1000개, 폴더 20 000개, 5초. 연결된 폴더 제외)\n  -monitor              파일 감시 (“tail -f”처럼)\n  -quickPrint           인쇄 – 이미 프린터를 고른 경우 대화 상자 없이\n  -notabbar             탭 표시줄 없이\n  -loadingTime          여는 데 걸린 시간 표시\n  --new                 새 빈 탭 열기\n  -nosession            마지막 세션을 불러오지도 덮어쓰지도 않음\n  -multiInst            실행 중인 창 대신 별도의 Kladde++ 창\n  -openSession 파일     이름 있는 세션 불러오기 (Kladde++ 또는 Notepad++ session.xml).\n                        자동 세션은 건드리지 않음\n  --                    그 뒤의 모든 것은 파일 이름\n  --mcp                 stdin/stdout을 통한 MCP 서버 (실행 중인 편집기에 연결)\n  --screenshot 파일     창을 그려 PNG로 저장하고 종료\n  --help                이 도움말\n  --version             버전 표시\n\nKladde++가 이미 실행 중이면 그곳에서 파일을 엽니다. 다음 옵션은 대신\n별도의 창을 시작하고 실행 중인 창은 바꾸지 않습니다: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. -settingsDir(별도 폴더)를 제외하면 이 창들은\n주 창의 세션, 긴급 사본, 최근 파일 목록, 환경설정을\n읽지도 쓰지도 않습니다.\n다른 Kladde++가 이미 같은 설정 폴더를 사용 중이면 (링크를 통하거나\n세션 버스가 없는 경우도 포함) 이 창도 추가 창이 되며, 그곳에 아무것도 쓰지 않습니다."
 
@@ -2434,7 +2434,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\"을(를) {ms}ms 만에 불러왔습니다"
 
 #: src/fileio.rs:509
-#: src/main.rs:465
+#: src/main.rs:507
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "파일 {n}개를 열까요?"
@@ -4145,65 +4145,69 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "매크로 {n}개를 가져왔습니다 – 일부는 반영되지 않았습니다"
 
-#: src/main.rs:467
+#: src/main.rs:230
+msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
+msgstr "  --paths               설정, 세션, 데이터, 번역의 위치 표시"
+
+#: src/main.rs:509
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "열기(_O)"
 
-#: src/main.rs:598
+#: src/main.rs:640
 msgid "Einstellungen teilweise ungültig"
 msgstr "환경설정 일부가 잘못됨"
 
-#: src/main.rs:601
+#: src/main.rs:643
 msgid "Einstellungen beschädigt"
 msgstr "환경설정이 손상됨"
 
-#: src/main.rs:602
+#: src/main.rs:644
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"덮어쓰지 않기\": 이 세션의 변경 사항은 별도 파일 (settings.json.ungespeichert)에 저장되어 사라지지 않습니다."
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "_Nicht überschreiben"
 msgstr "덮어쓰지 않기(_D)"
 
-#: src/main.rs:603
+#: src/main.rs:645
 msgid "Einstellungen neu _speichern"
 msgstr "환경설정 다시 저장(_A)"
 
-#: src/main.rs:1322
+#: src/main.rs:1364
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1688
+#: src/main.rs:1730
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++가 이미 이 설정 폴더로 실행 중입니다: 이 창은 추가 창입니다 – 세션, 최근 목록, 설정은 바뀌지 않습니다"
 
-#: src/main.rs:1690
+#: src/main.rs:1732
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "추가 Kladde++ 창: 주 창의 세션, 최근 목록, 설정은 바뀌지 않습니다"
 
-#: src/main.rs:394
+#: src/main.rs:436
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "사용자 정의 언어 \"{n}\"을(를) 가져오지 않습니다"
 
-#: src/main.rs:466
+#: src/main.rs:508
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\"이 일치하는 파일 {n}개를 찾았습니다{note}."
 
-#: src/main.rs:476
+#: src/main.rs:518
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": 검색이 잘렸습니다{note}"
 
-#: src/main.rs:480
+#: src/main.rs:522
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": 일치하는 파일 없음{note}"
 
-#: src/main.rs:616
+#: src/main.rs:658
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "이 세션의 변경 사항은 \"{}\"에 보관됩니다 – settings.json은 그대로입니다."
@@ -4326,28 +4330,28 @@ msgid "{n} Treffer markiert"
 msgid_plural "{n} Treffer markiert"
 msgstr[0] "일치 항목 {n}개 표시됨"
 
-#: src/mcp.rs:173
-#: src/mcp.rs:179
+#: src/mcp.rs:186
+#: src/mcp.rs:192
 msgid "unbekannt"
 msgstr "알 수 없음"
 
-#: src/mcp.rs:223
+#: src/mcp.rs:236
 msgid "XDG_RUNTIME_DIR fehlt – MCP ist hier nicht möglich"
 msgstr "XDG_RUNTIME_DIR이 없습니다 – 여기서는 MCP를 쓸 수 없습니다"
 
-#: src/mcp.rs:227
+#: src/mcp.rs:240
 msgid "ungültiger Socket-Pfad"
 msgstr "잘못된 소켓 경로"
 
-#: src/mcp.rs:233
+#: src/mcp.rs:246
 msgid "ein anderes Kladde++-Fenster stellt die MCP-Schnittstelle bereits bereit"
 msgstr "다른 Kladde++ 창이 이미 MCP 인터페이스를 제공하고 있습니다"
 
-#: src/mcp.rs:237
+#: src/mcp.rs:250
 msgid "Socket-Pfad ist ein Ordner"
 msgstr "소켓 경로가 폴더입니다"
 
-#: src/mcp.rs:177
+#: src/mcp.rs:190
 #, rust-format
 msgid "{p} (über {me})"
 msgstr "{p} ({me} 통해)"
@@ -8239,26 +8243,26 @@ msgstr "UTF-8 (BOM 포함)"
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "연속된 링크가 너무 많음"
 
-#: src/textio.rs:1169
+#: src/textio.rs:1165
 #: src/textio.rs:952
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "심볼릭 링크임 – 쓰지 않음"
 
-#: src/textio.rs:1016
+#: src/textio.rs:1006
 msgid "keine normale Datei"
 msgstr "일반 파일이 아님"
 
-#: src/textio.rs:1034
-#: src/textio.rs:1535
-#: src/textio.rs:1581
+#: src/textio.rs:1024
+#: src/textio.rs:1531
+#: src/textio.rs:1577
 msgid "keine temporäre Datei möglich"
 msgstr "임시 파일을 만들 수 없음"
 
-#: src/textio.rs:1337
+#: src/textio.rs:1333
 msgid "ungültiger Ordnername"
 msgstr "잘못된 폴더 이름"
 
-#: src/textio.rs:1513
+#: src/textio.rs:1509
 msgid "kein Dateiname"
 msgstr "파일 이름 없음"
 
@@ -8312,7 +8316,7 @@ msgstr "대상 \"{}\"은(는) 사용자 소유의 일반 파일이 아닙니다"
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "\"{}\"은(는) 링크입니다 – 쓰지 않고 그대로 둡니다: {e}"
 
-#: src/textio.rs:1355
+#: src/textio.rs:1351
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "\"{}\"은(는) 링크이거나 폴더가 아닙니다 – 따라가지 않음"
