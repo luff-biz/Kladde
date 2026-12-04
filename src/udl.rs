@@ -68,6 +68,11 @@ pub struct Udl {
     pub keywords: [Vec<String>; 8],
     pub prefix: [bool; 8],
     pub line_comments: Vec<String>,
+    /// Issue #8: code 01 – a line comment goes on in the next line when its line
+    /// ends with this sign (e.g. "\\")
+    pub line_comment_continue: Vec<String>,
+    /// Issue #8: code 02 – what ends a line comment ("" = the end of the line, EOL)
+    pub line_comment_close: Vec<String>,
     /// 0 anywhere, 1 only at the start of a line, 2 after spaces at the start
     pub line_comment_pos: u8,
     pub block_comments: Vec<(String, String)>,
@@ -342,6 +347,9 @@ fn read_lang(e: &Element) -> Result<Udl, String> {
     }
     let comments = coded_of("Comments");
     u.line_comments = comments.get(&0).cloned().unwrap_or_default().into_iter().filter(|s| !s.is_empty()).collect();
+    // (issue #8) continuation and end of line comments – the end may be "" (EOL)
+    u.line_comment_continue = comments.get(&1).cloned().unwrap_or_default().into_iter().filter(|s| !s.is_empty()).take(MAX_CODED).collect();
+    u.line_comment_close = comments.get(&2).cloned().unwrap_or_default().into_iter().take(MAX_CODED).collect();
     let opens = comments.get(&3).cloned().unwrap_or_default();
     let closes = comments.get(&4).cloned().unwrap_or_default();
     for (i, o) in opens.iter().enumerate().filter(|(_, o)| !o.is_empty()) {
@@ -668,11 +676,17 @@ pub fn lang_xml(u: &Udl, id: &str) -> String {
             2 => "^\\s*",
             _ => "",
         };
-        ctx(
-            &mut x,
-            format!("line-comment-{i}"),
-            format!("<context id=\"@ID@\" style-ref=\"line-comment\" end-at-line-end=\"true\" class=\"comment\" class-disabled=\"no-spell-check\"><start>{}</start>{}</context>", e(&format!("{anchor}{}", rx(l))), comment_folds(u)),
-        );
+        // (issue #8) a sign that ends it (code 02), a sign that carries it into the next line (code 01)
+        let closes: Vec<String> = u.line_comment_close.iter().filter(|c| !c.is_empty()).map(|c| rx(c)).collect();
+        let cont: Vec<String> = u.line_comment_continue.iter().map(|c| rx(c)).collect();
+        let body = if closes.is_empty() && cont.is_empty() {
+            format!("<context id=\"@ID@\" style-ref=\"line-comment\" end-at-line-end=\"true\" class=\"comment\" class-disabled=\"no-spell-check\"><start>{}</start>{}</context>", e(&format!("{anchor}{}", rx(l))), comment_folds(u))
+        } else {
+            let mut ends = closes.clone();
+            ends.push(if cont.is_empty() { "$".to_string() } else { format!("(?<!{})$", cont.join("|")) });
+            format!("<context id=\"@ID@\" style-ref=\"line-comment\" class=\"comment\" class-disabled=\"no-spell-check\"><start>{}</start><end>{}</end>{}</context>", e(&format!("{anchor}{}", rx(l))), e(&ends.join("|")), comment_folds(u))
+        };
+        ctx(&mut x, format!("line-comment-{i}"), body);
     }
     for (i, (o, c)) in u.block_comments.iter().enumerate() {
         ctx(
@@ -1070,7 +1084,7 @@ pub fn to_xml(u: &Udl) -> String {
     let _ = writeln!(x, "        </Settings>");
     let _ = writeln!(x, "        <KeywordLists>");
     let (opens, closes): (Vec<String>, Vec<String>) = u.block_comments.iter().cloned().unzip();
-    let comment_groups: Vec<(u8, &[String])> = vec![(0, &u.line_comments), (3, &opens), (4, &closes)];
+    let comment_groups: Vec<(u8, &[String])> = vec![(0, &u.line_comments), (1, &u.line_comment_continue), (2, &u.line_comment_close), (3, &opens), (4, &closes)];
     let comments = coded_out(&comment_groups);
     let mut kw = |name: &str, text: String, exact: Option<String>| {
         match exact {

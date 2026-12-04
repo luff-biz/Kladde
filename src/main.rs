@@ -88,6 +88,7 @@ mod audit30;
 mod checks30;
 mod audit31;
 mod audit33;
+mod audit36;
 mod checks31;
 mod checks32;
 mod checks33;
