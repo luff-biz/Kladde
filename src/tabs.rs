@@ -259,7 +259,10 @@ impl Editor {
                     // keep the encoding chosen for this document
                     let enc = d.encoding.get();
                     ed.reload(&d, Some(enc));
-                } else if d.notice.get() == crate::document::Notice::RawBytes {
+                } else if d.notice.get() == crate::document::Notice::Guessed {
+                    // issue #28: UTF-8 after all; invalid bytes are kept as they are
+                    ed.reload(&d, Some(crate::textio::Enc::Utf8));
+                } else if matches!(d.notice.get(), crate::document::Notice::RawBytes | crate::document::Notice::GuessedUtf16) {
                     // issue #16: the encoding menu of the status bar ("Mit Kodierung neu laden")
                     if ed.st_encoding.is_mapped() {
                         ed.st_encoding.popup();

@@ -487,6 +487,9 @@ pub fn install(ed: &Rc<Editor>) {
             if d.encoding.get() != enc || d.bom.get() != bom {
                 d.encoding.set(enc);
                 d.enc_guessed.set(false);
+                if matches!(d.notice.get(), crate::document::Notice::Guessed | crate::document::Notice::GuessedUtf16) {
+                    d.show_notice(crate::document::Notice::None, "");
+                }
                 d.bom.set(bom);
                 d.buffer.set_modified(true);
             }

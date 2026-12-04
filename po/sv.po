@@ -51,68 +51,68 @@ msgstr "Vikning kräver ett språk (Visa → Språk); mycket stora filer viks in
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Inget vikbart block börjar här"
 
-#: src/actions.rs:505
+#: src/actions.rs:508
 #: src/fileio.rs:914
 msgid "Neu laden nicht möglich"
 msgstr "Det går inte att läsa in igen"
 
-#: src/actions.rs:505
+#: src/actions.rs:508
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "Endast sparade filer kan läsas in igen med en annan teckenkodning."
 
-#: src/actions.rs:548
+#: src/actions.rs:551
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "Makroinspelning pågår – stoppa den med Ctrl+Skift+R"
 
-#: src/actions.rs:653
+#: src/actions.rs:656
 msgid "Kein weiteres Vorkommen"
 msgstr "Ingen ytterligare förekomst"
 
-#: src/actions.rs:740
-#: src/document.rs:511
+#: src/actions.rs:743
+#: src/document.rs:518
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
 msgstr "Oformaterad text"
 
-#: src/actions.rs:741
+#: src/actions.rs:744
 #: src/editor.rs:504
 msgid "Sprache suchen"
 msgstr "Sök språk"
 
-#: src/actions.rs:767
+#: src/actions.rs:770
 #: src/acui.rs:87
 #: src/menus.rs:623
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "Språk"
 
-#: src/actions.rs:799
+#: src/actions.rs:802
 msgid "Dateipfad kopiert"
 msgstr "Filsökväg kopierad"
 
-#: src/actions.rs:801
+#: src/actions.rs:804
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "Detta dokument har inte sparats än"
 
-#: src/actions.rs:806
+#: src/actions.rs:809
 msgid "Dateien öffnen"
 msgstr "Öppna filer"
 
-#: src/actions.rs:825
+#: src/actions.rs:828
 #: src/editor.rs:367
 msgid "Ordner öffnen"
 msgstr "Öppna mapp"
 
-#: src/actions.rs:843
-#: src/actions.rs:859
+#: src/actions.rs:846
+#: src/actions.rs:862
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "Stoppa inspelningen först (Ctrl+Skift+R)"
 
-#: src/actions.rs:849
+#: src/actions.rs:852
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
@@ -131,21 +131,21 @@ msgid_plural "{n} Blöcke wieder eingeblendet"
 msgstr[0] "{n} block visas igen"
 msgstr[1] "{n} block visas igen"
 
-#: src/actions.rs:545
+#: src/actions.rs:548
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
 msgstr[0] "Makro inspelat ({n} steg) – spela upp med {key}"
 msgstr[1] "Makro inspelat ({n} steg) – spela upp det med {key}"
 
-#: src/actions.rs:626
+#: src/actions.rs:629
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
 msgstr[0] "{n} ställe markerat med stilen {style}"
 msgstr[1] "{n} ställen markerade med stil {style}"
 
-#: src/actions.rs:662
+#: src/actions.rs:665
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -366,7 +366,7 @@ msgstr "Byteposition"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:948
+#: src/editor.rs:967
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "_Avbryt"
@@ -501,7 +501,7 @@ msgid "Vorschläge"
 msgstr "Förslag"
 
 #: src/acui.rs:597
-#: src/tabs.rs:582
+#: src/tabs.rs:585
 msgid "Wörter im Dokument"
 msgstr "Ord i dokumentet"
 
@@ -1684,73 +1684,83 @@ msgstr "Dokumentet är skrivskyddat."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Dokumentet sorteras."
 
-#: src/document.rs:316
+#: src/document.rs:321
 msgid "Texteditor"
 msgstr "Textredigerare"
 
-#: src/document.rs:344
-#: src/document.rs:888
+#: src/document.rs:351
+#: src/document.rs:913
 msgid "Ausblenden"
 msgstr "Dölj"
 
-#: src/document.rs:809
+#: src/document.rs:816
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Hela innehållet kunde inte tas emot – dokumentet är skrivskyddat så att inget går förlorat."
 
-#: src/document.rs:811
+#: src/document.rs:818
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Filens innehåll kunde inte tas in helt i redigeraren."
 
-#: src/document.rs:883
+#: src/document.rs:907
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Läs in igen"
 
-#: src/document.rs:884
+#: src/document.rs:908
 msgid "Erneut versuchen"
 msgstr "Försök igen"
 
-#: src/document.rs:885
+#: src/document.rs:909
 msgid "Trotzdem bearbeiten"
 msgstr "Redigera ändå"
 
-#: src/document.rs:886
+#: src/document.rs:910
 msgid "Neu laden als …"
 msgstr "Läs in igen som…"
 
-#: src/document.rs:554
+#: src/document.rs:911
+msgid "Als UTF-8 neu laden (kaputte Bytes behalten)"
+msgstr "Läs in igen som UTF-8 (behåll trasiga byte)"
+
+#: src/document.rs:561
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "En rad har fler än 100 000 tecken: språket ”{}” tillämpas inte på det här dokumentet (annars skulle fönstret hänga sig)"
 
-#: src/document.rs:832
+#: src/document.rs:839
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Vissa bytesekvenser i den här filen skulle skrivas annorlunda i {} vid sparning (tvetydiga tecken). Sparning ändrar filen – bara efter fråga."
 
-#: src/document.rs:840
+#: src/document.rs:847
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Vid läsning som {} kunde vissa tecken inte konverteras (ersatta med �). Sparning skulle ändra filen – bara efter fråga."
 
-#: src/document.rs:848
+#: src/document.rs:855
+#, rust-format
+msgid "Die Kodierung {} wurde erraten – die Datei hat keine BOM und ist kein gültiges UTF-8. Sieht der Text falsch aus, laden Sie sie mit der richtigen Kodierung neu."
+msgstr "Teckenkodningen {} gissades – filen har ingen BOM och är inte giltig UTF-8. Om texten ser fel ut, läs in den igen med rätt kodning."
+
+#: src/document.rs:862
+#: src/document.rs:872
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Blandade radslut ({}). De behålls vid sparning; nya rader får {}. För att göra dem enhetliga: statusfältet → radslut."
 
-#: src/document.rs:865
+#: src/document.rs:889
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Varning: filen innehåller {n} osynliga tecken som ändrar skrivriktningen (det första på rad {line}). De kan få text och kod att se annorlunda ut än de är (”Trojan Source”). För att visa dem: Visa → Visa symboler → Icke utskrivbara tecken."
 
-#: src/document.rs:973
+#: src/document.rs:998
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "”{}” kan inte nås just nu ({why}). Fliken finns kvar; inget skrivs över."
 
-#: src/document.rs:822
+#: src/document.rs:829
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -1758,7 +1768,7 @@ msgstr[0] "Öppnad som UTF-8 fast {} byte inte är giltig UTF-8 (visas som en ru
 msgstr[1] "Öppnad som UTF-8 fast {} byte inte är giltig UTF-8 (visas som rutor med EFxx). De lämnas oförändrade när du sparar. Om filen har en annan kodning, läs in den igen med den."
 
 #: src/editor.rs:220
-#: src/tabs.rs:701
+#: src/tabs.rs:704
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1962,16 +1972,16 @@ msgstr "Alla"
 msgid "Zwischenablage"
 msgstr "Urklipp"
 
-#: src/editor.rs:945
+#: src/editor.rs:964
 #: src/fileio.rs:1700
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Sessionen kunde inte sparas"
 
-#: src/editor.rs:949
+#: src/editor.rs:968
 msgid "Dokumente _speichern …"
 msgstr "_Spara dokument…"
 
-#: src/editor.rs:946
+#: src/editor.rs:965
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nOsparade flikar skulle gå förlorade när du avslutar. Spara dokumenten ett i taget nu eller avbryt."
@@ -2198,7 +2208,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Det gick inte att läsa in igen"
 
 #: src/fileio.rs:940
-#: src/mcp_tools.rs:772
+#: src/mcp_tools.rs:783
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Kassera osparade ändringar?"
 
@@ -2245,7 +2255,7 @@ msgstr "Skriv _över"
 #: src/fileio.rs:1166
 #: src/fileio.rs:1173
 #: src/fileio.rs:1364
-#: src/tabs.rs:694
+#: src/tabs.rs:697
 msgid "Nicht gespeichert"
 msgstr "Inte sparad"
 
@@ -2273,7 +2283,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "Läs in igen med annan _kodning"
 
 #: src/fileio.rs:1249
-#: src/tabs.rs:267
+#: src/tabs.rs:270
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Statusfältet → Kodning → grupp → ”Läs in igen med kodning”"
 
@@ -2335,14 +2345,14 @@ msgstr "Spara alla ändringar?"
 #: src/fileio.rs:1493
 #: src/hexview.rs:1052
 #: src/hexview.rs:1639
-#: src/mcp_tools.rs:777
+#: src/mcp_tools.rs:788
 msgid "_Verwerfen"
 msgstr "_Förkasta"
 
 #: src/fileio.rs:1494
 #: src/hexview.rs:1640
 #: src/macros.rs:400
-#: src/mcp_tools.rs:747
+#: src/mcp_tools.rs:758
 msgid "_Speichern"
 msgstr "_Spara"
 
@@ -2409,7 +2419,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "”{}” inläst på {ms} ms"
 
 #: src/fileio.rs:508
-#: src/main.rs:457
+#: src/main.rs:458
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Öppna {n} filer?"
@@ -4123,65 +4133,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro importerat – inte allt övertogs"
 msgstr[1] "{n} makron importerade – inte allt togs över"
 
-#: src/main.rs:459
-#: src/mcp_tools.rs:643
+#: src/main.rs:460
+#: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Öppna"
 
-#: src/main.rs:588
+#: src/main.rs:591
 msgid "Einstellungen teilweise ungültig"
 msgstr "Inställningarna delvis ogiltiga"
 
-#: src/main.rs:591
+#: src/main.rs:594
 msgid "Einstellungen beschädigt"
 msgstr "Inställningarna är skadade"
 
-#: src/main.rs:592
+#: src/main.rs:595
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "”Skriv inte över”: ändringarna från den här sessionen hamnar i en egen fil (settings.json.ungespeichert) och går inte förlorade."
 
-#: src/main.rs:593
+#: src/main.rs:596
 msgid "_Nicht überschreiben"
 msgstr "Skriv _inte över"
 
-#: src/main.rs:593
+#: src/main.rs:596
 msgid "Einstellungen neu _speichern"
 msgstr "_Spara inställningarna igen"
 
-#: src/main.rs:1310
+#: src/main.rs:1313
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1670
+#: src/main.rs:1673
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ körs redan med den här inställningsmappen: detta är ett extra fönster – session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:1672
+#: src/main.rs:1675
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Extra Kladde++-fönster: huvudfönstrets session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:386
+#: src/main.rs:387
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Det användardefinierade språket ”{n}” importeras inte"
 
-#: src/main.rs:458
+#: src/main.rs:459
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "”-r” hittade {n} matchande filer{note}."
 
-#: src/main.rs:468
+#: src/main.rs:469
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "”-r”: sökningen avkortades{note}"
 
-#: src/main.rs:472
+#: src/main.rs:473
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "”-r”: inga matchande filer{note}"
 
-#: src/main.rs:606
+#: src/main.rs:609
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Ändringarna från den här sessionen sparas i ”{}” – settings.json lämnas orörd."
@@ -4355,35 +4365,35 @@ msgstr "Ansluta AI-assistenten?"
 msgid "_Zulassen"
 msgstr "_Tillåt"
 
-#: src/mcp_tools.rs:638
+#: src/mcp_tools.rs:649
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Öppna filen åt AI-assistenten?"
 
-#: src/mcp_tools.rs:685
+#: src/mcp_tools.rs:696
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Platsen ligger inte i en delad mapp."
 
-#: src/mcp_tools.rs:688
+#: src/mcp_tools.rs:699
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Dokumentet sparas under ett nytt namn."
 
-#: src/mcp_tools.rs:690
+#: src/mcp_tools.rs:701
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "En befintlig fil skrivs över."
 
-#: src/mcp_tools.rs:740
+#: src/mcp_tools.rs:751
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Låta AI-assistenten spara?"
 
-#: src/mcp_tools.rs:1140
+#: src/mcp_tools.rs:1150
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Dela den här mappen med AI-assistenten?"
 
-#: src/mcp_tools.rs:1141
+#: src/mcp_tools.rs:1151
 msgid "Freigeben"
 msgstr "Tillåt"
 
-#: src/mcp_tools.rs:1148
+#: src/mcp_tools.rs:1158
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Mappen delad med AI-assistenten (Inställningar → Allmänt)"
 
@@ -4402,17 +4412,17 @@ msgstr " · Senaste åtgärd: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Ett program vill komma åt Kladde++ via MCP-gränssnittet.\n\nProgram: {} (PID {})\nLäge: {}\n\nTillåt detta bara om du just själv startade AI-assistenten. Behörigheten gäller bara det här programmet medan det körs. Med ”Koppla från” i banderollen kan du avsluta anslutningen när som helst."
 
-#: src/mcp_tools.rs:639
+#: src/mcp_tools.rs:650
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "AI-assistenten vill öppna och läsa den här filen:\n\n{}\n\nDen ligger inte i en delad mapp."
 
-#: src/mcp_tools.rs:741
+#: src/mcp_tools.rs:752
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "AI-assistenten vill spara ”{}” på disken:\n\n{}\n\n{}\n\nDetta kan inte ångras med Ctrl+Z."
 
-#: src/mcp_tools.rs:773
+#: src/mcp_tools.rs:784
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "AI-assistenten vill stänga ”{}” och kasta osparade ändringar."
@@ -8104,51 +8114,51 @@ msgstr "Orange"
 msgid "Rosa"
 msgstr "Rosa"
 
-#: src/tabs.rs:636
+#: src/tabs.rs:639
 msgid "Datei nicht erreichbar"
 msgstr "Filen kan inte nås"
 
-#: src/tabs.rs:638
+#: src/tabs.rs:641
 msgid "Ungespeicherte Änderungen"
 msgstr "Osparade ändringar"
 
-#: src/tabs.rs:641
+#: src/tabs.rs:644
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Filen togs bort eller flyttades – texten finns nu bara i redigeraren"
 
-#: src/tabs.rs:654
+#: src/tabs.rs:657
 msgid "Wird überwacht (tail -f)"
 msgstr "Bevakas (tail -f)"
 
-#: src/tabs.rs:656
+#: src/tabs.rs:659
 msgid "Schreibgeschützt"
 msgstr "Skrivskyddad"
 
-#: src/tabs.rs:680
+#: src/tabs.rs:683
 msgid "Noch nicht gespeichert"
 msgstr "Inte sparad än"
 
-#: src/tabs.rs:669
+#: src/tabs.rs:672
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:670
+#: src/tabs.rs:673
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:676
+#: src/tabs.rs:679
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Textredigerare – {label}"
 
-#: src/tabs.rs:697
+#: src/tabs.rs:700
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:733
+#: src/tabs.rs:736
 #, rust-format
 msgid "Neu {n}"
 msgstr "Ny {n}"
@@ -8206,82 +8216,82 @@ msgstr "Thailändsk"
 msgid "UTF-8 mit BOM"
 msgstr "UTF-8 med BOM"
 
-#: src/textio.rs:819
+#: src/textio.rs:824
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "för många länkar i följd"
 
-#: src/textio.rs:884
+#: src/textio.rs:889
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "är en symbolisk länk – inte skriven"
 
-#: src/textio.rs:934
+#: src/textio.rs:939
 msgid "keine normale Datei"
 msgstr "ingen vanlig fil"
 
-#: src/textio.rs:1172
+#: src/textio.rs:1177
 msgid "ungültiger Ordnername"
 msgstr "ogiltigt mappnamn"
 
-#: src/textio.rs:1348
+#: src/textio.rs:1353
 msgid "kein Dateiname"
 msgstr "inget filnamn"
 
-#: src/textio.rs:1370
-#: src/textio.rs:1416
+#: src/textio.rs:1375
+#: src/textio.rs:1421
 msgid "keine temporäre Datei möglich"
 msgstr "ingen temporär fil möjlig"
 
-#: src/textio.rs:500
+#: src/textio.rs:505
 msgid "Die Datei enthält Nullbytes und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Filen innehåller nollbyte och är uppenbarligen ingen textfil (binär fil)."
 
-#: src/textio.rs:502
+#: src/textio.rs:507
 msgid "Die Datei enthält viele Steuerzeichen und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Filen innehåller många styrtecken och är uppenbarligen ingen textfil (binär fil)."
 
-#: src/textio.rs:663
+#: src/textio.rs:668
 #, rust-format
 msgid "Das Zeichen „{}“ (U+{:04X}) in Zeile {}, Spalte {} lässt sich in {} nicht speichern"
 msgstr "Tecknet ”{}” (U+{:04X}) på rad {}, kolumn {} kan inte sparas i {}"
 
-#: src/textio.rs:666
+#: src/textio.rs:671
 #, rust-format
 msgid " – insgesamt {} solche Zeichen"
 msgstr " – {} sådana tecken totalt"
 
-#: src/textio.rs:769
+#: src/textio.rs:774
 #, rust-format
 msgid "der Weg zum Ziel führt durch „{}“, in den auch andere schreiben dürfen"
 msgstr "vägen till målet går genom ”{}”, där även andra kan skriva"
 
-#: src/textio.rs:805
-#: src/textio.rs:839
+#: src/textio.rs:810
+#: src/textio.rs:844
 #, rust-format
 msgid "der Ordner des Ziels „{}“ fehlt"
 msgstr "mappen för målet ”{}” saknas"
 
-#: src/textio.rs:809
+#: src/textio.rs:814
 #, rust-format
 msgid "das Ziel „{}“ liegt in einem Ordner, in den auch andere schreiben dürfen"
 msgstr "målet ”{}” ligger i en mapp där även andra kan skriva"
 
-#: src/textio.rs:815
+#: src/textio.rs:820
 #, rust-format
 msgid "die Verknüpfung „{}“ gehört nicht Ihnen"
 msgstr "länken ”{}” tillhör inte dig"
 
-#: src/textio.rs:834
-#: src/textio.rs:843
+#: src/textio.rs:839
+#: src/textio.rs:848
 #, rust-format
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "målet ”{}” är ingen vanlig fil som tillhör dig"
 
-#: src/textio.rs:851
+#: src/textio.rs:856
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "”{}” är en länk – inte skriven, den förblir som den är: {e}"
 
-#: src/textio.rs:1190
+#: src/textio.rs:1195
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "”{}” är en länk eller ingen mapp – följs inte"

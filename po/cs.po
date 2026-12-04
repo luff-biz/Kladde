@@ -51,68 +51,68 @@ msgstr "Sbalování vyžaduje jazyk (Zobrazit → Jazyk); velmi velké soubory s
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Zde nezačíná žádný sbalitelný blok"
 
-#: src/actions.rs:505
+#: src/actions.rs:508
 #: src/fileio.rs:914
 msgid "Neu laden nicht möglich"
 msgstr "Znovu načíst nelze"
 
-#: src/actions.rs:505
+#: src/actions.rs:508
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "Jen uložené soubory lze znovu načíst s jiným kódováním."
 
-#: src/actions.rs:548
+#: src/actions.rs:551
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "Probíhá nahrávání makra – ukončete jej klávesami Ctrl+Shift+R"
 
-#: src/actions.rs:653
+#: src/actions.rs:656
 msgid "Kein weiteres Vorkommen"
 msgstr "Žádný další výskyt"
 
-#: src/actions.rs:740
-#: src/document.rs:511
+#: src/actions.rs:743
+#: src/document.rs:518
 #: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
 msgstr "Prostý text"
 
-#: src/actions.rs:741
+#: src/actions.rs:744
 #: src/editor.rs:504
 msgid "Sprache suchen"
 msgstr "Hledat jazyk"
 
-#: src/actions.rs:767
+#: src/actions.rs:770
 #: src/acui.rs:87
 #: src/menus.rs:623
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "Jazyk"
 
-#: src/actions.rs:799
+#: src/actions.rs:802
 msgid "Dateipfad kopiert"
 msgstr "Cesta k souboru zkopírována"
 
-#: src/actions.rs:801
+#: src/actions.rs:804
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "Tento dokument ještě nebyl uložen"
 
-#: src/actions.rs:806
+#: src/actions.rs:809
 msgid "Dateien öffnen"
 msgstr "Otevřít soubory"
 
-#: src/actions.rs:825
+#: src/actions.rs:828
 #: src/editor.rs:367
 msgid "Ordner öffnen"
 msgstr "Otevřít složku"
 
-#: src/actions.rs:843
-#: src/actions.rs:859
+#: src/actions.rs:846
+#: src/actions.rs:862
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "Nejprve ukončete nahrávání (Ctrl+Shift+R)"
 
-#: src/actions.rs:849
+#: src/actions.rs:852
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
@@ -132,7 +132,7 @@ msgstr[0] "{n} blok znovu zobrazen"
 msgstr[1] "{n} bloky znovu zobrazeny"
 msgstr[2] "{n} bloků znovu zobrazeno"
 
-#: src/actions.rs:545
+#: src/actions.rs:548
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
@@ -140,7 +140,7 @@ msgstr[0] "Makro nahráno ({n} kroků) – přehrajte jej klávesou {key}"
 msgstr[1] "Makro nahráno ({n} kroků) – přehrajte jej klávesou {key}"
 msgstr[2] "Makro nahráno ({n} kroků) – přehrajte jej klávesou {key}"
 
-#: src/actions.rs:626
+#: src/actions.rs:629
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
@@ -148,7 +148,7 @@ msgstr[0] "{n} míst označeno stylem {style}"
 msgstr[1] "{n} míst označeno stylem {style}"
 msgstr[2] "{n} míst označeno stylem {style}"
 
-#: src/actions.rs:662
+#: src/actions.rs:665
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -370,7 +370,7 @@ msgstr "Pozice bajtu"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:948
+#: src/editor.rs:967
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "_Zrušit"
@@ -506,7 +506,7 @@ msgid "Vorschläge"
 msgstr "Návrhy"
 
 #: src/acui.rs:597
-#: src/tabs.rs:582
+#: src/tabs.rs:585
 msgid "Wörter im Dokument"
 msgstr "Slova v dokumentu"
 
@@ -1693,73 +1693,83 @@ msgstr "Dokument je jen pro čtení."
 msgid "Das Dokument wird gerade sortiert."
 msgstr "Dokument se řadí."
 
-#: src/document.rs:316
+#: src/document.rs:321
 msgid "Texteditor"
 msgstr "Textový editor"
 
-#: src/document.rs:344
-#: src/document.rs:888
+#: src/document.rs:351
+#: src/document.rs:913
 msgid "Ausblenden"
 msgstr "Skrýt"
 
-#: src/document.rs:809
+#: src/document.rs:816
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Celý obsah se nepodařilo převzít – dokument je jen pro čtení, aby se nic neztratilo."
 
-#: src/document.rs:811
+#: src/document.rs:818
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Obsah souboru se nepodařilo celý převzít do editoru."
 
-#: src/document.rs:883
+#: src/document.rs:907
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Načíst znovu"
 
-#: src/document.rs:884
+#: src/document.rs:908
 msgid "Erneut versuchen"
 msgstr "Zkusit znovu"
 
-#: src/document.rs:885
+#: src/document.rs:909
 msgid "Trotzdem bearbeiten"
 msgstr "Přesto upravit"
 
-#: src/document.rs:886
+#: src/document.rs:910
 msgid "Neu laden als …"
 msgstr "Znovu načíst jako…"
 
-#: src/document.rs:554
+#: src/document.rs:911
+msgid "Als UTF-8 neu laden (kaputte Bytes behalten)"
+msgstr "Znovu načíst jako UTF-8 (zachovat vadné bajty)"
+
+#: src/document.rs:561
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Řádek má více než 100 000 znaků: jazyk „{}“ se na tento dokument nepoužije (jinak by okno zamrzlo)"
 
-#: src/document.rs:832
+#: src/document.rs:839
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Některé sekvence bajtů tohoto souboru by se při uložení v {} zapsaly jinak (nejednoznačné znaky). Uložení soubor změní – jen po dotazu."
 
-#: src/document.rs:840
+#: src/document.rs:847
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Při čtení jako {} nebylo možné převést některé znaky (nahrazeny �). Uložení by soubor změnilo – jen po dotazu."
 
-#: src/document.rs:848
+#: src/document.rs:855
+#, rust-format
+msgid "Die Kodierung {} wurde erraten – die Datei hat keine BOM und ist kein gültiges UTF-8. Sieht der Text falsch aus, laden Sie sie mit der richtigen Kodierung neu."
+msgstr "Kódování {} bylo odhadnuto – soubor nemá BOM a není platné UTF-8. Pokud text vypadá špatně, načtěte jej znovu se správným kódováním."
+
+#: src/document.rs:862
+#: src/document.rs:872
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Smíšené konce řádků ({}). Při uložení zůstanou zachovány; nové řádky dostanou {}. Sjednocení: stavový řádek → konec řádku."
 
-#: src/document.rs:865
+#: src/document.rs:889
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Pozor: soubor obsahuje {n} neviditelných znaků měnících směr psaní (první na řádku {line}). Mohou způsobit, že text a kód vypadají jinak, než jaké jsou („Trojan Source“). Zobrazení: Zobrazit → Zobrazit symboly → Netisknutelné znaky."
 
-#: src/document.rs:973
+#: src/document.rs:998
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "„{}“ teď není dostupný ({why}). Karta zůstává; nic se nepřepisuje."
 
-#: src/document.rs:822
+#: src/document.rs:829
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -1768,7 +1778,7 @@ msgstr[1] "Otevřeno jako UTF-8, ačkoli {} bajty nejsou platné UTF-8 (zobrazen
 msgstr[2] "Otevřeno jako UTF-8, ačkoli {} bajtů není platné UTF-8 (zobrazeny jako rámečky s EFxx). Při ukládání zůstanou beze změny. Používá-li soubor jiné kódování, načtěte ho znovu s ním."
 
 #: src/editor.rs:220
-#: src/tabs.rs:701
+#: src/tabs.rs:704
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1972,16 +1982,16 @@ msgstr "Vše"
 msgid "Zwischenablage"
 msgstr "Schránka"
 
-#: src/editor.rs:945
+#: src/editor.rs:964
 #: src/fileio.rs:1700
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Relaci se nepodařilo uložit"
 
-#: src/editor.rs:949
+#: src/editor.rs:968
 msgid "Dokumente _speichern …"
 msgstr "_Uložit dokumenty…"
 
-#: src/editor.rs:946
+#: src/editor.rs:965
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nNeuložené karty by se při ukončení ztratily. Uložte nyní dokumenty jeden po druhém, nebo zrušte."
@@ -2208,7 +2218,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Opětovné načtení selhalo"
 
 #: src/fileio.rs:940
-#: src/mcp_tools.rs:772
+#: src/mcp_tools.rs:783
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Zahodit neuložené změny?"
 
@@ -2255,7 +2265,7 @@ msgstr "_Přepsat"
 #: src/fileio.rs:1166
 #: src/fileio.rs:1173
 #: src/fileio.rs:1364
-#: src/tabs.rs:694
+#: src/tabs.rs:697
 msgid "Nicht gespeichert"
 msgstr "Neuloženo"
 
@@ -2283,7 +2293,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "Načíst znovu s jiným _kódováním"
 
 #: src/fileio.rs:1249
-#: src/tabs.rs:267
+#: src/tabs.rs:270
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Stavový řádek → Kódování → skupina → „Načíst znovu s kódováním“"
 
@@ -2345,14 +2355,14 @@ msgstr "Uložit všechny změny?"
 #: src/fileio.rs:1493
 #: src/hexview.rs:1052
 #: src/hexview.rs:1639
-#: src/mcp_tools.rs:777
+#: src/mcp_tools.rs:788
 msgid "_Verwerfen"
 msgstr "Z_ahodit"
 
 #: src/fileio.rs:1494
 #: src/hexview.rs:1640
 #: src/macros.rs:400
-#: src/mcp_tools.rs:747
+#: src/mcp_tools.rs:758
 msgid "_Speichern"
 msgstr "_Uložit"
 
@@ -2419,7 +2429,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}“ načten za {ms} ms"
 
 #: src/fileio.rs:508
-#: src/main.rs:457
+#: src/main.rs:458
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Otevřít {n} souborů?"
@@ -4143,65 +4153,65 @@ msgstr[0] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[1] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[2] "Importovaná makra: {n} – nepřevzato vše"
 
-#: src/main.rs:459
-#: src/mcp_tools.rs:643
+#: src/main.rs:460
+#: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Otevřít"
 
-#: src/main.rs:588
+#: src/main.rs:591
 msgid "Einstellungen teilweise ungültig"
 msgstr "Předvolby částečně neplatné"
 
-#: src/main.rs:591
+#: src/main.rs:594
 msgid "Einstellungen beschädigt"
 msgstr "Předvolby poškozeny"
 
-#: src/main.rs:592
+#: src/main.rs:595
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Nepřepisovat“: změny z této relace jdou do vlastního souboru (settings.json.ungespeichert) a neztratí se."
 
-#: src/main.rs:593
+#: src/main.rs:596
 msgid "_Nicht überschreiben"
 msgstr "_Nepřepisovat"
 
-#: src/main.rs:593
+#: src/main.rs:596
 msgid "Einstellungen neu _speichern"
 msgstr "Uložit předvolby _znovu"
 
-#: src/main.rs:1310
+#: src/main.rs:1313
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1670
+#: src/main.rs:1673
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ už běží s touto složkou nastavení: toto je další okno – relace, seznam nedávných a nastavení zůstávají beze změny"
 
-#: src/main.rs:1672
+#: src/main.rs:1675
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Další okno Kladde++: relace, seznam nedávných a nastavení hlavního okna zůstávají beze změny"
 
-#: src/main.rs:386
+#: src/main.rs:387
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Uživatelsky definovaný jazyk „{n}“ se neimportuje"
 
-#: src/main.rs:458
+#: src/main.rs:459
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "„-r“ našel odpovídající soubory: {n}{note}."
 
-#: src/main.rs:468
+#: src/main.rs:469
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r“: hledání zkráceno{note}"
 
-#: src/main.rs:472
+#: src/main.rs:473
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r“: žádné odpovídající soubory{note}"
 
-#: src/main.rs:606
+#: src/main.rs:609
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Změny z této relace se uchovávají v „{}“ – settings.json zůstává nedotčen."
@@ -4376,35 +4386,35 @@ msgstr "Připojit asistenta AI?"
 msgid "_Zulassen"
 msgstr "_Povolit"
 
-#: src/mcp_tools.rs:638
+#: src/mcp_tools.rs:649
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Otevřít soubor pro asistenta AI?"
 
-#: src/mcp_tools.rs:685
+#: src/mcp_tools.rs:696
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Umístění není ve sdílené složce."
 
-#: src/mcp_tools.rs:688
+#: src/mcp_tools.rs:699
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Dokument se uloží pod novým názvem."
 
-#: src/mcp_tools.rs:690
+#: src/mcp_tools.rs:701
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Existující soubor bude přepsán."
 
-#: src/mcp_tools.rs:740
+#: src/mcp_tools.rs:751
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Dovolit asistentovi AI uložit?"
 
-#: src/mcp_tools.rs:1140
+#: src/mcp_tools.rs:1150
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Sdílet tuto složku s asistentem AI?"
 
-#: src/mcp_tools.rs:1141
+#: src/mcp_tools.rs:1151
 msgid "Freigeben"
 msgstr "Povolit"
 
-#: src/mcp_tools.rs:1148
+#: src/mcp_tools.rs:1158
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Složka sdílena s asistentem AI (Předvolby → Obecné)"
 
@@ -4423,17 +4433,17 @@ msgstr " · Poslední akce: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Program chce přistupovat ke Kladde++ přes rozhraní MCP.\n\nProgram: {} (PID {})\nRežim: {}\n\nPovolte to jen tehdy, pokud jste asistenta AI právě sami spustili. Oprávnění platí jen pro tento program, dokud běží. Tlačítkem „Odpojit“ v pruhu můžete spojení kdykoli ukončit."
 
-#: src/mcp_tools.rs:639
+#: src/mcp_tools.rs:650
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "Asistent AI chce otevřít a přečíst tento soubor:\n\n{}\n\nNení ve sdílené složce."
 
-#: src/mcp_tools.rs:741
+#: src/mcp_tools.rs:752
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "Asistent AI chce uložit „{}“ na disk:\n\n{}\n\n{}\n\nTo nelze vrátit pomocí Ctrl+Z."
 
-#: src/mcp_tools.rs:773
+#: src/mcp_tools.rs:784
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "Asistent AI chce zavřít „{}“ a zahodit neuložené změny."
@@ -8147,51 +8157,51 @@ msgstr "Oranžová"
 msgid "Rosa"
 msgstr "Růžová"
 
-#: src/tabs.rs:636
+#: src/tabs.rs:639
 msgid "Datei nicht erreichbar"
 msgstr "Soubor nedostupný"
 
-#: src/tabs.rs:638
+#: src/tabs.rs:641
 msgid "Ungespeicherte Änderungen"
 msgstr "Neuložené změny"
 
-#: src/tabs.rs:641
+#: src/tabs.rs:644
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Soubor smazán nebo přesunut – text je už jen v editoru"
 
-#: src/tabs.rs:654
+#: src/tabs.rs:657
 msgid "Wird überwacht (tail -f)"
 msgstr "Sledováno (tail -f)"
 
-#: src/tabs.rs:656
+#: src/tabs.rs:659
 msgid "Schreibgeschützt"
 msgstr "Jen pro čtení"
 
-#: src/tabs.rs:680
+#: src/tabs.rs:683
 msgid "Noch nicht gespeichert"
 msgstr "Zatím neuloženo"
 
-#: src/tabs.rs:669
+#: src/tabs.rs:672
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:670
+#: src/tabs.rs:673
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:676
+#: src/tabs.rs:679
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Textový editor – {label}"
 
-#: src/tabs.rs:697
+#: src/tabs.rs:700
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:733
+#: src/tabs.rs:736
 #, rust-format
 msgid "Neu {n}"
 msgstr "Nový {n}"
@@ -8249,82 +8259,82 @@ msgstr "Thajské"
 msgid "UTF-8 mit BOM"
 msgstr "UTF-8 s BOM"
 
-#: src/textio.rs:819
+#: src/textio.rs:824
 msgid "zu viele Verknüpfungen hintereinander"
 msgstr "příliš mnoho odkazů za sebou"
 
-#: src/textio.rs:884
+#: src/textio.rs:889
 msgid "ist eine symbolische Verknüpfung – nicht geschrieben"
 msgstr "je symbolický odkaz – nezapsáno"
 
-#: src/textio.rs:934
+#: src/textio.rs:939
 msgid "keine normale Datei"
 msgstr "není běžný soubor"
 
-#: src/textio.rs:1172
+#: src/textio.rs:1177
 msgid "ungültiger Ordnername"
 msgstr "neplatný název složky"
 
-#: src/textio.rs:1348
+#: src/textio.rs:1353
 msgid "kein Dateiname"
 msgstr "bez názvu souboru"
 
-#: src/textio.rs:1370
-#: src/textio.rs:1416
+#: src/textio.rs:1375
+#: src/textio.rs:1421
 msgid "keine temporäre Datei möglich"
 msgstr "dočasný soubor není možný"
 
-#: src/textio.rs:500
+#: src/textio.rs:505
 msgid "Die Datei enthält Nullbytes und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Soubor obsahuje nulové bajty a zřejmě to není textový soubor (binární soubor)."
 
-#: src/textio.rs:502
+#: src/textio.rs:507
 msgid "Die Datei enthält viele Steuerzeichen und ist offenbar keine Textdatei (Binärdatei)."
 msgstr "Soubor obsahuje mnoho řídicích znaků a zřejmě to není textový soubor (binární soubor)."
 
-#: src/textio.rs:663
+#: src/textio.rs:668
 #, rust-format
 msgid "Das Zeichen „{}“ (U+{:04X}) in Zeile {}, Spalte {} lässt sich in {} nicht speichern"
 msgstr "Znak „{}“ (U+{:04X}) na řádku {}, sloupci {} nelze uložit v {}"
 
-#: src/textio.rs:666
+#: src/textio.rs:671
 #, rust-format
 msgid " – insgesamt {} solche Zeichen"
 msgstr " – celkem takových znaků: {}"
 
-#: src/textio.rs:769
+#: src/textio.rs:774
 #, rust-format
 msgid "der Weg zum Ziel führt durch „{}“, in den auch andere schreiben dürfen"
 msgstr "cesta k cíli vede přes „{}“, kam mohou zapisovat i jiní"
 
-#: src/textio.rs:805
-#: src/textio.rs:839
+#: src/textio.rs:810
+#: src/textio.rs:844
 #, rust-format
 msgid "der Ordner des Ziels „{}“ fehlt"
 msgstr "chybí složka cíle „{}“"
 
-#: src/textio.rs:809
+#: src/textio.rs:814
 #, rust-format
 msgid "das Ziel „{}“ liegt in einem Ordner, in den auch andere schreiben dürfen"
 msgstr "cíl „{}“ je ve složce, do které mohou zapisovat i jiní"
 
-#: src/textio.rs:815
+#: src/textio.rs:820
 #, rust-format
 msgid "die Verknüpfung „{}“ gehört nicht Ihnen"
 msgstr "odkaz „{}“ vám nepatří"
 
-#: src/textio.rs:834
-#: src/textio.rs:843
+#: src/textio.rs:839
+#: src/textio.rs:848
 #, rust-format
 msgid "das Ziel „{}“ ist keine eigene normale Datei"
 msgstr "cíl „{}“ není váš běžný soubor"
 
-#: src/textio.rs:851
+#: src/textio.rs:856
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung – nicht geschrieben, sie bleibt wie sie ist: {e}"
 msgstr "„{}“ je odkaz – nezapsáno, zůstává, jak je: {e}"
 
-#: src/textio.rs:1190
+#: src/textio.rs:1195
 #, rust-format
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "„{}“ je odkaz nebo to není složka – nenásledováno"

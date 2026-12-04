@@ -56,6 +56,7 @@ pub fn round38_checks(ed: &Rc<Editor>) {
         "labels" => labels(),
         "macro" => macro_search(),
         "primary" => primary(),
+        "guess" => guess(),
         _ => VecDeque::new(),
     };
     go(
@@ -502,6 +503,90 @@ fn primary() -> VecDeque<S> {
         go(ed2, steps, Box::new(|_| PDONE.with(|p| p.set(999_999))));
         PDONE.with(|p| p.set(0));
         W::Until(Box::new(|| PDONE.with(|p| p.get()) == 999_999), 300_000)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #28 guessed encodings
+
+fn gopen(ed: &Rc<Editor>, key: &'static str, p: &Path) {
+    ed.open_file(gio::File::for_path(p), move |r| match r {
+        Ok(d) => put(key, &d),
+        Err(e) => eprintln!("kladde-r38: open {key} ERR {e}"),
+    });
+}
+
+fn banner(d: &crate::document::Document) -> String {
+    format!(
+        "{:?} revealed={} button={:?}",
+        d.notice.get(),
+        d.banner.is_revealed(),
+        d.banner.button_label().map(|s| s.to_string())
+    )
+}
+
+/// Issue #28: three broken bytes next to a few umlauts open as UTF-8 (bytes
+/// kept, notice); a guessed Windows-1252 file and a UTF-16 file without BOM
+/// get a notice; its button reloads as UTF-8 with the bytes kept, and saving
+/// writes the file back unchanged.
+fn guess() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let dir = crate::checks18::dir().join("r38-guess");
+        let _ = std::fs::create_dir_all(&dir);
+        let mut a = "Grüße aus der Datei: ".as_bytes().to_vec();
+        a.extend_from_slice(&[0xE4, b' ', 0xF6, b' ', 0xFC, b'\n']);
+        std::fs::write(dir.join("drei.txt"), &a).unwrap();
+        std::fs::write(dir.join("cp1252.txt"), b"M\xfcller ist gr\xf6\xdfer\n").unwrap();
+        let u16: Vec<u8> = "Hallo Welt, UTF-16\n".encode_utf16().flat_map(|u| u.to_le_bytes()).collect();
+        std::fs::write(dir.join("utf16.txt"), &u16).unwrap();
+        gopen(ed, "g3", &dir.join("drei.txt"));
+        gopen(ed, "g1252", &dir.join("cp1252.txt"));
+        gopen(ed, "g16", &dir.join("utf16.txt"));
+        W::Until(Box::new(|| try_get("g3").is_some() && try_get("g1252").is_some() && try_get("g16").is_some()), 8000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("g3");
+        check(
+            "28-three-broken-bytes-and-umlauts-open-as-utf8",
+            d.encoding.get() == crate::textio::Enc::Utf8 && d.raw_bytes.get() && d.text().starts_with("Grüße aus der Datei: ") && d.banner.is_revealed(),
+            format!("{:?} raw={} {:?} {}", d.encoding.get(), d.raw_bytes.get(), d.text(), banner(&d)),
+        );
+        let d = get("g1252");
+        let want = crate::i18n::t("Als UTF-8 neu laden (kaputte Bytes behalten)");
+        let ok = d.text() == "Müller ist größer\n"
+            && d.enc_guessed.get()
+            && d.banner.is_revealed()
+            && d.banner.button_label().is_some_and(|l| l == want)
+            && d.banner.title().contains(d.encoding.get().label());
+        check("28-guessed-legacy-encoding-has-a-notice", ok, format!("{:?} {:?} {} {:?}", d.encoding.get(), d.text(), banner(&d), d.banner.title()));
+        let d = get("g16");
+        check(
+            "28-guessed-utf16-has-a-notice",
+            d.enc_guessed.get() && d.banner.is_revealed() && d.text() == "Hallo Welt, UTF-16\n",
+            format!("{:?} {:?} {}", d.encoding.get(), d.text(), banner(&d)),
+        );
+        // the button of the guessed one: reload as UTF-8, broken bytes kept
+        let d = get("g1252");
+        ed.select_doc(&d);
+        d.banner.emit_by_name::<()>("button-clicked", &[]);
+        W::Ms(1500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("g1252");
+        let bytes = d.disk_bytes().ok();
+        let ok = d.encoding.get() == crate::textio::Enc::Utf8
+            && d.raw_bytes.get()
+            && !d.is_modified()
+            && d.notice.get() == crate::document::Notice::RawBytes
+            && bytes.as_deref() == Some(&b"M\xfcller ist gr\xf6\xdfer\n"[..]);
+        check("28-reload-as-utf8-keeps-the-bytes", ok, format!("{:?} raw={} {} bytes={bytes:?}", d.encoding.get(), d.raw_bytes.get(), banner(&d)));
+        let all = ed.docs.borrow().clone();
+        for x in all {
+            x.buffer.set_modified(false);
+            ed.close_doc(&x);
+        }
+        W::Ms(300)
     }));
     s
 }

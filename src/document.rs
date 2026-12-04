@@ -101,6 +101,11 @@ pub enum Notice {
     NoWrite,
     /// issue #16: UTF-8 with a few invalid bytes (kept) – button "Neu laden als …"
     RawBytes,
+    /// issue #28: the encoding was guessed (a legacy encoding) – button "Als
+    /// UTF-8 neu laden (kaputte Bytes behalten)"
+    Guessed,
+    /// issue #28: guessed as UTF-16 without BOM – button "Neu laden als …"
+    GuessedUtf16,
 }
 
 pub struct Document {
@@ -844,6 +849,23 @@ impl Document {
                     d.enc.label()
                 ),
             );
+        } else if d.guessed {
+            // issue #28: every guess is announced (before, a wrong guess showed
+            // garbled text without a word)
+            let mut text = crate::tr!(
+                "Die Kodierung {} wurde erraten – die Datei hat keine BOM und ist kein gültiges UTF-8. Sieht der Text falsch aus, laden Sie sie mit der richtigen Kodierung neu.",
+                d.enc.label()
+            );
+            if d.eol_counts.mixed() {
+                // (the hint about mixed line endings stays)
+                text.push(' ');
+                text.push_str(&crate::tr!(
+                    "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende.",
+                    d.eol_counts.describe(),
+                    d.eol.short()
+                ));
+            }
+            self.show_notice(if d.enc.is_utf16() { Notice::GuessedUtf16 } else { Notice::Guessed }, &text);
         } else if d.eol_counts.mixed() {
             self.show_notice(
                 Notice::MixedEol,
@@ -885,7 +907,8 @@ impl Document {
             Notice::ChangedOnDisk => Some(crate::i18n::t("Neu laden")),
             Notice::Unreachable => Some(crate::i18n::t("Erneut versuchen")),
             Notice::NoWrite => Some(crate::i18n::t("Trotzdem bearbeiten")),
-            Notice::RawBytes => Some(crate::i18n::t("Neu laden als …")),
+            Notice::RawBytes | Notice::GuessedUtf16 => Some(crate::i18n::t("Neu laden als …")),
+            Notice::Guessed => Some(crate::i18n::t("Als UTF-8 neu laden (kaputte Bytes behalten)")),
             Notice::ReadOnly => None,
             _ => Some(crate::i18n::t("Ausblenden")),
         });

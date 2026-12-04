@@ -371,10 +371,15 @@ pub fn raw_byte_of(c: char) -> Option<u8> {
 
 /// Issue #16: UTF-8 with a few invalid bytes. Some((text, invalid bytes)) when
 /// the bytes are valid UTF-8 apart from them – with `any` always (the person
-/// chose UTF-8), else only when the valid non-ASCII characters clearly
-/// outweigh them (at least 3 per invalid byte, or 1–2 invalid bytes next to
-/// at least one valid one). None when the text itself holds characters of
-/// U+EF80–U+EFFF (they could not be told apart then) or has no invalid byte.
+/// chose UTF-8), else only when the valid non-ASCII characters weigh enough:
+/// 1–2 invalid bytes next to at least one valid character, or at least one
+/// valid character per two invalid bytes. Issue #28: before it took three
+/// valid characters per invalid byte, so three broken bytes next to a few
+/// umlauts opened as Windows-1252. A valid multi-byte character is strong
+/// evidence (a Windows-1252 text practically never forms one by chance);
+/// either way the guess is announced with a way back. None when the text
+/// itself holds characters of U+EF80–U+EFFF (they could not be told apart
+/// then) or has no invalid byte.
 pub fn utf8_with_raw_bytes(bytes: &[u8], any: bool) -> Option<(String, usize)> {
     let mut text = String::with_capacity(bytes.len() + 16);
     let (mut good, mut bad) = (0usize, 0usize);
@@ -394,7 +399,7 @@ pub fn utf8_with_raw_bytes(bytes: &[u8], any: bool) -> Option<(String, usize)> {
             text.push(raw_byte_char(*b));
         }
     }
-    let few = good >= 1 && (good >= 3 * bad || bad <= 2);
+    let few = good >= 1 && (bad <= 2 || 2 * good >= bad);
     (bad > 0 && (any || few)).then_some((text, bad))
 }
 

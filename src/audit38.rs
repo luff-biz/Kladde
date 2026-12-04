@@ -18,3 +18,21 @@ fn i24_owner_keepable() {
     }
     let _ = std::fs::remove_dir_all(&d);
 }
+
+/// Issue #28: three broken bytes next to a few valid umlauts are UTF-8 with
+/// kept bytes (not Windows-1252); one valid character next to many broken
+/// bytes stays a guessed legacy encoding – both are announced as guesses.
+#[test]
+fn i28_threshold_and_guess() {
+    // "Grüße" (valid UTF-8: ü, ß) + three Windows-1252 umlauts (E4 F6 FC)
+    let mut b = "Grüße aus der Datei: ".as_bytes().to_vec();
+    b.extend_from_slice(&[0xE4, b' ', 0xF6, b' ', 0xFC, b'\n']);
+    let d = crate::textio::decode(&b, None).unwrap();
+    assert_eq!((d.enc, d.raw_bytes, d.guessed), (crate::textio::Enc::Utf8, 3, true));
+    assert_eq!(crate::textio::encode_raw(&d.text, d.enc, d.bom, true).unwrap(), b, "written back unchanged");
+    // one valid character, six broken bytes: a legacy encoding, still a guess
+    let mut c = "Grü: ".as_bytes().to_vec();
+    c.extend_from_slice(&[0xE4, 0xF6, 0xFC, 0xC4, 0xD6, 0xDC, b'\n']);
+    let d = crate::textio::decode(&c, None).unwrap();
+    assert!(d.enc != crate::textio::Enc::Utf8 && d.guessed && d.raw_bytes == 0, "{:?}", d.enc);
+}
