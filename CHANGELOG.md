@@ -6,6 +6,40 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde S – the GitHub issues #32–#38, one commit per issue; each bug has a test that
+fails on origin/main of 4 December 2026 (ROUND39 parts in `tools/run-r39.sh`, unit tests in
+`src/audit39.rs`, `tools/check-owner39.sh`, `tools/check-env37.sh`, `tools/check-writes33.py`,
+`tools/mcp-selftest.sh`).
+
+- #32 One write path for the person's files (`textio::write_user_file`): saving, „Kopie
+  speichern“, the hex view, „In Dateien ersetzen“ and its undo, export and session/project
+  files keep owner and group of another user's group-writable file and leave a file intact
+  on a full disk. `check-writes33.py` finds any other direct writer.
+- #33 The single „Ersetzen“ (also as a macro step) expands `$1`, `$&` and `${name}` like
+  „Alle ersetzen“, MCP and „In Dateien ersetzen“ – one preparation, one engine.
+- #34 „Alle ersetzen“ in big documents: no rescans of the search contexts per change, blocks
+  of neighbouring changes, progress and „Abbrechen“, one undo step, counting in a worker
+  thread. Measured on 50 MB with 783 726 lines (checkopt build): 8 080 replacements 0.37 s,
+  783 726 regex replacements 1.9 s, each undo below 2 s, longest pause 62 ms.
+- #35 Broken bytes are U+FFFD everywhere outside their document (results, their copy, MCP
+  read/find); MCP write-back keeps them in unchanged lines; cut and paste in the same
+  document keeps them.
+- #36 compare_documents names the mode in English; an invalid expression is told apart from
+  a cancelled search by its error code; „In Dateien suchen“ names its real limit (20 000);
+  replace_range with the end before the start is an error; the debug info placeholder is
+  translated.
+- #37 MCP find reports when PCRE2 gives up and needs memory for the text only; MCP text
+  tools ask before writing a line above the long-line limit (like opening a file, #7).
+- #38 HOME, XDG folders and TMPDIR with „..“ are normalised at the start; the colour scheme
+  check looks at the name only.
+- Tests: the MCP self test expects the English mode name of #36; `write_in_place` (unused
+  since #32) is gone.
+- Limits: #34's limits are measured in the checkopt build (release optimisation with the
+  checks), not in a plain release build; the progress message and its „Abbrechen“ button
+  are checked through the same cancel function, not by clicking. #38: renaming a tab and
+  the backup folder with „..“ in the XDG folders (failures of the audit) are not tested on
+  their own.
+
 Korrekturrunde R – the GitHub issues #24–#31, one commit per issue; each bug has a test that
 fails on v0.2.0 (ROUND38 parts in `tools/run-r38.sh`, two of them with real keys through
 mutter's RemoteDesktop API; unit tests in `src/audit38.rs`; `tools/check-owner38.sh`;
