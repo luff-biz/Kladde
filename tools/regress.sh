@@ -183,8 +183,12 @@ timeout --foreground -k5 900 sh tools/check-interrupt36.sh > .tmp/r_INTERRUPT36.
 python3 tools/check-writes33.py > .tmp/r_WRITES36.log 2>&1
 # (issue #10) the write check finds OpenOptions, rename, remove_file, a check that is only a
 # comment and free-text exceptions (five functions of the fixture)
-n=$(cd tools/testdata/writes36 && python3 ../../check-writes33.py 2>&1 | grep -c "src/demo.rs:[0-9]* fn")
+out=$(cd tools/testdata/writes36 && python3 ../../check-writes33.py 2>&1)
+n=$(echo "$out" | grep "src/demo.rs:[0-9]* fn" | grep -vc "writes a file directly")
 if [ "$n" = 5 ]; then echo "kladde-check: 10-write-check-fixture PASS" >> .tmp/r_WRITES36.log; else echo "kladde-check: 10-write-check-fixture FAIL ($n of 5 found)" >> .tmp/r_WRITES36.log; fi
+# (issue #32) the direct writers of the fixture: the three functions that write a file
+n=$(echo "$out" | grep -c "src/demo.rs:[0-9]* fn [a-z_]*: writes a file directly")
+if [ "$n" = 3 ]; then echo "kladde-check: 32-write-path-fixture PASS" >> .tmp/r_WRITES36.log; else echo "kladde-check: 32-write-path-fixture FAIL ($n of 3 found)" >> .tmp/r_WRITES36.log; fi
 echo "ROUND36 done"
 # round 37 (Korrekturrunde P, GitHub issues #11–#21): every part of ROUND37 (fulldisk in its
 # own user and mount namespace with a 4 MB tmpfs; mcperr with a German interface; rtl in
