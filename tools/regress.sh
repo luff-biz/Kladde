@@ -162,7 +162,8 @@ python3 tools/check-tmp34.py > .tmp/r_TMP34.log 2>&1
 python3 tools/check-round35.py > .tmp/r_ROUND35S.log 2>&1
 python3 tools/check-scheme35.py > .tmp/r_SCHEME35.log 2>&1
 python3 tools/gen_crate_licenses.py --check > .tmp/r_CRATES35.log 2>&1 || echo "check-crates35: FAIL" >> .tmp/r_CRATES35.log
-for l in ru ja de en; do
+# (issue #21: also the four new languages – Arabic right to left)
+for l in ru ja de en ar el hu zh_TW; do
     ( LIMIT=200 run ROUND35_scheme_$l 300 KLADDE_SCREENSHOT_ROUND35=scheme KLADDE_LANG=$l ) &
     job=$!
     sh tools/memguard.sh $job .tmp/r_ROUND35_scheme_$l.mem
@@ -185,6 +186,16 @@ python3 tools/check-writes33.py > .tmp/r_WRITES36.log 2>&1
 n=$(cd tools/testdata/writes36 && python3 ../../check-writes33.py 2>&1 | grep -c "src/demo.rs:[0-9]* fn")
 if [ "$n" = 5 ]; then echo "kladde-check: 10-write-check-fixture PASS" >> .tmp/r_WRITES36.log; else echo "kladde-check: 10-write-check-fixture FAIL ($n of 5 found)" >> .tmp/r_WRITES36.log; fi
 echo "ROUND36 done"
+# round 37 (Korrekturrunde P, GitHub issues #11–#21): every part of ROUND37 (fulldisk in its
+# own user and mount namespace with a 4 MB tmpfs; mcperr with a German interface; rtl in
+# Arabic), the appdata and environment checks
+for part in fulldisk clipboard deleted readonly badutf8 mcperr rtl; do
+    case $part in mcperr) lang=de ;; rtl) lang=ar ;; *) lang= ;; esac
+    env ${lang:+KLADDE_LANG=$lang} timeout --foreground -k5 500 sh tools/run-r37.sh $part > /dev/null 2>&1
+done
+sh tools/check-appdata37.sh > .tmp/r_APPDATA37.log 2>&1 || echo "check-appdata37: FAIL" >> .tmp/r_APPDATA37.log
+timeout --foreground -k5 2000 sh tools/check-env37.sh > .tmp/r_ENV37.log 2>&1 || echo "check-env37: FAIL" >> .tmp/r_ENV37.log
+echo "ROUND37 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
@@ -266,7 +277,8 @@ for l in $(grep -v '^#' po/LINGUAS); do
     wait $job
 done
 # Paket I: the key tests with the menu bar letters of French, Russian and Japanese
-for l in fr ru ja; do
+# (issue #21: and Hungarian, Greek, Arabic, Chinese Traditional)
+for l in fr ru ja hu el ar zh_TW; do
     for t in keymap_with_gtk p9_menu_mnemonics_are_reserved; do
         KLADDE_LANG=$l timeout --foreground -k5 300 tools/isolated.sh sh tools/cargo.sh test -- --ignored $t 2>&1 | head -c 20M > .tmp/r_KEYS32_${l}_$t.log
     done
