@@ -1220,7 +1220,9 @@ fn commit_doc_in_background(ed: &Rc<Editor>, h: &Rc<Hex>, made_in: Enc, done: Bo
     h.saving.set(true);
     h.status.set_label(crate::i18n::t("Übernehmen wird vorbereitet …"));
     let gen0 = d.generation();
-    let undo0 = h.undo.borrow().len();
+    // (issue #3) the bytes' own generation – an undo plus a new edit leaves the
+    // undo list as long as before, the generation not
+    let edits0 = h.edits.get();
     let bytes = h.bytes.borrow().clone();
     let (wd, wh, we) = (Rc::downgrade(&d), Rc::downgrade(h), Rc::downgrade(ed));
     glib::spawn_future_local(async move {
@@ -1259,7 +1261,7 @@ fn commit_doc_in_background(ed: &Rc<Editor>, h: &Rc<Hex>, made_in: Enc, done: Bo
             Ok(x) => x,
             Err(e) => return finish(&h, Err(e), done),
         };
-        if d.generation() != gen0 || h.undo.borrow().len() != undo0 || d.edit_block().is_some() {
+        if d.generation() != gen0 || h.edits.get() != edits0 || d.edit_block().is_some() {
             return finish(&h, Err(changed()), done);
         }
         // 3. only the lines that differ (from the end: the places before stay right)

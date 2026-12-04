@@ -105,6 +105,7 @@ pub fn round36_checks(ed: &Rc<Editor>) {
     let s = match part.as_str() {
         "reload" => reload(),
         "filerace" => filerace(),
+        "race" => race(),
         _ => VecDeque::new(),
     };
     go(
@@ -210,6 +211,78 @@ fn filerace() -> VecDeque<S> {
         hexes_close();
         let _ = std::fs::remove_file(dir().join("big.bin"));
         W::Ms(10)
+    }));
+    s
+}
+
+fn bigdoc(ed: &Rc<Editor>, key: &'static str) -> Rc<crate::document::Document> {
+    let line = "0123456789 abcdefghij ÄÖÜ äöü ß 0123456789 abcdefghij klmnopqrstuvwxyz\n";
+    let n = 30 * 1024 * 1024 / line.len();
+    let d = doc(ed, &line.repeat(n), Eol::Lf);
+    d.buffer.set_modified(false);
+    put(key, &d);
+    ed.select_doc(&d);
+    d
+}
+
+/// A big „Übernehmen“ (changes far apart: in the background).
+fn start_bg(ed: &Rc<Editor>, h: &Rc<crate::hexview::Hex>) {
+    h.set_cursor(3);
+    h.put(b'Y');
+    h.set_cursor(15_000_000);
+    h.put(b'W');
+    set_flag(0);
+    crate::hexview::commit_with_then(ed, h, crate::hexview::Allow::default(), |ok| set_flag(if ok { 1 } else { 2 }));
+}
+
+fn start(d: &crate::document::Document, n: i32) -> String {
+    d.buffer.text(&d.buffer.iter_at_offset(0), &d.buffer.iter_at_offset(n), true).to_string()
+}
+
+// ------------------------------------------------------------------ #3
+fn race() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        bigdoc(ed, "r1");
+        W::Ms(1500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let h = crate::hexview::open_doc(ed).unwrap();
+        h.set_cursor(5);
+        h.put(b'A');
+        h.set_cursor(20_000_000);
+        h.put(b'B');
+        set_flag(0);
+        crate::hexview::commit_with_then(ed, &h, crate::hexview::Allow::default(), |ok| set_flag(if ok { 1 } else { 2 }));
+        // while it runs: take the last change back and make another (the undo list keeps its length)
+        let _ = h.undo();
+        h.set_cursor(7);
+        h.put(b'Z');
+        W::Until(Box::new(|| flag() != 0), 60000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r1");
+        let h = crate::hexview::last().unwrap();
+        let t = start(&d, 10);
+        let hb = String::from_utf8_lossy(&h.bytes.borrow()[..10]).to_string();
+        check("3-stale-background-result-not-marked-applied", t == hb || h.modified.get(), format!("doc {t:?} hex {hb:?} hex modified {}", h.modified.get()));
+        close_dialogs(ed);
+        // the next „Übernehmen“ brings the document and the bytes together
+        set_flag(0);
+        crate::hexview::commit_with_then(ed, &h, crate::hexview::Allow::default(), |ok| set_flag(if ok { 1 } else { 2 }));
+        W::Until(Box::new(|| flag() != 0), 60000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r1");
+        let h = crate::hexview::last().unwrap();
+        let t = start(&d, 10);
+        let hb = String::from_utf8_lossy(&h.bytes.borrow()[..10]).to_string();
+        check("3-next-apply-takes-the-new-edit", t == hb && t.as_bytes()[7] == b'Z' && !h.modified.get(), format!("doc {t:?} hex {hb:?}"));
+        close_dialogs(ed);
+        hexes_close();
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        W::Ms(300)
     }));
     s
 }
