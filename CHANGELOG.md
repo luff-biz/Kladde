@@ -4,7 +4,7 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
-## Unreleased
+## 0.1.0 – 2026-12-04 (first public release)
 
 Since the project is on GitHub, every change goes through an issue
 (<https://github.com/luff-biz/Kladde/issues>), one commit per issue ("Fix #N: …").
