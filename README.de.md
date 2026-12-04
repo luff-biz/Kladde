@@ -176,11 +176,13 @@ willkommen – der Stand der anderen Projekte ändert sich.
 - **MCP kann „Ausführen“ nie auslösen, ändern oder lesen**, und Makros zeichnen
   Ausführen-Schritte weder auf noch spielen sie sie ab. Nichts läuft ohne Ihre ausdrückliche
   Handlung.
-- **MCP liest und schreibt nie die Zwischenablage.** `run_command` hat eine eigene
-  Erlaubnisliste nur mit Bearbeitungsbefehlen – ohne „Zeile ausschneiden“ und die
-  Lesezeichen-Befehle, die über die Zwischenablage kopieren, ausschneiden oder einfügen. Ein
-  Test probiert jeden Befehl des Fensters über MCP und vergleicht die Zwischenablage davor und
-  danach.
+- **MCP liest und schreibt nie die Zwischenablage – auch nicht die Auswahl, die ein
+  Mittelklick einfügt (PRIMARY).** `run_command` hat eine eigene Erlaubnisliste nur mit
+  Bearbeitungsbefehlen – ohne „Zeile ausschneiden“ und die Lesezeichen-Befehle, die über die
+  Zwischenablage kopieren, ausschneiden oder einfügen. Text, den ein Assistent markiert, wird
+  nicht zur Mittelklick-Auswahl; das wird nur Ihre eigene Auswahl. Tests probieren jeden Befehl
+  des Fensters und jedes MCP-Werkzeug und vergleichen die Zwischenablage und die
+  Mittelklick-Auswahl davor und danach.
 - Das Flatpak hat keinen Netzzugang, keine Dateisystem-Berechtigung und keinen Zugriff auf
   den Host (`org.freedesktop.Flatpak`), außer Sie erteilen ihn für „Ausführen“.
 

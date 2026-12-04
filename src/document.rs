@@ -338,6 +338,8 @@ impl Document {
         map.set_direction(gtk::TextDirection::Ltr);
         map.set_view(&view);
         map.set_visible(false);
+        // issue #27: the map shares the buffer – it must not hand it to PRIMARY either
+        crate::primary::detach(&map);
 
         let banner = adw::Banner::new("");
         let bidi_banner = adw::Banner::new("");

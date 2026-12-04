@@ -98,6 +98,7 @@ mod checks35;
 mod checks36;
 mod checks37;
 mod checks38;
+mod primary;
 mod testdir;
 mod a11y;
 mod help;

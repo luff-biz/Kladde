@@ -66,10 +66,16 @@ mod imp {
                 }
             }
         }
+        fn realize(&self) {
+            self.parent_realize();
+            // issue #27: PRIMARY gets the person's selections only (primary.rs)
+            crate::primary::view_realized(&*self.obj());
+        }
         fn unrealize(&self) {
             for p in own_popovers(self.obj().upcast_ref()) {
                 p.popdown();
             }
+            crate::primary::view_unrealizing(&*self.obj());
             self.parent_unrealize();
         }
     }

@@ -458,7 +458,18 @@ impl Editor {
         let guard = Guard { deadline: call.deadline, cancelled: call.cancelled.clone() };
         self.mcp_running.borrow_mut().retain(|(_, f)| std::sync::Arc::strong_count(f) > 1);
         self.mcp_running.borrow_mut().push((call.conn, call.cancelled.clone()));
-        let outcome = self.mcp_call(&call.name, &call.args);
+        self.mcp_run(&call.name, &call.args, reply, guard);
+    }
+
+    /// A tool call: its work and its answer. Issue #27: from here until the
+    /// answer goes out, selections it makes stay out of PRIMARY.
+    fn mcp_run(self: &Rc<Self>, name: &str, args: &Value, reply: Reply, guard: Guard) {
+        let busy = crate::primary::McpBusy::new();
+        let reply: Reply = Box::new(move |r| {
+            reply(r);
+            drop(busy);
+        });
+        let outcome = self.mcp_call(name, args);
         self.mcp_finish(outcome, reply, guard);
     }
 
@@ -784,8 +795,7 @@ impl Editor {
     #[allow(dead_code)]
     pub(crate) fn mcp_call_for_checks(self: &Rc<Self>, name: &str, args: &Value, reply: impl FnOnce(Result<Value, String>) + 'static) {
         let guard = Guard { deadline: Instant::now() + std::time::Duration::from_secs(120), cancelled: Default::default() };
-        let outcome = self.mcp_call(name, args);
-        self.mcp_finish(outcome, Box::new(reply), guard);
+        self.mcp_run(name, args, Box::new(reply), guard);
     }
 
     /// compare_documents: a unified diff, read only (never a comparison in the editor).

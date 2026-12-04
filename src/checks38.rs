@@ -55,6 +55,7 @@ pub fn round38_checks(ed: &Rc<Editor>) {
     let s: VecDeque<S> = match part.as_str() {
         "labels" => labels(),
         "macro" => macro_search(),
+        "primary" => primary(),
         _ => VecDeque::new(),
     };
     go(
@@ -300,6 +301,207 @@ fn macro_search() -> VecDeque<S> {
         d.buffer.set_modified(false);
         ed.close_doc(&d);
         W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #27 MCP and PRIMARY
+
+const PTEXT: &str = "eins (touch ~/x) zwei\nzweite Zeile mit Text\ndritte {Klammer} Zeile\n";
+const PSECRET: &str = "FREMD-r38-primary";
+
+thread_local! {
+    static PSEC: RefCell<Option<gtk::gdk::ContentProvider>> = const { RefCell::new(None) };
+    static PREAD: RefCell<Option<String>> = const { RefCell::new(None) };
+    static PBAD: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    static PDONE: Cell<u32> = const { Cell::new(0) };
+}
+
+fn pclip() -> gtk::gdk::Clipboard {
+    gtk::gdk::Display::default().unwrap().primary_clipboard()
+}
+
+/// PRIMARY holds a text of "another program" (a provider of its own)
+fn foreign_primary() {
+    let p = gtk::gdk::ContentProvider::for_value(&PSECRET.to_value());
+    pclip().set_content(Some(&p)).ok();
+    PSEC.with(|x| *x.borrow_mut() = Some(p));
+}
+
+fn primary_untouched() -> bool {
+    let c = pclip().content();
+    PSEC.with(|x| x.borrow().is_some() && c == *x.borrow())
+}
+
+fn read_primary() {
+    PREAD.with(|r| *r.borrow_mut() = None);
+    pclip().read_text_async(None::<&gio::Cancellable>, |r| {
+        let t = r.ok().flatten().map(|s| s.to_string()).unwrap_or_else(|| "<none>".into());
+        PREAD.with(|x| *x.borrow_mut() = Some(t));
+    });
+}
+
+fn pread() -> Option<String> {
+    PREAD.with(|r| r.borrow().clone())
+}
+
+fn pdir() -> PathBuf {
+    let d = crate::checks18::dir().join("r38-primary");
+    let _ = std::fs::create_dir_all(&d);
+    d
+}
+
+/// The document as the person left it: the text, "to" selected (inside the
+/// round brackets), shown in the window.
+fn preset(ed: &Rc<Editor>) {
+    let d = get("p");
+    if ed.current().map(|c| c.id) != Some(d.id) {
+        ed.select_doc(&d);
+    }
+    if d.text() != PTEXT {
+        d.set_initial_text(PTEXT);
+    }
+    d.buffer.select_range(&d.buffer.iter_at_offset(6), &d.buffer.iter_at_offset(8));
+}
+
+/// Issue #27: with a text of another program in PRIMARY, no MCP tool and no
+/// command of run_command's allow-list changes PRIMARY (the window is shown,
+/// so the views are realized); the person's own selection still goes to
+/// PRIMARY, and an MCP selection afterwards leaves it there.
+fn primary() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        ed.window.present();
+        let dir = pdir();
+        std::fs::write(dir.join("p.txt"), "aus der Datei (x)\n").unwrap();
+        ed.settings.borrow_mut().mcp_folders = vec![dir.display().to_string()];
+        let d = doc(ed, PTEXT, Eol::Lf);
+        put("p", &d);
+        let o = doc(ed, "anderes (Dokument)\n", Eol::Lf);
+        put("o", &o);
+        ed.select_doc(&d);
+        // the document map is realized too
+        d.map.set_visible(true);
+        W::Ms(600)
+    }));
+    // the person's selection goes to PRIMARY (the normal desktop behaviour)
+    s.push_back(Box::new(|_ed| {
+        let d = get("p");
+        d.buffer.select_range(&d.buffer.start_iter(), &d.buffer.iter_at_offset(4));
+        W::Ms(200)
+    }));
+    s.push_back(Box::new(|_ed| {
+        read_primary();
+        W::Until(Box::new(|| pread().is_some()), 3000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let t = pread().unwrap_or_default();
+        check("27-own-selection-goes-to-primary", t == "eins", format!("{t:?}"));
+        // MCP: caret into the brackets, then select-between-braces (the issue's case)
+        let id = get("p").id as i64;
+        ed.mcp_call_for_checks("goto_line", &serde_json::json!({ "document_id": id, "line": 1, "column": 8 }), |_| {});
+        ed.mcp_call_for_checks("run_command", &serde_json::json!({ "command": "select-between-braces" }), |r| {
+            eprintln!("kladde-r38: (select-between-braces: {:?})", r.map(|_| "ok"));
+        });
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let d = get("p");
+        let sel = d.buffer.selection_bounds().map(|(a, b)| d.buffer.text(&a, &b, true).to_string());
+        eprintln!("kladde-r38: (MCP selected {sel:?})");
+        read_primary();
+        W::Until(Box::new(|| pread().is_some()), 3000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let t = pread().unwrap_or_default();
+        check("27-mcp-selection-leaves-the-persons-primary", t == "eins", format!("{t:?}"));
+        // every tool and every command of the allow-list, with another program's text in PRIMARY
+        let id = get("p").id as i64;
+        let oid = get("o").id as i64;
+        let dir = pdir();
+        use serde_json::json;
+        let mut cases: Vec<Vec<(String, serde_json::Value)>> = vec![
+            vec![("list_documents".into(), json!({}))],
+            vec![("read_document".into(), json!({ "document_id": id }))],
+            vec![("get_selection".into(), json!({}))],
+            vec![("find".into(), json!({ "query": "to" }))],
+            vec![("list_views".into(), json!({}))],
+            vec![("compare_documents".into(), json!({ "document_id": id, "other_document_id": oid }))],
+            vec![("list_languages".into(), json!({}))],
+            vec![("insert_text".into(), json!({ "text": "(touch ~/x)" })), ("run_command".into(), json!({ "command": "select-between-braces" }))],
+            vec![("insert_text".into(), json!({ "text": "(touch ~/x)" })), ("run_command".into(), json!({ "command": "select-find-next" }))],
+            vec![("insert_text".into(), json!({ "text": "(touch ~/x)", "line": 2, "column": 3 }))],
+            vec![("replace_range".into(), json!({ "text": "XY", "start_line": 1, "start_column": 1, "end_line": 1, "end_column": 5 }))],
+            vec![("replace_selection".into(), json!({ "text": "(touch ~/y)" }))],
+            vec![("replace_all".into(), json!({ "query": "Zeile", "replacement": "Z" }))],
+            vec![("goto_line".into(), json!({ "line": 3, "column": 2 }))],
+            vec![("activate_document".into(), json!({ "document_id": oid }))],
+            vec![("set_language".into(), json!({ "language": "sh" }))],
+            vec![("set_document_text".into(), json!({ "text": "neu (touch ~/x)\n" }))],
+            vec![("new_document".into(), json!({ "text": "(touch ~/x)" })), ("run_command".into(), json!({ "command": "select-all" }))],
+            vec![("list_shared_folders".into(), json!({}))],
+            vec![("list_directory".into(), json!({ "path": dir.display().to_string() }))],
+            vec![("open_file".into(), json!({ "path": dir.join("p.txt").display().to_string() }))],
+            vec![("save_document".into(), json!({ "document_id": oid, "path": dir.join("o.txt").display().to_string() }))],
+        ];
+        for c in crate::mcp_tools::MCP_COMMANDS {
+            cases.push(vec![("run_command".into(), json!({ "command": c }))]);
+        }
+        cases.push(vec![("close_document".into(), json!({ "document_id": oid, "discard_changes": true }))]);
+        let total = cases.len();
+        let mut steps: VecDeque<S> = VecDeque::new();
+        for case in cases {
+            let label = case.iter().map(|(n, a)| format!("{n} {}", a.get("command").and_then(|c| c.as_str()).unwrap_or(""))).collect::<Vec<_>>().join(" + ");
+            let calls = case.len() as u32;
+            steps.push_back(Box::new(move |ed| {
+                close_dialogs(ed);
+                preset(ed);
+                W::Ms(40)
+            }));
+            steps.push_back(Box::new(move |ed| {
+                foreign_primary();
+                PDONE.with(|p| p.set(0));
+                for (name, args) in &case {
+                    ed.mcp_call_for_checks(name, args, |_| PDONE.with(|p| p.set(p.get() + 1)));
+                }
+                W::Until(Box::new(move || PDONE.with(|p| p.get()) >= calls), 5000)
+            }));
+            steps.push_back(Box::new(move |ed| {
+                close_dialogs(ed);
+                if !primary_untouched() {
+                    PBAD.with(|b| b.borrow_mut().push(label.clone()));
+                }
+                W::Ms(5)
+            }));
+        }
+        steps.push_back(Box::new(move |ed| {
+            let bad = PBAD.with(|b| b.borrow().clone());
+            check("27-no-mcp-call-touches-primary", bad.is_empty(), format!("{total} cases; changed by {bad:?}"));
+            // the person selects again: PRIMARY follows (nothing stays blocked)
+            preset(ed);
+            let d = get("p");
+            d.buffer.select_range(&d.buffer.iter_at_offset(5), &d.buffer.iter_at_offset(16));
+            W::Ms(200)
+        }));
+        steps.push_back(Box::new(|_ed| {
+            read_primary();
+            W::Until(Box::new(|| pread().is_some()), 3000)
+        }));
+        steps.push_back(Box::new(|ed| {
+            let t = pread().unwrap_or_default();
+            check("27-own-selection-afterwards-goes-to-primary", t == "(touch ~/x)", format!("{t:?}"));
+            get("p").map.set_visible(false);
+            let all = ed.docs.borrow().clone();
+            for x in all {
+                x.buffer.set_modified(false);
+                ed.close_doc(&x);
+            }
+            W::Ms(300)
+        }));
+        let ed2 = ed.clone();
+        go(ed2, steps, Box::new(|_| PDONE.with(|p| p.set(999_999))));
+        PDONE.with(|p| p.set(0));
+        W::Until(Box::new(|| PDONE.with(|p| p.get()) == 999_999), 300_000)
     }));
     s
 }
