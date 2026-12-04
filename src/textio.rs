@@ -981,32 +981,22 @@ thread_local! {
     pub static FAIL_RESTORE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
-/// Writes `bytes` into the existing file itself (same inode – for files with
-/// several hard links, whose other names must see the new content; and for a
-/// writable file in a folder without write permission). Refuses links; the
-/// caller keeps a backup.
-///
-/// Issue #11: never half overwritten. First the whole new content goes into a
-/// temporary file next to it and is synced (there is room for it; where the
-/// folder allows no new file, this step is skipped), then the room is
-/// reserved in the file itself (fallocate), and only then the file is
-/// overwritten. Should that still fail, the old content is written back; an
-/// error after which the file is NOT the old one any more is a `Damaged`.
-#[cfg_attr(not(test), allow(dead_code))]
-pub fn write_in_place(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
-    // write-check(routine): the shared routine for files with several hard links
-    use std::io::Write;
-    write_in_place_from(path, &mut |f| f.write_all(bytes))
-}
-
 /// A temporary file of `write_in_place_from` (removed again at its end).
 struct Staged(PathBuf, std::fs::File);
 
-/// `write_in_place` for content that `fill` writes (issue #32: also an export
-/// of hundreds of megabytes). The new content is staged completely first – in
-/// a temporary file next to the target (that proves the room on its file
-/// system), or, where the folder allows no new file, in the temporary folder –
-/// and only then copied into the file.
+/// Writes what `fill` writes into the existing file itself (same inode – for
+/// files with several hard links, whose other names must see the new content;
+/// for a writable file in a folder without write permission; issue #24: for a
+/// file whose owner or group a new file could not get). Refuses links; the
+/// caller keeps a backup.
+///
+/// Issue #11: never half overwritten. First the whole new content goes into a
+/// temporary file next to the target (that proves the room on its file
+/// system) – or, where the folder allows no new file, in the temporary folder
+/// (issue #32: also an export of hundreds of megabytes) – then the room is
+/// reserved in the file itself (fallocate), and only then the file is
+/// overwritten. Should that still fail, the old content is written back; an
+/// error after which the file is NOT the old one any more is a `Damaged`.
 pub fn write_in_place_from(path: &Path, fill: &mut dyn FnMut(&mut std::fs::File) -> std::io::Result<()>) -> std::io::Result<()> {
     // write-check(routine): the shared routine for writing into a file itself
     use std::io::Read;
