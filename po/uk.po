@@ -1560,7 +1560,7 @@ msgstr "Під час прямокутного виділення, інакше 
 
 #: src/dialogs.rs:565
 #: src/findui.rs:94
-#: src/findui.rs:976
+#: src/findui.rs:977
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "Скасувати"
@@ -1842,7 +1842,7 @@ msgid "Alle Tabs anzeigen"
 msgstr "Показати всі вкладки"
 
 #: src/editor.rs:301
-#: src/findui.rs:968
+#: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
@@ -1884,7 +1884,7 @@ msgstr "Замінити все"
 
 #: src/editor.rs:363
 #: src/editor.rs:431
-#: src/findui.rs:930
+#: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Тека"
@@ -2238,7 +2238,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Перезавантаження не вдалося"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:783
+#: src/mcp_tools.rs:813
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Відкинути незбережені зміни?"
 
@@ -2375,14 +2375,14 @@ msgstr "Зберегти всі зміни?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:818
 msgid "_Verwerfen"
 msgstr "_Відкинути"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:758
+#: src/mcp_tools.rs:788
 msgid "_Speichern"
 msgstr "_Зберегти"
 
@@ -2677,130 +2677,130 @@ msgstr "Результати"
 msgid "Keine Suchergebnisse"
 msgstr "Немає результатів пошуку"
 
-#: src/findui.rs:1094
+#: src/findui.rs:1095
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Пошук неможливий"
 
-#: src/findui.rs:1148
-#: src/findui.rs:872
+#: src/findui.rs:1149
+#: src/findui.rs:873
 msgid " · abgebrochen"
 msgstr " · скасовано"
 
-#: src/findui.rs:1151
-#: src/findui.rs:875
+#: src/findui.rs:1152
+#: src/findui.rs:876
 msgid " · nach 100 000 Treffern beendet"
 msgstr " · зупинено після 100 000 збігів"
 
-#: src/findui.rs:911
+#: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
 msgstr "Знайти"
 
-#: src/findui.rs:912
+#: src/findui.rs:913
 msgid "Ersetzen durch (für „Ersetzen …“)"
 msgstr "Замінити на (для «Замінити…»)"
 
-#: src/findui.rs:920
+#: src/findui.rs:921
 msgid "Dateifilter (z. B. *.rs *.txt; leer = alle)"
 msgstr "Фільтр файлів (напр. *.rs *.txt; порожньо = усі)"
 
-#: src/findui.rs:931
+#: src/findui.rs:932
 msgid "– bitte wählen –"
 msgstr "– виберіть –"
 
-#: src/findui.rs:933
+#: src/findui.rs:934
 msgid "Ordner wählen"
 msgstr "Вибрати теку"
 
-#: src/findui.rs:938
+#: src/findui.rs:939
 #: src/markui.rs:80
 msgid "Suchmodus"
 msgstr "Режим пошуку"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 #: src/menus.rs:694
 msgid "Erweitert (\\n, \\t, \\x…)"
 msgstr "Розширений (\\n, \\t, \\x…)"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 msgid "Regulärer Ausdruck"
 msgstr "Регулярний вираз"
 
-#: src/findui.rs:942
+#: src/findui.rs:943
 msgid "Unterordner durchsuchen"
 msgstr "Шукати в підтеках"
 
-#: src/findui.rs:943
+#: src/findui.rs:944
 #: src/markui.rs:90
 #: src/menus.rs:364
 #: src/menus.rs:689
 msgid "Groß-/Kleinschreibung beachten"
 msgstr "З урахуванням регістру"
 
-#: src/findui.rs:944
+#: src/findui.rs:945
 #: src/markui.rs:91
 #: src/menus.rs:364
 #: src/menus.rs:690
 msgid "Nur ganze Wörter"
 msgstr "Лише цілі слова"
 
-#: src/findui.rs:946
+#: src/findui.rs:947
 #: src/markui.rs:92
 msgid "„.“ findet Zeilenumbruch"
 msgstr "«.» збігається з переходом рядка"
 
-#: src/findui.rs:947
+#: src/findui.rs:948
 #: src/markui.rs:92
 msgid "Nur bei regulären Ausdrücken"
 msgstr "Лише для регулярних виразів"
 
-#: src/findui.rs:955
+#: src/findui.rs:956
 msgid ".gitignore beachten"
 msgstr "Враховувати .gitignore"
 
-#: src/findui.rs:956
+#: src/findui.rs:957
 msgid "Ausgeschlossene Dateien überspringen; Binärdateien werden immer übersprungen"
 msgstr "Пропускати виключені файли; двійкові файли пропускаються завжди"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Versteckte Dateien und Ordner"
 msgstr "Приховані файли й теки"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Namen, die mit „.“ beginnen"
 msgstr "Назви, що починаються з «.»"
 
-#: src/findui.rs:964
+#: src/findui.rs:965
 msgid "Mehrere mit „;“ oder Leerzeichen trennen, „!“ schließt aus – z. B. *.txt;*.md;!*.min.js"
 msgstr "Кілька значень розділяйте «;» або пробілами, «!» виключає – напр. *.txt;*.md;!*.min.js"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 #: src/menus.rs:416
 #: src/panels.rs:35
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "Замінити…"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 msgid "Zeigt zuerst eine Vorschau aller Änderungen"
 msgstr "Спершу показує попередній перегляд усіх змін"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien ersetzen"
 msgstr "Замінити у файлах"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien suchen"
 msgstr "Знайти у файлах"
 
-#: src/findui.rs:1014
+#: src/findui.rs:1015
 msgid "Ordner zum Durchsuchen"
 msgstr "Тека для пошуку"
 
-#: src/findui.rs:1162
+#: src/findui.rs:1163
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "Пошук у файлах не вдався"
 
@@ -2809,55 +2809,55 @@ msgstr "Пошук у файлах не вдався"
 msgid "Suche „{}“ ({})"
 msgstr "Шукати «{}» ({})"
 
-#: src/findui.rs:807
+#: src/findui.rs:808
 #, rust-format
 msgid "Suche „{}“ …"
 msgstr "Пошук «{}»…"
 
-#: src/findui.rs:865
+#: src/findui.rs:866
 #, rust-format
 msgid "Suche „{text}“ … {total} Treffer"
 msgstr "Пошук «{text}»… збігів: {total}"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "«{text}»: {hits} {in_docs}"
 
-#: src/findui.rs:1102
+#: src/findui.rs:1103
 #, rust-format
 msgid "{} in {}"
 msgstr "{} у {}"
 
-#: src/findui.rs:1103
+#: src/findui.rs:1104
 #: src/replaceui.rs:116
 #, rust-format
 msgid "Suche „{}“ in {} …"
 msgstr "Пошук «{}» у {}…"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #, rust-format
 msgid "Suche „{text}“ … {hits} {in_files}"
 msgstr "Пошук «{text}» … {hits} {in_files}"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #, rust-format
 msgid "„{text}“: {hits} {in_files}"
 msgstr "«{text}»: {hits} {in_files}"
 
-#: src/findui.rs:1145
+#: src/findui.rs:1146
 #, rust-format
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · пропущено: {} (двійкові/завеликі)"
 
-#: src/findui.rs:1154
+#: src/findui.rs:1155
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · з помилкою: {}: {}"
 
-#: src/findui.rs:1136
-#: src/findui.rs:1143
-#: src/findui.rs:870
+#: src/findui.rs:1137
+#: src/findui.rs:1144
+#: src/findui.rs:871
 #: src/panels.rs:540
 #, rust-format
 msgid "{} Treffer"
@@ -2866,7 +2866,7 @@ msgstr[0] "{} збіг"
 msgstr[1] "{} збіги"
 msgstr[2] "{} збігів"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "in {} Dokument"
 msgid_plural "in {} Dokumenten"
@@ -2874,7 +2874,7 @@ msgstr[0] "у {} документі"
 msgstr[1] "у {} документах"
 msgstr[2] "у {} документах"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #: src/replaceui.rs:426
 #: src/replaceui.rs:539
 #, rust-format
@@ -2884,7 +2884,7 @@ msgstr[0] "у {} файлі"
 msgstr[1] "у {} файлах"
 msgstr[2] "у {} файлах"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #: src/replaceui.rs:210
 #, rust-format
 msgid "in {} von {} Datei"
@@ -4179,7 +4179,7 @@ msgstr[1] "Імпортовано макросів: {n} – перенесено
 msgstr[2] "Імпортовано макросів: {n} – перенесено не все"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:654
+#: src/mcp_tools.rs:684
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Відкрити"
@@ -4407,35 +4407,35 @@ msgstr "Підключити ШІ-асистента?"
 msgid "_Zulassen"
 msgstr "_Дозволити"
 
-#: src/mcp_tools.rs:649
+#: src/mcp_tools.rs:679
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Відкрити файл для ШІ-асистента?"
 
-#: src/mcp_tools.rs:696
+#: src/mcp_tools.rs:726
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Розташування не в спільній теці."
 
-#: src/mcp_tools.rs:699
+#: src/mcp_tools.rs:729
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Документ зберігається під новою назвою."
 
-#: src/mcp_tools.rs:701
+#: src/mcp_tools.rs:731
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Наявний файл буде перезаписано."
 
-#: src/mcp_tools.rs:751
+#: src/mcp_tools.rs:781
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Дозволити ШІ-асистенту зберегти?"
 
-#: src/mcp_tools.rs:1150
+#: src/mcp_tools.rs:1201
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Надати ШІ-асистенту доступ до цієї теки?"
 
-#: src/mcp_tools.rs:1151
+#: src/mcp_tools.rs:1202
 msgid "Freigeben"
 msgstr "Дозволити"
 
-#: src/mcp_tools.rs:1158
+#: src/mcp_tools.rs:1209
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Доступ до теки надано ШІ-асистенту (Налаштування → Загальні)"
 
@@ -4454,17 +4454,17 @@ msgstr " · Остання дія: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Програма хоче отримати доступ до Kladde++ через інтерфейс MCP.\n\nПрограма: {} (PID {})\nРежим: {}\n\nДозволяйте це, лише якщо ви самі щойно запустили ШІ-асистента. Дозвіл діє лише для цієї програми, поки вона працює. Кнопкою «Від'єднати» в банері ви можете будь-коли розірвати з'єднання."
 
-#: src/mcp_tools.rs:650
+#: src/mcp_tools.rs:680
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "ШІ-асистент хоче відкрити й прочитати цей файл:\n\n{}\n\nВін не в спільній теці."
 
-#: src/mcp_tools.rs:752
+#: src/mcp_tools.rs:782
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "ШІ-асистент хоче зберегти «{}» на диск:\n\n{}\n\n{}\n\nЦе не можна скасувати через Ctrl+Z."
 
-#: src/mcp_tools.rs:784
+#: src/mcp_tools.rs:814
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "ШІ-асистент хоче закрити «{}» і відкинути незбережені зміни."

@@ -89,6 +89,7 @@ pub fn round39_checks(ed: &Rc<Editor>) {
     let s: VecDeque<S> = match part.as_str() {
         "replace" => replace_ways(),
         "big" => big(),
+        "raw35" => raw35(),
         _ => VecDeque::new(),
     };
     go(
@@ -365,6 +366,142 @@ fn big() -> VecDeque<S> {
         ed.close_doc(&d);
         let _ = std::fs::remove_file(crate::checks18::dir().join("r39-big.txt"));
         W::Ms(300)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #35 invalid bytes outside their document
+
+const RAW35: &[u8] = b"Gr\xc3\xbc\xc3\x9fe \xa0 Ende\nzweite Zeile\ndritte \xff Ende\n";
+
+fn placeholders(t: &str) -> usize {
+    t.chars().filter(|c| crate::textio::raw_byte_of(*c).is_some()).count()
+}
+
+thread_local! {
+    static R35: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+fn bad35(s: String) {
+    R35.with(|r| r.borrow_mut().push(s));
+}
+
+/// Issue #35: outside a document with invalid bytes they are U+FFFD, never
+/// the placeholders – the lines of "Alle finden" and "In Dateien suchen" (and
+/// their copy), MCP read_document/get_selection/find; MCP set_document_text
+/// keeps the bytes of the lines it sends back unchanged; cut and paste in the
+/// same document keeps the bytes.
+fn raw35() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let dir = crate::checks18::dir().join("r39-raw35");
+        let _ = std::fs::create_dir_all(&dir);
+        std::fs::write(dir.join("raw.txt"), RAW35).unwrap();
+        ed.open_file(gio::File::for_path(dir.join("raw.txt")), |r| match r {
+            Ok(d) => put("r35", &d),
+            Err(e) => eprintln!("kladde-r39: open ERR {e}"),
+        });
+        W::Until(Box::new(|| try_get("r35").is_some()), 8000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r35");
+        ed.select_doc(&d);
+        eprintln!("kladde-r39: (raw={} placeholders={})", d.raw_bytes.get(), placeholders(&d.text()));
+        crate::actions::set_search_state(ed, "Ende", false, true, false, false, false);
+        ed.find_all(false);
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| W::Until(Box::new({
+        let ed = ed.clone();
+        move || !ed.results.stop.is_visible()
+    }), 20_000)));
+    s.push_back(Box::new(|ed| {
+        let lines = ed.results.copy_lines();
+        if placeholders(&lines) > 0 || !lines.contains('\u{FFFD}') {
+            bad35(format!("find-all copy {lines:?}"));
+        }
+        // "In Dateien suchen"
+        let q = crate::searchcore::Query { text: "Ende".into(), mode: crate::searchcore::Mode::Normal, case_sensitive: true, whole_word: false, dot_all: false };
+        let re = crate::searchcore::build_regex(&q).unwrap();
+        let opts = crate::searchcore::FolderOptions { subfolders: false, hidden: false, gitignore: false, filters: vec!["raw.txt".into()] };
+        let mut texts = Vec::new();
+        let _ = crate::searchcore::search_folder(&crate::checks18::dir().join("r39-raw35"), &re, &opts, &std::sync::atomic::AtomicBool::new(false), |fh| {
+            texts.extend(fh.hits.iter().map(|h| h.line_text.clone()));
+        });
+        let all = texts.concat();
+        if placeholders(&all) > 0 || !all.contains('\u{FFFD}') || texts.len() != 2 {
+            bad35(format!("find-in-files {texts:?}"));
+        }
+        // MCP reads U+FFFD
+        let id = get("r35").id as i64;
+        ed.mcp_call_for_checks("read_document", &serde_json::json!({ "document_id": id }), |r| {
+            let t = r.map(|v| v["text"].as_str().unwrap_or("").to_string()).unwrap_or_default();
+            if placeholders(&t) > 0 || t.matches('\u{FFFD}').count() != 2 {
+                bad35(format!("mcp read {t:?}"));
+            }
+        });
+        let d = get("r35");
+        d.buffer.select_range(&d.iter_at(1, 1), &d.iter_at(1, 13));
+        ed.mcp_call_for_checks("get_selection", &serde_json::json!({ "document_id": id }), |r| {
+            let t = r.map(|v| v["text"].as_str().unwrap_or("").to_string()).unwrap_or_default();
+            if t != "Grüße \u{FFFD} Ende" {
+                bad35(format!("mcp selection {t:?}"));
+            }
+        });
+        ed.mcp_call_for_checks("find", &serde_json::json!({ "document_id": id, "query": "\u{FFFD}" }), |r| {
+            let n = r.map(|v| v["count"].as_i64().unwrap_or(-1)).unwrap_or(-2);
+            if n != 2 {
+                bad35(format!("mcp find U+FFFD count {n}"));
+            }
+        });
+        // read, change line 2, write back: lines 1 and 3 keep their bytes
+        let back = "Grüße \u{FFFD} Ende\nZWEI\ndritte \u{FFFD} Ende\n";
+        ed.mcp_call_for_checks("set_document_text", &serde_json::json!({ "document_id": id, "text": back }), |_| {});
+        W::Ms(200)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r35");
+        let bytes = d.disk_bytes().ok();
+        if bytes.as_deref() != Some(&b"Gr\xc3\xbc\xc3\x9fe \xa0 Ende\nZWEI\ndritte \xff Ende\n"[..]) {
+            bad35(format!("mcp write-back {bytes:?}"));
+        }
+        // cut line 1 and paste it at the end: the byte A0 moves along
+        d.buffer.select_range(&d.iter_at(1, 1), &d.iter_at(2, 1));
+        ed.select_doc(&d);
+        d.view.emit_cut_clipboard();
+        d.buffer.place_cursor(&d.buffer.end_iter());
+        W::Ms(200)
+    }));
+    s.push_back(Box::new(|_ed| {
+        get("r35").view.emit_paste_clipboard();
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r35");
+        let bytes = d.disk_bytes().ok();
+        if bytes.as_deref() != Some(&b"ZWEI\ndritte \xff Ende\nGr\xc3\xbc\xc3\x9fe \xa0 Ende\n"[..]) {
+            bad35(format!("cut-paste same document {bytes:?} {:?}", d.text()));
+        }
+        // into another document: U+FFFD (issue #29 stays)
+        let n = doc(ed, "", Eol::Lf);
+        put("n35", &n);
+        ed.select_doc(&n);
+        n.view.emit_paste_clipboard();
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|ed| {
+        let t = get("n35").text();
+        if t != "Grüße \u{FFFD} Ende\n" {
+            bad35(format!("paste into another document {t:?}"));
+        }
+        let bad = R35.with(|r| r.borrow().clone());
+        check("35-invalid-bytes-are-fffd-outside-and-kept-inside", bad.is_empty(), format!("{bad:?}"));
+        let all = ed.docs.borrow().clone();
+        for x in all {
+            x.buffer.set_modified(false);
+            ed.close_doc(&x);
+        }
+        W::Ms(200)
     }));
     s
 }

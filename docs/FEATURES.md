@@ -1115,8 +1115,12 @@ Switched on in Preferences → Ausführen (see **Security** below). Then:
   a Nerd Font icon is never saved as a raw byte. Copying out of the document (clipboard,
   middle-click selection, Kladde++'s copy commands) gives U+FFFD for the broken bytes, so no
   other document gets a placeholder. Choosing another encoding warns; saving in it asks
-  (like any character the encoding can't hold). Not covered: copying lines from the search
-  results panel, and MCP reading the text (it sees the placeholders).
+  (like any character the encoding can't hold). Issue #35: the same rule everywhere outside
+  the document – the lines of „Alle finden“ and „In Dateien suchen“ (and their copy) and
+  MCP (`read_document`, `get_selection`, `find`, the removed text of `replace_range`) show
+  U+FFFD; MCP `find` for U+FFFD finds the broken bytes; `set_document_text` keeps the bytes
+  of every line sent back unchanged; cut and paste inside the same document moves the
+  bytes (only while the clipboard still holds that cut or copy).
 - Saving into an encoding that can't hold a character: nothing is written; the message
   names the first such character with line and column („Zur Stelle springen“ selects it)
   and offers UTF-8 – never a silent replacement.

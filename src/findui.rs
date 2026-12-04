@@ -801,7 +801,8 @@ impl Editor {
         let jobs: Vec<(u32, String, String)> = docs
             .iter()
             .filter(|d| !d.placeholder.get())
-            .map(|d| (d.id, d.file.borrow().as_ref().map(|_| d.location()).unwrap_or_else(|| d.title()), d.text()))
+            // (issue #35: invalid bytes of a file are U+FFFD outside their document)
+            .map(|d| (d.id, d.file.borrow().as_ref().map(|_| d.location()).unwrap_or_else(|| d.title()), crate::rawbytes::visible_from(&d.buffer, &d.text()).into_owned()))
             .collect();
         tm("texts copied");
         self.results.info.set_label(&crate::tr!("Suche „{}“ …", q.text));

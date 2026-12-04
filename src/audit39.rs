@@ -99,3 +99,32 @@ fn i34_blocks_are_the_same_text() {
         }
     }
 }
+
+/// Issue #35: written back as read (U+FFFD for invalid bytes), the lines that
+/// read the same keep their bytes; changed lines are taken as given.
+#[test]
+fn i35_write_back_keeps_unchanged_lines() {
+    use crate::rawbytes::write_back;
+    use crate::textio::raw_byte_char;
+    let old = format!("a {} b\nzwei\nc {} d\nvier\n", raw_byte_char(0xA0), raw_byte_char(0xFF));
+    let apply = |edits: &[(i32, i32, String)]| {
+        let chars: Vec<char> = old.chars().collect();
+        let mut out = String::new();
+        let mut at = 0usize;
+        for (s, e, n) in edits {
+            out.extend(&chars[at..*s as usize]);
+            out.push_str(n);
+            at = *e as usize;
+        }
+        out.extend(&chars[at..]);
+        out
+    };
+    // nothing changed: nothing to do
+    assert!(write_back(&old, "a \u{FFFD} b\nzwei\nc \u{FFFD} d\nvier\n").is_empty());
+    // one line changed: the others keep their bytes
+    let e = write_back(&old, "a \u{FFFD} b\nZWEI\nc \u{FFFD} d\nvier\n");
+    assert_eq!(apply(&e), format!("a {} b\nZWEI\nc {} d\nvier\n", raw_byte_char(0xA0), raw_byte_char(0xFF)));
+    // a line with a broken byte changed: it gets U+FFFD as sent
+    let e = write_back(&old, "a \u{FFFD} B\nzwei\nc \u{FFFD} d\nvier\nfünf");
+    assert_eq!(apply(&e), format!("a \u{FFFD} B\nzwei\nc {} d\nvier\nfünf", raw_byte_char(0xFF)));
+}

@@ -653,10 +653,14 @@ pub fn search_folder(
             continue;
         };
         // binary files (NUL bytes outside UTF-16 text) are skipped
-        let Ok(decoded) = crate::textio::decode(&bytes, None) else {
+        let Ok(mut decoded) = crate::textio::decode(&bytes, None) else {
             summary.files_skipped += 1;
             continue;
         };
+        // issue #35: invalid bytes kept as placeholders are U+FFFD in the results
+        if decoded.raw_bytes > 0 {
+            decoded.text = crate::rawbytes::visible(&decoded.text).into_owned();
+        }
         summary.files_searched += 1;
         let left = MAX_MATCHES.saturating_sub(summary.matches);
         let (hits, stopped) = match search_text_cancellable(&re, &decoded.text, left, cancel) {

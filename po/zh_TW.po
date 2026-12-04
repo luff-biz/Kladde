@@ -1542,7 +1542,7 @@ msgstr "在矩形選取處，否則從游標所在欄至檔案結尾。較短的
 
 #: src/dialogs.rs:565
 #: src/findui.rs:94
-#: src/findui.rs:976
+#: src/findui.rs:977
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "取消"
@@ -1822,7 +1822,7 @@ msgid "Alle Tabs anzeigen"
 msgstr "顯示所有分頁"
 
 #: src/editor.rs:301
-#: src/findui.rs:968
+#: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
@@ -1864,7 +1864,7 @@ msgstr "全部取代"
 
 #: src/editor.rs:363
 #: src/editor.rs:431
-#: src/findui.rs:930
+#: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "資料夾"
@@ -2218,7 +2218,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "重新載入失敗"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:783
+#: src/mcp_tools.rs:813
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "要捨棄未儲存的變更嗎？"
 
@@ -2355,14 +2355,14 @@ msgstr "要儲存所有變更嗎？"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:818
 msgid "_Verwerfen"
 msgstr "捨棄(_D)"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:758
+#: src/mcp_tools.rs:788
 msgid "_Speichern"
 msgstr "儲存(_S)"
 
@@ -2657,130 +2657,130 @@ msgstr "結果"
 msgid "Keine Suchergebnisse"
 msgstr "沒有搜尋結果"
 
-#: src/findui.rs:1094
+#: src/findui.rs:1095
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "無法搜尋"
 
-#: src/findui.rs:1148
-#: src/findui.rs:872
+#: src/findui.rs:1149
+#: src/findui.rs:873
 msgid " · abgebrochen"
 msgstr " · 已取消"
 
-#: src/findui.rs:1151
-#: src/findui.rs:875
+#: src/findui.rs:1152
+#: src/findui.rs:876
 msgid " · nach 100 000 Treffern beendet"
 msgstr " · 在 100 000 個符合項目後停止"
 
-#: src/findui.rs:911
+#: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
 msgstr "尋找目標"
 
-#: src/findui.rs:912
+#: src/findui.rs:913
 msgid "Ersetzen durch (für „Ersetzen …“)"
 msgstr "取代為（用於「取代…」）"
 
-#: src/findui.rs:920
+#: src/findui.rs:921
 msgid "Dateifilter (z. B. *.rs *.txt; leer = alle)"
 msgstr "檔案篩選（例如 *.rs *.txt；空白 = 全部）"
 
-#: src/findui.rs:931
+#: src/findui.rs:932
 msgid "– bitte wählen –"
 msgstr "– 請選擇 –"
 
-#: src/findui.rs:933
+#: src/findui.rs:934
 msgid "Ordner wählen"
 msgstr "選擇資料夾"
 
-#: src/findui.rs:938
+#: src/findui.rs:939
 #: src/markui.rs:80
 msgid "Suchmodus"
 msgstr "搜尋模式"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 #: src/menus.rs:694
 msgid "Erweitert (\\n, \\t, \\x…)"
 msgstr "延伸（\\n、\\t、\\x…）"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 msgid "Regulärer Ausdruck"
 msgstr "正規表示式"
 
-#: src/findui.rs:942
+#: src/findui.rs:943
 msgid "Unterordner durchsuchen"
 msgstr "搜尋子資料夾"
 
-#: src/findui.rs:943
+#: src/findui.rs:944
 #: src/markui.rs:90
 #: src/menus.rs:364
 #: src/menus.rs:689
 msgid "Groß-/Kleinschreibung beachten"
 msgstr "區分大小寫"
 
-#: src/findui.rs:944
+#: src/findui.rs:945
 #: src/markui.rs:91
 #: src/menus.rs:364
 #: src/menus.rs:690
 msgid "Nur ganze Wörter"
 msgstr "僅限全字"
 
-#: src/findui.rs:946
+#: src/findui.rs:947
 #: src/markui.rs:92
 msgid "„.“ findet Zeilenumbruch"
 msgstr "「.」符合換行"
 
-#: src/findui.rs:947
+#: src/findui.rs:948
 #: src/markui.rs:92
 msgid "Nur bei regulären Ausdrücken"
 msgstr "僅限正規表示式"
 
-#: src/findui.rs:955
+#: src/findui.rs:956
 msgid ".gitignore beachten"
 msgstr "遵循 .gitignore"
 
-#: src/findui.rs:956
+#: src/findui.rs:957
 msgid "Ausgeschlossene Dateien überspringen; Binärdateien werden immer übersprungen"
 msgstr "略過排除的檔案；二進位檔案一律略過"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Versteckte Dateien und Ordner"
 msgstr "隱藏的檔案與資料夾"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Namen, die mit „.“ beginnen"
 msgstr "以「.」開頭的名稱"
 
-#: src/findui.rs:964
+#: src/findui.rs:965
 msgid "Mehrere mit „;“ oder Leerzeichen trennen, „!“ schließt aus – z. B. *.txt;*.md;!*.min.js"
 msgstr "多個項目以「;」或空格分隔，「!」表示排除 – 例如 *.txt;*.md;!*.min.js"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 #: src/menus.rs:416
 #: src/panels.rs:35
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "取代…"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 msgid "Zeigt zuerst eine Vorschau aller Änderungen"
 msgstr "先顯示所有變更的預覽"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien ersetzen"
 msgstr "在檔案中取代"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien suchen"
 msgstr "在檔案中搜尋"
 
-#: src/findui.rs:1014
+#: src/findui.rs:1015
 msgid "Ordner zum Durchsuchen"
 msgstr "要搜尋的資料夾"
 
-#: src/findui.rs:1162
+#: src/findui.rs:1163
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "在檔案中搜尋失敗"
 
@@ -2789,68 +2789,68 @@ msgstr "在檔案中搜尋失敗"
 msgid "Suche „{}“ ({})"
 msgstr "搜尋「{}」（{}）"
 
-#: src/findui.rs:807
+#: src/findui.rs:808
 #, rust-format
 msgid "Suche „{}“ …"
 msgstr "正在搜尋「{}」…"
 
-#: src/findui.rs:865
+#: src/findui.rs:866
 #, rust-format
 msgid "Suche „{text}“ … {total} Treffer"
 msgstr "正在搜尋「{text}」… {total} 個符合項目"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "「{text}」：{hits} {in_docs}"
 
-#: src/findui.rs:1102
+#: src/findui.rs:1103
 #, rust-format
 msgid "{} in {}"
 msgstr "{}，{}"
 
-#: src/findui.rs:1103
+#: src/findui.rs:1104
 #: src/replaceui.rs:116
 #, rust-format
 msgid "Suche „{}“ in {} …"
 msgstr "正在 {} 中搜尋「{}」…"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #, rust-format
 msgid "Suche „{text}“ … {hits} {in_files}"
 msgstr "正在搜尋「{text}」… {hits} {in_files}"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #, rust-format
 msgid "„{text}“: {hits} {in_files}"
 msgstr "「{text}」：{hits} {in_files}"
 
-#: src/findui.rs:1145
+#: src/findui.rs:1146
 #, rust-format
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · 略過 {} 個（二進位/太大）"
 
-#: src/findui.rs:1154
+#: src/findui.rs:1155
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} 個發生錯誤：{}"
 
-#: src/findui.rs:1136
-#: src/findui.rs:1143
-#: src/findui.rs:870
+#: src/findui.rs:1137
+#: src/findui.rs:1144
+#: src/findui.rs:871
 #: src/panels.rs:540
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
 msgstr[0] "{} 個符合項目"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "in {} Dokument"
 msgid_plural "in {} Dokumenten"
 msgstr[0] "於 {} 份文件"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #: src/replaceui.rs:426
 #: src/replaceui.rs:539
 #, rust-format
@@ -2858,7 +2858,7 @@ msgid "in {} Datei"
 msgid_plural "in {} Dateien"
 msgstr[0] "於 {} 個檔案"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #: src/replaceui.rs:210
 #, rust-format
 msgid "in {} von {} Datei"
@@ -4139,7 +4139,7 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "已匯入 {n} 個巨集 – 並非全部採用"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:654
+#: src/mcp_tools.rs:684
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "開啟(_O)"
@@ -4365,35 +4365,35 @@ msgstr "要連線 AI 助理嗎？"
 msgid "_Zulassen"
 msgstr "允許(_A)"
 
-#: src/mcp_tools.rs:649
+#: src/mcp_tools.rs:679
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "要為 AI 助理開啟檔案嗎？"
 
-#: src/mcp_tools.rs:696
+#: src/mcp_tools.rs:726
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "此位置不在共用資料夾中。"
 
-#: src/mcp_tools.rs:699
+#: src/mcp_tools.rs:729
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "文件將以新名稱儲存。"
 
-#: src/mcp_tools.rs:701
+#: src/mcp_tools.rs:731
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "將會覆寫現有的檔案。"
 
-#: src/mcp_tools.rs:751
+#: src/mcp_tools.rs:781
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "要允許 AI 助理儲存嗎？"
 
-#: src/mcp_tools.rs:1150
+#: src/mcp_tools.rs:1201
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "要與 AI 助理共用此資料夾嗎？"
 
-#: src/mcp_tools.rs:1151
+#: src/mcp_tools.rs:1202
 msgid "Freigeben"
 msgstr "允許"
 
-#: src/mcp_tools.rs:1158
+#: src/mcp_tools.rs:1209
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "已與 AI 助理共用資料夾（偏好設定 → 一般）"
 
@@ -4412,17 +4412,17 @@ msgstr " · 最後動作：{last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "有程式想透過 MCP 介面存取 Kladde++。\n\n程式：{}（PID {}）\n模式：{}\n\n只有在您剛親自啟動 AI 助理時才允許。此權限只適用於執行中的這個程式。您隨時可以用橫幅中的「中斷連線」結束連線。"
 
-#: src/mcp_tools.rs:650
+#: src/mcp_tools.rs:680
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "AI 助理想開啟並讀取此檔案：\n\n{}\n\n它不在共用資料夾中。"
 
-#: src/mcp_tools.rs:752
+#: src/mcp_tools.rs:782
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "AI 助理想將「{}」儲存到磁碟：\n\n{}\n\n{}\n\n這無法以 Ctrl+Z 復原。"
 
-#: src/mcp_tools.rs:784
+#: src/mcp_tools.rs:814
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "AI 助理想關閉「{}」並捨棄未儲存的變更。"

@@ -1560,7 +1560,7 @@ msgstr "Při obdélníkovém výběru, jinak od sloupce kurzoru do konce souboru
 
 #: src/dialogs.rs:565
 #: src/findui.rs:94
-#: src/findui.rs:976
+#: src/findui.rs:977
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "Zrušit"
@@ -1842,7 +1842,7 @@ msgid "Alle Tabs anzeigen"
 msgstr "Zobrazit všechny karty"
 
 #: src/editor.rs:301
-#: src/findui.rs:968
+#: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
@@ -1884,7 +1884,7 @@ msgstr "Nahradit vše"
 
 #: src/editor.rs:363
 #: src/editor.rs:431
-#: src/findui.rs:930
+#: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Složka"
@@ -2238,7 +2238,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Opětovné načtení selhalo"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:783
+#: src/mcp_tools.rs:813
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Zahodit neuložené změny?"
 
@@ -2375,14 +2375,14 @@ msgstr "Uložit všechny změny?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:818
 msgid "_Verwerfen"
 msgstr "Z_ahodit"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:758
+#: src/mcp_tools.rs:788
 msgid "_Speichern"
 msgstr "_Uložit"
 
@@ -2677,130 +2677,130 @@ msgstr "Výsledky"
 msgid "Keine Suchergebnisse"
 msgstr "Žádné výsledky hledání"
 
-#: src/findui.rs:1094
+#: src/findui.rs:1095
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Hledání není možné"
 
-#: src/findui.rs:1148
-#: src/findui.rs:872
+#: src/findui.rs:1149
+#: src/findui.rs:873
 msgid " · abgebrochen"
 msgstr " · zrušeno"
 
-#: src/findui.rs:1151
-#: src/findui.rs:875
+#: src/findui.rs:1152
+#: src/findui.rs:876
 msgid " · nach 100 000 Treffern beendet"
 msgstr " · zastaveno po 100 000 shodách"
 
-#: src/findui.rs:911
+#: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
 msgstr "Najít"
 
-#: src/findui.rs:912
+#: src/findui.rs:913
 msgid "Ersetzen durch (für „Ersetzen …“)"
 msgstr "Nahradit čím (pro „Nahradit…“)"
 
-#: src/findui.rs:920
+#: src/findui.rs:921
 msgid "Dateifilter (z. B. *.rs *.txt; leer = alle)"
 msgstr "Filtr souborů (např. *.rs *.txt; prázdné = vše)"
 
-#: src/findui.rs:931
+#: src/findui.rs:932
 msgid "– bitte wählen –"
 msgstr "– vyberte –"
 
-#: src/findui.rs:933
+#: src/findui.rs:934
 msgid "Ordner wählen"
 msgstr "Vybrat složku"
 
-#: src/findui.rs:938
+#: src/findui.rs:939
 #: src/markui.rs:80
 msgid "Suchmodus"
 msgstr "Režim hledání"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 #: src/menus.rs:694
 msgid "Erweitert (\\n, \\t, \\x…)"
 msgstr "Rozšířený (\\n, \\t, \\x…)"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 msgid "Regulärer Ausdruck"
 msgstr "Regulární výraz"
 
-#: src/findui.rs:942
+#: src/findui.rs:943
 msgid "Unterordner durchsuchen"
 msgstr "Hledat v podsložkách"
 
-#: src/findui.rs:943
+#: src/findui.rs:944
 #: src/markui.rs:90
 #: src/menus.rs:364
 #: src/menus.rs:689
 msgid "Groß-/Kleinschreibung beachten"
 msgstr "Rozlišovat velikost písmen"
 
-#: src/findui.rs:944
+#: src/findui.rs:945
 #: src/markui.rs:91
 #: src/menus.rs:364
 #: src/menus.rs:690
 msgid "Nur ganze Wörter"
 msgstr "Jen celá slova"
 
-#: src/findui.rs:946
+#: src/findui.rs:947
 #: src/markui.rs:92
 msgid "„.“ findet Zeilenumbruch"
 msgstr "„.“ odpovídá zalomení řádku"
 
-#: src/findui.rs:947
+#: src/findui.rs:948
 #: src/markui.rs:92
 msgid "Nur bei regulären Ausdrücken"
 msgstr "Jen pro regulární výrazy"
 
-#: src/findui.rs:955
+#: src/findui.rs:956
 msgid ".gitignore beachten"
 msgstr "Respektovat .gitignore"
 
-#: src/findui.rs:956
+#: src/findui.rs:957
 msgid "Ausgeschlossene Dateien überspringen; Binärdateien werden immer übersprungen"
 msgstr "Přeskočit vyloučené soubory; binární soubory se přeskakují vždy"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Versteckte Dateien und Ordner"
 msgstr "Skryté soubory a složky"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Namen, die mit „.“ beginnen"
 msgstr "Názvy začínající „.“"
 
-#: src/findui.rs:964
+#: src/findui.rs:965
 msgid "Mehrere mit „;“ oder Leerzeichen trennen, „!“ schließt aus – z. B. *.txt;*.md;!*.min.js"
 msgstr "Více položek oddělte „;“ nebo mezerami, „!“ vylučuje – např. *.txt;*.md;!*.min.js"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 #: src/menus.rs:416
 #: src/panels.rs:35
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "Nahradit…"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 msgid "Zeigt zuerst eine Vorschau aller Änderungen"
 msgstr "Nejprve zobrazí náhled všech změn"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien ersetzen"
 msgstr "Nahradit v souborech"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien suchen"
 msgstr "Najít v souborech"
 
-#: src/findui.rs:1014
+#: src/findui.rs:1015
 msgid "Ordner zum Durchsuchen"
 msgstr "Prohledávaná složka"
 
-#: src/findui.rs:1162
+#: src/findui.rs:1163
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "Hledání v souborech selhalo"
 
@@ -2809,55 +2809,55 @@ msgstr "Hledání v souborech selhalo"
 msgid "Suche „{}“ ({})"
 msgstr "Hledat „{}“ ({})"
 
-#: src/findui.rs:807
+#: src/findui.rs:808
 #, rust-format
 msgid "Suche „{}“ …"
 msgstr "Hledá se „{}“…"
 
-#: src/findui.rs:865
+#: src/findui.rs:866
 #, rust-format
 msgid "Suche „{text}“ … {total} Treffer"
 msgstr "Hledá se „{text}“… shody: {total}"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "„{text}“: {hits} {in_docs}"
 
-#: src/findui.rs:1102
+#: src/findui.rs:1103
 #, rust-format
 msgid "{} in {}"
 msgstr "{} v {}"
 
-#: src/findui.rs:1103
+#: src/findui.rs:1104
 #: src/replaceui.rs:116
 #, rust-format
 msgid "Suche „{}“ in {} …"
 msgstr "Hledá se „{}“ v {}…"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #, rust-format
 msgid "Suche „{text}“ … {hits} {in_files}"
 msgstr "Hledání „{text}“ … {hits} {in_files}"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #, rust-format
 msgid "„{text}“: {hits} {in_files}"
 msgstr "„{text}“: {hits} {in_files}"
 
-#: src/findui.rs:1145
+#: src/findui.rs:1146
 #, rust-format
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · přeskočeno: {} (binární/příliš velké)"
 
-#: src/findui.rs:1154
+#: src/findui.rs:1155
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · s chybou: {}: {}"
 
-#: src/findui.rs:1136
-#: src/findui.rs:1143
-#: src/findui.rs:870
+#: src/findui.rs:1137
+#: src/findui.rs:1144
+#: src/findui.rs:871
 #: src/panels.rs:540
 #, rust-format
 msgid "{} Treffer"
@@ -2866,7 +2866,7 @@ msgstr[0] "{} shoda"
 msgstr[1] "{} shody"
 msgstr[2] "{} shod"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "in {} Dokument"
 msgid_plural "in {} Dokumenten"
@@ -2874,7 +2874,7 @@ msgstr[0] "v {} dokumentu"
 msgstr[1] "ve {} dokumentech"
 msgstr[2] "v {} dokumentech"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #: src/replaceui.rs:426
 #: src/replaceui.rs:539
 #, rust-format
@@ -2884,7 +2884,7 @@ msgstr[0] "v {} souboru"
 msgstr[1] "ve {} souborech"
 msgstr[2] "v {} souborech"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #: src/replaceui.rs:210
 #, rust-format
 msgid "in {} von {} Datei"
@@ -4179,7 +4179,7 @@ msgstr[1] "Importovaná makra: {n} – nepřevzato vše"
 msgstr[2] "Importovaná makra: {n} – nepřevzato vše"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:654
+#: src/mcp_tools.rs:684
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Otevřít"
@@ -4407,35 +4407,35 @@ msgstr "Připojit asistenta AI?"
 msgid "_Zulassen"
 msgstr "_Povolit"
 
-#: src/mcp_tools.rs:649
+#: src/mcp_tools.rs:679
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Otevřít soubor pro asistenta AI?"
 
-#: src/mcp_tools.rs:696
+#: src/mcp_tools.rs:726
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Umístění není ve sdílené složce."
 
-#: src/mcp_tools.rs:699
+#: src/mcp_tools.rs:729
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Dokument se uloží pod novým názvem."
 
-#: src/mcp_tools.rs:701
+#: src/mcp_tools.rs:731
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Existující soubor bude přepsán."
 
-#: src/mcp_tools.rs:751
+#: src/mcp_tools.rs:781
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Dovolit asistentovi AI uložit?"
 
-#: src/mcp_tools.rs:1150
+#: src/mcp_tools.rs:1201
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Sdílet tuto složku s asistentem AI?"
 
-#: src/mcp_tools.rs:1151
+#: src/mcp_tools.rs:1202
 msgid "Freigeben"
 msgstr "Povolit"
 
-#: src/mcp_tools.rs:1158
+#: src/mcp_tools.rs:1209
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Složka sdílena s asistentem AI (Předvolby → Obecné)"
 
@@ -4454,17 +4454,17 @@ msgstr " · Poslední akce: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Program chce přistupovat ke Kladde++ přes rozhraní MCP.\n\nProgram: {} (PID {})\nRežim: {}\n\nPovolte to jen tehdy, pokud jste asistenta AI právě sami spustili. Oprávnění platí jen pro tento program, dokud běží. Tlačítkem „Odpojit“ v pruhu můžete spojení kdykoli ukončit."
 
-#: src/mcp_tools.rs:650
+#: src/mcp_tools.rs:680
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "Asistent AI chce otevřít a přečíst tento soubor:\n\n{}\n\nNení ve sdílené složce."
 
-#: src/mcp_tools.rs:752
+#: src/mcp_tools.rs:782
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "Asistent AI chce uložit „{}“ na disk:\n\n{}\n\n{}\n\nTo nelze vrátit pomocí Ctrl+Z."
 
-#: src/mcp_tools.rs:784
+#: src/mcp_tools.rs:814
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "Asistent AI chce zavřít „{}“ a zahodit neuložené změny."

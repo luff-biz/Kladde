@@ -533,6 +533,36 @@ impl Editor {
         })
     }
 
+    /// `find` with the engine of "Alle ersetzen" in the text as MCP reads it.
+    fn mcp_find_text(&self, d: &Document, args: &Value) -> Result<Value, String> {
+        let q = crate::searchcore::Query {
+            text: arg_str(args, "query").ok_or("query is required")?,
+            mode: if arg_b(args, "regex") { crate::searchcore::Mode::Regex } else { crate::searchcore::Mode::Normal },
+            case_sensitive: arg_b(args, "case_sensitive"),
+            whole_word: arg_b(args, "whole_word"),
+            dot_all: false,
+        };
+        let max = arg_i(args, "max_results").unwrap_or(200).clamp(1, MAX_FIND_RESULTS) as usize;
+        let text = crate::rawbytes::visible_from(&d.buffer, &d.text()).into_owned();
+        let found = crate::i18n::english(|| crate::docreplace::plan(&text, &q, "", d.eol.get(), None))?;
+        let it = |o: i32| d.buffer.iter_at_offset(o);
+        let chars: Vec<char> = text.chars().collect();
+        let matches: Vec<Value> = found
+            .iter()
+            .take(max)
+            .map(|(s, e, _)| {
+                let m: String = chars[*s as usize..*e as usize].iter().collect();
+                json!({
+                    "start": pos(&it(*s)), "end": pos(&it(*e)),
+                    "match": shorten(&m, MAX_LINE_TEXT_CHARS),
+                    "line_text": shorten(&crate::rawbytes::visible(&d.line_text(it(*s).line())), MAX_LINE_TEXT_CHARS),
+                })
+            })
+            .collect();
+        Ok(json!({ "notice": DATA_NOTICE, "document_id": d.id, "count": found.len(),
+                   "returned": matches.len(), "matches": matches }))
+    }
+
     fn search_context(d: &Document, args: &Value) -> Result<sourceview5::SearchContext, String> {
         let query = arg_str(args, "query").ok_or("query is required")?;
         if query.is_empty() {
@@ -878,7 +908,8 @@ impl Editor {
                 let mut last = start;
                 let mut truncated = false;
                 for l in start..=end {
-                    let t = d.line_text(l - 1);
+                    // issue #35: invalid bytes of the file as U+FFFD (never the placeholders)
+                    let t = crate::rawbytes::visible_from(&d.buffer, &d.line_text(l - 1)).into_owned();
                     if out.len() + t.len() + 8 > MAX_TEXT_BYTES {
                         truncated = true;
                         break;
@@ -909,7 +940,7 @@ impl Editor {
                 let ranges: Vec<Value> = sel
                     .iter()
                     .map(|r| {
-                        let (text, truncated) = cut_bytes(&d.buffer.text(&it(r.start()), &it(r.end()), true), budget);
+                        let (text, truncated) = cut_bytes(&crate::rawbytes::visible_from(&d.buffer, &d.buffer.text(&it(r.start()), &it(r.end()), true)), budget);
                         budget = budget.saturating_sub(text.len());
                         json!({ "start": pos(&it(r.start())), "end": pos(&it(r.end())), "cursor": pos(&it(r.cursor)),
                                 "text": text, "truncated": truncated })
@@ -929,6 +960,21 @@ impl Editor {
                 let d = self.editable_doc(args)?;
                 let text = in_doc_eol(&d, &text_arg(args, "text")?);
                 d.unfold_all();
+                if d.raw_bytes.get() {
+                    // issue #35: read as U+FFFD, written back – the lines that read the same
+                    // keep their invalid bytes (before, every one became U+FFFD)
+                    let edits = crate::rawbytes::write_back(&d.text(), &text);
+                    d.edit(Origin::Program, |buf| {
+                        for (s, e, new) in edits.iter().rev() {
+                            let mut a = buf.iter_at_offset(*s);
+                            buf.delete(&mut a, &mut buf.iter_at_offset(*e));
+                            let mut a = buf.iter_at_offset(*s);
+                            buf.insert(&mut a, new);
+                        }
+                    })
+                    .map_err(|b| b.en().to_string())?;
+                    return Ok(json!({ "document_id": d.id, "lines": d.buffer.line_count(), "note": "Changed in the editor only (not saved)." }));
+                }
                 // Origin::Program: an AI client's edit is never part of a macro
                 d.edit(Origin::Program, |buf| {
                     let (mut s, mut e) = buf.bounds();
@@ -965,7 +1011,7 @@ impl Editor {
                 if e.offset() < s.offset() {
                     std::mem::swap(&mut s, &mut e);
                 }
-                let (removed, truncated) = cut_bytes(&d.buffer.text(&s, &e, true), MAX_TEXT_BYTES);
+                let (removed, truncated) = cut_bytes(&crate::rawbytes::visible_from(&d.buffer, &d.buffer.text(&s, &e, true)), MAX_TEXT_BYTES);
                 let (so, eo) = (s.offset(), e.offset());
                 let end = d
                     .edit(Origin::Program, |buf| {
@@ -988,6 +1034,11 @@ impl Editor {
             "find" => {
                 let d = self.target_doc(args)?;
                 let ctx = Self::search_context(&d, args)?;
+                if d.raw_bytes.get() {
+                    // issue #35: searched in the text as MCP reads it (U+FFFD for invalid bytes;
+                    // one character each, the positions are the same)
+                    return self.mcp_find_text(&d, args);
+                }
                 let max = arg_i(args, "max_results").unwrap_or(200).clamp(1, MAX_FIND_RESULTS) as usize; // 1..=1000, cast is exact
                 let mut matches = Vec::new();
                 let mut it = d.buffer.start_iter();

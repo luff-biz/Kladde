@@ -1551,7 +1551,7 @@ msgstr "Ved rektangulær markering, ellers fra markørens kolonne til filens slu
 
 #: src/dialogs.rs:565
 #: src/findui.rs:94
-#: src/findui.rs:976
+#: src/findui.rs:977
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "Annullér"
@@ -1832,7 +1832,7 @@ msgid "Alle Tabs anzeigen"
 msgstr "Vis alle faneblade"
 
 #: src/editor.rs:301
-#: src/findui.rs:968
+#: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
@@ -1874,7 +1874,7 @@ msgstr "Erstat alle"
 
 #: src/editor.rs:363
 #: src/editor.rs:431
-#: src/findui.rs:930
+#: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Mappe"
@@ -2228,7 +2228,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Genindlæsning mislykkedes"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:783
+#: src/mcp_tools.rs:813
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Kassér ændringer, der ikke er gemt?"
 
@@ -2365,14 +2365,14 @@ msgstr "Gem alle ændringer?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:818
 msgid "_Verwerfen"
 msgstr "_Kassér"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:758
+#: src/mcp_tools.rs:788
 msgid "_Speichern"
 msgstr "_Gem"
 
@@ -2667,130 +2667,130 @@ msgstr "Resultater"
 msgid "Keine Suchergebnisse"
 msgstr "Ingen søgeresultater"
 
-#: src/findui.rs:1094
+#: src/findui.rs:1095
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Søgning ikke mulig"
 
-#: src/findui.rs:1148
-#: src/findui.rs:872
+#: src/findui.rs:1149
+#: src/findui.rs:873
 msgid " · abgebrochen"
 msgstr " · annulleret"
 
-#: src/findui.rs:1151
-#: src/findui.rs:875
+#: src/findui.rs:1152
+#: src/findui.rs:876
 msgid " · nach 100 000 Treffern beendet"
 msgstr " · stoppet efter 100 000 fund"
 
-#: src/findui.rs:911
+#: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
 msgstr "Søg efter"
 
-#: src/findui.rs:912
+#: src/findui.rs:913
 msgid "Ersetzen durch (für „Ersetzen …“)"
 msgstr "Erstat med (til »Erstat…«)"
 
-#: src/findui.rs:920
+#: src/findui.rs:921
 msgid "Dateifilter (z. B. *.rs *.txt; leer = alle)"
 msgstr "Filfilter (f.eks. *.rs *.txt; tom = alle)"
 
-#: src/findui.rs:931
+#: src/findui.rs:932
 msgid "– bitte wählen –"
 msgstr "– vælg –"
 
-#: src/findui.rs:933
+#: src/findui.rs:934
 msgid "Ordner wählen"
 msgstr "Vælg mappe"
 
-#: src/findui.rs:938
+#: src/findui.rs:939
 #: src/markui.rs:80
 msgid "Suchmodus"
 msgstr "Søgetilstand"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 #: src/menus.rs:694
 msgid "Erweitert (\\n, \\t, \\x…)"
 msgstr "Udvidet (\\n, \\t, \\x…)"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 msgid "Regulärer Ausdruck"
 msgstr "Regulært udtryk"
 
-#: src/findui.rs:942
+#: src/findui.rs:943
 msgid "Unterordner durchsuchen"
 msgstr "Søg i undermapper"
 
-#: src/findui.rs:943
+#: src/findui.rs:944
 #: src/markui.rs:90
 #: src/menus.rs:364
 #: src/menus.rs:689
 msgid "Groß-/Kleinschreibung beachten"
 msgstr "Forskel på store og små bogstaver"
 
-#: src/findui.rs:944
+#: src/findui.rs:945
 #: src/markui.rs:91
 #: src/menus.rs:364
 #: src/menus.rs:690
 msgid "Nur ganze Wörter"
 msgstr "Kun hele ord"
 
-#: src/findui.rs:946
+#: src/findui.rs:947
 #: src/markui.rs:92
 msgid "„.“ findet Zeilenumbruch"
 msgstr "».« matcher linjeskift"
 
-#: src/findui.rs:947
+#: src/findui.rs:948
 #: src/markui.rs:92
 msgid "Nur bei regulären Ausdrücken"
 msgstr "Kun for regulære udtryk"
 
-#: src/findui.rs:955
+#: src/findui.rs:956
 msgid ".gitignore beachten"
 msgstr "Respektér .gitignore"
 
-#: src/findui.rs:956
+#: src/findui.rs:957
 msgid "Ausgeschlossene Dateien überspringen; Binärdateien werden immer übersprungen"
 msgstr "Spring udelukkede filer over; binære filer springes altid over"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Versteckte Dateien und Ordner"
 msgstr "Skjulte filer og mapper"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Namen, die mit „.“ beginnen"
 msgstr "Navne, der begynder med ».«"
 
-#: src/findui.rs:964
+#: src/findui.rs:965
 msgid "Mehrere mit „;“ oder Leerzeichen trennen, „!“ schließt aus – z. B. *.txt;*.md;!*.min.js"
 msgstr "Adskil flere med »;« eller mellemrum, »!« udelukker – f.eks. *.txt;*.md;!*.min.js"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 #: src/menus.rs:416
 #: src/panels.rs:35
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "Erstat…"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 msgid "Zeigt zuerst eine Vorschau aller Änderungen"
 msgstr "Viser først en forhåndsvisning af alle ændringer"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien ersetzen"
 msgstr "Erstat i filer"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien suchen"
 msgstr "Søg i filer"
 
-#: src/findui.rs:1014
+#: src/findui.rs:1015
 msgid "Ordner zum Durchsuchen"
 msgstr "Mappe at søge i"
 
-#: src/findui.rs:1162
+#: src/findui.rs:1163
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "Søgning i filer mislykkedes"
 
@@ -2799,55 +2799,55 @@ msgstr "Søgning i filer mislykkedes"
 msgid "Suche „{}“ ({})"
 msgstr "Søg »{}« ({})"
 
-#: src/findui.rs:807
+#: src/findui.rs:808
 #, rust-format
 msgid "Suche „{}“ …"
 msgstr "Søger efter »{}«…"
 
-#: src/findui.rs:865
+#: src/findui.rs:866
 #, rust-format
 msgid "Suche „{text}“ … {total} Treffer"
 msgstr "Søger efter »{text}«… {total} fund"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "»{text}«: {hits} {in_docs}"
 
-#: src/findui.rs:1102
+#: src/findui.rs:1103
 #, rust-format
 msgid "{} in {}"
 msgstr "{} i {}"
 
-#: src/findui.rs:1103
+#: src/findui.rs:1104
 #: src/replaceui.rs:116
 #, rust-format
 msgid "Suche „{}“ in {} …"
 msgstr "Søger efter »{}« i {}…"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #, rust-format
 msgid "Suche „{text}“ … {hits} {in_files}"
 msgstr "Søger »{text}« … {hits} {in_files}"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #, rust-format
 msgid "„{text}“: {hits} {in_files}"
 msgstr "»{text}«: {hits} {in_files}"
 
-#: src/findui.rs:1145
+#: src/findui.rs:1146
 #, rust-format
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · {} sprunget over (binære/for store)"
 
-#: src/findui.rs:1154
+#: src/findui.rs:1155
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · {} med en fejl: {}"
 
-#: src/findui.rs:1136
-#: src/findui.rs:1143
-#: src/findui.rs:870
+#: src/findui.rs:1137
+#: src/findui.rs:1144
+#: src/findui.rs:871
 #: src/panels.rs:540
 #, rust-format
 msgid "{} Treffer"
@@ -2855,14 +2855,14 @@ msgid_plural "{} Treffer"
 msgstr[0] "{} fund"
 msgstr[1] "{} fund"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "in {} Dokument"
 msgid_plural "in {} Dokumenten"
 msgstr[0] "i {} dokument"
 msgstr[1] "i {} dokumenter"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #: src/replaceui.rs:426
 #: src/replaceui.rs:539
 #, rust-format
@@ -2871,7 +2871,7 @@ msgid_plural "in {} Dateien"
 msgstr[0] "i {} fil"
 msgstr[1] "i {} filer"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #: src/replaceui.rs:210
 #, rust-format
 msgid "in {} von {} Datei"
@@ -4159,7 +4159,7 @@ msgstr[0] "{n} makro importeret – ikke alt blev overtaget"
 msgstr[1] "{n} makroer importeret – ikke alt blev overtaget"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:654
+#: src/mcp_tools.rs:684
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Åbn"
@@ -4386,35 +4386,35 @@ msgstr "Forbind AI-assistenten?"
 msgid "_Zulassen"
 msgstr "_Tillad"
 
-#: src/mcp_tools.rs:649
+#: src/mcp_tools.rs:679
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Åbn filen for AI-assistenten?"
 
-#: src/mcp_tools.rs:696
+#: src/mcp_tools.rs:726
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Placeringen ligger ikke i en delt mappe."
 
-#: src/mcp_tools.rs:699
+#: src/mcp_tools.rs:729
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Dokumentet gemmes under et nyt navn."
 
-#: src/mcp_tools.rs:701
+#: src/mcp_tools.rs:731
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "En eksisterende fil bliver overskrevet."
 
-#: src/mcp_tools.rs:751
+#: src/mcp_tools.rs:781
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Tillad AI-assistenten at gemme?"
 
-#: src/mcp_tools.rs:1150
+#: src/mcp_tools.rs:1201
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Del denne mappe med AI-assistenten?"
 
-#: src/mcp_tools.rs:1151
+#: src/mcp_tools.rs:1202
 msgid "Freigeben"
 msgstr "Tillad"
 
-#: src/mcp_tools.rs:1158
+#: src/mcp_tools.rs:1209
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Mappe delt med AI-assistenten (Indstillinger → Generelt)"
 
@@ -4433,17 +4433,17 @@ msgstr " · Seneste handling: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Et program vil have adgang til Kladde++ via MCP-grænsefladen.\n\nProgram: {} (PID {})\nTilstand: {}\n\nTillad det kun, hvis du selv lige har startet AI-assistenten. Tilladelsen gælder kun dette program, så længe det kører. Med »Afbryd forbindelse« i banneret kan du til enhver tid afslutte forbindelsen."
 
-#: src/mcp_tools.rs:650
+#: src/mcp_tools.rs:680
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "AI-assistenten vil åbne og læse denne fil:\n\n{}\n\nDen ligger ikke i en delt mappe."
 
-#: src/mcp_tools.rs:752
+#: src/mcp_tools.rs:782
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "AI-assistenten vil gemme »{}« på disken:\n\n{}\n\n{}\n\nDet kan ikke fortrydes med Ctrl+Z."
 
-#: src/mcp_tools.rs:784
+#: src/mcp_tools.rs:814
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "AI-assistenten vil lukke »{}« og kassere ændringer, der ikke er gemt."

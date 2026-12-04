@@ -1560,7 +1560,7 @@ msgstr "Przy zaznaczeniu prostokątnym, w przeciwnym razie od kolumny kursora do
 
 #: src/dialogs.rs:565
 #: src/findui.rs:94
-#: src/findui.rs:976
+#: src/findui.rs:977
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "Anuluj"
@@ -1842,7 +1842,7 @@ msgid "Alle Tabs anzeigen"
 msgstr "Pokaż wszystkie karty"
 
 #: src/editor.rs:301
-#: src/findui.rs:968
+#: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
@@ -1884,7 +1884,7 @@ msgstr "Zastąp wszystko"
 
 #: src/editor.rs:363
 #: src/editor.rs:431
-#: src/findui.rs:930
+#: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Folder"
@@ -2238,7 +2238,7 @@ msgid "Neu laden fehlgeschlagen"
 msgstr "Ponowne wczytanie nie powiodło się"
 
 #: src/fileio.rs:941
-#: src/mcp_tools.rs:783
+#: src/mcp_tools.rs:813
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Odrzucić niezapisane zmiany?"
 
@@ -2375,14 +2375,14 @@ msgstr "Zapisać wszystkie zmiany?"
 #: src/fileio.rs:1494
 #: src/hexview.rs:1054
 #: src/hexview.rs:1643
-#: src/mcp_tools.rs:788
+#: src/mcp_tools.rs:818
 msgid "_Verwerfen"
 msgstr "O_drzuć"
 
 #: src/fileio.rs:1495
 #: src/hexview.rs:1644
 #: src/macros.rs:400
-#: src/mcp_tools.rs:758
+#: src/mcp_tools.rs:788
 msgid "_Speichern"
 msgstr "_Zapisz"
 
@@ -2677,130 +2677,130 @@ msgstr "Wyniki"
 msgid "Keine Suchergebnisse"
 msgstr "Brak wyników wyszukiwania"
 
-#: src/findui.rs:1094
+#: src/findui.rs:1095
 #: src/findui.rs:777
 msgid "Suche nicht möglich"
 msgstr "Wyszukiwanie niemożliwe"
 
-#: src/findui.rs:1148
-#: src/findui.rs:872
+#: src/findui.rs:1149
+#: src/findui.rs:873
 msgid " · abgebrochen"
 msgstr " · przerwano"
 
-#: src/findui.rs:1151
-#: src/findui.rs:875
+#: src/findui.rs:1152
+#: src/findui.rs:876
 msgid " · nach 100 000 Treffern beendet"
 msgstr " · zatrzymano po 100 000 trafieniach"
 
-#: src/findui.rs:911
+#: src/findui.rs:912
 #: src/markui.rs:78
 msgid "Suchen nach"
 msgstr "Znajdź"
 
-#: src/findui.rs:912
+#: src/findui.rs:913
 msgid "Ersetzen durch (für „Ersetzen …“)"
 msgstr "Zastąp przez (dla „Zastąp…”)"
 
-#: src/findui.rs:920
+#: src/findui.rs:921
 msgid "Dateifilter (z. B. *.rs *.txt; leer = alle)"
 msgstr "Filtr plików (np. *.rs *.txt; puste = wszystkie)"
 
-#: src/findui.rs:931
+#: src/findui.rs:932
 msgid "– bitte wählen –"
 msgstr "– wybierz –"
 
-#: src/findui.rs:933
+#: src/findui.rs:934
 msgid "Ordner wählen"
 msgstr "Wybierz folder"
 
-#: src/findui.rs:938
+#: src/findui.rs:939
 #: src/markui.rs:80
 msgid "Suchmodus"
 msgstr "Tryb wyszukiwania"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 #: src/menus.rs:694
 msgid "Erweitert (\\n, \\t, \\x…)"
 msgstr "Rozszerzony (\\n, \\t, \\x…)"
 
-#: src/findui.rs:939
+#: src/findui.rs:940
 #: src/markui.rs:81
 msgid "Regulärer Ausdruck"
 msgstr "Wyrażenie regularne"
 
-#: src/findui.rs:942
+#: src/findui.rs:943
 msgid "Unterordner durchsuchen"
 msgstr "Szukaj w podfolderach"
 
-#: src/findui.rs:943
+#: src/findui.rs:944
 #: src/markui.rs:90
 #: src/menus.rs:364
 #: src/menus.rs:689
 msgid "Groß-/Kleinschreibung beachten"
 msgstr "Uwzględniaj wielkość liter"
 
-#: src/findui.rs:944
+#: src/findui.rs:945
 #: src/markui.rs:91
 #: src/menus.rs:364
 #: src/menus.rs:690
 msgid "Nur ganze Wörter"
 msgstr "Tylko całe słowa"
 
-#: src/findui.rs:946
+#: src/findui.rs:947
 #: src/markui.rs:92
 msgid "„.“ findet Zeilenumbruch"
 msgstr "„.” pasuje do końca wiersza"
 
-#: src/findui.rs:947
+#: src/findui.rs:948
 #: src/markui.rs:92
 msgid "Nur bei regulären Ausdrücken"
 msgstr "Tylko dla wyrażeń regularnych"
 
-#: src/findui.rs:955
+#: src/findui.rs:956
 msgid ".gitignore beachten"
 msgstr "Uwzględniaj .gitignore"
 
-#: src/findui.rs:956
+#: src/findui.rs:957
 msgid "Ausgeschlossene Dateien überspringen; Binärdateien werden immer übersprungen"
 msgstr "Pomijaj wykluczone pliki; pliki binarne są zawsze pomijane"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Versteckte Dateien und Ordner"
 msgstr "Ukryte pliki i foldery"
 
-#: src/findui.rs:959
+#: src/findui.rs:960
 msgid "Namen, die mit „.“ beginnen"
 msgstr "Nazwy zaczynające się od „.”"
 
-#: src/findui.rs:964
+#: src/findui.rs:965
 msgid "Mehrere mit „;“ oder Leerzeichen trennen, „!“ schließt aus – z. B. *.txt;*.md;!*.min.js"
 msgstr "Kilka oddziel „;” lub spacjami, „!” wyklucza – np. *.txt;*.md;!*.min.js"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 #: src/menus.rs:416
 #: src/panels.rs:35
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "Zastąp…"
 
-#: src/findui.rs:970
+#: src/findui.rs:971
 msgid "Zeigt zuerst eine Vorschau aller Änderungen"
 msgstr "Najpierw pokazuje podgląd wszystkich zmian"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien ersetzen"
 msgstr "Zastąp w plikach"
 
-#: src/findui.rs:985
+#: src/findui.rs:986
 msgid "In Dateien suchen"
 msgstr "Znajdź w plikach"
 
-#: src/findui.rs:1014
+#: src/findui.rs:1015
 msgid "Ordner zum Durchsuchen"
 msgstr "Folder do przeszukania"
 
-#: src/findui.rs:1162
+#: src/findui.rs:1163
 msgid "Suche in Dateien fehlgeschlagen"
 msgstr "Wyszukiwanie w plikach nie powiodło się"
 
@@ -2809,55 +2809,55 @@ msgstr "Wyszukiwanie w plikach nie powiodło się"
 msgid "Suche „{}“ ({})"
 msgstr "Szukaj „{}” ({})"
 
-#: src/findui.rs:807
+#: src/findui.rs:808
 #, rust-format
 msgid "Suche „{}“ …"
 msgstr "Wyszukiwanie „{}”…"
 
-#: src/findui.rs:865
+#: src/findui.rs:866
 #, rust-format
 msgid "Suche „{text}“ … {total} Treffer"
 msgstr "Wyszukiwanie „{text}”… trafienia: {total}"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "„{text}“: {hits} {in_docs}"
 msgstr "„{text}”: {hits} {in_docs}"
 
-#: src/findui.rs:1102
+#: src/findui.rs:1103
 #, rust-format
 msgid "{} in {}"
 msgstr "{} w {}"
 
-#: src/findui.rs:1103
+#: src/findui.rs:1104
 #: src/replaceui.rs:116
 #, rust-format
 msgid "Suche „{}“ in {} …"
 msgstr "Wyszukiwanie „{}” w {}…"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #, rust-format
 msgid "Suche „{text}“ … {hits} {in_files}"
 msgstr "Wyszukiwanie „{text}” … {hits} {in_files}"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #, rust-format
 msgid "„{text}“: {hits} {in_files}"
 msgstr "„{text}”: {hits} {in_files}"
 
-#: src/findui.rs:1145
+#: src/findui.rs:1146
 #, rust-format
 msgid " · {} übersprungen (binär/zu groß)"
 msgstr " · pominięte: {} (binarne/za duże)"
 
-#: src/findui.rs:1154
+#: src/findui.rs:1155
 #, rust-format
 msgid " · {} mit Fehler: {}"
 msgstr " · z błędem: {}: {}"
 
-#: src/findui.rs:1136
-#: src/findui.rs:1143
-#: src/findui.rs:870
+#: src/findui.rs:1137
+#: src/findui.rs:1144
+#: src/findui.rs:871
 #: src/panels.rs:540
 #, rust-format
 msgid "{} Treffer"
@@ -2866,7 +2866,7 @@ msgstr[0] "{} trafienie"
 msgstr[1] "{} trafienia"
 msgstr[2] "{} trafień"
 
-#: src/findui.rs:870
+#: src/findui.rs:871
 #, rust-format
 msgid "in {} Dokument"
 msgid_plural "in {} Dokumenten"
@@ -2874,7 +2874,7 @@ msgstr[0] "w {} dokumencie"
 msgstr[1] "w {} dokumentach"
 msgstr[2] "w {} dokumentach"
 
-#: src/findui.rs:1136
+#: src/findui.rs:1137
 #: src/replaceui.rs:426
 #: src/replaceui.rs:539
 #, rust-format
@@ -2884,7 +2884,7 @@ msgstr[0] "w {} pliku"
 msgstr[1] "w {} plikach"
 msgstr[2] "w {} plikach"
 
-#: src/findui.rs:1143
+#: src/findui.rs:1144
 #: src/replaceui.rs:210
 #, rust-format
 msgid "in {} von {} Datei"
@@ -4179,7 +4179,7 @@ msgstr[1] "Zaimportowane makra: {n} – nie wszystko przejęto"
 msgstr[2] "Zaimportowane makra: {n} – nie wszystko przejęto"
 
 #: src/main.rs:465
-#: src/mcp_tools.rs:654
+#: src/mcp_tools.rs:684
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Otwórz"
@@ -4407,35 +4407,35 @@ msgstr "Połączyć asystenta AI?"
 msgid "_Zulassen"
 msgstr "_Zezwól"
 
-#: src/mcp_tools.rs:649
+#: src/mcp_tools.rs:679
 msgid "Datei für den KI-Assistenten öffnen?"
 msgstr "Otworzyć plik dla asystenta AI?"
 
-#: src/mcp_tools.rs:696
+#: src/mcp_tools.rs:726
 msgid "Der Ort liegt nicht in einem freigegebenen Ordner."
 msgstr "Lokalizacja nie leży w udostępnionym folderze."
 
-#: src/mcp_tools.rs:699
+#: src/mcp_tools.rs:729
 msgid "Das Dokument wird unter einem neuen Namen gespeichert."
 msgstr "Dokument zostanie zapisany pod nową nazwą."
 
-#: src/mcp_tools.rs:701
+#: src/mcp_tools.rs:731
 msgid "Eine vorhandene Datei wird überschrieben."
 msgstr "Istniejący plik zostanie zastąpiony."
 
-#: src/mcp_tools.rs:751
+#: src/mcp_tools.rs:781
 msgid "Speichern durch den KI-Assistenten erlauben?"
 msgstr "Pozwolić asystentowi AI zapisać?"
 
-#: src/mcp_tools.rs:1150
+#: src/mcp_tools.rs:1201
 msgid "Diesen Ordner für den KI-Assistenten freigeben?"
 msgstr "Udostępnić ten folder asystentowi AI?"
 
-#: src/mcp_tools.rs:1151
+#: src/mcp_tools.rs:1202
 msgid "Freigeben"
 msgstr "Zezwól"
 
-#: src/mcp_tools.rs:1158
+#: src/mcp_tools.rs:1209
 msgid "Ordner für den KI-Assistenten freigegeben (Einstellungen → Allgemein)"
 msgstr "Folder udostępniony asystentowi AI (Preferencje → Ogólne)"
 
@@ -4454,17 +4454,17 @@ msgstr " · Ostatnia akcja: {last}"
 msgid "Ein Programm möchte über die MCP-Schnittstelle auf Kladde++ zugreifen.\n\nProgramm: {} (PID {})\nModus: {}\n\nLassen Sie das nur zu, wenn Sie den KI-Assistenten gerade selbst gestartet haben. Die Zustimmung gilt nur für dieses Programm, solange es läuft. Mit „Trennen“ im Banner beenden Sie die Verbindung jederzeit."
 msgstr "Program chce uzyskać dostęp do Kladde++ przez interfejs MCP.\n\nProgram: {} (PID {})\nTryb: {}\n\nZezwól na to tylko wtedy, gdy przed chwilą sam uruchomiłeś asystenta AI. Zgoda dotyczy tylko tego programu, dopóki działa. Przyciskiem „Rozłącz” na pasku możesz w każdej chwili zakończyć połączenie."
 
-#: src/mcp_tools.rs:650
+#: src/mcp_tools.rs:680
 #, rust-format
 msgid "Der KI-Assistent möchte diese Datei öffnen und lesen:\n\n{}\n\nSie liegt nicht in einem freigegebenen Ordner."
 msgstr "Asystent AI chce otworzyć i odczytać ten plik:\n\n{}\n\nNie leży on w udostępnionym folderze."
 
-#: src/mcp_tools.rs:752
+#: src/mcp_tools.rs:782
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ auf der Festplatte speichern:\n\n{}\n\n{}\n\nDas lässt sich nicht mit Strg+Z rückgängig machen."
 msgstr "Asystent AI chce zapisać „{}” na dysku:\n\n{}\n\n{}\n\nTego nie można cofnąć skrótem Ctrl+Z."
 
-#: src/mcp_tools.rs:784
+#: src/mcp_tools.rs:814
 #, rust-format
 msgid "Der KI-Assistent möchte „{}“ schließen und dabei ungespeicherte Änderungen verwerfen."
 msgstr "Asystent AI chce zamknąć „{}” i odrzucić niezapisane zmiany."

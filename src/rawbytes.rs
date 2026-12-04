@@ -63,6 +63,58 @@ pub fn visible_from<'a>(buffer: &impl IsA<gtk::TextBuffer>, text: &'a str) -> st
     }
 }
 
+thread_local! {
+    /// issue #35: an insert of the document's own text (paste after cut/copy in
+    /// the same document, an unchanged line written back) keeps its placeholders
+    static TRUSTED: Cell<bool> = const { Cell::new(false) };
+    /// issue #35: the last copy or cut out of a document with invalid bytes:
+    /// its buffer, its text with the placeholders and what the clipboard got
+    static LAST: RefCell<Option<(glib::WeakRef<gtk::TextBuffer>, String, gtk::gdk::ContentProvider)>> = const { RefCell::new(None) };
+}
+
+/// Runs `f` with inserts that may hold placeholders (the document's own text).
+pub fn trusted<R>(f: impl FnOnce() -> R) -> R {
+    let prev = TRUSTED.with(|t| t.replace(true));
+    let r = f();
+    TRUSTED.with(|t| t.set(prev));
+    r
+}
+
+/// Issue #35: the edits that make the document's text (`old`, with
+/// placeholders) say `new` (as read through MCP: U+FFFD for each invalid
+/// byte) – line by line: a line that reads the same keeps its bytes, the
+/// others are written as given. (char start, char end, new text) ascending.
+pub fn write_back(old: &str, new: &str) -> Vec<(i32, i32, String)> {
+    let split = |t: &str| -> Vec<String> { t.split_inclusive('\n').map(str::to_string).collect() };
+    let old_lines = split(old);
+    let shown: Vec<String> = old_lines.iter().map(|l| visible(l).into_owned()).collect();
+    let new_lines = split(new);
+    let mut starts = Vec::with_capacity(old_lines.len() + 1);
+    let mut c = 0i32;
+    for l in &old_lines {
+        starts.push(c);
+        c += l.chars().count() as i32;
+    }
+    starts.push(c);
+    let ops = similar::capture_diff_slices(similar::Algorithm::Myers, &shown, &new_lines);
+    let mut out: Vec<(i32, i32, String)> = Vec::new();
+    for op in ops {
+        let (tag, o, n) = op.as_tag_tuple();
+        if tag == similar::DiffTag::Equal {
+            continue;
+        }
+        let text: String = new_lines[n].concat();
+        match out.last_mut() {
+            Some(last) if last.1 == starts[o.start] => {
+                last.1 = starts[o.end];
+                last.2.push_str(&text);
+            }
+            _ => out.push((starts[o.start], starts[o.end], text)),
+        }
+    }
+    out
+}
+
 #[derive(Default)]
 struct State {
     /// placeholders the current edit step took out (they may go back in)
@@ -123,8 +175,9 @@ pub fn attach(doc: &Rc<crate::document::Document>, replaced: impl Fn(usize) + 's
     let replaced = Rc::new(replaced);
     let pending = Rc::new(Cell::new(0usize));
     b.connect_insert_text(move |b, iter, text| {
-        // (loading inserts exactly what the file holds)
-        if !is_raw(b) || wd.upgrade().is_none_or(|d| d.raw_insert.get()) || !may_hold(text) {
+        // (loading inserts exactly what the file holds; issue #35: so does the
+        // document's own text – paste after cut, unchanged lines written back)
+        if !is_raw(b) || TRUSTED.with(|t| t.get()) || wd.upgrade().is_none_or(|d| d.raw_insert.get()) || !may_hold(text) {
             return;
         }
         let new: String = {
@@ -165,6 +218,8 @@ pub fn attach(doc: &Rc<crate::document::Document>, replaced: impl Fn(usize) + 's
 
 /// Copy and cut in a view of a document with invalid bytes: the clipboard
 /// gets U+FFFD for their placeholders (GTK copies the buffer's characters).
+/// Issue #35: pasted into the SAME document (the clipboard still holds that
+/// copy), the bytes come back – a cut and paste moves them.
 pub fn attach_view(view: &sourceview5::View) {
     for sig in ["copy-clipboard", "cut-clipboard"] {
         let taken: Rc<RefCell<Option<String>>> = Rc::default();
@@ -176,18 +231,38 @@ pub fn attach_view(view: &sourceview5::View) {
                 if let Some((s, e)) = b.selection_bounds() {
                     let text = b.text(&s, &e, true);
                     if may_hold(&text) {
-                        *t.borrow_mut() = Some(visible(&text).into_owned());
+                        *t.borrow_mut() = Some(text.to_string());
                     }
                 }
             }
             None
         });
         view.connect_local(sig, true, move |args| {
-            if let Some(text) = taken.borrow_mut().take() {
+            if let Some(raw) = taken.borrow_mut().take() {
                 let v = args[0].get::<gtk::TextView>().ok()?;
-                v.clipboard().set_text(&text);
+                let p = gtk::gdk::ContentProvider::for_value(&visible(&raw).into_owned().to_value());
+                let _ = v.clipboard().set_content(Some(&p));
+                LAST.with(|l| *l.borrow_mut() = Some((v.buffer().downgrade(), raw, p)));
             }
             None
         });
     }
+    view.connect_local("paste-clipboard", false, |args| {
+        let v = args[0].get::<sourceview5::View>().ok()?;
+        let b = v.buffer();
+        if !is_raw(&b) || !v.is_editable() || crate::multicursor::is_multi(&v) {
+            return None;
+        }
+        let content = v.clipboard().content();
+        let raw = LAST.with(|l| {
+            l.borrow().as_ref().and_then(|(w, raw, p)| (w.upgrade().as_ref() == Some(&b) && content.as_ref() == Some(p)).then(|| raw.clone()))
+        })?;
+        v.stop_signal_emission_by_name("paste-clipboard");
+        b.begin_user_action();
+        b.delete_selection(true, true);
+        trusted(|| b.insert_interactive_at_cursor(&raw, true));
+        b.end_user_action();
+        v.scroll_mark_onscreen(&b.get_insert());
+        None
+    });
 }
