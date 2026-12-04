@@ -206,6 +206,17 @@ for part in labels macro primary guess raw f1; do
 done
 timeout --foreground -k5 300 sh tools/check-owner38.sh > .tmp/r_OWNER38.log 2>&1 || echo "check-owner38: FAIL" >> .tmp/r_OWNER38.log
 echo "ROUND38 done"
+# round 39 (Korrekturrunde S, GitHub issues #32–#38): every part of ROUND39 (small36 with an
+# English interface, dotdot38 with ".." in every XDG folder, big with 50 MB and the time
+# limits of #34), the owner check of every writer of the person's files
+for part in replace big raw35 small36 mcp37 dotdot38; do
+    case $part in small36) lang=en ;; *) lang= ;; esac
+    case $part in dotdot38) dd=1 ;; *) dd= ;; esac
+    case $part in big) to=900 ;; *) to=400 ;; esac
+    env ${lang:+KLADDE_LANG=$lang} ${dd:+RUN_R39_DOTDOT=1} RUN_R39_TIMEOUT=$to timeout --foreground -k5 $((to + 100)) sh tools/run-r39.sh $part > /dev/null 2>&1
+done
+timeout --foreground -k5 300 sh tools/check-owner39.sh > .tmp/r_OWNER39.log 2>&1 || echo "check-owner39: FAIL" >> .tmp/r_OWNER39.log
+echo "ROUND39 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
