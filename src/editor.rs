@@ -976,6 +976,7 @@ impl Editor {
     }
 
     pub fn toast(&self, text: &str) {
+        let text = &crate::safeopen::readable(text);
         crate::fileio::log_dialog("toast", text);
         // toasts parse markup: file names and keys like "<Ctrl>q" are plain text
         let t = adw::Toast::new(&glib::markup_escape_text(text));

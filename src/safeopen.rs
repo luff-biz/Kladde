@@ -261,17 +261,27 @@ pub fn read_regular(path: &Path, max: u64) -> Result<(Vec<u8>, std::fs::Metadata
     Ok((out, m))
 }
 
+/// Issue #1: a message as the person may see it – the internal marker of a
+/// duplicate ([`DUPLICATE`]) becomes a sentence, other control characters go.
+pub fn readable(msg: &str) -> String {
+    if msg.starts_with(DUPLICATE) {
+        return crate::i18n::t("Diese Datei ist schon in einem anderen Tab offen (unter einem anderen Namen, z. B. über einen harten Link).").to_string();
+    }
+    msg.chars().filter(|c| !c.is_control() || *c == '\n' || *c == '\t').collect()
+}
+
 /// The person said no to a big file (no further message where it is shown).
 pub const DECLINED: &str = "Nicht geladen: große Datei, Öffnen abgelehnt.";
 
 /// `inspect`, the question for big files, then `read_capped`: what every
 /// opening of a file uses. Err: the message for the person ([`DECLINED`] when
-/// the person said no to a big file).
-pub async fn read_for_tab(ed: &crate::editor::Editor, file: &gio::File, timeout: Duration) -> Result<(Vec<u8>, Option<(u64, u64)>), String> {
+/// the person said no to a big file). `into`: the tab the file is read into
+/// (reloading) – it is never a "duplicate" of itself (issue #1).
+pub async fn read_for_tab(ed: &crate::editor::Editor, file: &gio::File, timeout: Duration, into: Option<u32>) -> Result<(Vec<u8>, Option<(u64, u64)>), String> {
     let found = inspect(file).await.map_err(|r| r.message())?;
     // the same file under another name (hard link): the open tab
     if let Some(id) = found.id {
-        if let Some(d) = ed.docs.borrow().iter().find(|d| d.file_id.get() == Some(id)) {
+        if let Some(d) = ed.docs.borrow().iter().find(|d| d.file_id.get() == Some(id) && Some(d.id) != into) {
             return Err(format!("{DUPLICATE}{}", d.id));
         }
     }
@@ -285,6 +295,15 @@ pub async fn read_for_tab(ed: &crate::editor::Editor, file: &gio::File, timeout:
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Issue #1: an internal marker never reaches the person
+    #[test]
+    fn i1_internal_marker_is_never_shown() {
+        let m = readable(&format!("{DUPLICATE}3"));
+        assert!(!m.contains('\u{1}') && !m.contains(":3"), "{m:?}");
+        assert_eq!(readable("Zeile 1\nZeile 2"), "Zeile 1\nZeile 2");
+        assert_eq!(readable("a\u{1}b"), "ab");
+    }
 
     fn block_on<T>(f: impl std::future::Future<Output = T>) -> T {
         let ctx = glib::MainContext::new();

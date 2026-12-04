@@ -310,6 +310,8 @@ impl Editor {
 
     /// An error the person must see (instead of a toast that disappears).
     pub fn show_error(&self, heading: &str, body: &str) {
+        // (issue #1: internal markers never reach the person)
+        let body = &crate::safeopen::readable(body);
         log_dialog(heading, body);
         let d = adw::AlertDialog::new(Some(heading), Some(body));
         d.add_response("ok", "_OK");
@@ -339,6 +341,7 @@ impl Editor {
         guard: Option<Guard>,
         then: impl FnOnce(String) + 'static,
     ) {
+        let body = &crate::safeopen::readable(body);
         log_dialog(heading, body);
         let d = adw::AlertDialog::new(Some(heading), Some(body));
         for (id, label, look) in answers {
@@ -724,7 +727,7 @@ impl Editor {
             };
             // only regular files, size looked at first, read with a hard limit
             // (a question above 64 MB) – for every way a file comes in
-            let read = crate::safeopen::read_for_tab(&ed, &file, LOAD_TIMEOUT).await;
+            let read = crate::safeopen::read_for_tab(&ed, &file, LOAD_TIMEOUT, Some(doc.id)).await;
             if ed.doc_by_id(doc.id).is_none() {
                 // closed meanwhile: nothing to put anywhere, no messages
                 doc.loading.set(false);

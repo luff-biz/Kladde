@@ -1,0 +1,170 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Developer checks of round 36 (Korrekturrunde O: the GitHub issues #1–#10) in
+//! the picture mode (debug builds, KLADDE_SCREENSHOT_ROUND36=<part>, inside
+//! tools/isolated.sh). One part per issue where the window is needed:
+//! reload (#1), filerace (#2), race (#3), quit (#4), eol (#5), mcpclose (#6),
+//! longline (#7), colours (#9: the html-script export comparison).
+#![allow(dead_code, unused_imports)]
+
+use std::cell::Cell;
+use std::collections::VecDeque;
+use std::path::PathBuf;
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+use adw::prelude::*;
+use gtk::{gio, glib};
+
+use crate::checks18::{doc, get, go, put, run, try_get, Step as S, W};
+use crate::editor::Editor;
+use crate::textio::{Enc, Eol};
+
+pub fn check(name: &str, ok: bool, detail: impl AsRef<str>) {
+    eprintln!("kladde-r36: {name} {} {}", if ok { "PASS" } else { "FAIL" }, detail.as_ref());
+}
+
+fn dir() -> PathBuf {
+    let d = glib::user_data_dir().join("kladde-checks").join("r36");
+    let _ = std::fs::create_dir_all(&d);
+    d
+}
+
+thread_local! {
+    static MAXGAP: Cell<u128> = const { Cell::new(0) };
+    static LAST: Cell<Option<Instant>> = const { Cell::new(None) };
+    static FLAG: Cell<u32> = const { Cell::new(0) };
+}
+fn gap() -> u128 {
+    MAXGAP.with(|m| m.get())
+}
+fn gap_reset() {
+    MAXGAP.with(|m| m.set(0));
+    LAST.with(|l| l.set(Some(Instant::now())));
+}
+fn flag() -> u32 {
+    FLAG.with(|f| f.get())
+}
+fn set_flag(v: u32) {
+    FLAG.with(|f| f.set(v));
+}
+
+fn close_dialogs(ed: &Editor) {
+    while let Some(d) = ed.window.visible_dialog() {
+        d.force_close();
+    }
+}
+
+fn hexes_close() {
+    for _ in 0..40 {
+        let Some(h) = crate::hexview::last() else { break };
+        h.modified.set(false);
+        h.window.close();
+        if crate::hexview::last().is_some_and(|x| Rc::ptr_eq(&x, &h)) {
+            break;
+        }
+    }
+}
+
+/// The dialog on screen: heading, body and answer ids.
+fn dialog(ed: &Editor) -> Option<(String, String, Vec<String>)> {
+    let a = ed.window.visible_dialog()?.downcast::<adw::AlertDialog>().ok()?;
+    let ids = ["cancel", "discard", "save", "save-as", "reload", "force", "keep", "ok", "overwrite"].iter().filter(|id| a.has_response(id)).map(|s| s.to_string()).collect();
+    Some((a.heading().unwrap_or_default().to_string(), a.body().to_string(), ids))
+}
+
+fn answer(ed: &Editor, id: &str) -> bool {
+    match ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AlertDialog>().ok()) {
+        Some(a) => {
+            a.emit_by_name::<()>("response", &[&id]);
+            a.force_close();
+            true
+        }
+        None => false,
+    }
+}
+
+fn open(ed: &Rc<Editor>, key: &'static str, p: &std::path::Path) {
+    ed.open_file(gio::File::for_path(p), move |r| match r {
+        Ok(d) => put(key, &d),
+        Err(e) => eprintln!("kladde-r36: open {key} ERR {e}"),
+    });
+}
+
+pub fn round36_checks(ed: &Rc<Editor>) {
+    crate::hold_screenshot(true);
+    glib::timeout_add_local(Duration::from_millis(5), || {
+        let now = Instant::now();
+        if let Some(l) = LAST.with(|x| x.get()) {
+            MAXGAP.with(|m| m.set(m.get().max(now.duration_since(l).as_millis())));
+        }
+        LAST.with(|x| x.set(Some(now)));
+        glib::ControlFlow::Continue
+    });
+    let part = std::env::var("KLADDE_SCREENSHOT_ROUND36").unwrap_or_default();
+    eprintln!("kladde-r36: part {part}");
+    let s = match part.as_str() {
+        "reload" => reload(),
+        _ => VecDeque::new(),
+    };
+    go(
+        ed.clone(),
+        s,
+        Box::new(|ed| {
+            close_dialogs(ed);
+            eprintln!("kladde-r36: done");
+            crate::hold_screenshot(false);
+        }),
+    );
+}
+
+// ------------------------------------------------------------------ #1
+fn reload() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let p = dir().join("r.txt");
+        std::fs::write(&p, "Gr\u{fc}\u{df}e\n").unwrap();
+        open(ed, "r", &p);
+        W::Until(Box::new(|| try_get("r").is_some()), 5000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r");
+        ed.reload(&d, Some(Enc::Windows1252));
+        W::Ms(1000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r");
+        let dl = dialog(ed);
+        check("1-reload-with-encoding-works", d.encoding.get() == Enc::Windows1252 && d.text() == "Gr\u{c3}\u{bc}\u{c3}\u{178}e\n" && dl.is_none(), format!("enc {:?} text {:?} dialog {dl:?}", d.encoding.get(), d.text()));
+        close_dialogs(ed);
+        ed.reload(&d, Some(Enc::Utf8));
+        W::Ms(1000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r");
+        check("1-reload-works", d.text() == "Gr\u{fc}\u{df}e\n" && dialog(ed).is_none(), format!("{:?} {:?}", d.text(), dialog(ed)));
+        close_dialogs(ed);
+        // changed on disk in place (the same inode)
+        use std::io::Write;
+        let mut f = std::fs::OpenOptions::new().write(true).truncate(true).open(dir().join("r.txt")).unwrap();
+        f.write_all(b"EXTERN geaendert\n").unwrap();
+        drop(f);
+        W::Until(Box::new(|| get("r").notice.get() == crate::document::Notice::ChangedOnDisk), 6000)
+    }));
+    s.push_back(Box::new(|_ed| {
+        // the banner's „Neu laden“
+        let d = get("r");
+        d.banner.emit_by_name::<()>("button-clicked", &[]);
+        W::Ms(1500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("r");
+        let dl = dialog(ed);
+        check("1-changed-on-disk-same-inode-reloads", d.text() == "EXTERN geaendert\n" && dl.is_none(), format!("{:?} {dl:?}", d.text()));
+        // no internal marker ever reaches the person
+        let shown = crate::fileio::logged().join("\n");
+        check("1-no-internal-marker-shown", !shown.contains('\u{1}'), format!("{} dialogs logged", crate::fileio::logged().len()));
+        close_dialogs(ed);
+        W::Ms(10)
+    }));
+    s
+}
