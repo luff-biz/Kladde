@@ -131,6 +131,9 @@ pub struct Document {
     pub enc_guessed: Cell<bool>,
     /// issue #16: the text holds invalid bytes of its UTF-8 file (U+EF80–U+EFFF), written back as they were
     pub raw_bytes: Cell<bool>,
+    /// issue #13: the person moved the file to the trash from this tab – closing it then
+    /// doesn't ask (the text stays in the closed tabs, round 21)
+    pub trashed: Cell<bool>,
     pub eol: Watched<Eol>,
     /// mtime/size of the file when it was loaded or saved last
     pub stamp: Cell<Option<Stamp>>,
@@ -383,6 +386,7 @@ impl Document {
             format: format.clone(),
             enc_guessed: Cell::new(false),
             raw_bytes: Cell::new(false),
+            trashed: Cell::new(false),
             eol: Watched::new(Eol::Lf, &format),
             stamp: Cell::new(None),
             lossy: Cell::new(false),
@@ -488,7 +492,7 @@ impl Document {
     /// deleted or moved outside Kladde++ (then the text is only here, like
     /// Notepad++'s "Keep non existing file in editor?").
     pub fn unsaved(&self) -> bool {
-        self.is_modified() || (self.missing.get() && !self.placeholder.get() && self.file.try_borrow().is_ok_and(|f| f.is_some()))
+        self.is_modified() || (self.missing.get() && !self.trashed.get() && !self.placeholder.get() && self.file.try_borrow().is_ok_and(|f| f.is_some()))
     }
 
     pub fn text(&self) -> String {

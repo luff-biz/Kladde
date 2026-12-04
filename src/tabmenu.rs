@@ -123,6 +123,8 @@ pub fn trash_dialog(ed: &Rc<Editor>, d: &Rc<Document>) {
                 Ok(()) => {
                     // round 21: the text (also unsaved) stays for "Zuletzt geschlossenen Tab öffnen"
                     d2.missing.set(true);
+                    // (issue #13: a file the person trashed here is no "deleted outside")
+                    d2.trashed.set(true);
                     d2.buffer.set_modified(false);
                     ed.close_doc(&d2);
                     ed.toast(crate::i18n::t("In den Papierkorb verschoben"));
