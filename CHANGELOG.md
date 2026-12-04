@@ -4,6 +4,40 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
+## Unreleased
+
+Korrekturrunde R – the GitHub issues #24–#31, one commit per issue; each bug has a test that
+fails on v0.2.0 (ROUND38 parts in `tools/run-r38.sh`, two of them with real keys through
+mutter's RemoteDesktop API; unit tests in `src/audit38.rs`; `tools/check-owner38.sh`;
+`tools/mcp-selftest.sh`).
+
+- #24 Saving a group-writable file of another user keeps its owner and group: Kladde++ then
+  writes in place like GIO – only after the new content was written completely to a
+  temporary file, so a full disk still leaves the file intact (#11).
+- #25 Every visible label is translated (the save question's "Discard", the MCP permission
+  and confirmation dialogs, 56 more texts); the check for untranslated texts also finds
+  dialog answers, labelled fields and German words outside its old word list.
+- #26 A macro with a search step no longer moves to the next match while it plays: playing
+  it twice replaces the next two matches, "until the end of the file" replaces all of them
+  (a=1 … e=5 → a->1 … e->5, like Notepad++).
+- #27 Text an MCP client selects never reaches the middle-click selection (PRIMARY); only the
+  person's own selections do.
+- #28 Every guessed encoding is announced; a guessed legacy encoding offers "Reload as UTF-8
+  (keep broken bytes)". Mostly-UTF-8 files open as UTF-8 already with one valid character per
+  two broken bytes (before: three per one).
+- #29 The placeholders of broken bytes (U+EF80–U+EFFF) stay apart from real text: typed or
+  pasted characters of that range become U+FFFD instead of raw bytes, copying gives U+FFFD,
+  another encoding warns and saving in it asks, the hex view counts a placeholder as one byte.
+- #30 A refused MCP connection and the tool titles of `tools/list` are English.
+- #31 F1 opens "About Kladde++" in the Notepad++ profile (as in Notepad++) and the help in the
+  GNOME profile; the help page and FEATURES say so.
+- Tests: the MCP self test works again inside `tools/isolated.sh` (its socket path was too
+  long and lay below a hidden folder – it had ended with a traceback that `regress.sh` did not
+  count); a self test without "ALL PASSED" now counts as a failure.
+- Limits: copying lines of the search results panel and MCP reading a document with broken
+  bytes still give the placeholders (#29). The MCP approval dialog's heading is checked only
+  statically, not in the GUI (#25).
+
 ## 0.2.0 – 2026-12-04
 
 Korrekturrunde P – the GitHub issues #11–#21, one commit per issue; each bug has a test that
