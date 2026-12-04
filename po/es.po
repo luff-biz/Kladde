@@ -65,14 +65,14 @@ msgid "Kein weiteres Vorkommen"
 msgstr "No hay más apariciones"
 
 #: src/actions.rs:740
-#: src/document.rs:505
-#: src/editor.rs:514
+#: src/document.rs:507
+#: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
 msgstr "Texto plano"
 
 #: src/actions.rs:741
-#: src/editor.rs:500
+#: src/editor.rs:504
 msgid "Sprache suchen"
 msgstr "Buscar lenguaje"
 
@@ -98,7 +98,7 @@ msgid "Dateien öffnen"
 msgstr "Abrir archivos"
 
 #: src/actions.rs:825
-#: src/editor.rs:363
+#: src/editor.rs:367
 msgid "Ordner öffnen"
 msgstr "Abrir carpeta"
 
@@ -353,7 +353,7 @@ msgstr "Posición de byte"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:944
+#: src/editor.rs:948
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "_Cancelar"
@@ -649,7 +649,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "Uso: kladde [OPCIONES] [ARCHIVOS …]\n\n  archivo:línea[:columna]  abrir el archivo e ir a la línea (y columna)\n  -n<línea>             ir a la línea (p. ej. -n120)\n  -c<columna>           ir a la columna (p. ej. -c5)\n  -l<lenguaje>          lenguaje del resaltado de sintaxis (p. ej. -lpython)\n  -p<posición>          ir a la posición de byte (p. ej. -p1500)\n  -ro                   abrir los archivos en solo lectura\n  -fullReadOnly         todos los archivos de esta ejecución en solo lectura (también los abiertos después)\n  -fullReadOnlySavingForbidden\n                        como -fullReadOnly, y además guardar está bloqueado por completo\n  -udl=NOMBRE           lenguaje importado (definido por el usuario) por su nombre\n  -titleAdd=TEXTO       añadir texto al título de la ventana\n  -settingsDir=CARPETA  toda la configuración en CARPETA (portable; una ventana\n                        propia, la sesión de la ventana principal no se toca)\n  -r                    buscar los patrones de nombre también en subcarpetas\n                        (p. ej. -r \"src/*.rs\"; pregunta a partir de 50 archivos; como máximo\n                        1000 archivos, 20 000 carpetas, 5 s; sin carpetas enlazadas)\n  -monitor              vigilar los archivos (como «tail -f»)\n  -quickPrint           imprimir – sin diálogo si ya se eligió una impresora\n  -notabbar             sin barra de pestañas\n  -loadingTime          mostrar cuánto tardó la apertura\n  --new                 abrir una pestaña nueva vacía\n  -nosession            no cargar ni sobrescribir la última sesión\n  -multiInst            una ventana de Kladde++ propia en lugar de la que está abierta\n  -openSession ARCHIVO  cargar una sesión con nombre (Kladde++ o session.xml de Notepad++);\n                        la sesión automática no se toca\n  --                    todo lo que sigue son nombres de archivo\n  --mcp                 servidor MCP por stdin/stdout (se conecta al editor en ejecución)\n  --screenshot ARCHIVO  dibujar la ventana, guardarla como PNG y salir\n  --help                esta ayuda\n  --version             mostrar la versión\n\nSi Kladde++ ya está en ejecución, abre allí los archivos. Estas opciones inician\nen cambio una ventana propia y dejan la abierta sin cambios: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Salvo -settingsDir (una carpeta propia), estas ventanas\nno leen ni escriben la sesión, las copias de emergencia, la lista de recientes ni\nlas preferencias de la ventana principal.\nSi otro Kladde++ ya usa la misma carpeta de preferencias (también mediante un enlace o\nsin bus de sesión), esta ventana también es secundaria: no escribe nada allí."
 
 #: src/compare.rs:364
-#: src/editor.rs:395
+#: src/editor.rs:399
 msgid "Kein Ordner"
 msgstr "Ninguna carpeta"
 
@@ -1181,8 +1181,8 @@ msgid "Randlinie bei Spalte"
 msgstr "Margen derecho en la columna"
 
 #: src/dialogs.rs:117
-#: src/editor.rs:520
-#: src/editor.rs:533
+#: src/editor.rs:524
+#: src/editor.rs:537
 msgid "Einrückung"
 msgstr "Sangría"
 
@@ -1297,7 +1297,7 @@ msgid "Wie in Notepad++: Funktionen und Schlüsselwörter der Sprache (mitgelief
 msgstr "Como en Notepad++: funciones y palabras clave del lenguaje (listas API incluidas para Python, JavaScript, C, PHP y Shell; se pueden importar listas propias en formato Notepad++), además de las palabras del documento. Ctrl+Alt+Espacio completa rutas, Ctrl+Mayús+Espacio muestra la ayuda de parámetros."
 
 #: src/dialogs.rs:252
-#: src/dialogs.rs:500
+#: src/dialogs.rs:505
 #: src/help.rs:17
 #: src/menus.rs:662
 msgid "KI-Schnittstelle (MCP)"
@@ -1363,119 +1363,123 @@ msgstr "Colaboradores de Kladde++"
 msgid "Ein nativer GNOME-Texteditor nach dem Vorbild von Notepad++ – mit Tabs, Syntaxhervorhebung für über 150 Sprachen, Suchen und Ersetzen, Zeilenwerkzeugen, Makros und einer MCP-Schnittstelle für KI-Assistenten."
 msgstr "Un editor de texto nativo de GNOME inspirado en Notepad++, con pestañas, resaltado de sintaxis para más de 150 lenguajes, buscar y reemplazar, herramientas de línea, macros y una interfaz MCP para asistentes de IA."
 
-#: src/dialogs.rs:424
+#: src/dialogs.rs:426
+msgid "Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft – Korrekturen sind willkommen (TRANSLATING.md)."
+msgstr "Traducción automática, aún no revisada por hablantes nativos; las correcciones son bienvenidas (TRANSLATING.md)."
+
+#: src/dialogs.rs:429
 msgid "Notepad++"
 msgstr "Notepad++"
 
-#: src/dialogs.rs:427
+#: src/dialogs.rs:432
 msgid "Kladde++ ist ein unabhängiger Nachbau, angelehnt an Notepad++. „Notepad++“ ist eine Marke ihres Inhabers; Kladde++ ist mit Notepad++ weder verbunden noch von dort unterstützt. Der Programmcode wurde unabhängig geschrieben (Clean Room gegenüber dem Vorbild NotepadNext: dessen Code wurde nicht gelesen); er enthält keinen Programmcode von Notepad++. Die Standardfarben (aus PowerEditor/src/stylers.model.xml) und einige Farbschemata sind aus Notepad++ bzw. nppThemes umgewandelt – Lizenzen in THIRD-PARTY.md."
 msgstr "Kladde++ es una reconstrucción independiente inspirada en Notepad++. «Notepad++» es una marca de su propietario; Kladde++ no está vinculado a Notepad++ ni cuenta con su respaldo. El código del programa se escribió de forma independiente (sala limpia respecto al modelo NotepadNext: su código no se leyó); no contiene código de programa de Notepad++. Los colores predeterminados (de PowerEditor/src/stylers.model.xml) y algunos esquemas de color se han convertido desde Notepad++ y nppThemes – licencias en THIRD-PARTY.md."
 
-#: src/dialogs.rs:430
+#: src/dialogs.rs:435
 msgid "Farbschemata"
 msgstr "Esquemas de colores"
 
-#: src/dialogs.rs:431
+#: src/dialogs.rs:436
 msgid "© die in THIRD-PARTY.md genannten Autorinnen und Autoren"
 msgstr "© los autores y autoras mencionados en THIRD-PARTY.md"
 
-#: src/dialogs.rs:433
+#: src/dialogs.rs:438
 msgid "„Kladde++ Klassisch“ verwendet die Standardfarben von Notepad++ (GPL-3.0). Die zusätzlichen Themes stammen aus github.com/notepad-plus-plus/notepad-plus-plus und github.com/notepad-plus-plus/nppThemes und stehen unter GPL-3.0 oder MIT; jedes Theme nennt Autor und Lizenz in seinem Dateikopf."
 msgstr "«Kladde++ Clásico» usa los colores predeterminados de Notepad++ (GPL-3.0). Los temas adicionales proceden de github.com/notepad-plus-plus/notepad-plus-plus y github.com/notepad-plus-plus/nppThemes y tienen licencia GPL-3.0 o MIT; cada tema indica su autor y su licencia en la cabecera de su archivo."
 
-#: src/dialogs.rs:443
+#: src/dialogs.rs:448
 msgid "Nicht aktiv – ein anderes Kladde++-Fenster stellt die Schnittstelle bereits bereit, oder XDG_RUNTIME_DIR fehlt."
 msgstr "No activa: otra ventana de Kladde++ ya ofrece la interfaz, o falta XDG_RUNTIME_DIR."
 
-#: src/dialogs.rs:444
+#: src/dialogs.rs:449
 msgid "Ausgeschaltet – in den Einstellungen unter „Allgemein“ einschalten."
 msgstr "Desactivada: actívela en Preferencias, en «General»."
 
-#: src/dialogs.rs:452
+#: src/dialogs.rs:457
 msgid "Status"
 msgstr "Estado"
 
-#: src/dialogs.rs:458
+#: src/dialogs.rs:463
 msgid "Einrichtung im KI-Programm"
 msgstr "Configuración en el programa de IA"
 
-#: src/dialogs.rs:459
+#: src/dialogs.rs:464
 msgid "Diesen Eintrag in die MCP-Konfiguration des Assistenten übernehmen (z. B. Claude Desktop, Claude Code oder ein anderer MCP-Client)."
 msgstr "Añada esta entrada a la configuración MCP del asistente (p. ej. Claude Desktop, Claude Code u otro cliente MCP)."
 
-#: src/dialogs.rs:474
+#: src/dialogs.rs:479
 msgid "In die Zwischenablage kopieren"
 msgstr "Copiar al portapapeles"
 
-#: src/dialogs.rs:484
+#: src/dialogs.rs:489
 msgid "MCP-Konfiguration kopiert"
 msgstr "Configuración MCP copiada"
 
-#: src/dialogs.rs:491
+#: src/dialogs.rs:496
 msgid "Werkzeuge im aktuellen Modus"
 msgstr "Herramientas en el modo actual"
 
-#: src/dialogs.rs:518
-#: src/dialogs.rs:559
+#: src/dialogs.rs:523
+#: src/dialogs.rs:564
 msgid "Einfügen"
 msgstr "Insertar"
 
-#: src/dialogs.rs:519
-#: src/dialogs.rs:521
+#: src/dialogs.rs:524
+#: src/dialogs.rs:526
 msgid "Text"
 msgstr "Texto"
 
-#: src/dialogs.rs:523
+#: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "Número inicial"
 
-#: src/dialogs.rs:526
+#: src/dialogs.rs:531
 msgid "Schrittweite"
 msgstr "Aumentar en"
 
-#: src/dialogs.rs:529
+#: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
 #: src/shortcuts.rs:694
 msgid "Wiederholen"
 msgstr "Repetir"
 
-#: src/dialogs.rs:532
+#: src/dialogs.rs:537
 msgid "Auffüllen"
 msgstr "Relleno"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Nicht auffüllen"
 msgstr "Sin relleno"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Führende Nullen"
 msgstr "Ceros a la izquierda"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Führende Leerzeichen"
 msgstr "Espacios a la izquierda"
 
-#: src/dialogs.rs:536
+#: src/dialogs.rs:541
 msgid "Format"
 msgstr "Formato"
 
-#: src/dialogs.rs:537
+#: src/dialogs.rs:542
 msgid "Binär"
 msgstr "Binario"
 
-#: src/dialogs.rs:541
+#: src/dialogs.rs:546
 msgid "An der Rechteckauswahl, sonst ab der Cursorspalte bis zum Dateiende. Kurze Zeilen werden mit Leerzeichen aufgefüllt."
 msgstr "En la selección rectangular; si no, desde la columna del cursor hasta el final del archivo. Las líneas cortas se rellenan con espacios."
 
-#: src/dialogs.rs:560
+#: src/dialogs.rs:565
 #: src/findui.rs:94
 #: src/findui.rs:976
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "Cancelar"
 
-#: src/dialogs.rs:567
+#: src/dialogs.rs:572
 msgid "Spalteneditor"
 msgstr "Editor de columnas"
 
@@ -1484,12 +1488,12 @@ msgstr "Editor de columnas"
 msgid "Beispiel: {example}"
 msgstr "Ejemplo: {example}"
 
-#: src/dialogs.rs:442
+#: src/dialogs.rs:447
 #, rust-format
 msgid "Aktiv – wartet auf Verbindungen unter\n{}"
 msgstr "Activa: esperando conexiones en\n{}"
 
-#: src/dialogs.rs:446
+#: src/dialogs.rs:451
 #, rust-format
 msgid "{}\nModus: {}"
 msgstr "{}\nModo: {}"
@@ -1548,8 +1552,8 @@ msgid "Aktivieren"
 msgstr "Activar"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:265
-#: src/hexview.rs:959
+#: src/editor.rs:269
+#: src/hexview.rs:961
 #: src/menus.rs:261
 msgid "Speichern"
 msgstr "Guardar"
@@ -1612,290 +1616,290 @@ msgstr "El documento se está ordenando."
 msgid "Texteditor"
 msgstr "Editor de texto"
 
-#: src/document.rs:339
-#: src/document.rs:882
+#: src/document.rs:341
+#: src/document.rs:884
 msgid "Ausblenden"
 msgstr "Ocultar"
 
-#: src/document.rs:803
+#: src/document.rs:805
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "No se pudo tomar todo el contenido: el documento es de solo lectura para que no se pierda nada."
 
-#: src/document.rs:805
+#: src/document.rs:807
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "No se pudo pasar todo el contenido del archivo al editor."
 
-#: src/document.rs:877
+#: src/document.rs:879
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "Recargar"
 
-#: src/document.rs:878
+#: src/document.rs:880
 msgid "Erneut versuchen"
 msgstr "Reintentar"
 
-#: src/document.rs:879
+#: src/document.rs:881
 msgid "Trotzdem bearbeiten"
 msgstr "Editar de todos modos"
 
-#: src/document.rs:880
+#: src/document.rs:882
 msgid "Neu laden als …"
 msgstr "Recargar como…"
 
-#: src/document.rs:548
+#: src/document.rs:550
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Una línea tiene más de 100 000 caracteres: el lenguaje «{}» no se aplica a este documento (si no, la ventana se bloquearía)"
 
-#: src/document.rs:826
+#: src/document.rs:828
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Algunas secuencias de bytes de este archivo se escribirían de otra forma en {} al guardar (caracteres ambiguos). Guardar cambia el archivo, solo tras preguntar."
 
-#: src/document.rs:834
+#: src/document.rs:836
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Al leer como {} algunos caracteres no se pudieron convertir (se sustituyeron por �). Guardar cambiaría el archivo, solo tras preguntar."
 
-#: src/document.rs:842
+#: src/document.rs:844
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Finales de línea mezclados ({}). Se conservan al guardar; las líneas nuevas reciben {}. Para unificarlos: barra de estado → fin de línea."
 
-#: src/document.rs:859
+#: src/document.rs:861
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Atención: el archivo contiene {n} caracteres invisibles que cambian la dirección de escritura (el primero en la línea {line}). Pueden hacer que el texto y el código parezcan distintos de lo que son («Trojan Source»). Para verlos: Ver → Mostrar símbolos → Caracteres no imprimibles."
 
-#: src/document.rs:967
+#: src/document.rs:969
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "No se puede acceder a «{}» en este momento ({why}). La pestaña se mantiene; no se sobrescribe nada."
 
-#: src/document.rs:816
+#: src/document.rs:818
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgstr[0] "Abierto como UTF-8 aunque {} byte no es UTF-8 válido (se muestra como un recuadro con EFxx). Se conserva sin cambios al guardar. Si el archivo usa otra codificación, vuelva a cargarlo con ella."
 msgstr[1] "Abierto como UTF-8 aunque {} bytes no son UTF-8 válido (se muestran como recuadros con EFxx). Se conservan sin cambios al guardar. Si el archivo usa otra codificación, vuelva a cargarlo con ella."
 
-#: src/editor.rs:216
+#: src/editor.rs:220
 #: src/tabs.rs:701
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:238
+#: src/editor.rs:242
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "Abrir"
 
-#: src/editor.rs:241
+#: src/editor.rs:245
 msgid "Datei öffnen (Strg+O)"
 msgstr "Abrir un archivo (Ctrl+O)"
 
-#: src/editor.rs:242
+#: src/editor.rs:246
 #: src/panels.rs:536
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Abiertos recientemente"
 
-#: src/editor.rs:248
+#: src/editor.rs:252
 msgid "Neuer Tab (Strg+N)"
 msgstr "Pestaña nueva (Ctrl+N)"
 
-#: src/editor.rs:253
+#: src/editor.rs:257
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "Barra lateral de carpetas (F9)"
 
-#: src/editor.rs:261
+#: src/editor.rs:265
 msgid "Hauptmenü"
 msgstr "Menú principal"
 
-#: src/editor.rs:267
+#: src/editor.rs:271
 msgid "Speichern (Strg+S)"
 msgstr "Guardar (Ctrl+S)"
 
-#: src/editor.rs:272
+#: src/editor.rs:276
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "Buscar y reemplazar (Ctrl+F)"
 
-#: src/editor.rs:286
+#: src/editor.rs:290
 msgid "Alle Tabs anzeigen"
 msgstr "Mostrar todas las pestañas"
 
-#: src/editor.rs:292
+#: src/editor.rs:296
 #: src/findui.rs:968
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "Buscar"
 
-#: src/editor.rs:297
+#: src/editor.rs:301
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "Coincidencia anterior (Mayús+F3)"
 
-#: src/editor.rs:302
+#: src/editor.rs:306
 msgid "Nächster Treffer (F3)"
 msgstr "Coincidencia siguiente (F3)"
 
-#: src/editor.rs:310
+#: src/editor.rs:314
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "Mostrar reemplazar (Ctrl+H)"
 
-#: src/editor.rs:315
+#: src/editor.rs:319
 msgid "Suchoptionen"
 msgstr "Opciones de búsqueda"
 
-#: src/editor.rs:320
+#: src/editor.rs:324
 msgid "Suche schließen (Esc)"
 msgstr "Cerrar búsqueda (Esc)"
 
-#: src/editor.rs:331
+#: src/editor.rs:335
 msgid "Ersetzen durch"
 msgstr "Reemplazar por"
 
-#: src/editor.rs:332
+#: src/editor.rs:336
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "Reemplazar"
 
-#: src/editor.rs:333
+#: src/editor.rs:337
 msgid "Alle ersetzen"
 msgstr "Reemplazar todo"
 
-#: src/editor.rs:354
-#: src/editor.rs:422
+#: src/editor.rs:358
+#: src/editor.rs:426
 #: src/findui.rs:930
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Carpeta"
 
-#: src/editor.rs:375
+#: src/editor.rs:379
 msgid "Versteckte Dateien zeigen"
 msgstr "Mostrar archivos ocultos"
 
-#: src/editor.rs:379
+#: src/editor.rs:383
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "Añadir una carpeta al área de trabajo"
 
-#: src/editor.rs:382
+#: src/editor.rs:386
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "Filtrar archivos (p. ej. *.rs)"
 
-#: src/editor.rs:396
+#: src/editor.rs:400
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "Abra una carpeta para ver aquí sus archivos."
 
-#: src/editor.rs:401
+#: src/editor.rs:405
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:538
 msgid "Ordner öffnen …"
 msgstr "Abrir carpeta…"
 
-#: src/editor.rs:423
+#: src/editor.rs:427
 msgid "Funktionen"
 msgstr "Funciones"
 
-#: src/editor.rs:481
+#: src/editor.rs:485
 msgid "● Aufnahme"
 msgstr "● Grabando"
 
-#: src/editor.rs:484
+#: src/editor.rs:488
 msgid "Umwandeln"
 msgstr "Convertir"
 
-#: src/editor.rs:484
+#: src/editor.rs:488
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "Todos los finales de línea como pide .editorconfig (un solo paso de deshacer)"
 
-#: src/editor.rs:490
+#: src/editor.rs:494
 #: src/panels.rs:108
 msgid "EINF"
 msgstr "INS"
 
-#: src/editor.rs:492
+#: src/editor.rs:496
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "Insertar/Sobrescribir (Insert)"
 
-#: src/editor.rs:497
+#: src/editor.rs:501
 msgid "Zoom (Strg+Mausrad)"
 msgstr "Zoom (Ctrl+rueda del ratón)"
 
-#: src/editor.rs:514
+#: src/editor.rs:518
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "Lenguaje del resaltado de sintaxis"
 
-#: src/editor.rs:516
+#: src/editor.rs:520
 #: src/panels.rs:98
 msgid "Zeichenkodierung"
 msgstr "Codificación de caracteres"
 
-#: src/editor.rs:518
-#: src/editor.rs:532
+#: src/editor.rs:522
+#: src/editor.rs:536
 #: src/menus.rs:760
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "Fin de línea"
 
-#: src/editor.rs:520
+#: src/editor.rs:524
 msgid "Leerzeichen: 4"
 msgstr "Espacios: 4"
 
-#: src/editor.rs:527
+#: src/editor.rs:531
 msgid "Sprache …"
 msgstr "Lenguaje…"
 
-#: src/editor.rs:528
+#: src/editor.rs:532
 #: src/menus.rs:520
 #: src/menus.rs:629
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "Lenguajes definidos por el usuario…"
 
-#: src/editor.rs:531
+#: src/editor.rs:535
 #: src/menus.rs:622
 #: src/menus.rs:748
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "Codificación"
 
-#: src/editor.rs:539
+#: src/editor.rs:543
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "Lenguaje, codificación, fin de línea, sangría"
 
-#: src/editor.rs:569
+#: src/editor.rs:573
 msgid "Menüleiste"
 msgstr "Barra de menús"
 
-#: src/editor.rs:573
+#: src/editor.rs:577
 msgid "KI-Assistent verbunden"
 msgstr "Asistente de IA conectado"
 
-#: src/editor.rs:574
+#: src/editor.rs:578
 msgid "Trennen"
 msgstr "Desconectar"
 
-#: src/editor.rs:605
+#: src/editor.rs:609
 msgid "Alle"
 msgstr "Todo"
 
-#: src/editor.rs:731
+#: src/editor.rs:735
 msgid "Zwischenablage"
 msgstr "Portapapeles"
 
-#: src/editor.rs:941
+#: src/editor.rs:945
 #: src/fileio.rs:1700
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "No se pudo guardar la sesión"
 
-#: src/editor.rs:945
+#: src/editor.rs:949
 msgid "Dokumente _speichern …"
 msgstr "_Guardar documentos…"
 
-#: src/editor.rs:942
+#: src/editor.rs:946
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nLas pestañas no guardadas se perderían al salir. Guarde ahora los documentos uno a uno o cancele."
@@ -2026,7 +2030,7 @@ msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde 
 msgstr "La ubicación no respondió en 5 segundos; no se escribió nada."
 
 #: src/fileio.rs:158
-#: src/hexview.rs:1527
+#: src/hexview.rs:1529
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "Tiempo agotado al escribir: la ubicación no responde"
 
@@ -2084,7 +2088,7 @@ msgstr "Abrir como _texto"
 #: src/fileio.rs:670
 #: src/fileio.rs:677
 #: src/fileio.rs:703
-#: src/hexview.rs:1149
+#: src/hexview.rs:1151
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "No se pudo abrir el archivo"
 
@@ -2162,7 +2166,7 @@ msgstr " – con cambios sin guardar"
 #: src/fileio.rs:1120
 #: src/fileio.rs:1192
 #: src/fileio.rs:1329
-#: src/hexview.rs:1412
+#: src/hexview.rs:1414
 msgid "_Überschreiben"
 msgstr "_Sobrescribir"
 
@@ -2208,8 +2212,8 @@ msgid "Speicherort nicht erreichbar"
 msgstr "No se puede acceder a la ubicación"
 
 #: src/fileio.rs:1321
-#: src/hexview.rs:1408
-#: src/hexview.rs:1421
+#: src/hexview.rs:1410
+#: src/hexview.rs:1423
 msgid "Datei wurde außerhalb geändert"
 msgstr "El archivo se modificó desde fuera"
 
@@ -2219,17 +2223,17 @@ msgid "Speichern fehlgeschlagen"
 msgstr "El guardado falló"
 
 #: src/fileio.rs:1399
-#: src/hexview.rs:1541
+#: src/hexview.rs:1543
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Tiempo agotado al hacer la copia de seguridad"
 
 #: src/fileio.rs:1404
-#: src/hexview.rs:1429
+#: src/hexview.rs:1431
 msgid "Sicherung nicht möglich"
 msgstr "No se puede hacer la copia de seguridad"
 
 #: src/fileio.rs:1406
-#: src/hexview.rs:1430
+#: src/hexview.rs:1432
 msgid "_Ohne Sicherung speichern"
 msgstr "_Guardar sin copia de seguridad"
 
@@ -2251,7 +2255,7 @@ msgid "Alle Änderungen speichern?"
 msgstr "¿Guardar todos los cambios?"
 
 #: src/fileio.rs:1494
-#: src/hexview.rs:1638
+#: src/hexview.rs:1640
 #: src/macros.rs:400
 #: src/mcp_tools.rs:747
 msgid "_Speichern"
@@ -3017,8 +3021,8 @@ msgstr "Otro programa ha sustituido entretanto el archivo por uno nuevo (lo ha g
 msgid " · geändert"
 msgstr " · modificado"
 
-#: src/hexview.rs:1098
-#: src/hexview.rs:1388
+#: src/hexview.rs:1100
+#: src/hexview.rs:1390
 #: src/hexview.rs:697
 #: src/hexview.rs:716
 msgid "Hex-Ansicht"
@@ -3028,148 +3032,148 @@ msgstr "Vista hexadecimal"
 msgid "Die Datei gibt es nicht mehr."
 msgstr "El archivo ya no existe."
 
-#: src/hexview.rs:747
+#: src/hexview.rs:749
 msgid "Bytes"
 msgstr "Bytes"
 
-#: src/hexview.rs:761
+#: src/hexview.rs:763
 msgid "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "El documento cambió entretanto: estos bytes están desactualizados."
 
-#: src/hexview.rs:762
+#: src/hexview.rs:764
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "El archivo cambió entretanto: estos bytes están desactualizados."
 
-#: src/hexview.rs:1403
-#: src/hexview.rs:1411
-#: src/hexview.rs:1424
-#: src/hexview.rs:1432
+#: src/hexview.rs:1405
+#: src/hexview.rs:1413
+#: src/hexview.rs:1426
+#: src/hexview.rs:1434
 msgid "_Neu einlesen"
 msgstr "_Volver a leer"
 
-#: src/hexview.rs:770
+#: src/hexview.rs:772
 msgid "Geänderte Bytes einer Datei werden nicht notfallgesichert – bei einem Absturz gehen sie verloren. Bald speichern."
 msgstr "Los bytes modificados de un archivo no tienen copia de emergencia: se pierden si hay un fallo. Guarde pronto."
 
-#: src/hexview.rs:920
-#: src/hexview.rs:921
+#: src/hexview.rs:922
+#: src/hexview.rs:923
 msgid "Bytes je Zeile"
 msgstr "Bytes por fila"
 
-#: src/hexview.rs:936
 #: src/hexview.rs:938
+#: src/hexview.rs:940
 msgid "Rückgängig (Strg+Z)"
 msgstr "Deshacer (Ctrl+Z)"
 
-#: src/hexview.rs:937
 #: src/hexview.rs:939
+#: src/hexview.rs:941
 msgid "Wiederholen (Strg+Umschalt+Z)"
 msgstr "Rehacer (Ctrl+Mayús+Z)"
 
-#: src/hexview.rs:958
+#: src/hexview.rs:960
 msgid "Übernehmen"
 msgstr "Aplicar"
 
-#: src/hexview.rs:972
+#: src/hexview.rs:974
 msgid "Gehe zu Offset (z. B. 1024 oder 0x400)"
 msgstr "Ir a la posición (p. ej. 1024 o 0x400)"
 
-#: src/hexview.rs:973
+#: src/hexview.rs:975
 msgid "Bytefolge suchen (de ad be ef oder \"Text\")"
 msgstr "Buscar una secuencia de bytes (de ad be ef o \"texto\")"
 
-#: src/hexview.rs:974
+#: src/hexview.rs:976
 msgid "Gehe zu Offset"
 msgstr "Ir a la posición"
 
-#: src/hexview.rs:975
+#: src/hexview.rs:977
 msgid "Bytefolge suchen"
 msgstr "Buscar una secuencia de bytes"
 
-#: src/hexview.rs:990
+#: src/hexview.rs:992
 msgid "Ungültige Bytefolge (Paare von Hex-Ziffern oder \"Text\")"
 msgstr "Secuencia de bytes no válida (pares de dígitos hexadecimales o \"texto\")"
 
-#: src/hexview.rs:993
+#: src/hexview.rs:995
 msgid "Bytefolge nicht gefunden"
 msgstr "No se encontró la secuencia de bytes"
 
 #: src/hexview.rs:1001
-#: src/hexview.rs:999
+#: src/hexview.rs:1003
 msgid "Byte einfügen (Einfg)"
 msgstr "Insertar un byte (Insert)"
 
-#: src/hexview.rs:1000
 #: src/hexview.rs:1002
+#: src/hexview.rs:1004
 msgid "Byte löschen (Entf)"
 msgstr "Eliminar el byte (Supr)"
 
-#: src/hexview.rs:1048
+#: src/hexview.rs:1050
 msgid "Änderungen verwerfen?"
 msgstr "¿Descartar los cambios?"
 
-#: src/hexview.rs:1049
+#: src/hexview.rs:1051
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Los bytes modificados aún no se han aplicado ni guardado."
 
-#: src/hexview.rs:1050
-#: src/hexview.rs:1637
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "_Descartar"
 
-#: src/hexview.rs:1245
-#: src/hexview.rs:1675
+#: src/hexview.rs:1247
+#: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "El documento ya no está abierto"
 
-#: src/hexview.rs:1251
+#: src/hexview.rs:1253
 msgid "Übernehmen wird vorbereitet …"
 msgstr "Preparando la aplicación …"
 
-#: src/hexview.rs:1259
+#: src/hexview.rs:1261
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "El documento o los bytes se modificaron mientras tanto: no aplicado. Inténtelo de nuevo."
 
-#: src/hexview.rs:1324
-#: src/hexview.rs:1708
+#: src/hexview.rs:1326
+#: src/hexview.rs:1710
 msgid "Bytes übernommen"
 msgstr "Bytes aplicados"
 
-#: src/hexview.rs:1400
+#: src/hexview.rs:1402
 msgid "Dokument inzwischen geändert"
 msgstr "El documento cambió entretanto"
 
-#: src/hexview.rs:1404
+#: src/hexview.rs:1406
 msgid "_Trotzdem übernehmen"
 msgstr "_Aplicar de todos modos"
 
-#: src/hexview.rs:1416
+#: src/hexview.rs:1418
 msgid "Datei gibt es nicht mehr"
 msgstr "El archivo ya no existe"
 
-#: src/hexview.rs:1417
+#: src/hexview.rs:1419
 msgid "Neu _anlegen"
 msgstr "_Crear de nuevo"
 
-#: src/hexview.rs:1432
+#: src/hexview.rs:1434
 msgid "Datei wurde ersetzt"
 msgstr "El archivo fue reemplazado"
 
-#: src/hexview.rs:1435
+#: src/hexview.rs:1437
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "El documento se modificó después de que la vista hexadecimal leyera sus bytes. «Volver a leer» obtiene el estado nuevo (los cambios hechos aquí se pierden); «Aplicar de todos modos» reemplaza todo el texto por estos bytes (los cambios del documento se pierden; Ctrl+Z en el documento los recupera)."
 
-#: src/hexview.rs:1477
-#: src/hexview.rs:1688
+#: src/hexview.rs:1479
+#: src/hexview.rs:1690
 msgid "Keine Änderungen"
 msgstr "Sin cambios"
 
-#: src/hexview.rs:1633
+#: src/hexview.rs:1635
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "¿Guardar los cambios de la vista hexadecimal?"
 
-#: src/hexview.rs:1730
+#: src/hexview.rs:1732
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "Los bytes contienen bytes nulos: no se aplican como texto."
 
@@ -3188,39 +3192,39 @@ msgstr "El archivo debía respaldarse antes de guardar y no fue posible:\n\n{e}\
 msgid "Offset {c} (0x{c:X}) · Wert {val} · {bytes}{}"
 msgstr "Posición {c} (0x{c:X}) · valor {val} · {bytes}{}"
 
-#: src/hexview.rs:1098
+#: src/hexview.rs:1100
 #: src/hexview.rs:697
 #, rust-format
 msgid "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgstr "El texto no se puede escribir como bytes en {}: {e:?}"
 
-#: src/hexview.rs:752
+#: src/hexview.rs:754
 #, rust-format
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1509
+#: src/hexview.rs:1511
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "Guardado: {}"
 
-#: src/hexview.rs:1514
+#: src/hexview.rs:1516
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "Guardado: {}; los cambios hechos mientras se guardaba aún no están guardados"
 
-#: src/hexview.rs:1565
+#: src/hexview.rs:1567
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "«{}» está protegido contra escritura (sin permiso de escritura): no se guardó."
 
-#: src/hexview.rs:1630
+#: src/hexview.rs:1632
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "De lo contrario, los bytes modificados se pierden.\n\n{}"
 
-#: src/hexview.rs:1728
-#: src/hexview.rs:1753
+#: src/hexview.rs:1730
+#: src/hexview.rs:1755
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "Los bytes no son un texto válido en {}: no se aplican."

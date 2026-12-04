@@ -106,6 +106,7 @@ pub fn round37_checks(ed: &Rc<Editor>) {
         "readonly" => readonly(),
         "badutf8" => badutf8(),
         "mcperr" => mcperr(),
+        "rtl" => rtl(),
         _ => VecDeque::new(),
     };
     go(
@@ -656,4 +657,89 @@ fn mcperr() -> VecDeque<S> {
 
 fn mcp_dir() -> PathBuf {
     PathBuf::from(format!("/var/tmp/kladde-r37mcp-{}", std::process::id()))
+}
+
+// ------------------------------------------------------------------ #21 Arabic: right to left
+
+/// The horizontal centre of `w` in the window (None: not shown).
+fn centre_x(ed: &Editor, w: &impl IsA<gtk::Widget>) -> Option<f32> {
+    if !w.as_ref().is_mapped() {
+        return None;
+    }
+    w.as_ref().compute_bounds(&ed.window).map(|b| b.x() + b.width() / 2.0)
+}
+
+fn find_type(root: &gtk::Widget, t: glib::Type) -> Option<gtk::Widget> {
+    if root.type_().is_a(t) {
+        return Some(root.clone());
+    }
+    let mut c = root.first_child();
+    while let Some(w) = c {
+        if let Some(f) = find_type(&w, t) {
+            return Some(f);
+        }
+        c = w.next_sibling();
+    }
+    None
+}
+
+fn rtl() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        eprintln!("kladde-r37: language {} default direction {:?}", crate::i18n::language(), gtk::Widget::default_direction());
+        let d = doc(ed, "fn main() {\n    println!(\"hello\");\n}\n", Eol::Lf);
+        put("t", &d);
+        ed.select_doc(&d);
+        let d2 = doc(ed, "zweiter Tab\n", Eol::Lf);
+        put("t2", &d2);
+        ed.select_doc(&d);
+        ed.split.set_show_sidebar(true);
+        W::Ms(800)
+    }));
+    s.push_back(Box::new(|ed| {
+        let w = ed.window.width() as f32;
+        let half = w / 2.0;
+        check("21-arabic-catalog-and-rtl-default", crate::i18n::language() == "ar" && gtk::Widget::default_direction() == gtk::TextDirection::Rtl, format!("{} {:?}", crate::i18n::language(), gtk::Widget::default_direction()));
+        // header bar: the main menu (packed at the end) sits on the LEFT in RTL
+        let menu = centre_x(ed, &ed.main_menu_button);
+        check("21-header-bar-mirrored", menu.is_some_and(|x| x < half), format!("main menu at {menu:?} of {w}"));
+        // status bar: the position (start) on the right, the encoding (end) on the left
+        let (pos, enc) = (centre_x(ed, &ed.st_position), centre_x(ed, &ed.st_encoding));
+        check("21-status-bar-mirrored", pos.is_some_and(|x| x > half) && enc.is_some_and(|x| x < half), format!("position at {pos:?}, encoding at {enc:?} of {w}"));
+        // sidebar on the right
+        let side = centre_x(ed, &ed.side_stack);
+        check("21-sidebar-on-the-right", side.is_some_and(|x| x > half), format!("sidebar at {side:?} of {w}"));
+        // tab bar: right to left (the first tab on the right)
+        let bar = find_type(ed.window.upcast_ref(), adw::TabBar::static_type());
+        check("21-tab-bar-rtl", bar.as_ref().is_some_and(|b| b.direction() == gtk::TextDirection::Rtl), format!("{:?}", bar.as_ref().map(|b| b.direction())));
+        // the text view stays left to right (code), its line numbers on the left
+        let d = get("t");
+        let v = centre_x(ed, &d.view);
+        check("21-text-view-stays-ltr", d.view.direction() == gtk::TextDirection::Ltr, format!("{:?} at {v:?}", d.view.direction()));
+        run(ed, "about");
+        W::Ms(800)
+    }));
+    s.push_back(Box::new(|ed| {
+        let dlg = ed.window.visible_dialog();
+        check("21-dialog-rtl", dlg.as_ref().is_some_and(|d| d.direction() == gtk::TextDirection::Rtl), format!("{:?}", dlg.as_ref().map(|d| d.direction())));
+        close_dialogs(ed);
+        // a question dialog: its answers right to left
+        let d = get("t2");
+        append(&d, "x");
+        ed.close_doc(&d);
+        W::Ms(500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let q = ed.window.visible_dialog();
+        let words = q.as_ref().and_then(|d| d.downcast_ref::<adw::AlertDialog>().map(|a| a.heading().unwrap_or_default().to_string()));
+        check("21-question-in-arabic-and-rtl", q.as_ref().is_some_and(|d| d.direction() == gtk::TextDirection::Rtl) && words.as_ref().is_some_and(|h| h.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c))), format!("{words:?}"));
+        answer(ed, "cancel");
+        close_dialogs(ed);
+        for k in ["t", "t2"] {
+            let d = get(k);
+            d.buffer.set_modified(false);
+        }
+        W::Ms(100)
+    }));
+    s
 }

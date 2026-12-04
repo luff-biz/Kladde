@@ -65,14 +65,14 @@ msgid "Kein weiteres Vorkommen"
 msgstr "더 이상 일치하는 항목이 없습니다"
 
 #: src/actions.rs:740
-#: src/document.rs:505
-#: src/editor.rs:514
+#: src/document.rs:507
+#: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
 msgstr "일반 텍스트"
 
 #: src/actions.rs:741
-#: src/editor.rs:500
+#: src/editor.rs:504
 msgid "Sprache suchen"
 msgstr "언어 검색"
 
@@ -98,7 +98,7 @@ msgid "Dateien öffnen"
 msgstr "파일 열기"
 
 #: src/actions.rs:825
-#: src/editor.rs:363
+#: src/editor.rs:367
 msgid "Ordner öffnen"
 msgstr "폴더 열기"
 
@@ -349,7 +349,7 @@ msgstr "바이트 위치"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:944
+#: src/editor.rs:948
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "취소(_C)"
@@ -643,7 +643,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "사용법: kladde [옵션] [파일 …]\n\n  파일:줄[:열]          파일을 열고 해당 줄(과 열)로 이동\n  -n<줄>                줄로 이동 (예: -n120)\n  -c<열>                열로 이동 (예: -c5)\n  -l<언어>              구문 강조 언어 (예: -lpython)\n  -p<위치>              바이트 위치로 이동 (예: -p1500)\n  -ro                   파일을 읽기 전용으로 열기\n  -fullReadOnly         이번 실행의 모든 파일을 읽기 전용으로 (나중에 연 파일 포함)\n  -fullReadOnlySavingForbidden\n                        -fullReadOnly와 같으며, 저장도 완전히 막음\n  -udl=이름             가져온 (사용자 정의) 언어를 이름으로 지정\n  -titleAdd=텍스트      창 제목에 텍스트 추가\n  -settingsDir=폴더     모든 구성을 폴더에 둠 (포터블. 별도\n                        창이며 주 창의 세션은 건드리지 않음)\n  -r                    파일 이름 패턴을 하위 폴더에서도 찾기\n                        (예: -r \"src/*.rs\". 50개 파일부터 확인. 최대\n                        파일 1000개, 폴더 20 000개, 5초. 연결된 폴더 제외)\n  -monitor              파일 감시 (“tail -f”처럼)\n  -quickPrint           인쇄 – 이미 프린터를 고른 경우 대화 상자 없이\n  -notabbar             탭 표시줄 없이\n  -loadingTime          여는 데 걸린 시간 표시\n  --new                 새 빈 탭 열기\n  -nosession            마지막 세션을 불러오지도 덮어쓰지도 않음\n  -multiInst            실행 중인 창 대신 별도의 Kladde++ 창\n  -openSession 파일     이름 있는 세션 불러오기 (Kladde++ 또는 Notepad++ session.xml).\n                        자동 세션은 건드리지 않음\n  --                    그 뒤의 모든 것은 파일 이름\n  --mcp                 stdin/stdout을 통한 MCP 서버 (실행 중인 편집기에 연결)\n  --screenshot 파일     창을 그려 PNG로 저장하고 종료\n  --help                이 도움말\n  --version             버전 표시\n\nKladde++가 이미 실행 중이면 그곳에서 파일을 엽니다. 다음 옵션은 대신\n별도의 창을 시작하고 실행 중인 창은 바꾸지 않습니다: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. -settingsDir(별도 폴더)를 제외하면 이 창들은\n주 창의 세션, 긴급 사본, 최근 파일 목록, 환경설정을\n읽지도 쓰지도 않습니다.\n다른 Kladde++가 이미 같은 설정 폴더를 사용 중이면 (링크를 통하거나\n세션 버스가 없는 경우도 포함) 이 창도 추가 창이 되며, 그곳에 아무것도 쓰지 않습니다."
 
 #: src/compare.rs:364
-#: src/editor.rs:395
+#: src/editor.rs:399
 msgid "Kein Ordner"
 msgstr "폴더 없음"
 
@@ -1173,8 +1173,8 @@ msgid "Randlinie bei Spalte"
 msgstr "오른쪽 여백 열"
 
 #: src/dialogs.rs:117
-#: src/editor.rs:520
-#: src/editor.rs:533
+#: src/editor.rs:524
+#: src/editor.rs:537
 msgid "Einrückung"
 msgstr "들여쓰기"
 
@@ -1289,7 +1289,7 @@ msgid "Wie in Notepad++: Funktionen und Schlüsselwörter der Sprache (mitgelief
 msgstr "Notepad++처럼 언어의 함수와 키워드 (Python, JavaScript, C, PHP, Shell용 API 목록 포함, Notepad++ 형식의 사용자 목록도 가져올 수 있음)와 문서의 단어를 제안합니다. Ctrl+Alt+Space는 경로를 완성하고, Ctrl+Shift+Space는 매개변수 힌트를 표시합니다."
 
 #: src/dialogs.rs:252
-#: src/dialogs.rs:500
+#: src/dialogs.rs:505
 #: src/help.rs:17
 #: src/menus.rs:662
 msgid "KI-Schnittstelle (MCP)"
@@ -1355,119 +1355,123 @@ msgstr "Kladde++ 기여자"
 msgid "Ein nativer GNOME-Texteditor nach dem Vorbild von Notepad++ – mit Tabs, Syntaxhervorhebung für über 150 Sprachen, Suchen und Ersetzen, Zeilenwerkzeugen, Makros und einer MCP-Schnittstelle für KI-Assistenten."
 msgstr "Notepad++에서 영감을 받은 GNOME 네이티브 텍스트 편집기 – 탭, 150개 이상의 언어 구문 강조, 찾기 및 바꾸기, 줄 도구, 매크로, AI 도우미용 MCP 인터페이스를 갖추었습니다."
 
-#: src/dialogs.rs:424
+#: src/dialogs.rs:426
+msgid "Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft – Korrekturen sind willkommen (TRANSLATING.md)."
+msgstr "기계 번역이며 아직 원어민의 검토를 거치지 않았습니다 – 수정 제안을 환영합니다(TRANSLATING.md)."
+
+#: src/dialogs.rs:429
 msgid "Notepad++"
 msgstr "Notepad++"
 
-#: src/dialogs.rs:427
+#: src/dialogs.rs:432
 msgid "Kladde++ ist ein unabhängiger Nachbau, angelehnt an Notepad++. „Notepad++“ ist eine Marke ihres Inhabers; Kladde++ ist mit Notepad++ weder verbunden noch von dort unterstützt. Der Programmcode wurde unabhängig geschrieben (Clean Room gegenüber dem Vorbild NotepadNext: dessen Code wurde nicht gelesen); er enthält keinen Programmcode von Notepad++. Die Standardfarben (aus PowerEditor/src/stylers.model.xml) und einige Farbschemata sind aus Notepad++ bzw. nppThemes umgewandelt – Lizenzen in THIRD-PARTY.md."
 msgstr "Kladde++는 Notepad++를 본뜬 독립적인 재구현입니다. \"Notepad++\"는 해당 소유자의 상표이며, Kladde++는 Notepad++와 관련이 없고 지원을 받지도 않습니다. 프로그램 코드는 독자적으로 작성했습니다(본보기인 NotepadNext에 대한 클린 룸: 그 코드는 읽지 않았습니다). Notepad++의 프로그램 코드는 포함되어 있지 않습니다. 기본 색상(PowerEditor/src/stylers.model.xml)과 일부 색 구성은 Notepad++와 nppThemes에서 변환했습니다 – 라이선스는 THIRD-PARTY.md에 있습니다."
 
-#: src/dialogs.rs:430
+#: src/dialogs.rs:435
 msgid "Farbschemata"
 msgstr "색 구성표"
 
-#: src/dialogs.rs:431
+#: src/dialogs.rs:436
 msgid "© die in THIRD-PARTY.md genannten Autorinnen und Autoren"
 msgstr "© THIRD-PARTY.md에 나열된 저작자"
 
-#: src/dialogs.rs:433
+#: src/dialogs.rs:438
 msgid "„Kladde++ Klassisch“ verwendet die Standardfarben von Notepad++ (GPL-3.0). Die zusätzlichen Themes stammen aus github.com/notepad-plus-plus/notepad-plus-plus und github.com/notepad-plus-plus/nppThemes und stehen unter GPL-3.0 oder MIT; jedes Theme nennt Autor und Lizenz in seinem Dateikopf."
 msgstr "\"Kladde++ 클래식\"은 Notepad++의 기본 색을 사용합니다 (GPL-3.0). 추가 테마는 github.com/notepad-plus-plus/notepad-plus-plus 및 github.com/notepad-plus-plus/nppThemes에서 왔으며 GPL-3.0 또는 MIT 라이선스입니다. 각 테마는 파일 머리글에 저작자와 라이선스를 밝힙니다."
 
-#: src/dialogs.rs:443
+#: src/dialogs.rs:448
 msgid "Nicht aktiv – ein anderes Kladde++-Fenster stellt die Schnittstelle bereits bereit, oder XDG_RUNTIME_DIR fehlt."
 msgstr "비활성 – 다른 Kladde++ 창이 이미 인터페이스를 제공하고 있거나 XDG_RUNTIME_DIR이 없습니다."
 
-#: src/dialogs.rs:444
+#: src/dialogs.rs:449
 msgid "Ausgeschaltet – in den Einstellungen unter „Allgemein“ einschalten."
 msgstr "꺼짐 – 환경설정의 \"일반\"에서 켜십시오."
 
-#: src/dialogs.rs:452
+#: src/dialogs.rs:457
 msgid "Status"
 msgstr "상태"
 
-#: src/dialogs.rs:458
+#: src/dialogs.rs:463
 msgid "Einrichtung im KI-Programm"
 msgstr "AI 프로그램의 구성"
 
-#: src/dialogs.rs:459
+#: src/dialogs.rs:464
 msgid "Diesen Eintrag in die MCP-Konfiguration des Assistenten übernehmen (z. B. Claude Desktop, Claude Code oder ein anderer MCP-Client)."
 msgstr "이 항목을 도우미의 MCP 구성에 추가하십시오 (예: Claude Desktop, Claude Code 또는 다른 MCP 클라이언트)."
 
-#: src/dialogs.rs:474
+#: src/dialogs.rs:479
 msgid "In die Zwischenablage kopieren"
 msgstr "클립보드에 복사"
 
-#: src/dialogs.rs:484
+#: src/dialogs.rs:489
 msgid "MCP-Konfiguration kopiert"
 msgstr "MCP 구성을 복사했습니다"
 
-#: src/dialogs.rs:491
+#: src/dialogs.rs:496
 msgid "Werkzeuge im aktuellen Modus"
 msgstr "현재 모드의 도구"
 
-#: src/dialogs.rs:518
-#: src/dialogs.rs:559
+#: src/dialogs.rs:523
+#: src/dialogs.rs:564
 msgid "Einfügen"
 msgstr "삽입"
 
-#: src/dialogs.rs:519
-#: src/dialogs.rs:521
+#: src/dialogs.rs:524
+#: src/dialogs.rs:526
 msgid "Text"
 msgstr "텍스트"
 
-#: src/dialogs.rs:523
+#: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "시작 숫자"
 
-#: src/dialogs.rs:526
+#: src/dialogs.rs:531
 msgid "Schrittweite"
 msgstr "증가값"
 
-#: src/dialogs.rs:529
+#: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
 #: src/shortcuts.rs:694
 msgid "Wiederholen"
 msgstr "반복"
 
-#: src/dialogs.rs:532
+#: src/dialogs.rs:537
 msgid "Auffüllen"
 msgstr "채우기"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Nicht auffüllen"
 msgstr "채우지 않음"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Führende Nullen"
 msgstr "앞에 0 채우기"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Führende Leerzeichen"
 msgstr "앞에 공백 채우기"
 
-#: src/dialogs.rs:536
+#: src/dialogs.rs:541
 msgid "Format"
 msgstr "형식"
 
-#: src/dialogs.rs:537
+#: src/dialogs.rs:542
 msgid "Binär"
 msgstr "2진수"
 
-#: src/dialogs.rs:541
+#: src/dialogs.rs:546
 msgid "An der Rechteckauswahl, sonst ab der Cursorspalte bis zum Dateiende. Kurze Zeilen werden mit Leerzeichen aufgefüllt."
 msgstr "사각형 선택이 있으면 그 영역, 없으면 커서 열부터 파일 끝까지 적용합니다. 짧은 줄은 공백으로 채웁니다."
 
-#: src/dialogs.rs:560
+#: src/dialogs.rs:565
 #: src/findui.rs:94
 #: src/findui.rs:976
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "취소"
 
-#: src/dialogs.rs:567
+#: src/dialogs.rs:572
 msgid "Spalteneditor"
 msgstr "열 편집기"
 
@@ -1476,12 +1480,12 @@ msgstr "열 편집기"
 msgid "Beispiel: {example}"
 msgstr "예: {example}"
 
-#: src/dialogs.rs:442
+#: src/dialogs.rs:447
 #, rust-format
 msgid "Aktiv – wartet auf Verbindungen unter\n{}"
 msgstr "활성 – 연결 대기 중:\n{}"
 
-#: src/dialogs.rs:446
+#: src/dialogs.rs:451
 #, rust-format
 msgid "{}\nModus: {}"
 msgstr "{}\n모드: {}"
@@ -1540,8 +1544,8 @@ msgid "Aktivieren"
 msgstr "활성화"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:265
-#: src/hexview.rs:959
+#: src/editor.rs:269
+#: src/hexview.rs:961
 #: src/menus.rs:261
 msgid "Speichern"
 msgstr "저장"
@@ -1604,289 +1608,289 @@ msgstr "문서를 정렬하는 중입니다."
 msgid "Texteditor"
 msgstr "텍스트 편집기"
 
-#: src/document.rs:339
-#: src/document.rs:882
+#: src/document.rs:341
+#: src/document.rs:884
 msgid "Ausblenden"
 msgstr "숨기기"
 
-#: src/document.rs:803
+#: src/document.rs:805
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "전체 내용을 받을 수 없었습니다 – 아무것도 잃지 않도록 문서가 읽기 전용입니다."
 
-#: src/document.rs:805
+#: src/document.rs:807
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "파일 내용을 편집기로 모두 가져올 수 없었습니다."
 
-#: src/document.rs:877
+#: src/document.rs:879
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "다시 불러오기"
 
-#: src/document.rs:878
+#: src/document.rs:880
 msgid "Erneut versuchen"
 msgstr "다시 시도"
 
-#: src/document.rs:879
+#: src/document.rs:881
 msgid "Trotzdem bearbeiten"
 msgstr "그래도 편집"
 
-#: src/document.rs:880
+#: src/document.rs:882
 msgid "Neu laden als …"
 msgstr "다른 인코딩으로 다시 불러오기…"
 
-#: src/document.rs:548
+#: src/document.rs:550
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "100 000자를 넘는 줄이 있습니다: 이 문서에는 \"{}\" 언어를 적용하지 않습니다 (그렇지 않으면 창이 멈춥니다)"
 
-#: src/document.rs:826
+#: src/document.rs:828
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "이 파일의 일부 바이트 시퀀스는 저장할 때 {}에서 다르게 기록됩니다 (모호한 문자). 저장하면 파일이 바뀌므로 묻고 난 뒤에만 저장합니다."
 
-#: src/document.rs:834
+#: src/document.rs:836
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{}(으)로 읽을 때 일부 문자를 변환할 수 없었습니다 (�로 대체). 저장하면 파일이 바뀌므로 묻고 난 뒤에만 저장합니다."
 
-#: src/document.rs:842
+#: src/document.rs:844
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "줄 끝이 섞여 있습니다 ({}). 저장할 때 그대로 유지되며 새 줄에는 {}이(가) 쓰입니다. 통일하려면: 상태 표시줄 → 줄 끝."
 
-#: src/document.rs:859
+#: src/document.rs:861
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "주의: 이 파일에는 쓰기 방향을 바꾸는 보이지 않는 문자가 {n}개 있습니다 (첫 번째는 {line}번째 줄). 텍스트와 코드가 실제와 다르게 보일 수 있습니다 (\"Trojan Source\"). 표시하려면: 보기 → 기호 표시 → 인쇄할 수 없는 문자."
 
-#: src/document.rs:967
+#: src/document.rs:969
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "\"{}\"에 지금 접근할 수 없습니다 ({why}). 탭은 그대로 있으며 아무것도 덮어쓰지 않습니다."
 
-#: src/document.rs:816
+#: src/document.rs:818
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgstr[0] "{}바이트가 올바른 UTF-8이 아니지만 UTF-8로 열었습니다(EFxx 상자로 표시). 저장할 때 그대로 유지됩니다. 파일이 다른 인코딩이면 그 인코딩으로 다시 불러오세요."
 
-#: src/editor.rs:216
+#: src/editor.rs:220
 #: src/tabs.rs:701
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:238
+#: src/editor.rs:242
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "열기"
 
-#: src/editor.rs:241
+#: src/editor.rs:245
 msgid "Datei öffnen (Strg+O)"
 msgstr "파일 열기 (Ctrl+O)"
 
-#: src/editor.rs:242
+#: src/editor.rs:246
 #: src/panels.rs:536
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "최근에 연 파일"
 
-#: src/editor.rs:248
+#: src/editor.rs:252
 msgid "Neuer Tab (Strg+N)"
 msgstr "새 탭 (Ctrl+N)"
 
-#: src/editor.rs:253
+#: src/editor.rs:257
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "폴더 사이드바 (F9)"
 
-#: src/editor.rs:261
+#: src/editor.rs:265
 msgid "Hauptmenü"
 msgstr "주 메뉴"
 
-#: src/editor.rs:267
+#: src/editor.rs:271
 msgid "Speichern (Strg+S)"
 msgstr "저장 (Ctrl+S)"
 
-#: src/editor.rs:272
+#: src/editor.rs:276
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "찾기 및 바꾸기 (Ctrl+F)"
 
-#: src/editor.rs:286
+#: src/editor.rs:290
 msgid "Alle Tabs anzeigen"
 msgstr "모든 탭 표시"
 
-#: src/editor.rs:292
+#: src/editor.rs:296
 #: src/findui.rs:968
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "찾기"
 
-#: src/editor.rs:297
+#: src/editor.rs:301
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "이전 일치 항목 (Shift+F3)"
 
-#: src/editor.rs:302
+#: src/editor.rs:306
 msgid "Nächster Treffer (F3)"
 msgstr "다음 일치 항목 (F3)"
 
-#: src/editor.rs:310
+#: src/editor.rs:314
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "바꾸기 표시 (Ctrl+H)"
 
-#: src/editor.rs:315
+#: src/editor.rs:319
 msgid "Suchoptionen"
 msgstr "검색 옵션"
 
-#: src/editor.rs:320
+#: src/editor.rs:324
 msgid "Suche schließen (Esc)"
 msgstr "검색 닫기 (Esc)"
 
-#: src/editor.rs:331
+#: src/editor.rs:335
 msgid "Ersetzen durch"
 msgstr "바꿀 내용"
 
-#: src/editor.rs:332
+#: src/editor.rs:336
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "바꾸기"
 
-#: src/editor.rs:333
+#: src/editor.rs:337
 msgid "Alle ersetzen"
 msgstr "모두 바꾸기"
 
-#: src/editor.rs:354
-#: src/editor.rs:422
+#: src/editor.rs:358
+#: src/editor.rs:426
 #: src/findui.rs:930
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "폴더"
 
-#: src/editor.rs:375
+#: src/editor.rs:379
 msgid "Versteckte Dateien zeigen"
 msgstr "숨김 파일 표시"
 
-#: src/editor.rs:379
+#: src/editor.rs:383
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "작업 공간에 폴더 추가"
 
-#: src/editor.rs:382
+#: src/editor.rs:386
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "파일 필터 (예: *.rs)"
 
-#: src/editor.rs:396
+#: src/editor.rs:400
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "폴더를 열면 여기에 파일이 표시됩니다."
 
-#: src/editor.rs:401
+#: src/editor.rs:405
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:538
 msgid "Ordner öffnen …"
 msgstr "폴더 열기…"
 
-#: src/editor.rs:423
+#: src/editor.rs:427
 msgid "Funktionen"
 msgstr "함수"
 
-#: src/editor.rs:481
+#: src/editor.rs:485
 msgid "● Aufnahme"
 msgstr "● 기록 중"
 
-#: src/editor.rs:484
+#: src/editor.rs:488
 msgid "Umwandeln"
 msgstr "변환"
 
-#: src/editor.rs:484
+#: src/editor.rs:488
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "모든 줄 끝을 .editorconfig가 요구하는 대로 (실행 취소 한 번으로 되돌림)"
 
-#: src/editor.rs:490
+#: src/editor.rs:494
 #: src/panels.rs:108
 msgid "EINF"
 msgstr "삽입"
 
-#: src/editor.rs:492
+#: src/editor.rs:496
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "삽입/덮어쓰기 (Insert)"
 
-#: src/editor.rs:497
+#: src/editor.rs:501
 msgid "Zoom (Strg+Mausrad)"
 msgstr "확대/축소 (Ctrl+마우스 휠)"
 
-#: src/editor.rs:514
+#: src/editor.rs:518
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "구문 강조 언어"
 
-#: src/editor.rs:516
+#: src/editor.rs:520
 #: src/panels.rs:98
 msgid "Zeichenkodierung"
 msgstr "문자 인코딩"
 
-#: src/editor.rs:518
-#: src/editor.rs:532
+#: src/editor.rs:522
+#: src/editor.rs:536
 #: src/menus.rs:760
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "줄 끝"
 
-#: src/editor.rs:520
+#: src/editor.rs:524
 msgid "Leerzeichen: 4"
 msgstr "공백: 4"
 
-#: src/editor.rs:527
+#: src/editor.rs:531
 msgid "Sprache …"
 msgstr "언어…"
 
-#: src/editor.rs:528
+#: src/editor.rs:532
 #: src/menus.rs:520
 #: src/menus.rs:629
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "사용자 정의 언어…"
 
-#: src/editor.rs:531
+#: src/editor.rs:535
 #: src/menus.rs:622
 #: src/menus.rs:748
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "인코딩"
 
-#: src/editor.rs:539
+#: src/editor.rs:543
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "언어, 인코딩, 줄 끝, 들여쓰기"
 
-#: src/editor.rs:569
+#: src/editor.rs:573
 msgid "Menüleiste"
 msgstr "메뉴 표시줄"
 
-#: src/editor.rs:573
+#: src/editor.rs:577
 msgid "KI-Assistent verbunden"
 msgstr "AI 도우미 연결됨"
 
-#: src/editor.rs:574
+#: src/editor.rs:578
 msgid "Trennen"
 msgstr "연결 끊기"
 
-#: src/editor.rs:605
+#: src/editor.rs:609
 msgid "Alle"
 msgstr "모두"
 
-#: src/editor.rs:731
+#: src/editor.rs:735
 msgid "Zwischenablage"
 msgstr "클립보드"
 
-#: src/editor.rs:941
+#: src/editor.rs:945
 #: src/fileio.rs:1700
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "세션을 저장할 수 없습니다"
 
-#: src/editor.rs:945
+#: src/editor.rs:949
 msgid "Dokumente _speichern …"
 msgstr "문서 저장(_S)…"
 
-#: src/editor.rs:942
+#: src/editor.rs:946
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\n저장하지 않은 탭은 끝낼 때 사라집니다. 지금 문서를 하나씩 저장하거나 취소하십시오."
@@ -2017,7 +2021,7 @@ msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde 
 msgstr "위치가 5초 안에 응답하지 않았습니다. 아무것도 쓰지 않았습니다."
 
 #: src/fileio.rs:158
-#: src/hexview.rs:1527
+#: src/hexview.rs:1529
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "쓰는 동안 시간 초과 – 위치가 응답하지 않습니다"
 
@@ -2075,7 +2079,7 @@ msgstr "텍스트로 열기(_T)"
 #: src/fileio.rs:670
 #: src/fileio.rs:677
 #: src/fileio.rs:703
-#: src/hexview.rs:1149
+#: src/hexview.rs:1151
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "파일을 열 수 없습니다"
 
@@ -2153,7 +2157,7 @@ msgstr " – 저장하지 않은 변경 사항 있음"
 #: src/fileio.rs:1120
 #: src/fileio.rs:1192
 #: src/fileio.rs:1329
-#: src/hexview.rs:1412
+#: src/hexview.rs:1414
 msgid "_Überschreiben"
 msgstr "덮어쓰기(_O)"
 
@@ -2199,8 +2203,8 @@ msgid "Speicherort nicht erreichbar"
 msgstr "위치에 접근할 수 없습니다"
 
 #: src/fileio.rs:1321
-#: src/hexview.rs:1408
-#: src/hexview.rs:1421
+#: src/hexview.rs:1410
+#: src/hexview.rs:1423
 msgid "Datei wurde außerhalb geändert"
 msgstr "파일이 외부에서 변경되었습니다"
 
@@ -2210,17 +2214,17 @@ msgid "Speichern fehlgeschlagen"
 msgstr "저장에 실패했습니다"
 
 #: src/fileio.rs:1399
-#: src/hexview.rs:1541
+#: src/hexview.rs:1543
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "백업하는 동안 시간 초과"
 
 #: src/fileio.rs:1404
-#: src/hexview.rs:1429
+#: src/hexview.rs:1431
 msgid "Sicherung nicht möglich"
 msgstr "백업할 수 없음"
 
 #: src/fileio.rs:1406
-#: src/hexview.rs:1430
+#: src/hexview.rs:1432
 msgid "_Ohne Sicherung speichern"
 msgstr "백업 없이 저장(_S)"
 
@@ -2242,7 +2246,7 @@ msgid "Alle Änderungen speichern?"
 msgstr "모든 변경 사항을 저장할까요?"
 
 #: src/fileio.rs:1494
-#: src/hexview.rs:1638
+#: src/hexview.rs:1640
 #: src/macros.rs:400
 #: src/mcp_tools.rs:747
 msgid "_Speichern"
@@ -3004,8 +3008,8 @@ msgstr "다른 프로그램이 그 사이에 파일을 새 파일로 바꾸었�
 msgid " · geändert"
 msgstr " · 변경됨"
 
-#: src/hexview.rs:1098
-#: src/hexview.rs:1388
+#: src/hexview.rs:1100
+#: src/hexview.rs:1390
 #: src/hexview.rs:697
 #: src/hexview.rs:716
 msgid "Hex-Ansicht"
@@ -3015,148 +3019,148 @@ msgstr "16진수 보기"
 msgid "Die Datei gibt es nicht mehr."
 msgstr "파일이 더 이상 없습니다."
 
-#: src/hexview.rs:747
+#: src/hexview.rs:749
 msgid "Bytes"
 msgstr "바이트"
 
-#: src/hexview.rs:761
+#: src/hexview.rs:763
 msgid "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "그동안 문서가 바뀌었습니다 – 이 바이트는 오래되었습니다."
 
-#: src/hexview.rs:762
+#: src/hexview.rs:764
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "그동안 파일이 바뀌었습니다 – 이 바이트는 오래되었습니다."
 
-#: src/hexview.rs:1403
-#: src/hexview.rs:1411
-#: src/hexview.rs:1424
-#: src/hexview.rs:1432
+#: src/hexview.rs:1405
+#: src/hexview.rs:1413
+#: src/hexview.rs:1426
+#: src/hexview.rs:1434
 msgid "_Neu einlesen"
 msgstr "다시 읽기(_R)"
 
-#: src/hexview.rs:770
+#: src/hexview.rs:772
 msgid "Geänderte Bytes einer Datei werden nicht notfallgesichert – bei einem Absturz gehen sie verloren. Bald speichern."
 msgstr "파일의 변경된 바이트에는 비상 사본이 없습니다 – 충돌 시 사라집니다. 곧 저장하십시오."
 
-#: src/hexview.rs:920
-#: src/hexview.rs:921
+#: src/hexview.rs:922
+#: src/hexview.rs:923
 msgid "Bytes je Zeile"
 msgstr "줄당 바이트 수"
 
-#: src/hexview.rs:936
 #: src/hexview.rs:938
+#: src/hexview.rs:940
 msgid "Rückgängig (Strg+Z)"
 msgstr "실행 취소 (Ctrl+Z)"
 
-#: src/hexview.rs:937
 #: src/hexview.rs:939
+#: src/hexview.rs:941
 msgid "Wiederholen (Strg+Umschalt+Z)"
 msgstr "다시 실행 (Ctrl+Shift+Z)"
 
-#: src/hexview.rs:958
+#: src/hexview.rs:960
 msgid "Übernehmen"
 msgstr "적용"
 
-#: src/hexview.rs:972
+#: src/hexview.rs:974
 msgid "Gehe zu Offset (z. B. 1024 oder 0x400)"
 msgstr "오프셋으로 이동 (예: 1024 또는 0x400)"
 
-#: src/hexview.rs:973
+#: src/hexview.rs:975
 msgid "Bytefolge suchen (de ad be ef oder \"Text\")"
 msgstr "바이트 시퀀스 검색 (de ad be ef 또는 \"텍스트\")"
 
-#: src/hexview.rs:974
+#: src/hexview.rs:976
 msgid "Gehe zu Offset"
 msgstr "오프셋으로 이동"
 
-#: src/hexview.rs:975
+#: src/hexview.rs:977
 msgid "Bytefolge suchen"
 msgstr "바이트 시퀀스 검색"
 
-#: src/hexview.rs:990
+#: src/hexview.rs:992
 msgid "Ungültige Bytefolge (Paare von Hex-Ziffern oder \"Text\")"
 msgstr "잘못된 바이트 시퀀스 (16진수 두 자리 쌍 또는 \"텍스트\")"
 
-#: src/hexview.rs:993
+#: src/hexview.rs:995
 msgid "Bytefolge nicht gefunden"
 msgstr "바이트 시퀀스를 찾지 못했습니다"
 
 #: src/hexview.rs:1001
-#: src/hexview.rs:999
+#: src/hexview.rs:1003
 msgid "Byte einfügen (Einfg)"
 msgstr "바이트 삽입 (Insert)"
 
-#: src/hexview.rs:1000
 #: src/hexview.rs:1002
+#: src/hexview.rs:1004
 msgid "Byte löschen (Entf)"
 msgstr "바이트 삭제 (Delete)"
 
-#: src/hexview.rs:1048
+#: src/hexview.rs:1050
 msgid "Änderungen verwerfen?"
 msgstr "변경 사항을 버릴까요?"
 
-#: src/hexview.rs:1049
+#: src/hexview.rs:1051
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "변경한 바이트를 아직 적용하거나 저장하지 않았습니다."
 
-#: src/hexview.rs:1050
-#: src/hexview.rs:1637
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "버리기(_D)"
 
-#: src/hexview.rs:1245
-#: src/hexview.rs:1675
+#: src/hexview.rs:1247
+#: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "문서가 더 이상 열려 있지 않습니다"
 
-#: src/hexview.rs:1251
+#: src/hexview.rs:1253
 msgid "Übernehmen wird vorbereitet …"
 msgstr "적용을 준비하는 중 …"
 
-#: src/hexview.rs:1259
+#: src/hexview.rs:1261
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "그 사이에 문서 또는 바이트가 변경되었습니다 – 적용하지 않았습니다. 다시 시도하십시오."
 
-#: src/hexview.rs:1324
-#: src/hexview.rs:1708
+#: src/hexview.rs:1326
+#: src/hexview.rs:1710
 msgid "Bytes übernommen"
 msgstr "바이트를 적용했습니다"
 
-#: src/hexview.rs:1400
+#: src/hexview.rs:1402
 msgid "Dokument inzwischen geändert"
 msgstr "그동안 문서가 바뀌었습니다"
 
-#: src/hexview.rs:1404
+#: src/hexview.rs:1406
 msgid "_Trotzdem übernehmen"
 msgstr "그래도 적용(_A)"
 
-#: src/hexview.rs:1416
+#: src/hexview.rs:1418
 msgid "Datei gibt es nicht mehr"
 msgstr "파일이 더 이상 없습니다"
 
-#: src/hexview.rs:1417
+#: src/hexview.rs:1419
 msgid "Neu _anlegen"
 msgstr "다시 만들기(_C)"
 
-#: src/hexview.rs:1432
+#: src/hexview.rs:1434
 msgid "Datei wurde ersetzt"
 msgstr "파일이 바뀌었습니다"
 
-#: src/hexview.rs:1435
+#: src/hexview.rs:1437
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "16진수 보기가 바이트를 읽은 뒤 문서가 바뀌었습니다. \"다시 읽기\"는 새 상태를 가져옵니다 (여기서 한 변경은 사라짐). \"그래도 적용\"은 전체 텍스트를 이 바이트로 바꿉니다 (문서의 변경은 사라짐 – 문서에서 Ctrl+Z로 되돌릴 수 있음)."
 
-#: src/hexview.rs:1477
-#: src/hexview.rs:1688
+#: src/hexview.rs:1479
+#: src/hexview.rs:1690
 msgid "Keine Änderungen"
 msgstr "변경 사항 없음"
 
-#: src/hexview.rs:1633
+#: src/hexview.rs:1635
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "16진수 보기의 변경 사항을 저장하시겠습니까?"
 
-#: src/hexview.rs:1730
+#: src/hexview.rs:1732
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "바이트에 널 바이트가 있습니다 – 텍스트로 적용하지 않았습니다."
 
@@ -3175,39 +3179,39 @@ msgstr "저장하기 전에 파일을 백업해야 했지만 실패했습니다:
 msgid "Offset {c} (0x{c:X}) · Wert {val} · {bytes}{}"
 msgstr "오프셋 {c} (0x{c:X}) · 값 {val} · {bytes}{}"
 
-#: src/hexview.rs:1098
+#: src/hexview.rs:1100
 #: src/hexview.rs:697
 #, rust-format
 msgid "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgstr "텍스트를 {}의 바이트로 쓸 수 없습니다: {e:?}"
 
-#: src/hexview.rs:752
+#: src/hexview.rs:754
 #, rust-format
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1509
+#: src/hexview.rs:1511
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "저장함: {}"
 
-#: src/hexview.rs:1514
+#: src/hexview.rs:1516
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "저장함: {} – 저장하는 동안의 변경 사항은 아직 저장되지 않았습니다"
 
-#: src/hexview.rs:1565
+#: src/hexview.rs:1567
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "\"{}\"은(는) 쓰기 금지되어 있습니다 (쓰기 권한 없음) – 저장하지 않았습니다."
 
-#: src/hexview.rs:1630
+#: src/hexview.rs:1632
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "그렇지 않으면 변경된 바이트가 사라집니다.\n\n{}"
 
-#: src/hexview.rs:1728
-#: src/hexview.rs:1753
+#: src/hexview.rs:1730
+#: src/hexview.rs:1755
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "바이트가 {}에서 올바른 텍스트가 아닙니다 – 적용하지 않았습니다."

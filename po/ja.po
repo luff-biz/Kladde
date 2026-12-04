@@ -65,14 +65,14 @@ msgid "Kein weiteres Vorkommen"
 msgstr "これ以上見つかりません"
 
 #: src/actions.rs:740
-#: src/document.rs:505
-#: src/editor.rs:514
+#: src/document.rs:507
+#: src/editor.rs:518
 #: src/panels.rs:125
 msgid "Normaler Text"
 msgstr "プレーンテキスト"
 
 #: src/actions.rs:741
-#: src/editor.rs:500
+#: src/editor.rs:504
 msgid "Sprache suchen"
 msgstr "言語を検索"
 
@@ -98,7 +98,7 @@ msgid "Dateien öffnen"
 msgstr "ファイルを開く"
 
 #: src/actions.rs:825
-#: src/editor.rs:363
+#: src/editor.rs:367
 msgid "Ordner öffnen"
 msgstr "フォルダーを開く"
 
@@ -349,7 +349,7 @@ msgstr "バイト位置"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:944
+#: src/editor.rs:948
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "キャンセル(_C)"
@@ -643,7 +643,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "使い方: kladde [オプション] [ファイル …]\n\n  ファイル:行[:列]       ファイルを開き、その行 (と列) に移動\n  -n<行>                行に移動 (例: -n120)\n  -c<列>                列に移動 (例: -c5)\n  -l<言語>              構文ハイライトの言語 (例: -lpython)\n  -p<位置>              バイト位置に移動 (例: -p1500)\n  -ro                   ファイルを読み取り専用で開く\n  -fullReadOnly         この実行のすべてのファイルを読み取り専用にする (後で開くものも)\n  -fullReadOnlySavingForbidden\n                        -fullReadOnly と同じで、さらに保存を完全に禁止\n  -udl=名前             インポートした (ユーザー定義) 言語を名前で指定\n  -titleAdd=テキスト    ウィンドウタイトルにテキストを追加\n  -settingsDir=フォルダー  設定一式をフォルダー内に置く (ポータブル。専用の\n                        ウィンドウで、メインウィンドウのセッションには触れない)\n  -r                    ファイル名のパターンをサブフォルダーでも探す\n                        (例: -r \"src/*.rs\"。50 ファイル以上で確認。最大\n                        1000 ファイル、20 000 フォルダー、5 秒。リンクされたフォルダーは除く)\n  -monitor              ファイルを監視 (「tail -f」のように)\n  -quickPrint           印刷 – プリンターを選択済みならダイアログなし\n  -notabbar             タブバーなし\n  -loadingTime          開くのにかかった時間を表示\n  --new                 新しい空のタブを開く\n  -nosession            前回のセッションを読み込まず、上書きもしない\n  -multiInst            実行中のものではなく専用の Kladde++ ウィンドウ\n  -openSession ファイル  名前付きセッションを読み込む (Kladde++ または Notepad++ の session.xml)。\n                        自動セッションには触れない\n  --                    以降はすべてファイル名\n  --mcp                 stdin/stdout 経由の MCP サーバー (実行中のエディターに接続)\n  --screenshot ファイル  ウィンドウを描画し、PNG で保存して終了\n  --help                このヘルプ\n  --version             バージョンを表示\n\nKladde++ がすでに実行中なら、そこでファイルを開きます。次のオプションは代わりに\n専用のウィンドウを開き、実行中のものは変更しません: -nosession、-multiInst、\n-openSession、-settingsDir、-fullReadOnly、-fullReadOnlySavingForbidden、\n-notabbar、-titleAdd。-settingsDir (専用フォルダー) を除き、これらのウィンドウは\nメインウィンドウのセッション、緊急コピー、最近使ったファイルの一覧、設定を\n読みも書きもしません。\n別の Kladde++ が同じ設定フォルダーをすでに使っている場合 (リンク経由や\nセッションバスなしでも)、このウィンドウも追加のウィンドウとなり、そこには何も書き込みません。"
 
 #: src/compare.rs:364
-#: src/editor.rs:395
+#: src/editor.rs:399
 msgid "Kein Ordner"
 msgstr "フォルダーなし"
 
@@ -1173,8 +1173,8 @@ msgid "Randlinie bei Spalte"
 msgstr "右マージンの列"
 
 #: src/dialogs.rs:117
-#: src/editor.rs:520
-#: src/editor.rs:533
+#: src/editor.rs:524
+#: src/editor.rs:537
 msgid "Einrückung"
 msgstr "インデント"
 
@@ -1289,7 +1289,7 @@ msgid "Wie in Notepad++: Funktionen und Schlüsselwörter der Sprache (mitgelief
 msgstr "Notepad++ と同じく、言語の関数とキーワード (Python、JavaScript、C、PHP、Shell 用の API リストを同梱。Notepad++ 形式の独自リストもインポート可能) と文書内の単語を候補にします。Ctrl+Alt+Space でパスを補完し、Ctrl+Shift+Space で引数のヒントを表示します。"
 
 #: src/dialogs.rs:252
-#: src/dialogs.rs:500
+#: src/dialogs.rs:505
 #: src/help.rs:17
 #: src/menus.rs:662
 msgid "KI-Schnittstelle (MCP)"
@@ -1355,119 +1355,123 @@ msgstr "Kladde++ の貢献者"
 msgid "Ein nativer GNOME-Texteditor nach dem Vorbild von Notepad++ – mit Tabs, Syntaxhervorhebung für über 150 Sprachen, Suchen und Ersetzen, Zeilenwerkzeugen, Makros und einer MCP-Schnittstelle für KI-Assistenten."
 msgstr "Notepad++ に着想を得た GNOME ネイティブのテキストエディター。タブ、150 以上の言語の構文ハイライト、検索と置換、行ツール、マクロ、AI アシスタント用の MCP インターフェースを備えています。"
 
-#: src/dialogs.rs:424
+#: src/dialogs.rs:426
+msgid "Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft – Korrekturen sind willkommen (TRANSLATING.md)."
+msgstr "機械翻訳です。ネイティブスピーカーによる確認はまだです – 修正を歓迎します（TRANSLATING.md）。"
+
+#: src/dialogs.rs:429
 msgid "Notepad++"
 msgstr "Notepad++"
 
-#: src/dialogs.rs:427
+#: src/dialogs.rs:432
 msgid "Kladde++ ist ein unabhängiger Nachbau, angelehnt an Notepad++. „Notepad++“ ist eine Marke ihres Inhabers; Kladde++ ist mit Notepad++ weder verbunden noch von dort unterstützt. Der Programmcode wurde unabhängig geschrieben (Clean Room gegenüber dem Vorbild NotepadNext: dessen Code wurde nicht gelesen); er enthält keinen Programmcode von Notepad++. Die Standardfarben (aus PowerEditor/src/stylers.model.xml) und einige Farbschemata sind aus Notepad++ bzw. nppThemes umgewandelt – Lizenzen in THIRD-PARTY.md."
 msgstr "Kladde++ は Notepad++ を手本にした独立した再現です。「Notepad++」はその所有者の商標です。Kladde++ は Notepad++ と提携しておらず、その支援も受けていません。プログラムコードは独自に書かれました (手本の NotepadNext に対するクリーンルーム: そのコードは読んでいません)。Notepad++ のプログラムコードは含まれていません。既定の色 (PowerEditor/src/stylers.model.xml から) と一部の配色は Notepad++ と nppThemes から変換したものです – ライセンスは THIRD-PARTY.md にあります。"
 
-#: src/dialogs.rs:430
+#: src/dialogs.rs:435
 msgid "Farbschemata"
 msgstr "配色"
 
-#: src/dialogs.rs:431
+#: src/dialogs.rs:436
 msgid "© die in THIRD-PARTY.md genannten Autorinnen und Autoren"
 msgstr "© THIRD-PARTY.md に記載の作者"
 
-#: src/dialogs.rs:433
+#: src/dialogs.rs:438
 msgid "„Kladde++ Klassisch“ verwendet die Standardfarben von Notepad++ (GPL-3.0). Die zusätzlichen Themes stammen aus github.com/notepad-plus-plus/notepad-plus-plus und github.com/notepad-plus-plus/nppThemes und stehen unter GPL-3.0 oder MIT; jedes Theme nennt Autor und Lizenz in seinem Dateikopf."
 msgstr "「Kladde++ クラシック」は Notepad++ の既定の色を使用しています (GPL-3.0)。追加のテーマは github.com/notepad-plus-plus/notepad-plus-plus と github.com/notepad-plus-plus/nppThemes に由来し、GPL-3.0 または MIT ライセンスです。各テーマはファイルのヘッダーに作者とライセンスを記載しています。"
 
-#: src/dialogs.rs:443
+#: src/dialogs.rs:448
 msgid "Nicht aktiv – ein anderes Kladde++-Fenster stellt die Schnittstelle bereits bereit, oder XDG_RUNTIME_DIR fehlt."
 msgstr "無効 – 別の Kladde++ ウィンドウがすでにインターフェースを提供しているか、XDG_RUNTIME_DIR がありません。"
 
-#: src/dialogs.rs:444
+#: src/dialogs.rs:449
 msgid "Ausgeschaltet – in den Einstellungen unter „Allgemein“ einschalten."
 msgstr "オフ – 設定の「全般」で有効にしてください。"
 
-#: src/dialogs.rs:452
+#: src/dialogs.rs:457
 msgid "Status"
 msgstr "状態"
 
-#: src/dialogs.rs:458
+#: src/dialogs.rs:463
 msgid "Einrichtung im KI-Programm"
 msgstr "AI プログラム側の設定"
 
-#: src/dialogs.rs:459
+#: src/dialogs.rs:464
 msgid "Diesen Eintrag in die MCP-Konfiguration des Assistenten übernehmen (z. B. Claude Desktop, Claude Code oder ein anderer MCP-Client)."
 msgstr "このエントリをアシスタントの MCP 設定に追加してください (例: Claude Desktop、Claude Code、その他の MCP クライアント)。"
 
-#: src/dialogs.rs:474
+#: src/dialogs.rs:479
 msgid "In die Zwischenablage kopieren"
 msgstr "クリップボードにコピー"
 
-#: src/dialogs.rs:484
+#: src/dialogs.rs:489
 msgid "MCP-Konfiguration kopiert"
 msgstr "MCP 設定をコピーしました"
 
-#: src/dialogs.rs:491
+#: src/dialogs.rs:496
 msgid "Werkzeuge im aktuellen Modus"
 msgstr "現在のモードで使えるツール"
 
-#: src/dialogs.rs:518
-#: src/dialogs.rs:559
+#: src/dialogs.rs:523
+#: src/dialogs.rs:564
 msgid "Einfügen"
 msgstr "挿入"
 
-#: src/dialogs.rs:519
-#: src/dialogs.rs:521
+#: src/dialogs.rs:524
+#: src/dialogs.rs:526
 msgid "Text"
 msgstr "テキスト"
 
-#: src/dialogs.rs:523
+#: src/dialogs.rs:528
 msgid "Anfangszahl"
 msgstr "開始番号"
 
-#: src/dialogs.rs:526
+#: src/dialogs.rs:531
 msgid "Schrittweite"
 msgstr "増分"
 
-#: src/dialogs.rs:529
+#: src/dialogs.rs:534
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
 #: src/shortcuts.rs:694
 msgid "Wiederholen"
 msgstr "繰り返し"
 
-#: src/dialogs.rs:532
+#: src/dialogs.rs:537
 msgid "Auffüllen"
 msgstr "埋め込み"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Nicht auffüllen"
 msgstr "埋め込みなし"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Führende Nullen"
 msgstr "先頭をゼロで埋める"
 
-#: src/dialogs.rs:533
+#: src/dialogs.rs:538
 msgid "Führende Leerzeichen"
 msgstr "先頭を空白で埋める"
 
-#: src/dialogs.rs:536
+#: src/dialogs.rs:541
 msgid "Format"
 msgstr "形式"
 
-#: src/dialogs.rs:537
+#: src/dialogs.rs:542
 msgid "Binär"
 msgstr "2進数"
 
-#: src/dialogs.rs:541
+#: src/dialogs.rs:546
 msgid "An der Rechteckauswahl, sonst ab der Cursorspalte bis zum Dateiende. Kurze Zeilen werden mit Leerzeichen aufgefüllt."
 msgstr "矩形選択がある場合はその範囲、ない場合はカーソルの列からファイル末尾まで。短い行は空白で埋めます。"
 
-#: src/dialogs.rs:560
+#: src/dialogs.rs:565
 #: src/findui.rs:94
 #: src/findui.rs:976
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "キャンセル"
 
-#: src/dialogs.rs:567
+#: src/dialogs.rs:572
 msgid "Spalteneditor"
 msgstr "列エディター"
 
@@ -1476,12 +1480,12 @@ msgstr "列エディター"
 msgid "Beispiel: {example}"
 msgstr "例: {example}"
 
-#: src/dialogs.rs:442
+#: src/dialogs.rs:447
 #, rust-format
 msgid "Aktiv – wartet auf Verbindungen unter\n{}"
 msgstr "有効 – 接続を待機中:\n{}"
 
-#: src/dialogs.rs:446
+#: src/dialogs.rs:451
 #, rust-format
 msgid "{}\nModus: {}"
 msgstr "{}\nモード: {}"
@@ -1540,8 +1544,8 @@ msgid "Aktivieren"
 msgstr "有効にする"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:265
-#: src/hexview.rs:959
+#: src/editor.rs:269
+#: src/hexview.rs:961
 #: src/menus.rs:261
 msgid "Speichern"
 msgstr "保存"
@@ -1604,289 +1608,289 @@ msgstr "ドキュメントを並べ替え中です。"
 msgid "Texteditor"
 msgstr "テキストエディター"
 
-#: src/document.rs:339
-#: src/document.rs:882
+#: src/document.rs:341
+#: src/document.rs:884
 msgid "Ausblenden"
 msgstr "隠す"
 
-#: src/document.rs:803
+#: src/document.rs:805
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "内容をすべて受け取れませんでした – 何も失われないよう、ドキュメントは読み取り専用です。"
 
-#: src/document.rs:805
+#: src/document.rs:807
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "ファイルの内容をエディターにすべて取り込めませんでした。"
 
-#: src/document.rs:877
+#: src/document.rs:879
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:185
 msgid "Neu laden"
 msgstr "再読み込み"
 
-#: src/document.rs:878
+#: src/document.rs:880
 msgid "Erneut versuchen"
 msgstr "再試行"
 
-#: src/document.rs:879
+#: src/document.rs:881
 msgid "Trotzdem bearbeiten"
 msgstr "それでも編集"
 
-#: src/document.rs:880
+#: src/document.rs:882
 msgid "Neu laden als …"
 msgstr "別のエンコーディングで再読み込み…"
 
-#: src/document.rs:548
+#: src/document.rs:550
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "100,000 文字を超える行があります: このドキュメントには言語「{}」を適用しません (ウィンドウが応答しなくなるため)"
 
-#: src/document.rs:826
+#: src/document.rs:828
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "このファイルの一部のバイト列は、保存すると {} で異なる形で書き込まれます (あいまいな文字)。保存するとファイルが変わるため、確認後のみ保存します。"
 
-#: src/document.rs:834
+#: src/document.rs:836
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{} として読み込んだ際に一部の文字を変換できませんでした (� に置換)。保存するとファイルが変わるため、確認後のみ保存します。"
 
-#: src/document.rs:842
+#: src/document.rs:844
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "改行コードが混在しています ({})。保存時はそのまま保持され、新しい行には {} が使われます。統一するには: ステータスバー → 改行コード。"
 
-#: src/document.rs:859
+#: src/document.rs:861
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "注意: このファイルには文字の方向を変える不可視文字が {n} 個含まれています (最初は {line} 行目)。テキストやコードが実際とは違って見える可能性があります (「Trojan Source」)。表示するには: 表示 → 記号を表示 → 印刷されない文字。"
 
-#: src/document.rs:967
+#: src/document.rs:969
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "「{}」には現在アクセスできません ({why})。タブはそのまま残り、何も上書きしません。"
 
-#: src/document.rs:816
+#: src/document.rs:818
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgstr[0] "{} バイトが不正な UTF-8 ですが、UTF-8 として開きました（EFxx の四角で表示）。保存時もそのまま残ります。別のエンコーディングのファイルなら、そのエンコーディングで再読み込みしてください。"
 
-#: src/editor.rs:216
+#: src/editor.rs:220
 #: src/tabs.rs:701
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:238
+#: src/editor.rs:242
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "開く"
 
-#: src/editor.rs:241
+#: src/editor.rs:245
 msgid "Datei öffnen (Strg+O)"
 msgstr "ファイルを開く (Ctrl+O)"
 
-#: src/editor.rs:242
+#: src/editor.rs:246
 #: src/panels.rs:536
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "最近開いたファイル"
 
-#: src/editor.rs:248
+#: src/editor.rs:252
 msgid "Neuer Tab (Strg+N)"
 msgstr "新しいタブ (Ctrl+N)"
 
-#: src/editor.rs:253
+#: src/editor.rs:257
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "フォルダーサイドバー (F9)"
 
-#: src/editor.rs:261
+#: src/editor.rs:265
 msgid "Hauptmenü"
 msgstr "メインメニュー"
 
-#: src/editor.rs:267
+#: src/editor.rs:271
 msgid "Speichern (Strg+S)"
 msgstr "保存 (Ctrl+S)"
 
-#: src/editor.rs:272
+#: src/editor.rs:276
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "検索と置換 (Ctrl+F)"
 
-#: src/editor.rs:286
+#: src/editor.rs:290
 msgid "Alle Tabs anzeigen"
 msgstr "すべてのタブを表示"
 
-#: src/editor.rs:292
+#: src/editor.rs:296
 #: src/findui.rs:968
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "検索"
 
-#: src/editor.rs:297
+#: src/editor.rs:301
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "前の一致 (Shift+F3)"
 
-#: src/editor.rs:302
+#: src/editor.rs:306
 msgid "Nächster Treffer (F3)"
 msgstr "次の一致 (F3)"
 
-#: src/editor.rs:310
+#: src/editor.rs:314
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "置換を表示 (Ctrl+H)"
 
-#: src/editor.rs:315
+#: src/editor.rs:319
 msgid "Suchoptionen"
 msgstr "検索オプション"
 
-#: src/editor.rs:320
+#: src/editor.rs:324
 msgid "Suche schließen (Esc)"
 msgstr "検索を閉じる (Esc)"
 
-#: src/editor.rs:331
+#: src/editor.rs:335
 msgid "Ersetzen durch"
 msgstr "置換後の文字列"
 
-#: src/editor.rs:332
+#: src/editor.rs:336
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "置換"
 
-#: src/editor.rs:333
+#: src/editor.rs:337
 msgid "Alle ersetzen"
 msgstr "すべて置換"
 
-#: src/editor.rs:354
-#: src/editor.rs:422
+#: src/editor.rs:358
+#: src/editor.rs:426
 #: src/findui.rs:930
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "フォルダー"
 
-#: src/editor.rs:375
+#: src/editor.rs:379
 msgid "Versteckte Dateien zeigen"
 msgstr "隠しファイルを表示"
 
-#: src/editor.rs:379
+#: src/editor.rs:383
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "ワークスペースにフォルダーを追加"
 
-#: src/editor.rs:382
+#: src/editor.rs:386
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "ファイルを絞り込む (例: *.rs)"
 
-#: src/editor.rs:396
+#: src/editor.rs:400
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "フォルダーを開くと、ここにファイルが表示されます。"
 
-#: src/editor.rs:401
+#: src/editor.rs:405
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:538
 msgid "Ordner öffnen …"
 msgstr "フォルダーを開く…"
 
-#: src/editor.rs:423
+#: src/editor.rs:427
 msgid "Funktionen"
 msgstr "関数"
 
-#: src/editor.rs:481
+#: src/editor.rs:485
 msgid "● Aufnahme"
 msgstr "● 記録中"
 
-#: src/editor.rs:484
+#: src/editor.rs:488
 msgid "Umwandeln"
 msgstr "変換"
 
-#: src/editor.rs:484
+#: src/editor.rs:488
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "すべての改行を .editorconfig の指定どおりに (元に戻す操作 1 回分)"
 
-#: src/editor.rs:490
+#: src/editor.rs:494
 #: src/panels.rs:108
 msgid "EINF"
 msgstr "挿入"
 
-#: src/editor.rs:492
+#: src/editor.rs:496
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "挿入/上書き (Insert)"
 
-#: src/editor.rs:497
+#: src/editor.rs:501
 msgid "Zoom (Strg+Mausrad)"
 msgstr "ズーム (Ctrl+マウスホイール)"
 
-#: src/editor.rs:514
+#: src/editor.rs:518
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "構文ハイライトの言語"
 
-#: src/editor.rs:516
+#: src/editor.rs:520
 #: src/panels.rs:98
 msgid "Zeichenkodierung"
 msgstr "文字エンコーディング"
 
-#: src/editor.rs:518
-#: src/editor.rs:532
+#: src/editor.rs:522
+#: src/editor.rs:536
 #: src/menus.rs:760
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "改行コード"
 
-#: src/editor.rs:520
+#: src/editor.rs:524
 msgid "Leerzeichen: 4"
 msgstr "空白: 4"
 
-#: src/editor.rs:527
+#: src/editor.rs:531
 msgid "Sprache …"
 msgstr "言語…"
 
-#: src/editor.rs:528
+#: src/editor.rs:532
 #: src/menus.rs:520
 #: src/menus.rs:629
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "ユーザー定義言語…"
 
-#: src/editor.rs:531
+#: src/editor.rs:535
 #: src/menus.rs:622
 #: src/menus.rs:748
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "エンコーディング"
 
-#: src/editor.rs:539
+#: src/editor.rs:543
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "言語、エンコーディング、改行コード、インデント"
 
-#: src/editor.rs:569
+#: src/editor.rs:573
 msgid "Menüleiste"
 msgstr "メニューバー"
 
-#: src/editor.rs:573
+#: src/editor.rs:577
 msgid "KI-Assistent verbunden"
 msgstr "AI アシスタントが接続中"
 
-#: src/editor.rs:574
+#: src/editor.rs:578
 msgid "Trennen"
 msgstr "切断"
 
-#: src/editor.rs:605
+#: src/editor.rs:609
 msgid "Alle"
 msgstr "すべて"
 
-#: src/editor.rs:731
+#: src/editor.rs:735
 msgid "Zwischenablage"
 msgstr "クリップボード"
 
-#: src/editor.rs:941
+#: src/editor.rs:945
 #: src/fileio.rs:1700
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "セッションを保存できませんでした"
 
-#: src/editor.rs:945
+#: src/editor.rs:949
 msgid "Dokumente _speichern …"
 msgstr "ドキュメントを保存(_S)…"
 
-#: src/editor.rs:942
+#: src/editor.rs:946
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\n未保存のタブは終了時に失われます。今すぐドキュメントを 1 つずつ保存するか、キャンセルしてください。"
@@ -2017,7 +2021,7 @@ msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde 
 msgstr "場所が 5 秒以内に応答しませんでした。何も書き込んでいません。"
 
 #: src/fileio.rs:158
-#: src/hexview.rs:1527
+#: src/hexview.rs:1529
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "書き込み中にタイムアウト – 場所が応答しません"
 
@@ -2075,7 +2079,7 @@ msgstr "テキストとして開く(_T)"
 #: src/fileio.rs:670
 #: src/fileio.rs:677
 #: src/fileio.rs:703
-#: src/hexview.rs:1149
+#: src/hexview.rs:1151
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "ファイルを開けませんでした"
 
@@ -2153,7 +2157,7 @@ msgstr " – 未保存の変更あり"
 #: src/fileio.rs:1120
 #: src/fileio.rs:1192
 #: src/fileio.rs:1329
-#: src/hexview.rs:1412
+#: src/hexview.rs:1414
 msgid "_Überschreiben"
 msgstr "上書き(_O)"
 
@@ -2199,8 +2203,8 @@ msgid "Speicherort nicht erreichbar"
 msgstr "場所にアクセスできません"
 
 #: src/fileio.rs:1321
-#: src/hexview.rs:1408
-#: src/hexview.rs:1421
+#: src/hexview.rs:1410
+#: src/hexview.rs:1423
 msgid "Datei wurde außerhalb geändert"
 msgstr "ファイルが外部で変更されました"
 
@@ -2210,17 +2214,17 @@ msgid "Speichern fehlgeschlagen"
 msgstr "保存に失敗しました"
 
 #: src/fileio.rs:1399
-#: src/hexview.rs:1541
+#: src/hexview.rs:1543
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "バックアップ作成中にタイムアウトしました"
 
 #: src/fileio.rs:1404
-#: src/hexview.rs:1429
+#: src/hexview.rs:1431
 msgid "Sicherung nicht möglich"
 msgstr "バックアップできません"
 
 #: src/fileio.rs:1406
-#: src/hexview.rs:1430
+#: src/hexview.rs:1432
 msgid "_Ohne Sicherung speichern"
 msgstr "バックアップなしで保存(_S)"
 
@@ -2242,7 +2246,7 @@ msgid "Alle Änderungen speichern?"
 msgstr "すべての変更を保存しますか?"
 
 #: src/fileio.rs:1494
-#: src/hexview.rs:1638
+#: src/hexview.rs:1640
 #: src/macros.rs:400
 #: src/mcp_tools.rs:747
 msgid "_Speichern"
@@ -3004,8 +3008,8 @@ msgstr "別のプログラムがその間にファイルを新しいものに置
 msgid " · geändert"
 msgstr " · 変更あり"
 
-#: src/hexview.rs:1098
-#: src/hexview.rs:1388
+#: src/hexview.rs:1100
+#: src/hexview.rs:1390
 #: src/hexview.rs:697
 #: src/hexview.rs:716
 msgid "Hex-Ansicht"
@@ -3015,148 +3019,148 @@ msgstr "16進ビュー"
 msgid "Die Datei gibt es nicht mehr."
 msgstr "ファイルはもう存在しません。"
 
-#: src/hexview.rs:747
+#: src/hexview.rs:749
 msgid "Bytes"
 msgstr "バイト"
 
-#: src/hexview.rs:761
+#: src/hexview.rs:763
 msgid "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "その間にドキュメントが変更されました – これらのバイトは古くなっています。"
 
-#: src/hexview.rs:762
+#: src/hexview.rs:764
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "その間にファイルが変更されました – これらのバイトは古くなっています。"
 
-#: src/hexview.rs:1403
-#: src/hexview.rs:1411
-#: src/hexview.rs:1424
-#: src/hexview.rs:1432
+#: src/hexview.rs:1405
+#: src/hexview.rs:1413
+#: src/hexview.rs:1426
+#: src/hexview.rs:1434
 msgid "_Neu einlesen"
 msgstr "再読み込み(_R)"
 
-#: src/hexview.rs:770
+#: src/hexview.rs:772
 msgid "Geänderte Bytes einer Datei werden nicht notfallgesichert – bei einem Absturz gehen sie verloren. Bald speichern."
 msgstr "ファイルの変更されたバイトには緊急コピーがありません – クラッシュすると失われます。早めに保存してください。"
 
-#: src/hexview.rs:920
-#: src/hexview.rs:921
+#: src/hexview.rs:922
+#: src/hexview.rs:923
 msgid "Bytes je Zeile"
 msgstr "1 行あたりのバイト数"
 
-#: src/hexview.rs:936
 #: src/hexview.rs:938
+#: src/hexview.rs:940
 msgid "Rückgängig (Strg+Z)"
 msgstr "元に戻す (Ctrl+Z)"
 
-#: src/hexview.rs:937
 #: src/hexview.rs:939
+#: src/hexview.rs:941
 msgid "Wiederholen (Strg+Umschalt+Z)"
 msgstr "やり直す (Ctrl+Shift+Z)"
 
-#: src/hexview.rs:958
+#: src/hexview.rs:960
 msgid "Übernehmen"
 msgstr "適用"
 
-#: src/hexview.rs:972
+#: src/hexview.rs:974
 msgid "Gehe zu Offset (z. B. 1024 oder 0x400)"
 msgstr "オフセットへ移動 (例: 1024 または 0x400)"
 
-#: src/hexview.rs:973
+#: src/hexview.rs:975
 msgid "Bytefolge suchen (de ad be ef oder \"Text\")"
 msgstr "バイト列を検索 (de ad be ef または \"テキスト\")"
 
-#: src/hexview.rs:974
+#: src/hexview.rs:976
 msgid "Gehe zu Offset"
 msgstr "オフセットへ移動"
 
-#: src/hexview.rs:975
+#: src/hexview.rs:977
 msgid "Bytefolge suchen"
 msgstr "バイト列を検索"
 
-#: src/hexview.rs:990
+#: src/hexview.rs:992
 msgid "Ungültige Bytefolge (Paare von Hex-Ziffern oder \"Text\")"
 msgstr "無効なバイト列です (16進数 2 桁の組または \"テキスト\")"
 
-#: src/hexview.rs:993
+#: src/hexview.rs:995
 msgid "Bytefolge nicht gefunden"
 msgstr "バイト列が見つかりません"
 
 #: src/hexview.rs:1001
-#: src/hexview.rs:999
+#: src/hexview.rs:1003
 msgid "Byte einfügen (Einfg)"
 msgstr "バイトを挿入 (Insert)"
 
-#: src/hexview.rs:1000
 #: src/hexview.rs:1002
+#: src/hexview.rs:1004
 msgid "Byte löschen (Entf)"
 msgstr "バイトを削除 (Delete)"
 
-#: src/hexview.rs:1048
+#: src/hexview.rs:1050
 msgid "Änderungen verwerfen?"
 msgstr "変更を破棄しますか?"
 
-#: src/hexview.rs:1049
+#: src/hexview.rs:1051
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "変更したバイトはまだ適用も保存もされていません。"
 
-#: src/hexview.rs:1050
-#: src/hexview.rs:1637
+#: src/hexview.rs:1052
+#: src/hexview.rs:1639
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "破棄(_D)"
 
-#: src/hexview.rs:1245
-#: src/hexview.rs:1675
+#: src/hexview.rs:1247
+#: src/hexview.rs:1677
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "ドキュメントはもう開かれていません"
 
-#: src/hexview.rs:1251
+#: src/hexview.rs:1253
 msgid "Übernehmen wird vorbereitet …"
 msgstr "適用を準備しています …"
 
-#: src/hexview.rs:1259
+#: src/hexview.rs:1261
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "その間にドキュメントまたはバイトが変更されました – 適用していません。もう一度お試しください。"
 
-#: src/hexview.rs:1324
-#: src/hexview.rs:1708
+#: src/hexview.rs:1326
+#: src/hexview.rs:1710
 msgid "Bytes übernommen"
 msgstr "バイトを適用しました"
 
-#: src/hexview.rs:1400
+#: src/hexview.rs:1402
 msgid "Dokument inzwischen geändert"
 msgstr "その間にドキュメントが変更されました"
 
-#: src/hexview.rs:1404
+#: src/hexview.rs:1406
 msgid "_Trotzdem übernehmen"
 msgstr "それでも適用(_A)"
 
-#: src/hexview.rs:1416
+#: src/hexview.rs:1418
 msgid "Datei gibt es nicht mehr"
 msgstr "ファイルはもう存在しません"
 
-#: src/hexview.rs:1417
+#: src/hexview.rs:1419
 msgid "Neu _anlegen"
 msgstr "再作成(_C)"
 
-#: src/hexview.rs:1432
+#: src/hexview.rs:1434
 msgid "Datei wurde ersetzt"
 msgstr "ファイルが置き換えられました"
 
-#: src/hexview.rs:1435
+#: src/hexview.rs:1437
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "16進ビューがバイトを読み込んだ後、ドキュメントが変更されました。「再読み込み」は新しい状態を取得します (ここでの変更は失われます)。「それでも適用」はテキスト全体をこれらのバイトで置き換えます (ドキュメントの変更は失われます – ドキュメントで Ctrl+Z を押すと戻せます)。"
 
-#: src/hexview.rs:1477
-#: src/hexview.rs:1688
+#: src/hexview.rs:1479
+#: src/hexview.rs:1690
 msgid "Keine Änderungen"
 msgstr "変更はありません"
 
-#: src/hexview.rs:1633
+#: src/hexview.rs:1635
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "16 進表示の変更を保存しますか?"
 
-#: src/hexview.rs:1730
+#: src/hexview.rs:1732
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "バイトにヌルバイトが含まれています – テキストとして適用していません。"
 
@@ -3175,39 +3179,39 @@ msgstr "保存の前にファイルをバックアップする必要がありま
 msgid "Offset {c} (0x{c:X}) · Wert {val} · {bytes}{}"
 msgstr "オフセット {c} (0x{c:X}) · 値 {val} · {bytes}{}"
 
-#: src/hexview.rs:1098
+#: src/hexview.rs:1100
 #: src/hexview.rs:697
 #, rust-format
 msgid "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgstr "テキストを {} のバイトとして書き込めません: {e:?}"
 
-#: src/hexview.rs:752
+#: src/hexview.rs:754
 #, rust-format
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1509
+#: src/hexview.rs:1511
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "保存しました: {}"
 
-#: src/hexview.rs:1514
+#: src/hexview.rs:1516
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "保存しました: {} – 保存中に行った変更はまだ保存されていません"
 
-#: src/hexview.rs:1565
+#: src/hexview.rs:1567
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "「{}」は書き込み禁止です (書き込み権限なし) – 保存していません。"
 
-#: src/hexview.rs:1630
+#: src/hexview.rs:1632
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "保存しないと変更されたバイトは失われます。\n\n{}"
 
-#: src/hexview.rs:1728
-#: src/hexview.rs:1753
+#: src/hexview.rs:1730
+#: src/hexview.rs:1755
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "バイトは {} として有効なテキストではありません – 適用していません。"

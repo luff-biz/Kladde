@@ -744,6 +744,8 @@ fn open_window(ed: &Rc<Editor>, title: &str, bytes: Vec<u8>, source: Source) -> 
     let selection = gtk::SingleSelection::new(Some(rows.clone()));
     let factory = gtk::SignalListItemFactory::new();
     let list = gtk::ListView::builder().model(&selection).factory(&factory).css_classes(["monospace"]).build();
+    // (issue #21: offsets, bytes and characters stay left to right in an Arabic interface)
+    list.set_direction(gtk::TextDirection::Ltr);
     list.update_property(&[gtk::accessible::Property::Label(crate::i18n::t("Bytes"))]);
     let status = gtk::Label::builder().xalign(0.0).css_classes(["caption"]).margin_start(12).margin_end(12).margin_top(4).margin_bottom(4).build();
     // (N3) known to the application (its windows) and closed with the main window –

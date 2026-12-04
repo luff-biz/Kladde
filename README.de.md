@@ -77,7 +77,8 @@ Notepad++ (`-n`, `-c`, `-l`, `-ro`, `-multiInst`, `-openSession`, …).
 **Aussehen und Tasten** – Tastenkürzel wie Notepad++ oder GNOME mit eigenen Kürzeln
 darüber, eine optionale klassische Menüleiste (Alt+Buchstabe), 85 mitgelieferte
 Farbschemata aus Notepad++ und nppThemes sowie Import von Notepad++-Themes, ein
-Stil-Konfigurator, heller und dunkler Stil, eingebaute Hilfe, die Oberfläche in 22 Sprachen.
+Stil-Konfigurator, heller und dunkler Stil, eingebaute Hilfe, die Oberfläche in 26 Sprachen
+(Arabisch von rechts nach links).
 
 **KI-Schnittstelle (MCP)** – ein optionaler Model-Context-Protocol-Server für
 KI-Assistenten, ab Werk aus, mit ausdrücklicher Erlaubnis je Verbindung und Zugriffsart
@@ -171,11 +172,12 @@ Sicherheitsprobleme bitte vertraulich melden – siehe [SECURITY.md](SECURITY.md
 
 ## Sprachen
 
-Die Oberfläche gibt es auf Englisch, Deutsch, Französisch, Spanisch, Italienisch,
-Niederländisch, Polnisch, Portugiesisch (Portugal und Brasilien), Tschechisch, Schwedisch,
-Dänisch, Norwegisch (Bokmål), Finnisch, Türkisch, Russisch, Ukrainisch, Japanisch,
-Chinesisch (vereinfacht), Koreanisch, Hindi und – als nicht-kanonische Fan-Übersetzung –
-Klingonisch. Sie folgt der Systemsprache; „Sprache der Oberfläche“ in den Einstellungen
+Die Oberfläche gibt es in 26 Sprachen: Englisch, Deutsch, Französisch, Spanisch, Italienisch,
+Niederländisch, Polnisch, Portugiesisch (Portugal und Brasilien), Tschechisch, Ungarisch,
+Schwedisch, Dänisch, Norwegisch (Bokmål), Finnisch, Türkisch, Griechisch, Russisch,
+Ukrainisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Hindi,
+Arabisch und – als nicht-kanonische Fan-Übersetzung – Klingonisch. Auf Arabisch läuft die
+ganze Oberfläche von rechts nach links; der Textbereich bleibt für Code links nach rechts. Sie folgt der Systemsprache; „Sprache der Oberfläche“ in den Einstellungen
 wählt eine andere (nach einem Neustart).
 
 Die erste Fassung jeder Übersetzung außer Deutsch und Englisch wurde maschinell erstellt;

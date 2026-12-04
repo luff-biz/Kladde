@@ -208,6 +208,10 @@ impl Editor {
     }
 
     pub fn new(app: &adw::Application, screenshot_mode: bool) -> Rc<Editor> {
+        // issue #21: the whole interface right to left for Arabic (GTK takes it from
+        // its own catalog too – set here so that it never depends on that); the
+        // text views stay left to right for code (kview.rs)
+        gtk::Widget::set_default_direction(if crate::i18n::is_rtl() { gtk::TextDirection::Rtl } else { gtk::TextDirection::Ltr });
         let settings = if screenshot_mode { Settings::default() } else { Settings::load() };
         let stored_macro = settings.last_macro.clone();
 

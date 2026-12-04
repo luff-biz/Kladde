@@ -130,14 +130,15 @@ mod tests {
     fn p6_language_list_is_read_completely() {
         use crate::i18n::pick_language;
         let env = |pairs: &'static [(&'static str, &'static str)]| move |k: &str| pairs.iter().find(|(n, _)| *n == k).map(|(_, v)| v.to_string());
-        // (Paket I: 22 languages – a language without a catalog is passed over)
+        // (Paket I: 22 languages, issue #21: 26 – a language without a catalog is passed over)
         assert_eq!(pick_language(env(&[("LANGUAGE", "eo:de_DE"), ("LANG", "eo.UTF-8")])), "de");
         assert_eq!(pick_language(env(&[("LANGUAGE", "eo:en_GB:de_DE"), ("LANG", "de_DE.UTF-8")])), "en");
         assert_eq!(pick_language(env(&[("LANGUAGE", "eo"), ("LANG", "de_DE.UTF-8")])), "de");
         assert_eq!(pick_language(env(&[("LANGUAGE", "fr_FR:de_DE"), ("LANG", "fr_FR.UTF-8")])), "fr");
         assert_eq!(pick_language(env(&[("LANG", "pt_BR.UTF-8")])), "pt_BR");
         assert_eq!(pick_language(env(&[("LANG", "pt_PT.UTF-8")])), "pt");
-        assert_eq!(pick_language(env(&[("LANG", "zh_TW.UTF-8")])), "en");
+        // issue #21: traditional Chinese for Taiwan (before: English)
+        assert_eq!(pick_language(env(&[("LANG", "zh_TW.UTF-8")])), "zh_TW");
         assert_eq!(pick_language(env(&[("LANG", "nn_NO.UTF-8")])), "nb");
         assert_eq!(pick_language(env(&[("LANG", "de_AT.UTF-8")])), "de");
         assert_eq!(pick_language(env(&[("LANGUAGE", "de"), ("LC_ALL", "C")])), "en");

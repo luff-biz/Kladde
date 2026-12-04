@@ -39,7 +39,7 @@ pub fn preferences(ed: &Rc<Editor>) {
 pub fn preferences_at(ed: &Rc<Editor>, page_name: Option<&str>) {
     let dlg = adw::PreferencesDialog::new();
     dlg.set_search_enabled(true);
-    // Paket I: room for the page titles of 22 languages in the view switcher (default 640)
+    // Paket I: room for the page titles of 26 languages in the view switcher (default 640)
     dlg.set_content_width(800);
     dlg.set_title(crate::i18n::t("Einstellungen"));
     let s = ed.settings.borrow().clone();
@@ -420,6 +420,11 @@ pub fn about(ed: &Rc<Editor>) {
         .issue_url(format!("{}/issues", crate::REPOSITORY))
         .license_type(gtk::License::Gpl30)
         .build();
+    // issue #21: every translation but German and English was made by machine – the
+    // about dialog says so in the language itself (TRANSLATING.md for corrections)
+    if !matches!(crate::i18n::language(), "de" | "en") {
+        about.set_translator_credits(crate::i18n::t("Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft – Korrekturen sind willkommen (TRANSLATING.md)."));
+    }
     about.add_legal_section(
         crate::i18n::t("Notepad++"),
         None,

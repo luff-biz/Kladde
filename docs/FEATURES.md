@@ -5,7 +5,7 @@ built and checked. The short overview is the [README](../README.md); the history
 development rounds, with the limits noted in each round, is in [CHANGELOG.md](../CHANGELOG.md).
 
 Some menu and dialog names below are quoted in German, the source language of the program
-(the msgids are German); the interface itself is available in 22 languages (see
+(the msgids are German); the interface itself is available in 26 languages (see
 „Translations“ below).
 
 ## Features

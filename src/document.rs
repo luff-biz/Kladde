@@ -331,6 +331,8 @@ impl Document {
             .build();
 
         let map = sourceview5::Map::new();
+        // (issue #21: like the text, the document map stays left to right)
+        map.set_direction(gtk::TextDirection::Ltr);
         map.set_view(&view);
         map.set_visible(false);
 

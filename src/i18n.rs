@@ -6,7 +6,7 @@
 //! a development build without installed catalogs reads the .po files built
 //! into the program. At start the language of the
 //! system is taken (LANGUAGE, LC_ALL, LC_MESSAGES, LANG); a language Kladde++
-//! has no catalog for gets English. Paket I: 22 languages (`LANGUAGES`), and
+//! has no catalog for gets English. Paket I: 22 languages, issue #21: 26 (`LANGUAGES`), and
 //! the preference „Sprache der Oberfläche“ (empty: the system's). The .mo file
 //! is read by Kladde++ itself (the GNU .mo format), so it works without an
 //! installed system locale too. `KLADDE_LANG=<code>` chooses on purpose (checks).
@@ -68,17 +68,21 @@ pub const LANGUAGES: &[(&str, &str)] = &[
     ("pt", "Português"),
     ("pt_BR", "Português (Brasil)"),
     ("cs", "Čeština"),
+    ("hu", "Magyar"),
     ("sv", "Svenska"),
     ("da", "Dansk"),
     ("nb", "Norsk bokmål"),
     ("fi", "Suomi"),
     ("tr", "Türkçe"),
+    ("el", "Ελληνικά"),
     ("ru", "Русский"),
     ("uk", "Українська"),
     ("ja", "日本語"),
     ("zh_CN", "简体中文"),
+    ("zh_TW", "繁體中文"),
     ("ko", "한국어"),
     ("hi", "हिन्दी"),
+    ("ar", "العربية"),
     ("tlh", "tlhIngan Hol (fan translation)"),
 ];
 
@@ -98,9 +102,11 @@ pub fn supported(entry: &str) -> Option<&'static str> {
     match base.as_str() {
         // Norwegian: Bokmål for "no" and "nn" too (closer than English)
         "no" | "nn" | "nb" => Some("nb"),
-        // Chinese: only the simplified script (Taiwan, Hong Kong: English)
+        // Chinese: simplified (China, Singapore) or – issue #21 – traditional
+        // (Taiwan, Hong Kong, Macau); a script tag decides too ("zh_Hant")
         "zh" => match region.as_deref() {
-            None | Some("CN") | Some("SG") => Some("zh_CN"),
+            None | Some("CN") | Some("SG") | Some("HANS") => Some("zh_CN"),
+            Some("TW") | Some("HK") | Some("MO") | Some("HANT") => Some("zh_TW"),
             _ => None,
         },
         "pt" => Some(if region.as_deref() == Some("BR") { "pt_BR" } else { "pt" }),
@@ -199,6 +205,10 @@ pub(crate) fn built_in(lang: &str) -> Option<&'static str> {
         "uk" => include_str!("../po/uk.po"),
         "ja" => include_str!("../po/ja.po"),
         "zh_CN" => include_str!("../po/zh_CN.po"),
+        "zh_TW" => include_str!("../po/zh_TW.po"),
+        "hu" => include_str!("../po/hu.po"),
+        "el" => include_str!("../po/el.po"),
+        "ar" => include_str!("../po/ar.po"),
         "ko" => include_str!("../po/ko.po"),
         "hi" => include_str!("../po/hi.po"),
         "tlh" => include_str!("../po/tlh.po"),
@@ -410,7 +420,16 @@ pub fn plural_index(lang: &str, n: u64) -> usize {
                 2
             }
         }
-        "ja" | "zh_CN" | "ko" | "tr" => 0,
+        "ja" | "zh_CN" | "zh_TW" | "ko" | "tr" => 0,
+        // issue #21: Arabic has six forms (zero, one, two, few, many, other)
+        "ar" => match (n, m100) {
+            (0, _) => 0,
+            (1, _) => 1,
+            (2, _) => 2,
+            (_, 3..=10) => 3,
+            (_, 11..=99) => 4,
+            _ => 5,
+        },
         _ => usize::from(n != 1),
     }
 }
@@ -474,6 +493,11 @@ pub fn catalog() -> &'static Catalog {
 /// The language in use ("de" / "en").
 pub fn language() -> &'static str {
     &catalog().lang
+}
+
+/// Issue #21: whether the interface language is written right to left (Arabic).
+pub fn is_rtl() -> bool {
+    matches!(language(), "ar" | "he" | "fa" | "ur")
 }
 
 /// The translation of `s` (or `s` itself) – a `&'static str` like the

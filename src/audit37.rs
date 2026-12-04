@@ -261,3 +261,30 @@ fn i19_english_override() {
     let outside = crate::document::EditBlock::ReadOnly.de();
     assert_eq!(outside, crate::i18n::t("Das Dokument ist schreibgeschützt."));
 }
+
+/// Issue #21: 26 interface languages; Arabic, Chinese (Traditional), Hungarian
+/// and Greek are found from the locale and have complete catalogues – Arabic
+/// with its six plural forms (zero, one, two, few, many, other).
+#[test]
+fn i21_new_languages_and_arabic_plurals() {
+    use crate::i18n::*;
+    assert_eq!(LANGUAGES.len(), 26);
+    for (entry, want) in [("ar_EG.UTF-8", "ar"), ("zh_TW.UTF-8", "zh_TW"), ("zh_HK", "zh_TW"), ("zh_CN.UTF-8", "zh_CN"), ("hu_HU.UTF-8", "hu"), ("el_GR.UTF-8", "el")] {
+        assert_eq!(supported(entry), Some(want), "{entry}");
+    }
+    let forms: Vec<usize> = [0u64, 1, 2, 3, 10, 11, 99, 100, 102, 103, 111].iter().map(|n| plural_index("ar", *n)).collect();
+    assert_eq!(forms, vec![0, 1, 2, 3, 3, 4, 4, 5, 5, 3, 4]);
+    let ar = built_in("ar").unwrap();
+    assert!(ar.contains("nplurals=6;"));
+    let pl = parse_po_plurals(ar);
+    assert!(pl.len() >= 40 && pl.values().all(|f| f.len() == 6 && f.iter().all(|x| !x.is_empty())), "{} plural entries", pl.len());
+    // every text of the four catalogues is translated
+    for lang in ["ar", "zh_TW", "hu", "el"] {
+        let po = built_in(lang).unwrap();
+        let map: std::collections::HashMap<String, String> = parse_po(po).into_iter().filter(|(i, _)| !i.is_empty()).collect();
+        let empty: Vec<&String> = map.iter().filter(|(_, s)| s.is_empty()).map(|(i, _)| i).take(3).collect();
+        assert!(map.len() > 1900 && empty.is_empty(), "{lang}: {} texts, untranslated e.g. {empty:?}", map.len());
+    }
+    // Arabic is written right to left (the interface turns round, the text views don't)
+    assert!(!is_rtl() || language() == "ar");
+}

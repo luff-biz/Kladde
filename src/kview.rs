@@ -105,7 +105,11 @@ glib::wrapper! {
 impl KladdeView {
     /// A new view of `buffer`, as the GtkSourceView type the rest of Kladde++ uses.
     pub fn for_buffer(buffer: &sourceview5::Buffer) -> sourceview5::View {
-        glib::Object::builder::<KladdeView>().property("buffer", buffer).build().upcast()
+        let v: sourceview5::View = glib::Object::builder::<KladdeView>().property("buffer", buffer).build().upcast();
+        // issue #21: code reads left to right – also in a right-to-left interface
+        // (Arabic); each line's own text direction still follows its characters
+        v.set_direction(gtk::TextDirection::Ltr);
+        v
     }
 
     /// The view's own selection state (further cursors, rectangle).

@@ -70,7 +70,7 @@ as hex or normally), the Notepad++ command line options (`-n`, `-c`, `-l`, `-ro`
 **Look and keys** – Notepad++ or GNOME keyboard shortcuts with your own shortcuts on top,
 an optional classic menu bar (Alt+letter), 85 bundled colour themes from Notepad++ and
 nppThemes plus Notepad++ theme import, a style configurator, light and dark style, built-in
-help, the interface in 22 languages.
+help, the interface in 26 languages (Arabic right to left).
 
 **AI interface (MCP)** – an optional Model Context Protocol server for AI assistants, off by
 default, with explicit permission per connection and per access mode (see
@@ -129,10 +129,11 @@ Please report security problems privately – see [SECURITY.md](SECURITY.md).
 
 ## Languages
 
-The interface is available in English, German, French, Spanish, Italian, Dutch, Polish,
-Portuguese (Portugal and Brazil), Czech, Swedish, Danish, Norwegian Bokmål, Finnish,
-Turkish, Russian, Ukrainian, Japanese, Chinese (Simplified), Korean, Hindi and – as a
-non-canonical fan translation – Klingon. It follows the system language; "Interface language" in the preferences chooses
+The interface is available in 26 languages: English, German, French, Spanish, Italian, Dutch,
+Polish, Portuguese (Portugal and Brazil), Czech, Hungarian, Swedish, Danish, Norwegian Bokmål,
+Finnish, Turkish, Greek, Russian, Ukrainian, Japanese, Chinese (Simplified and Traditional),
+Korean, Hindi, Arabic and – as a non-canonical fan translation – Klingon. In Arabic the whole
+interface runs right to left; the text area stays left to right for code. It follows the system language; "Interface language" in the preferences chooses
 another one (after a restart).
 
 The first version of every translation except German and English was made by machine;
