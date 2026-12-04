@@ -1547,7 +1547,7 @@ msgstr "Enable"
 
 #: src/docpanel.rs:204
 #: src/editor.rs:265
-#: src/hexview.rs:946
+#: src/hexview.rs:953
 #: src/menus.rs:261
 msgid "Speichern"
 msgstr "Save"
@@ -2057,7 +2057,7 @@ msgstr "Open as _Text"
 #: src/fileio.rs:589
 #: src/fileio.rs:596
 #: src/fileio.rs:622
-#: src/hexview.rs:1134
+#: src/hexview.rs:1141
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "File could not be opened"
 
@@ -2119,7 +2119,7 @@ msgstr " – with unsaved changes"
 #: src/fileio.rs:1029
 #: src/fileio.rs:1166
 #: src/fileio.rs:957
-#: src/hexview.rs:1359
+#: src/hexview.rs:1366
 msgid "_Überschreiben"
 msgstr "_Overwrite"
 
@@ -2164,8 +2164,8 @@ msgid "Speicherort nicht erreichbar"
 msgstr "Location can't be reached"
 
 #: src/fileio.rs:1158
-#: src/hexview.rs:1355
-#: src/hexview.rs:1368
+#: src/hexview.rs:1362
+#: src/hexview.rs:1375
 msgid "Datei wurde außerhalb geändert"
 msgstr "File was changed outside"
 
@@ -2175,22 +2175,22 @@ msgid "Speichern fehlgeschlagen"
 msgstr "Saving failed"
 
 #: src/fileio.rs:1236
-#: src/hexview.rs:1476
+#: src/hexview.rs:1492
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Time-out while making the backup"
 
 #: src/fileio.rs:1241
-#: src/hexview.rs:1376
+#: src/hexview.rs:1383
 msgid "Sicherung nicht möglich"
 msgstr "Backup not possible"
 
 #: src/fileio.rs:1243
-#: src/hexview.rs:1377
+#: src/hexview.rs:1384
 msgid "_Ohne Sicherung speichern"
 msgstr "_Save without backup"
 
 #: src/fileio.rs:1263
-#: src/hexview.rs:1462
+#: src/hexview.rs:1478
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "Timeout while writing – the location does not answer"
 
@@ -2203,7 +2203,7 @@ msgid "Alle Änderungen speichern?"
 msgstr "Save all changes?"
 
 #: src/fileio.rs:1317
-#: src/hexview.rs:1579
+#: src/hexview.rs:1595
 #: src/macros.rs:400
 #: src/mcp_tools.rs:678
 msgid "_Speichern"
@@ -2919,244 +2919,249 @@ msgstr "Through the Model Context Protocol an AI assistant can work with Kladde+
 msgid "Der Assistent sieht nur freigegebene Ordner und offene Tabs. Er kann nicht ausführen, keine Makros abspielen, nicht in Dateien ersetzen und keine Sitzungen laden."
 msgstr "The assistant only sees shared folders and open tabs. It can't run commands, play macros, replace in files or load sessions."
 
-#: src/hexview.rs:368
+#: src/hexview.rs:371
 msgid "Das Dokument wurde inzwischen geändert – die Bytes der Hex-Ansicht sind veraltet. Nicht übernommen."
 msgstr "The document has changed in the meantime – the bytes of the hex view are out of date. Not applied."
 
-#: src/hexview.rs:369
+#: src/hexview.rs:372
 msgid "Die Datei wurde außerhalb geändert, seit die Hex-Ansicht sie gelesen hat. Nicht gespeichert."
 msgstr "The file was changed outside since the hex view read it. Not saved."
 
-#: src/hexview.rs:370
+#: src/hexview.rs:373
 msgid "Die Datei gibt es nicht mehr. Nicht gespeichert."
 msgstr "The file no longer exists. Not saved."
 
-#: src/hexview.rs:372
+#: src/hexview.rs:375
 msgid "Ein anderes Programm hat die Datei inzwischen durch eine neue ersetzt (neu gespeichert). Nicht gespeichert."
 msgstr "Another program has replaced the file with a new one in the meantime (saved it anew). Not saved."
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 msgid " · geändert"
 msgstr " · changed"
 
-#: src/hexview.rs:1083
-#: src/hexview.rs:1339
-#: src/hexview.rs:687
-#: src/hexview.rs:705
+#: src/hexview.rs:1090
+#: src/hexview.rs:1346
+#: src/hexview.rs:692
+#: src/hexview.rs:711
 msgid "Hex-Ansicht"
 msgstr "Hex view"
 
-#: src/hexview.rs:719
+#: src/hexview.rs:725
 msgid "Die Datei gibt es nicht mehr."
 msgstr "The file no longer exists."
 
-#: src/hexview.rs:736
+#: src/hexview.rs:742
 msgid "Bytes"
 msgstr "Bytes"
 
-#: src/hexview.rs:750
+#: src/hexview.rs:756
 msgid "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "The document has changed in the meantime – these bytes are out of date."
 
-#: src/hexview.rs:751
+#: src/hexview.rs:757
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "The file has changed in the meantime – these bytes are out of date."
 
-#: src/hexview.rs:1350
-#: src/hexview.rs:1358
-#: src/hexview.rs:1371
-#: src/hexview.rs:1379
+#: src/hexview.rs:1357
+#: src/hexview.rs:1365
+#: src/hexview.rs:1378
+#: src/hexview.rs:1386
 msgid "_Neu einlesen"
 msgstr "_Read again"
 
-#: src/hexview.rs:759
+#: src/hexview.rs:765
 msgid "Geänderte Bytes einer Datei werden nicht notfallgesichert – bei einem Absturz gehen sie verloren. Bald speichern."
 msgstr "Changed bytes of a file have no emergency copy – they are lost in a crash. Save soon."
 
-#: src/hexview.rs:907
-#: src/hexview.rs:908
+#: src/hexview.rs:914
+#: src/hexview.rs:915
 msgid "Bytes je Zeile"
 msgstr "Bytes per row"
 
-#: src/hexview.rs:923
-#: src/hexview.rs:925
+#: src/hexview.rs:930
+#: src/hexview.rs:932
 msgid "Rückgängig (Strg+Z)"
 msgstr "Undo (Ctrl+Z)"
 
-#: src/hexview.rs:924
-#: src/hexview.rs:926
+#: src/hexview.rs:931
+#: src/hexview.rs:933
 msgid "Wiederholen (Strg+Umschalt+Z)"
 msgstr "Redo (Ctrl+Shift+Z)"
 
-#: src/hexview.rs:945
+#: src/hexview.rs:952
 msgid "Übernehmen"
 msgstr "Apply"
 
-#: src/hexview.rs:959
+#: src/hexview.rs:966
 msgid "Gehe zu Offset (z. B. 1024 oder 0x400)"
 msgstr "Go to offset (e.g. 1024 or 0x400)"
 
-#: src/hexview.rs:960
+#: src/hexview.rs:967
 msgid "Bytefolge suchen (de ad be ef oder \"Text\")"
 msgstr "Search a byte sequence (de ad be ef or \"text\")"
 
-#: src/hexview.rs:961
+#: src/hexview.rs:968
 msgid "Gehe zu Offset"
 msgstr "Go to offset"
 
-#: src/hexview.rs:962
+#: src/hexview.rs:969
 msgid "Bytefolge suchen"
 msgstr "Search a byte sequence"
 
-#: src/hexview.rs:977
+#: src/hexview.rs:984
 msgid "Ungültige Bytefolge (Paare von Hex-Ziffern oder \"Text\")"
 msgstr "Invalid byte sequence (pairs of hex digits or \"text\")"
 
-#: src/hexview.rs:980
+#: src/hexview.rs:987
 msgid "Bytefolge nicht gefunden"
 msgstr "Byte sequence not found"
 
-#: src/hexview.rs:986
-#: src/hexview.rs:988
+#: src/hexview.rs:993
+#: src/hexview.rs:995
 msgid "Byte einfügen (Einfg)"
 msgstr "Insert a byte (Ins)"
 
-#: src/hexview.rs:987
-#: src/hexview.rs:989
+#: src/hexview.rs:994
+#: src/hexview.rs:996
 msgid "Byte löschen (Entf)"
 msgstr "Delete the byte (Del)"
 
-#: src/hexview.rs:1035
+#: src/hexview.rs:1042
 msgid "Änderungen verwerfen?"
 msgstr "Discard the changes?"
 
-#: src/hexview.rs:1036
+#: src/hexview.rs:1043
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "The changed bytes were not applied or saved yet."
 
-#: src/hexview.rs:1037
-#: src/hexview.rs:1578
+#: src/hexview.rs:1044
+#: src/hexview.rs:1594
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "_Discard"
 
-#: src/hexview.rs:1162
+#: src/hexview.rs:1169
 msgid "Die Bytes werden gerade übernommen."
 msgstr "The bytes are being applied right now."
 
-#: src/hexview.rs:1209
-#: src/hexview.rs:1616
+#: src/hexview.rs:1216
+#: src/hexview.rs:1632
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "The document is no longer open"
 
-#: src/hexview.rs:1214
+#: src/hexview.rs:1221
 msgid "Übernehmen wird vorbereitet …"
 msgstr "Preparing to apply …"
 
-#: src/hexview.rs:1220
+#: src/hexview.rs:1227
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "The document or the bytes were changed meanwhile – not applied. Please try again."
 
-#: src/hexview.rs:1280
-#: src/hexview.rs:1649
+#: src/hexview.rs:1287
+#: src/hexview.rs:1665
 msgid "Bytes übernommen"
 msgstr "Bytes applied"
 
-#: src/hexview.rs:1347
+#: src/hexview.rs:1354
 msgid "Dokument inzwischen geändert"
 msgstr "Document changed in the meantime"
 
-#: src/hexview.rs:1351
+#: src/hexview.rs:1358
 msgid "_Trotzdem übernehmen"
 msgstr "_Apply anyway"
 
-#: src/hexview.rs:1363
+#: src/hexview.rs:1370
 msgid "Datei gibt es nicht mehr"
 msgstr "File no longer exists"
 
-#: src/hexview.rs:1364
+#: src/hexview.rs:1371
 msgid "Neu _anlegen"
 msgstr "_Create again"
 
-#: src/hexview.rs:1379
+#: src/hexview.rs:1386
 msgid "Datei wurde ersetzt"
 msgstr "File was replaced"
 
-#: src/hexview.rs:1382
+#: src/hexview.rs:1389
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "The document was changed since the hex view read its bytes. “Read again” fetches the new state (the changes here are lost); “Apply anyway” replaces the whole text with these bytes (the changes in the document are lost – Ctrl+Z in the document brings them back)."
 
-#: src/hexview.rs:1424
-#: src/hexview.rs:1629
+#: src/hexview.rs:1431
+#: src/hexview.rs:1645
 msgid "Keine Änderungen"
 msgstr "No changes"
 
-#: src/hexview.rs:1428
+#: src/hexview.rs:1435
 msgid "Die Datei wird gerade gespeichert."
 msgstr "The file is being saved right now."
 
-#: src/hexview.rs:1574
+#: src/hexview.rs:1590
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Save the changes of the hex view?"
 
-#: src/hexview.rs:1671
+#: src/hexview.rs:1687
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "The bytes contain null bytes – not applied as text."
 
-#: src/hexview.rs:371
+#: src/hexview.rs:374
 #, rust-format
 msgid "An der Stelle der Datei steht jetzt eine andere („{t}“) – eine Verknüpfung oder eine ersetzte Datei. Nicht gespeichert."
 msgstr "Another file now stands in the file's place (“{t}”) – a link or a replaced file. Not saved."
 
-#: src/hexview.rs:373
+#: src/hexview.rs:376
 #, rust-format
 msgid "Vor dem Speichern sollte die Datei gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "The file should be backed up before saving, which failed:\n\n{e}\n\nSave without a backup?"
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 #, rust-format
 msgid "Offset {c} (0x{c:X}) · Wert {val} · {bytes}{}"
 msgstr "Offset {c} (0x{c:X}) · value {val} · {bytes}{}"
 
-#: src/hexview.rs:1083
-#: src/hexview.rs:687
+#: src/hexview.rs:1090
+#: src/hexview.rs:692
 #, rust-format
 msgid "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgstr "The text can't be written as bytes in {}: {e:?}"
 
-#: src/hexview.rs:741
+#: src/hexview.rs:747
 #, rust-format
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1450
+#: src/hexview.rs:1460
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "Saved: {}"
 
-#: src/hexview.rs:1489
-#: src/hexview.rs:1506
+#: src/hexview.rs:1465
+#, rust-format
+msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
+msgstr "Saved: {} – changes made while saving are not saved yet"
+
+#: src/hexview.rs:1505
+#: src/hexview.rs:1522
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "“{}” is write-protected (no write permission) – not saved."
 
-#: src/hexview.rs:1491
+#: src/hexview.rs:1507
 #, rust-format
 msgid "„{}“ wurde nicht gespeichert: {}"
 msgstr "“{}” was not saved: {}"
 
-#: src/hexview.rs:1571
+#: src/hexview.rs:1587
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "Otherwise the changed bytes are lost.\n\n{}"
 
-#: src/hexview.rs:1669
-#: src/hexview.rs:1694
+#: src/hexview.rs:1685
+#: src/hexview.rs:1710
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "The bytes are no valid text in {} – not applied."
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 #: src/tools_ui.rs:270
 #, rust-format
 msgid "{} Byte"

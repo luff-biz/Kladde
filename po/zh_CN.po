@@ -1540,7 +1540,7 @@ msgstr "激活"
 
 #: src/docpanel.rs:204
 #: src/editor.rs:265
-#: src/hexview.rs:946
+#: src/hexview.rs:953
 #: src/menus.rs:261
 msgid "Speichern"
 msgstr "保存"
@@ -2050,7 +2050,7 @@ msgstr "以文本打开(_T)"
 #: src/fileio.rs:589
 #: src/fileio.rs:596
 #: src/fileio.rs:622
-#: src/hexview.rs:1134
+#: src/hexview.rs:1141
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "无法打开文件"
 
@@ -2112,7 +2112,7 @@ msgstr " ——有未保存的更改"
 #: src/fileio.rs:1029
 #: src/fileio.rs:1166
 #: src/fileio.rs:957
-#: src/hexview.rs:1359
+#: src/hexview.rs:1366
 msgid "_Überschreiben"
 msgstr "覆盖(_O)"
 
@@ -2157,8 +2157,8 @@ msgid "Speicherort nicht erreichbar"
 msgstr "无法访问该位置"
 
 #: src/fileio.rs:1158
-#: src/hexview.rs:1355
-#: src/hexview.rs:1368
+#: src/hexview.rs:1362
+#: src/hexview.rs:1375
 msgid "Datei wurde außerhalb geändert"
 msgstr "文件已在外部被更改"
 
@@ -2168,22 +2168,22 @@ msgid "Speichern fehlgeschlagen"
 msgstr "保存失败"
 
 #: src/fileio.rs:1236
-#: src/hexview.rs:1476
+#: src/hexview.rs:1492
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "创建备份时超时"
 
 #: src/fileio.rs:1241
-#: src/hexview.rs:1376
+#: src/hexview.rs:1383
 msgid "Sicherung nicht möglich"
 msgstr "无法备份"
 
 #: src/fileio.rs:1243
-#: src/hexview.rs:1377
+#: src/hexview.rs:1384
 msgid "_Ohne Sicherung speichern"
 msgstr "不备份直接保存(_S)"
 
 #: src/fileio.rs:1263
-#: src/hexview.rs:1462
+#: src/hexview.rs:1478
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "写入超时——该位置无响应"
 
@@ -2196,7 +2196,7 @@ msgid "Alle Änderungen speichern?"
 msgstr "要保存所有更改吗？"
 
 #: src/fileio.rs:1317
-#: src/hexview.rs:1579
+#: src/hexview.rs:1595
 #: src/macros.rs:400
 #: src/mcp_tools.rs:678
 msgid "_Speichern"
@@ -2908,244 +2908,249 @@ msgstr "Through the Model Context Protocol an AI assistant can work with Kladde+
 msgid "Der Assistent sieht nur freigegebene Ordner und offene Tabs. Er kann nicht ausführen, keine Makros abspielen, nicht in Dateien ersetzen und keine Sitzungen laden."
 msgstr "The assistant only sees shared folders and open tabs. It can't run commands, play macros, replace in files or load sessions."
 
-#: src/hexview.rs:368
+#: src/hexview.rs:371
 msgid "Das Dokument wurde inzwischen geändert – die Bytes der Hex-Ansicht sind veraltet. Nicht übernommen."
 msgstr "文档在此期间已更改——十六进制视图中的字节已过时。未应用。"
 
-#: src/hexview.rs:369
+#: src/hexview.rs:372
 msgid "Die Datei wurde außerhalb geändert, seit die Hex-Ansicht sie gelesen hat. Nicht gespeichert."
 msgstr "十六进制视图读取文件后，文件已在外部被更改。未保存。"
 
-#: src/hexview.rs:370
+#: src/hexview.rs:373
 msgid "Die Datei gibt es nicht mehr. Nicht gespeichert."
 msgstr "文件已不存在。未保存。"
 
-#: src/hexview.rs:372
+#: src/hexview.rs:375
 msgid "Ein anderes Programm hat die Datei inzwischen durch eine neue ersetzt (neu gespeichert). Nicht gespeichert."
 msgstr "另一个程序在此期间已用新文件替换了该文件（重新保存）。未保存。"
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 msgid " · geändert"
 msgstr " · 已更改"
 
-#: src/hexview.rs:1083
-#: src/hexview.rs:1339
-#: src/hexview.rs:687
-#: src/hexview.rs:705
+#: src/hexview.rs:1090
+#: src/hexview.rs:1346
+#: src/hexview.rs:692
+#: src/hexview.rs:711
 msgid "Hex-Ansicht"
 msgstr "十六进制视图"
 
-#: src/hexview.rs:719
+#: src/hexview.rs:725
 msgid "Die Datei gibt es nicht mehr."
 msgstr "文件已不存在。"
 
-#: src/hexview.rs:736
+#: src/hexview.rs:742
 msgid "Bytes"
 msgstr "字节"
 
-#: src/hexview.rs:750
+#: src/hexview.rs:756
 msgid "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "文档在此期间已更改——这些字节已过时。"
 
-#: src/hexview.rs:751
+#: src/hexview.rs:757
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "文件在此期间已更改——这些字节已过时。"
 
-#: src/hexview.rs:1350
-#: src/hexview.rs:1358
-#: src/hexview.rs:1371
-#: src/hexview.rs:1379
+#: src/hexview.rs:1357
+#: src/hexview.rs:1365
+#: src/hexview.rs:1378
+#: src/hexview.rs:1386
 msgid "_Neu einlesen"
 msgstr "重新读取(_R)"
 
-#: src/hexview.rs:759
+#: src/hexview.rs:765
 msgid "Geänderte Bytes einer Datei werden nicht notfallgesichert – bei einem Absturz gehen sie verloren. Bald speichern."
 msgstr "文件中已更改的字节没有紧急副本——崩溃时会丢失。请尽快保存。"
 
-#: src/hexview.rs:907
-#: src/hexview.rs:908
+#: src/hexview.rs:914
+#: src/hexview.rs:915
 msgid "Bytes je Zeile"
 msgstr "每行字节数"
 
-#: src/hexview.rs:923
-#: src/hexview.rs:925
+#: src/hexview.rs:930
+#: src/hexview.rs:932
 msgid "Rückgängig (Strg+Z)"
 msgstr "撤销（Ctrl+Z）"
 
-#: src/hexview.rs:924
-#: src/hexview.rs:926
+#: src/hexview.rs:931
+#: src/hexview.rs:933
 msgid "Wiederholen (Strg+Umschalt+Z)"
 msgstr "重做（Ctrl+Shift+Z）"
 
-#: src/hexview.rs:945
+#: src/hexview.rs:952
 msgid "Übernehmen"
 msgstr "应用"
 
-#: src/hexview.rs:959
+#: src/hexview.rs:966
 msgid "Gehe zu Offset (z. B. 1024 oder 0x400)"
 msgstr "转到偏移量（例如 1024 或 0x400）"
 
-#: src/hexview.rs:960
+#: src/hexview.rs:967
 msgid "Bytefolge suchen (de ad be ef oder \"Text\")"
 msgstr "搜索字节序列（de ad be ef 或 \"文本\"）"
 
-#: src/hexview.rs:961
+#: src/hexview.rs:968
 msgid "Gehe zu Offset"
 msgstr "转到偏移量"
 
-#: src/hexview.rs:962
+#: src/hexview.rs:969
 msgid "Bytefolge suchen"
 msgstr "搜索字节序列"
 
-#: src/hexview.rs:977
+#: src/hexview.rs:984
 msgid "Ungültige Bytefolge (Paare von Hex-Ziffern oder \"Text\")"
 msgstr "无效的字节序列（成对的十六进制数字或 \"文本\"）"
 
-#: src/hexview.rs:980
+#: src/hexview.rs:987
 msgid "Bytefolge nicht gefunden"
 msgstr "未找到字节序列"
 
-#: src/hexview.rs:986
-#: src/hexview.rs:988
+#: src/hexview.rs:993
+#: src/hexview.rs:995
 msgid "Byte einfügen (Einfg)"
 msgstr "插入一个字节（Insert）"
 
-#: src/hexview.rs:987
-#: src/hexview.rs:989
+#: src/hexview.rs:994
+#: src/hexview.rs:996
 msgid "Byte löschen (Entf)"
 msgstr "删除该字节（Delete）"
 
-#: src/hexview.rs:1035
+#: src/hexview.rs:1042
 msgid "Änderungen verwerfen?"
 msgstr "要丢弃更改吗？"
 
-#: src/hexview.rs:1036
+#: src/hexview.rs:1043
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "更改的字节尚未应用或保存。"
 
-#: src/hexview.rs:1037
-#: src/hexview.rs:1578
+#: src/hexview.rs:1044
+#: src/hexview.rs:1594
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "丢弃(_D)"
 
-#: src/hexview.rs:1162
+#: src/hexview.rs:1169
 msgid "Die Bytes werden gerade übernommen."
 msgstr "正在应用字节。"
 
-#: src/hexview.rs:1209
-#: src/hexview.rs:1616
+#: src/hexview.rs:1216
+#: src/hexview.rs:1632
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "文档已不再打开"
 
-#: src/hexview.rs:1214
+#: src/hexview.rs:1221
 msgid "Übernehmen wird vorbereitet …"
 msgstr "正在准备应用 …"
 
-#: src/hexview.rs:1220
+#: src/hexview.rs:1227
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "在此期间文档或字节已更改——未应用。请重试。"
 
-#: src/hexview.rs:1280
-#: src/hexview.rs:1649
+#: src/hexview.rs:1287
+#: src/hexview.rs:1665
 msgid "Bytes übernommen"
 msgstr "已应用字节"
 
-#: src/hexview.rs:1347
+#: src/hexview.rs:1354
 msgid "Dokument inzwischen geändert"
 msgstr "文档在此期间已更改"
 
-#: src/hexview.rs:1351
+#: src/hexview.rs:1358
 msgid "_Trotzdem übernehmen"
 msgstr "仍然应用(_A)"
 
-#: src/hexview.rs:1363
+#: src/hexview.rs:1370
 msgid "Datei gibt es nicht mehr"
 msgstr "文件已不存在"
 
-#: src/hexview.rs:1364
+#: src/hexview.rs:1371
 msgid "Neu _anlegen"
 msgstr "重新创建(_C)"
 
-#: src/hexview.rs:1379
+#: src/hexview.rs:1386
 msgid "Datei wurde ersetzt"
 msgstr "文件已被替换"
 
-#: src/hexview.rs:1382
+#: src/hexview.rs:1389
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "十六进制视图读取字节后，文档已被更改。“重新读取”获取新状态（此处的更改将丢失）；“仍然应用”用这些字节替换整个文本（文档中的更改将丢失——在文档中按 Ctrl+Z 可找回）。"
 
-#: src/hexview.rs:1424
-#: src/hexview.rs:1629
+#: src/hexview.rs:1431
+#: src/hexview.rs:1645
 msgid "Keine Änderungen"
 msgstr "没有更改"
 
-#: src/hexview.rs:1428
+#: src/hexview.rs:1435
 msgid "Die Datei wird gerade gespeichert."
 msgstr "正在保存文件。"
 
-#: src/hexview.rs:1574
+#: src/hexview.rs:1590
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "保存十六进制视图的更改吗？"
 
-#: src/hexview.rs:1671
+#: src/hexview.rs:1687
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "这些字节包含空字节——未作为文本应用。"
 
-#: src/hexview.rs:371
+#: src/hexview.rs:374
 #, rust-format
 msgid "An der Stelle der Datei steht jetzt eine andere („{t}“) – eine Verknüpfung oder eine ersetzte Datei. Nicht gespeichert."
 msgstr "文件所在位置现在是另一个文件（“{t}”）——一个链接或被替换的文件。未保存。"
 
-#: src/hexview.rs:373
+#: src/hexview.rs:376
 #, rust-format
 msgid "Vor dem Speichern sollte die Datei gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "保存前应备份文件，但备份失败：\n\n{e}\n\n不备份直接保存吗？"
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 #, rust-format
 msgid "Offset {c} (0x{c:X}) · Wert {val} · {bytes}{}"
 msgstr "偏移 {c} (0x{c:X}) · 值 {val} · {bytes}{}"
 
-#: src/hexview.rs:1083
-#: src/hexview.rs:687
+#: src/hexview.rs:1090
+#: src/hexview.rs:692
 #, rust-format
 msgid "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgstr "无法将文本写为 {} 中的字节：{e:?}"
 
-#: src/hexview.rs:741
+#: src/hexview.rs:747
 #, rust-format
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1450
+#: src/hexview.rs:1460
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "已保存：{}"
 
-#: src/hexview.rs:1489
-#: src/hexview.rs:1506
+#: src/hexview.rs:1465
+#, rust-format
+msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
+msgstr "已保存：{}——保存期间所做的更改尚未保存"
+
+#: src/hexview.rs:1505
+#: src/hexview.rs:1522
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "“{}”受写保护（没有写入权限）——未保存。"
 
-#: src/hexview.rs:1491
+#: src/hexview.rs:1507
 #, rust-format
 msgid "„{}“ wurde nicht gespeichert: {}"
 msgstr "“{}”未保存：{}"
 
-#: src/hexview.rs:1571
+#: src/hexview.rs:1587
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "否则已更改的字节会丢失。\n\n{}"
 
-#: src/hexview.rs:1669
-#: src/hexview.rs:1694
+#: src/hexview.rs:1685
+#: src/hexview.rs:1710
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "这些字节在 {} 中不是有效文本——未应用。"
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 #: src/tools_ui.rs:270
 #, rust-format
 msgid "{} Byte"

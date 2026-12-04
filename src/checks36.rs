@@ -104,6 +104,7 @@ pub fn round36_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r36: part {part}");
     let s = match part.as_str() {
         "reload" => reload(),
+        "filerace" => filerace(),
         _ => VecDeque::new(),
     };
     go(
@@ -164,6 +165,50 @@ fn reload() -> VecDeque<S> {
         let shown = crate::fileio::logged().join("\n");
         check("1-no-internal-marker-shown", !shown.contains('\u{1}'), format!("{} dialogs logged", crate::fileio::logged().len()));
         close_dialogs(ed);
+        W::Ms(10)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #2
+fn filerace() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let p = dir().join("big.bin");
+        let v: Vec<u8> = (0..80 * 1024 * 1024u32).map(|i| (i % 251) as u8).collect();
+        std::fs::write(&p, &v).unwrap();
+        let _ = crate::hexview::open_path(ed, &p);
+        W::Until(Box::new(|| crate::hexview::last().is_some()), 30000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let h = crate::hexview::last().unwrap();
+        h.set_cursor(10);
+        h.put(0xEE);
+        set_flag(0);
+        crate::hexview::commit_with_then(ed, &h, crate::hexview::Allow::default(), |ok| set_flag(if ok { 1 } else { 2 }));
+        // typed while the file is written
+        h.set_cursor(20);
+        h.put(0xDD);
+        W::Until(Box::new(|| flag() != 0), 60000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let h = crate::hexview::last().unwrap();
+        let disk = std::fs::read(dir().join("big.bin")).unwrap();
+        let ok = disk[10] == 0xEE && h.modified.get() && !crate::hexview::unsaved(None).is_empty();
+        check("2-typing-while-saving-stays-modified", ok, format!("disk[10]={:02x} disk[20]={:02x} hex modified {} unsaved {}", disk[10], disk[20], h.modified.get(), crate::hexview::unsaved(None).len()));
+        close_dialogs(ed);
+        // saving again writes the byte typed meanwhile
+        set_flag(0);
+        crate::hexview::commit_with_then(ed, &h, crate::hexview::Allow::default(), |ok| set_flag(if ok { 1 } else { 2 }));
+        W::Until(Box::new(|| flag() != 0), 60000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let h = crate::hexview::last().unwrap();
+        let disk = std::fs::read(dir().join("big.bin")).unwrap();
+        check("2-saving-again-writes-it", disk[20] == 0xDD && !h.modified.get(), format!("disk[20]={:02x} modified {}", disk[20], h.modified.get()));
+        close_dialogs(ed);
+        hexes_close();
+        let _ = std::fs::remove_file(dir().join("big.bin"));
         W::Ms(10)
     }));
     s

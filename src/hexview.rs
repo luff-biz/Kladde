@@ -328,6 +328,9 @@ pub struct Hex {
     file_stamp: Cell<Option<(i64, u64)>>,
     /// (N9) a file is being written right now
     saving: Cell<bool>,
+    /// Issues #2, #3: counts every change of the bytes (edit, undo, redo, reading
+    /// again) – a save or an „Übernehmen“ that ran meanwhile knows its bytes are old
+    edits: Cell<u64>,
     /// (N3) the hint of a file window: unsaved bytes have no emergency copy
     no_rescue: gtk::Label,
 }
@@ -517,6 +520,7 @@ impl Hex {
 
     /// Applies one change (and notes it for undo when `record`).
     fn apply(&self, op: Op, record: bool) {
+        self.edits.set(self.edits.get() + 1);
         self.ensure_index();
         let at = match op {
             Op::Put { at, old, new } => {
@@ -678,6 +682,7 @@ impl Hex {
                 match crate::textio::encode(&d.text(), d.encoding.get(), d.bom.get()) {
                     Ok(b) => {
                         *self.bytes.borrow_mut() = b;
+                        self.edits.set(self.edits.get() + 1);
                         self.gen.set(d.generation());
                         self.fmt.set(Some(fmt_of(&d)));
                         self.loaded();
@@ -695,6 +700,7 @@ impl Hex {
                     match r {
                         Ok((bytes, real, stamp, id)) => {
                             *h.bytes.borrow_mut() = bytes;
+                            h.edits.set(h.edits.get() + 1);
                             *h.file_real.borrow_mut() = Some(real);
                             h.file_stamp.set(Some(stamp));
                             h.file_id.set(Some(id));
@@ -793,6 +799,7 @@ fn open_window(ed: &Rc<Editor>, title: &str, bytes: Vec<u8>, source: Source) -> 
         file_id: Cell::new(None),
         file_stamp: Cell::new(None),
         saving: Cell::new(false),
+        edits: Cell::new(0),
         no_rescue: no_rescue.clone(),
     });
     {
@@ -1428,6 +1435,8 @@ fn commit_file(ed: &Rc<Editor>, h: &Rc<Hex>, allow: Allow, done: Box<dyn FnOnce(
         done(Err(Problem::Fail(crate::i18n::t("Die Datei wird gerade gespeichert.").to_string())));
         return;
     }
+    // (issue #2) what is written is the bytes of this generation
+    let edits0 = h.edits.get();
     let p = p.clone();
     let known = h.file_real.borrow().clone().unwrap_or_else(|| p.clone());
     let (known_id, known_stamp) = (h.file_id.get(), h.file_stamp.get());
@@ -1445,9 +1454,16 @@ fn commit_file(ed: &Rc<Editor>, h: &Rc<Hex>, allow: Allow, done: Box<dyn FnOnce(
                 h.file_stamp.set(facts.map(|f| f.0));
                 h.file_id.set(facts.map(|f| f.1));
                 *h.file_real.borrow_mut() = Some(real);
-                h.loaded();
-                h.update_status();
-                done(Ok(crate::tr!("Gespeichert: {}", p.display())));
+                if h.edits.get() == edits0 {
+                    h.loaded();
+                    h.update_status();
+                    done(Ok(crate::tr!("Gespeichert: {}", p.display())));
+                } else {
+                    // (issue #2) typed while it was written: those bytes are not on
+                    // disk yet – the window stays „geändert“, its undo stays
+                    h.update_status();
+                    done(Ok(crate::tr!("Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert", p.display())));
+                }
             }
             Err(e) => done(Err(e)),
         }

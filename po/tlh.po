@@ -1548,7 +1548,7 @@ msgstr "yIQapmoH"
 
 #: src/docpanel.rs:204
 #: src/editor.rs:265
-#: src/hexview.rs:946
+#: src/hexview.rs:953
 #: src/menus.rs:261
 msgid "Speichern"
 msgstr "yIpol"
@@ -2058,7 +2058,7 @@ msgstr "_ghItlh mIw yIpoSmoH"
 #: src/fileio.rs:589
 #: src/fileio.rs:596
 #: src/fileio.rs:622
-#: src/hexview.rs:1134
+#: src/hexview.rs:1141
 msgid "Datei konnte nicht geöffnet werden"
 msgstr "De'wI' teywI' poSmoHlaHbe'lu'"
 
@@ -2120,7 +2120,7 @@ msgstr " – choHmey pollu'be'bogh ghaj"
 #: src/fileio.rs:1029
 #: src/fileio.rs:1166
 #: src/fileio.rs:957
-#: src/hexview.rs:1359
+#: src/hexview.rs:1366
 msgid "_Überschreiben"
 msgstr "yI_ghIQ"
 
@@ -2165,8 +2165,8 @@ msgid "Speicherort nicht erreichbar"
 msgstr "Daq naw'laHbe'lu'"
 
 #: src/fileio.rs:1158
-#: src/hexview.rs:1355
-#: src/hexview.rs:1368
+#: src/hexview.rs:1362
+#: src/hexview.rs:1375
 msgid "Datei wurde außerhalb geändert"
 msgstr "Hur De'wI' teywI' choHlu'pu'"
 
@@ -2176,22 +2176,22 @@ msgid "Speichern fehlgeschlagen"
 msgstr "pol luj"
 
 #: src/fileio.rs:1236
-#: src/hexview.rs:1476
+#: src/hexview.rs:1492
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "ngeQ chenmoHtaHvIS poH natlhlu'"
 
 #: src/fileio.rs:1241
-#: src/hexview.rs:1376
+#: src/hexview.rs:1383
 msgid "Sicherung nicht möglich"
 msgstr "ngeQ chenmoHlaHbe'lu'"
 
 #: src/fileio.rs:1243
-#: src/hexview.rs:1377
+#: src/hexview.rs:1384
 msgid "_Ohne Sicherung speichern"
 msgstr "ngeQ Hutlh _yIpol"
 
 #: src/fileio.rs:1263
-#: src/hexview.rs:1462
+#: src/hexview.rs:1478
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "ghItlhtaHvIS poH natlhlu' – Daq jangbe'"
 
@@ -2204,7 +2204,7 @@ msgid "Alle Änderungen speichern?"
 msgstr "choHmey Hoch yIpol'a'?"
 
 #: src/fileio.rs:1317
-#: src/hexview.rs:1579
+#: src/hexview.rs:1595
 #: src/macros.rs:400
 #: src/mcp_tools.rs:678
 msgid "_Speichern"
@@ -2920,244 +2920,249 @@ msgstr "Through the Model Context Protocol an AI assistant can work with Kladde+
 msgid "Der Assistent sieht nur freigegebene Ordner und offene Tabs. Er kann nicht ausführen, keine Makros abspielen, nicht in Dateien ersetzen und keine Sitzungen laden."
 msgstr "The assistant only sees shared folders and open tabs. It can't run commands, play macros, replace in files or load sessions."
 
-#: src/hexview.rs:368
+#: src/hexview.rs:371
 msgid "Das Dokument wurde inzwischen geändert – die Bytes der Hex-Ansicht sind veraltet. Nicht übernommen."
 msgstr "ret ghItlh choHlu'pu' – hex legh 'otlhmey ngo'. lo'be'lu'."
 
-#: src/hexview.rs:369
+#: src/hexview.rs:372
 msgid "Die Datei wurde außerhalb geändert, seit die Hex-Ansicht sie gelesen hat. Nicht gespeichert."
 msgstr "hex legh laDpu'DI' Hur De'wI' teywI' choHlu'pu'. pollu'be'."
 
-#: src/hexview.rs:370
+#: src/hexview.rs:373
 msgid "Die Datei gibt es nicht mehr. Nicht gespeichert."
 msgstr "DaH De'wI' teywI' tu'lu'be'. pollu'be'."
 
-#: src/hexview.rs:372
+#: src/hexview.rs:375
 msgid "Ein anderes Programm hat die Datei inzwischen durch eine neue ersetzt (neu gespeichert). Nicht gespeichert."
 msgstr "De'wI' teywI' yItlh latlh ghun. ta' DIvI'. ta'be'."
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 msgid " · geändert"
 msgstr " · choHlu'"
 
-#: src/hexview.rs:1083
-#: src/hexview.rs:1339
-#: src/hexview.rs:687
-#: src/hexview.rs:705
+#: src/hexview.rs:1090
+#: src/hexview.rs:1346
+#: src/hexview.rs:692
+#: src/hexview.rs:711
 msgid "Hex-Ansicht"
 msgstr "hex legh"
 
-#: src/hexview.rs:719
+#: src/hexview.rs:725
 msgid "Die Datei gibt es nicht mehr."
 msgstr "DaH De'wI' teywI' tu'lu'be'."
 
-#: src/hexview.rs:736
+#: src/hexview.rs:742
 msgid "Bytes"
 msgstr "'otlhmey"
 
-#: src/hexview.rs:750
+#: src/hexview.rs:756
 msgid "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "ret ghItlh choHlu'pu' – 'otlhmeyvam ngo'."
 
-#: src/hexview.rs:751
+#: src/hexview.rs:757
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "ret De'wI' teywI' choHlu'pu' – 'otlhmeyvam ngo'."
 
-#: src/hexview.rs:1350
-#: src/hexview.rs:1358
-#: src/hexview.rs:1371
-#: src/hexview.rs:1379
+#: src/hexview.rs:1357
+#: src/hexview.rs:1365
+#: src/hexview.rs:1378
+#: src/hexview.rs:1386
 msgid "_Neu einlesen"
 msgstr "_yIlaDqa'"
 
-#: src/hexview.rs:759
+#: src/hexview.rs:765
 msgid "Geänderte Bytes einer Datei werden nicht notfallgesichert – bei einem Absturz gehen sie verloren. Bald speichern."
 msgstr "De'wI' teywI' Hex choHmey toDbe'lu' – Qapbe'chugh luchIlmoH. tugh yIpol."
 
-#: src/hexview.rs:907
-#: src/hexview.rs:908
+#: src/hexview.rs:914
+#: src/hexview.rs:915
 msgid "Bytes je Zeile"
 msgstr "tlhegh wa' 'otlh mI'"
 
-#: src/hexview.rs:923
-#: src/hexview.rs:925
+#: src/hexview.rs:930
+#: src/hexview.rs:932
 msgid "Rückgängig (Strg+Z)"
 msgstr "yIchel (Ctrl+Z)"
 
-#: src/hexview.rs:924
-#: src/hexview.rs:926
+#: src/hexview.rs:931
+#: src/hexview.rs:933
 msgid "Wiederholen (Strg+Umschalt+Z)"
 msgstr "yInIDqa' (Ctrl+Shift+Z)"
 
-#: src/hexview.rs:945
+#: src/hexview.rs:952
 msgid "Übernehmen"
 msgstr "yIlo'"
 
-#: src/hexview.rs:959
+#: src/hexview.rs:966
 msgid "Gehe zu Offset (z. B. 1024 oder 0x400)"
 msgstr "Daq yIghoS (1024 pagh 0x400)"
 
-#: src/hexview.rs:960
+#: src/hexview.rs:967
 msgid "Bytefolge suchen (de ad be ef oder \"Text\")"
 msgstr "'otlh tlhegh yInej (de ad be ef pagh \"ghItlh\")"
 
-#: src/hexview.rs:961
+#: src/hexview.rs:968
 msgid "Gehe zu Offset"
 msgstr "Daq yIghoS"
 
-#: src/hexview.rs:962
+#: src/hexview.rs:969
 msgid "Bytefolge suchen"
 msgstr "'otlh tlhegh yInej"
 
-#: src/hexview.rs:977
+#: src/hexview.rs:984
 msgid "Ungültige Bytefolge (Paare von Hex-Ziffern oder \"Text\")"
 msgstr "'otlh tlhegh muj (hex mI' cha'mey pagh \"ghItlh\")"
 
-#: src/hexview.rs:980
+#: src/hexview.rs:987
 msgid "Bytefolge nicht gefunden"
 msgstr "'otlh tlhegh tu'lu'be'"
 
-#: src/hexview.rs:986
-#: src/hexview.rs:988
+#: src/hexview.rs:993
+#: src/hexview.rs:995
 msgid "Byte einfügen (Einfg)"
 msgstr "'otlh yI'el (Insert)"
 
-#: src/hexview.rs:987
-#: src/hexview.rs:989
+#: src/hexview.rs:994
+#: src/hexview.rs:996
 msgid "Byte löschen (Entf)"
 msgstr "'otlh yIQaw' (Delete)"
 
-#: src/hexview.rs:1035
+#: src/hexview.rs:1042
 msgid "Änderungen verwerfen?"
 msgstr "choHmey yIwoD'a'?"
 
-#: src/hexview.rs:1036
+#: src/hexview.rs:1043
 msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "'otlhmey choHlu'pu'bogh lo'be'lu', pollu'be' je."
 
-#: src/hexview.rs:1037
-#: src/hexview.rs:1578
+#: src/hexview.rs:1044
+#: src/hexview.rs:1594
 #: src/projects.rs:407
 msgid "_Verwerfen"
 msgstr "yI_woD"
 
-#: src/hexview.rs:1162
+#: src/hexview.rs:1169
 msgid "Die Bytes werden gerade übernommen."
 msgstr "DaH Hex choHmey lulo'."
 
-#: src/hexview.rs:1209
-#: src/hexview.rs:1616
+#: src/hexview.rs:1216
+#: src/hexview.rs:1632
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "DaH ghItlh poSmoHlu'be'"
 
-#: src/hexview.rs:1214
+#: src/hexview.rs:1221
 msgid "Übernehmen wird vorbereitet …"
 msgstr "lo'meH ghuHmoH …"
 
-#: src/hexview.rs:1220
+#: src/hexview.rs:1227
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "qechmey pagh Hex choHmey choHlu' – lo'be'lu'. yInIDqa'."
 
-#: src/hexview.rs:1280
-#: src/hexview.rs:1649
+#: src/hexview.rs:1287
+#: src/hexview.rs:1665
 msgid "Bytes übernommen"
 msgstr "'otlhmey lo'lu'"
 
-#: src/hexview.rs:1347
+#: src/hexview.rs:1354
 msgid "Dokument inzwischen geändert"
 msgstr "ret ghItlh choHlu'pu'"
 
-#: src/hexview.rs:1351
+#: src/hexview.rs:1358
 msgid "_Trotzdem übernehmen"
 msgstr "yIlo' _vaj"
 
-#: src/hexview.rs:1363
+#: src/hexview.rs:1370
 msgid "Datei gibt es nicht mehr"
 msgstr "DaH De'wI' teywI' tu'lu'be'"
 
-#: src/hexview.rs:1364
+#: src/hexview.rs:1371
 msgid "Neu _anlegen"
 msgstr "yI_chenqa'moH"
 
-#: src/hexview.rs:1379
+#: src/hexview.rs:1386
 msgid "Datei wurde ersetzt"
 msgstr "De'wI' teywI' tamlu'pu'"
 
-#: src/hexview.rs:1382
+#: src/hexview.rs:1389
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "hex legh 'otlhmey laDpu'DI' ghItlh choHlu'pu'. \"yIlaDqa'\" Dotlh chu' qem (naDev choHmey luj); \"yIlo' vaj\" ghItlh Hoch 'otlhmeyvam tam (ghItlh choHmey luj – ghItlh Daq Ctrl+Z lo'DI' cheghqa')."
 
-#: src/hexview.rs:1424
-#: src/hexview.rs:1629
+#: src/hexview.rs:1431
+#: src/hexview.rs:1645
 msgid "Keine Änderungen"
 msgstr "pagh choHmey"
 
-#: src/hexview.rs:1428
+#: src/hexview.rs:1435
 msgid "Die Datei wird gerade gespeichert."
 msgstr "DaH De'wI' teywI' pollu'."
 
-#: src/hexview.rs:1574
+#: src/hexview.rs:1590
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Hex choHmey DapolneS'a'?"
 
-#: src/hexview.rs:1671
+#: src/hexview.rs:1687
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "pagh 'otlhmey ngaS 'otlhmey – ghItlh mIw lo'be'lu'."
 
-#: src/hexview.rs:371
+#: src/hexview.rs:374
 #, rust-format
 msgid "An der Stelle der Datei steht jetzt eine andere („{t}“) – eine Verknüpfung oder eine ersetzte Datei. Nicht gespeichert."
 msgstr "DaH De'wI' teywI' Daq latlh De'wI' teywI' tu'lu' (\"{t}\") – rarwI' pagh De'wI' teywI' tamlu'pu'bogh. pollu'be'."
 
-#: src/hexview.rs:373
+#: src/hexview.rs:376
 #, rust-format
 msgid "Vor dem Speichern sollte die Datei gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "polpa' De'wI' teywI' toDnIS, Qapbe':\n\n{e}\n\ntoDbe'ghach yIpol'a'?"
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 #, rust-format
 msgid "Offset {c} (0x{c:X}) · Wert {val} · {bytes}{}"
 msgstr "Daq {c} (0x{c:X}) · mI' {val} · {bytes}{}"
 
-#: src/hexview.rs:1083
-#: src/hexview.rs:687
+#: src/hexview.rs:1090
+#: src/hexview.rs:692
 #, rust-format
 msgid "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgstr "{} Daq ghItlh 'otlhmey mIw ghItlhlaHbe'lu': {e:?}"
 
-#: src/hexview.rs:741
+#: src/hexview.rs:747
 #, rust-format
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1450
+#: src/hexview.rs:1460
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "pollu': {}"
 
-#: src/hexview.rs:1489
-#: src/hexview.rs:1506
+#: src/hexview.rs:1465
+#, rust-format
+msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
+msgstr "pollu': {} – pollu'taHvIS choHmey pollu'be'."
+
+#: src/hexview.rs:1505
+#: src/hexview.rs:1522
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "\"{}\" ghItlh botlu' (ghItlh chaw' tu'lu'be') – pollu'be'."
 
-#: src/hexview.rs:1491
+#: src/hexview.rs:1507
 #, rust-format
 msgid "„{}“ wurde nicht gespeichert: {}"
 msgstr "\"{}\" pollu'be': {}"
 
-#: src/hexview.rs:1571
+#: src/hexview.rs:1587
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "pagh Hex choHmey luchIl.\n\n{}"
 
-#: src/hexview.rs:1669
-#: src/hexview.rs:1694
+#: src/hexview.rs:1685
+#: src/hexview.rs:1710
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "{} Daq 'otlhmey ghItlh lugh ghaHbe' – lo'be'lu'."
 
-#: src/hexview.rs:410
+#: src/hexview.rs:413
 #: src/tools_ui.rs:270
 #, rust-format
 msgid "{} Byte"
