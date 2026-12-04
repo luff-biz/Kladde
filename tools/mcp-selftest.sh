@@ -34,7 +34,13 @@ if runtime:
         finally:
             s.close()
 
-tmp = tempfile.mkdtemp(prefix="kladde-mcp-test-")
+# Inside tools/isolated.sh the run's own runtime folder (/tmp/kl.XXXXXX, removed
+# at its end) holds it: the socket path must stay below 108 bytes, and MCP blocks
+# every path with a hidden folder – TMPDIR of the checks lies under ~/.cache, so
+# the editor could not bind the socket there and the self test ended with a
+# traceback. Elsewhere the normal temporary folder.
+rt = os.environ.get("XDG_RUNTIME_DIR", "")
+tmp = tempfile.mkdtemp(prefix="kmt-", dir=rt if os.path.basename(rt).startswith("kl.") and rt.startswith("/tmp/") else None)
 # Korrekturrunde M (N4): the folder (config, data, 33 MB test files) goes at the end
 import atexit, shutil
 atexit.register(shutil.rmtree, tmp, True)

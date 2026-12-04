@@ -243,6 +243,8 @@ echo "SESSION done"
 timeout --foreground -k5 250 tools/isolated.sh sh tools/check-run15.sh > .tmp/r_RUN15PROC.log 2>&1
 echo "RUN15PROC done"
 timeout --foreground -k5 250 tools/isolated.sh sh tools/mcp-selftest.sh 2>&1 | head -c 20M > .tmp/r_MCPSELF.log
+# (a self test that ends without its summary – a traceback – is a failure too)
+grep -q "^ALL PASSED" .tmp/r_MCPSELF.log || echo "mcp-selftest: FAIL (no ALL PASSED)" >> .tmp/r_MCPSELF.log
 echo "MCPSELF done"
 timeout --foreground -k5 250 tools/isolated.sh sh tools/check-open17.sh 2>&1 | head -c 20M > .tmp/r_OPEN17.log
 echo "OPEN17 done"
