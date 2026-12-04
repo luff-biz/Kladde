@@ -127,3 +127,17 @@ fn i14_save_bytes_refuses_a_write_protected_file() {
     std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o644)).unwrap();
     let _ = std::fs::remove_dir_all(&d);
 }
+
+/// Issue #15: "$&" in a regex replacement is the whole match (Notepad++/Boost),
+/// "$$&" stays a literal "$&".
+#[test]
+fn i15_dollar_ampersand_is_the_whole_match() {
+    use crate::searchcore::dollar_refs;
+    assert_eq!(dollar_refs("<$&>"), "<\\0>");
+    assert_eq!(dollar_refs("$&-$1-$0"), "\\0-\\1-\\0");
+    assert_eq!(dollar_refs("$$&"), "$&");
+    // the expansion with GRegex: "a1b22" with \d+ → "a<1>b<22>"
+    let re = gtk::glib::Regex::new("\\d+", gtk::glib::RegexCompileFlags::empty(), gtk::glib::RegexMatchFlags::empty()).unwrap().unwrap();
+    let out = re.replace("a1b22", 0, &dollar_refs("<$&>"), gtk::glib::RegexMatchFlags::empty()).unwrap();
+    assert_eq!(out.as_str(), "a<1>b<22>");
+}

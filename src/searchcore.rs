@@ -178,7 +178,8 @@ pub fn newline_escapes(p: &str) -> String {
 }
 
 /// "$1" … "$9", "${name}" in a regex replacement as GRegex's "\1", "\g<name>";
-/// "$$" is a "$" (round 20: like Notepad++, both forms work).
+/// "$$" is a "$" (round 20: like Notepad++, both forms work); issue #15: "$&"
+/// is the whole match like "$0" (Notepad++/Boost).
 pub fn dollar_refs(r: &str) -> String {
     let c: Vec<char> = r.chars().collect();
     let mut out = String::with_capacity(r.len());
@@ -207,6 +208,11 @@ pub fn dollar_refs(r: &str) -> String {
             }
             '$' if c.get(i + 1) == Some(&'$') => {
                 out.push('$');
+                i += 2;
+                continue;
+            }
+            '$' if c.get(i + 1) == Some(&'&') => {
+                out.push_str("\\0");
                 i += 2;
                 continue;
             }
