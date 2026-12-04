@@ -908,9 +908,14 @@ pub(crate) fn set_search_state(ed: &Rc<Editor>, find: &str, regex: bool, case: b
     if ed.search_dotall.get() != dotall {
         ed.actions.change_action_state("search-dotall", &dotall.to_variant());
     }
-    // the delayed "search-changed" of this text must not search incrementally
-    *ed.search_set_by_program.borrow_mut() = Some(find.to_string());
-    ed.search_entry.set_text(find);
+    // the delayed "search-changed" of this text must not search incrementally.
+    // Issue #26: GTK's set_text deletes and inserts even the same text (two
+    // "search-changed", the second searched and moved the selection to the next
+    // match, so the next playback skipped one) – the same text stays untouched
+    if ed.search_entry.text().as_str() != find {
+        *ed.search_set_by_program.borrow_mut() = Some(find.to_string());
+        ed.search_entry.set_text(find);
+    }
     ed.apply_search_text();
 }
 

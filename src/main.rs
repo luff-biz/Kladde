@@ -563,7 +563,9 @@ fn show(ed: &Rc<Editor>) {
     if ed.screenshot_mode {
         // the picture window ignores keyboard and mouse: should the desktop give it
         // the focus anyway, typing meant for another program changes nothing here
-        if !ed.window.is_visible() {
+        // (round 38: KLADDE_CHECK_KEYS – checks with real keys through mutter's
+        // RemoteDesktop API on the isolated bus, debug builds only)
+        if !ed.window.is_visible() && dev_env("KLADDE_CHECK_KEYS").is_err() {
             let keys = gtk::EventControllerKey::new();
             keys.set_propagation_phase(gtk::PropagationPhase::Capture);
             keys.connect_key_pressed(|_, _, _, _| glib::Propagation::Stop);

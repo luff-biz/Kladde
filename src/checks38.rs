@@ -54,6 +54,7 @@ pub fn round38_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r38: part {part}");
     let s: VecDeque<S> = match part.as_str() {
         "labels" => labels(),
+        "macro" => macro_search(),
         _ => VecDeque::new(),
     };
     go(
@@ -118,6 +119,184 @@ fn labels() -> VecDeque<S> {
     s.push_back(Box::new(|ed| {
         close_dialogs(ed);
         let d = get("l");
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ real keys (mutter RemoteDesktop)
+// (after the auditor's probe module: real Wayland key events on the isolated bus;
+// needs KLADDE_CHECK_KEYS=1 so that the picture window takes them)
+
+thread_local! {
+    static RDS: RefCell<Option<(gio::DBusConnection, String)>> = const { RefCell::new(None) };
+}
+
+fn rd() -> Option<(gio::DBusConnection, String)> {
+    if let Some(x) = RDS.with(|r| r.borrow().clone()) {
+        return Some(x);
+    }
+    let c = gio::bus_get_sync(gio::BusType::Session, None::<&gio::Cancellable>).ok()?;
+    let v = c
+        .call_sync(Some("org.gnome.Mutter.RemoteDesktop"), "/org/gnome/Mutter/RemoteDesktop", "org.gnome.Mutter.RemoteDesktop", "CreateSession", None, None, gio::DBusCallFlags::NONE, 3000, None::<&gio::Cancellable>)
+        .map_err(|e| eprintln!("kladde-r38: (RemoteDesktop CreateSession: {e})"))
+        .ok()?;
+    let p = v.child_value(0).str()?.to_string();
+    c.call_sync(Some("org.gnome.Mutter.RemoteDesktop"), &p, "org.gnome.Mutter.RemoteDesktop.Session", "Start", None, None, gio::DBusCallFlags::NONE, 3000, None::<&gio::Cancellable>)
+        .map_err(|e| eprintln!("kladde-r38: (RemoteDesktop Start: {e})"))
+        .ok()?;
+    RDS.with(|r| *r.borrow_mut() = Some((c.clone(), p.clone())));
+    Some((c, p))
+}
+
+fn rdcall(m: &str, v: glib::Variant) {
+    if let Some((c, p)) = rd() {
+        if let Err(e) = c.call_sync(Some("org.gnome.Mutter.RemoteDesktop"), &p, "org.gnome.Mutter.RemoteDesktop.Session", m, Some(&v), None, gio::DBusCallFlags::NONE, 3000, None::<&gio::Cancellable>) {
+            eprintln!("kladde-r38: (RemoteDesktop {m}: {e})");
+        }
+    }
+}
+
+fn ks(k: u32, down: bool) {
+    rdcall("NotifyKeyboardKeysym", (k, down).to_variant());
+}
+
+/// a click into the window (it gets the focus)
+fn focus_click() {
+    rdcall("NotifyPointerMotionRelative", (-5000.0f64, -5000.0f64).to_variant());
+    rdcall("NotifyPointerMotionRelative", (700.0f64, 300.0f64).to_variant());
+    rdcall("NotifyPointerButton", (0x110i32, true).to_variant());
+    rdcall("NotifyPointerButton", (0x110i32, false).to_variant());
+}
+
+fn sym(name: &str) -> u32 {
+    match name {
+        "ctrl" => 0xffe3,
+        "shift" => 0xffe1,
+        "alt" => 0xffe9,
+        "home" => 0xff50,
+        "end" => 0xff57,
+        "down" => 0xff54,
+        "up" => 0xff52,
+        "ret" => 0xff0d,
+        "esc" => 0xff1b,
+        "bs" => 0xff08,
+        n => n.chars().next().map(|c| c as u32).unwrap_or(0x20),
+    }
+}
+
+/// "ctrl+shift+r": modifiers down, the key, all up
+fn chord(spec: &str) {
+    let syms: Vec<u32> = spec.split('+').map(sym).collect();
+    for s in &syms {
+        ks(*s, true);
+    }
+    for s in syms.iter().rev() {
+        ks(*s, false);
+    }
+}
+
+fn keys(seq: &[&str]) {
+    for k in seq {
+        chord(k);
+    }
+}
+
+fn typ(text: &str) {
+    for c in text.chars() {
+        let k = if c == '\n' { 0xff0d } else { c as u32 };
+        ks(k, true);
+        ks(k, false);
+    }
+}
+
+fn caret(d: &crate::document::Document) -> (i32, i32) {
+    let it = d.buffer.iter_at_mark(&d.buffer.get_insert());
+    (it.line(), it.line_offset())
+}
+
+// ------------------------------------------------------------------ #26 macro with a search step
+
+const LINES: &str = "a=1\nb=2\nc=3\nd=4\ne=5\n";
+
+/// Issue #26 (KLADDE_CHECK_KEYS=1): a macro recorded with real keys – find "=",
+/// type "->", Home, Down – played twice with Ctrl+Shift+P replaces b and c
+/// (none skipped), and "until the end of the file" the rest, without inserting
+/// "->" where there is no match.
+fn macro_search() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let d = doc(ed, LINES, Eol::Lf);
+        put("m", &d);
+        ed.select_doc(&d);
+        ed.window.present();
+        focus_click();
+        W::Ms(600)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let d = get("m");
+        d.view.grab_focus();
+        d.buffer.place_cursor(&d.buffer.start_iter());
+        // warm-up: the first key may be taken for the focus
+        typ("w");
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|_ed| {
+        keys(&["bs"]);
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|_ed| {
+        eprintln!("kladde-r38: (warm-up text {:?})", get("m").text());
+        keys(&["ctrl+shift+r", "ctrl+f"]);
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|_ed| {
+        typ("=");
+        keys(&["ret", "esc"]);
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|_ed| {
+        typ("->");
+        keys(&["home", "down", "ctrl+shift+r"]);
+        W::Ms(600)
+    }));
+    s.push_back(Box::new(|ed| {
+        let t = get("m").text();
+        check("26-recorded-with-real-keys", t == "a->1\nb=2\nc=3\nd=4\ne=5\n" && !ed.recorder.borrow().steps().is_empty(), format!("{t:?} {} steps", ed.recorder.borrow().steps().len()));
+        keys(&["ctrl+shift+p"]);
+        W::Ms(900)
+    }));
+    s.push_back(Box::new(|_ed| {
+        eprintln!("kladde-r38: (after 1st play {:?} caret {:?})", get("m").text(), caret(&get("m")));
+        keys(&["ctrl+shift+p"]);
+        W::Ms(900)
+    }));
+    s.push_back(Box::new(|ed| {
+        let t = get("m").text();
+        check("26-played-twice-nothing-skipped", t == "a->1\nb->2\nc->3\nd=4\ne=5\n", format!("{t:?} caret {:?}", caret(&get("m"))));
+        // another text in the search field (no match): playback must set "=" without searching
+        ed.search_entry.set_text("zz");
+        W::Ms(500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let steps = ed.recorder.borrow().steps().to_vec();
+        crate::macros::repeat(ed, steps, None, |n, st| eprintln!("kladde-r38: (until the end: {n} runs, {st:?})"));
+        W::Ms(3000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let t = get("m").text();
+        check("26-until-the-end-of-the-file-like-notepad", t == "a->1\nb->2\nc->3\nd->4\ne->5\n", format!("{t:?}"));
+        // the guard is not left standing: typing in the search field still searches
+        get("m").buffer.place_cursor(&get("m").buffer.start_iter());
+        ed.search_entry.set_text("c->");
+        W::Ms(600)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("m");
+        let sel = d.buffer.selection_bounds().map(|(a, b)| (a.offset(), b.offset()));
+        check("26-search-field-still-searches-afterwards", sel == Some((10, 13)), format!("{sel:?}"));
         d.buffer.set_modified(false);
         ed.close_doc(&d);
         W::Ms(100)

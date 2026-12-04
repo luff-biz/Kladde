@@ -790,7 +790,26 @@ impl Editor {
             ed.apply_search_text();
             // a text put there by macro playback: no incremental search (it
             // would move the selection behind the macro's back)
-            let by_program = ed.search_set_by_program.borrow_mut().take().is_some_and(|t| t == e.text().as_str());
+            // issue #26: GTK passes through the empty text first (set_text deletes,
+            // then inserts) – only the text the macro set uses up the guard; before,
+            // the empty text used it up and the second change searched. Another
+            // non-empty text (typed in between) ends the guard and searches.
+            let by_program = {
+                let mut g = ed.search_set_by_program.borrow_mut();
+                let t = e.text();
+                match g.as_deref() {
+                    Some(want) if want == t.as_str() => {
+                        g.take();
+                        true
+                    }
+                    Some(_) if t.is_empty() => true,
+                    Some(_) => {
+                        g.take();
+                        false
+                    }
+                    None => false,
+                }
+            };
             if !e.text().is_empty() && !by_program {
                 ed.find(true, true);
             }
