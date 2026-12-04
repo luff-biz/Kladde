@@ -86,6 +86,7 @@ pub fn round39_checks(ed: &Rc<Editor>) {
     let part = std::env::var("KLADDE_SCREENSHOT_ROUND39").unwrap_or_default();
     eprintln!("kladde-r39: part {part}");
     let s: VecDeque<S> = match part.as_str() {
+        "replace" => replace_ways(),
         _ => VecDeque::new(),
     };
     go(
@@ -97,4 +98,106 @@ pub fn round39_checks(ed: &Rc<Editor>) {
             crate::hold_screenshot(false);
         }),
     );
+}
+
+// ------------------------------------------------------------------ #33 one replacement expansion
+
+const RTEXT: &str = "a=1\nb=2\n";
+const RFIND: &str = "(\\w)=(\\d)";
+
+thread_local! {
+    static RES: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+fn note(s: String) {
+    RES.with(|r| r.borrow_mut().push(s));
+}
+
+fn reset(ed: &Rc<Editor>, rep: &str) -> Rc<crate::document::Document> {
+    let d = get("r33");
+    ed.select_doc(&d);
+    d.set_initial_text(RTEXT);
+    crate::actions::set_search_state(ed, RFIND, true, true, false, false, false);
+    ed.replace_entry.set_text(rep);
+    d.buffer.place_cursor(&d.buffer.start_iter());
+    d
+}
+
+/// Issue #33: "$2=$1" and "[$&]" in regex mode give the same result in every
+/// way of replacing – the single "Ersetzen" of the search bar, a macro step
+/// "Ersetzen", "Alle ersetzen", MCP replace_all and "In Dateien ersetzen".
+fn replace_ways() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let d = doc(ed, RTEXT, Eol::Lf);
+        put("r33", &d);
+        W::Ms(300)
+    }));
+    for (rep, one, all) in [("$2=$1", "1=a\nb=2\n", "1=a\n2=b\n"), ("[$&]", "[a=1]\nb=2\n", "[a=1]\n[b=2]\n"), ("\\2-\\1", "1-a\nb=2\n", "1-a\n2-b\n")] {
+        s.push_back(Box::new(move |ed| {
+            // the single "Ersetzen": first the match is selected, then replaced
+            let d = reset(ed, rep);
+            ed.find(true, false);
+            ed.replace_one();
+            let t = d.text();
+            note(format!("{} replace-one {rep} {t:?}", if t == one { "ok" } else { "BAD" }));
+            // a macro step "Ersetzen"
+            let d = reset(ed, "");
+            ed.find(true, false);
+            let step = crate::macro_rec::Step::new(crate::macro_rec::Op::Replace {
+                find: RFIND.into(),
+                with: rep.into(),
+                regex: true,
+                case: true,
+                word: false,
+                extended: false,
+                action: "replace-one".into(),
+                dotall: false,
+            });
+            crate::actions::play_steps(ed, &[step]);
+            let t = d.text();
+            note(format!("{} macro-replace-one {rep} {t:?}", if t == one { "ok" } else { "BAD" }));
+            // "Alle ersetzen"
+            let d = reset(ed, rep);
+            ed.replace_all(false);
+            let t = d.text();
+            note(format!("{} replace-all {rep} {t:?}", if t == all { "ok" } else { "BAD" }));
+            // MCP
+            let d = reset(ed, "");
+            let id = d.id as i64;
+            ed.mcp_call_for_checks("replace_all", &serde_json::json!({ "document_id": id, "query": RFIND, "replacement": rep, "regex": true, "case_sensitive": true }), |_| {});
+            W::Ms(150)
+        }));
+        s.push_back(Box::new(move |_ed| {
+            let t = get("r33").text();
+            note(format!("{} mcp-replace-all {rep} {t:?}", if t == all { "ok" } else { "BAD" }));
+            // "In Dateien ersetzen"
+            use crate::searchcore::{build_regex, FolderOptions, Mode, Query};
+            let dir = crate::checks18::dir().join("r39-replace");
+            let _ = std::fs::create_dir_all(&dir);
+            std::fs::write(dir.join("f.txt"), RTEXT).unwrap();
+            let q = Query { text: RFIND.into(), mode: Mode::Regex, case_sensitive: true, whole_word: false, dot_all: false };
+            let what = crate::replacefiles::What { pattern: build_regex(&q).unwrap(), mode: Mode::Regex, replacement: rep.into() };
+            let opts = FolderOptions { subfolders: false, hidden: false, gitignore: false, filters: vec!["f.txt".into()] };
+            let cancel = std::sync::atomic::AtomicBool::new(false);
+            let plan = crate::replacefiles::plan(&dir, &what, &opts, &Default::default(), &cancel).unwrap();
+            crate::replacefiles::apply(&plan, &dir.join("backup"), &cancel, &|_, _| {});
+            let t = std::fs::read_to_string(dir.join("f.txt")).unwrap_or_default();
+            note(format!("{} in-files {rep} {t:?}", if t == all { "ok" } else { "BAD" }));
+            W::Ms(10)
+        }));
+    }
+    s.push_back(Box::new(|ed| {
+        let res = RES.with(|r| r.borrow().clone());
+        for r in &res {
+            eprintln!("kladde-r39: ({r})");
+        }
+        let bad: Vec<&String> = res.iter().filter(|r| !r.starts_with("ok")).collect();
+        check("33-every-way-expands-the-same", bad.is_empty() && res.len() == 15, format!("{} results, bad {bad:?}", res.len()));
+        let d = get("r33");
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        W::Ms(100)
+    }));
+    s
 }

@@ -1653,17 +1653,19 @@ msgstr "Janelas"
 msgid "Dokumente"
 msgstr "Documentos"
 
-#: src/docreplace.rs:40
+#: src/docreplace.rs:34
+#: src/docreplace.rs:51
 msgid "Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden."
 msgstr "O caractere nulo (\\0) não pode ser pesquisado nem inserido."
 
-#: src/docreplace.rs:45
+#: src/docreplace.rs:39
+#: src/docreplace.rs:56
 #: src/panels.rs:308
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "O caractere nulo (\\0) não pode ser inserido."
 
-#: src/docreplace.rs:49
+#: src/docreplace.rs:60
 #, rust-format
 msgid "Mehr als {MAX} Treffer – bitte die Suche eingrenzen. Nichts wurde geändert."
 msgstr "Mais de {MAX} ocorrências – refine a pesquisa. Nada foi alterado."
@@ -1787,7 +1789,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Abrir um arquivo (Ctrl+O)"
 
 #: src/editor.rs:246
-#: src/panels.rs:536
+#: src/panels.rs:544
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Abertos recentemente"
@@ -1883,7 +1885,7 @@ msgstr "Abra uma pasta para ver os arquivos dela aqui."
 #: src/editor.rs:405
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:538
+#: src/panels.rs:546
 msgid "Ordner öffnen …"
 msgstr "Abrir pasta…"
 
@@ -2155,7 +2157,7 @@ msgid "Datei nicht gefunden"
 msgstr "Arquivo não encontrado"
 
 #: src/fileio.rs:657
-#: src/replacefiles.rs:337
+#: src/replacefiles.rs:334
 msgid "Binärdatei"
 msgstr "arquivo binário"
 
@@ -2424,7 +2426,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "“{}” carregado em {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:462
+#: src/main.rs:463
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Abrir {n} arquivos?"
@@ -4142,65 +4144,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro importada – nem tudo foi adotado"
 msgstr[1] "{n} macros importadas – nem tudo foi aceito"
 
-#: src/main.rs:464
+#: src/main.rs:465
 #: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Abrir"
 
-#: src/main.rs:595
+#: src/main.rs:596
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferências parcialmente inválidas"
 
-#: src/main.rs:598
+#: src/main.rs:599
 msgid "Einstellungen beschädigt"
 msgstr "Preferências danificadas"
 
-#: src/main.rs:599
+#: src/main.rs:600
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“Não sobrescrever”: as alterações desta sessão vão para um arquivo próprio (settings.json.ungespeichert) e não se perdem."
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "_Nicht überschreiben"
 msgstr "_Não sobrescrever"
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "Einstellungen neu _speichern"
 msgstr "_Salvar as preferências novamente"
 
-#: src/main.rs:1319
+#: src/main.rs:1320
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1685
+#: src/main.rs:1686
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "O Kladde++ já está rodando com esta pasta de configurações: esta é uma janela adicional – sessão, lista de recentes e configurações não mudam"
 
-#: src/main.rs:1687
+#: src/main.rs:1688
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Janela adicional do Kladde++: a sessão, a lista de recentes e as configurações da janela principal não mudam"
 
-#: src/main.rs:391
+#: src/main.rs:392
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "A linguagem definida pelo usuário “{n}” não é importada"
 
-#: src/main.rs:463
+#: src/main.rs:464
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "“-r” encontrou {n} arquivos correspondentes{note}."
 
-#: src/main.rs:473
+#: src/main.rs:474
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: pesquisa encurtada{note}"
 
-#: src/main.rs:477
+#: src/main.rs:478
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: nenhum arquivo correspondente{note}"
 
-#: src/main.rs:613
+#: src/main.rs:614
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "As alterações desta sessão ficam em “{}” – o settings.json não é tocado."
@@ -5854,28 +5856,28 @@ msgstr "…"
 msgid "Keine Treffer"
 msgstr "Nenhuma ocorrência"
 
-#: src/panels.rs:444
-#: src/panels.rs:467
+#: src/panels.rs:441
+#: src/panels.rs:475
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Não é possível substituir"
 
-#: src/panels.rs:455
-#: src/panels.rs:483
-#: src/panels.rs:500
+#: src/panels.rs:463
+#: src/panels.rs:491
+#: src/panels.rs:508
 msgid "Ersetzen fehlgeschlagen"
 msgstr "Falha ao substituir"
 
-#: src/panels.rs:534
+#: src/panels.rs:542
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Nenhum arquivo aberto recentemente"
 
-#: src/panels.rs:539
+#: src/panels.rs:547
 msgid "Liste leeren"
 msgstr "Limpar a lista"
 
-#: src/panels.rs:646
+#: src/panels.rs:654
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Para “Na seleção” selecione algum texto primeiro"
 
@@ -5934,7 +5936,7 @@ msgstr "{} de {n} na seleção"
 msgid "{pos} von {count}"
 msgstr "{pos} de {count}"
 
-#: src/panels.rs:482
+#: src/panels.rs:490
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "{n} ocorrências substituídas na seleção"
@@ -5975,7 +5977,7 @@ msgid_plural "{n} Treffer in der Auswahl"
 msgstr[0] "{n} ocorrência na seleção"
 msgstr[1] "{n} ocorrências na seleção"
 
-#: src/panels.rs:505
+#: src/panels.rs:513
 #, rust-format
 msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
@@ -6391,127 +6393,127 @@ msgid_plural "{odd} Dateinamen sind kein UTF-8: als file://-Adresse gespeichert 
 msgstr[0] "{odd} nome de arquivo não é UTF-8: salvo como endereço file:// (o Notepad++ não consegue abri-lo assim)"
 msgstr[1] "{odd} nomes de arquivo não estão em UTF-8: salvos como endereços file:// (o Notepad++ não consegue abri-los assim)"
 
-#: src/replacefiles.rs:288
+#: src/replacefiles.rs:285
 msgid "Verknüpfung auf eine Datei außerhalb des Ordners"
 msgstr "Link para um arquivo fora da pasta"
 
-#: src/replacefiles.rs:293
+#: src/replacefiles.rs:290
 msgid "keine normale Datei (FIFO, Gerät, Socket)"
 msgstr "não é um arquivo comum (FIFO, dispositivo, socket)"
 
-#: src/replacefiles.rs:321
+#: src/replacefiles.rs:318
 msgid "größer als 16 MB"
 msgstr "maior que 16 MB"
 
-#: src/replacefiles.rs:325
+#: src/replacefiles.rs:322
 msgid "nicht lesbar"
 msgstr "ilegível"
 
-#: src/replacefiles.rs:358
+#: src/replacefiles.rs:355
 msgid "nicht verlustfrei lesbar (Kodierung)"
 msgstr "não legível sem perdas (codificação)"
 
-#: src/replacefiles.rs:366
+#: src/replacefiles.rs:363
 msgid "schreibgeschützt"
 msgstr "somente leitura"
 
-#: src/replacefiles.rs:370
+#: src/replacefiles.rs:367
 msgid "Ordner schreibgeschützt"
 msgstr "a pasta é somente leitura"
 
-#: src/replacefiles.rs:576
+#: src/replacefiles.rs:573
 msgid "kein freier Name für die Sicherung"
 msgstr "nenhum nome livre para o backup"
 
-#: src/replacefiles.rs:587
+#: src/replacefiles.rs:584
 msgid "ist eine symbolische Verknüpfung"
 msgstr "é um link simbólico"
 
-#: src/replacefiles.rs:637
+#: src/replacefiles.rs:634
 msgid "ist jetzt eine symbolische Verknüpfung – übersprungen"
 msgstr "agora é um link simbólico – pulado"
 
-#: src/replacefiles.rs:640
-#: src/replacefiles.rs:647
-#: src/replacefiles.rs:686
+#: src/replacefiles.rs:637
+#: src/replacefiles.rs:644
+#: src/replacefiles.rs:683
 msgid "seit der Vorschau geändert – übersprungen"
 msgstr "alterado desde a prévia – pulado"
 
-#: src/replacefiles.rs:643
+#: src/replacefiles.rs:640
 msgid "Rechte seit der Vorschau geändert – übersprungen"
 msgstr "permissões alteradas desde a prévia – pulado"
 
-#: src/replacefiles.rs:734
+#: src/replacefiles.rs:731
 msgid "Es gibt kein Ersetzen in Dateien, das rückgängig gemacht werden kann."
 msgstr "Não há substituição em arquivos que possa ser desfeita."
 
-#: src/replacefiles.rs:746
+#: src/replacefiles.rs:743
 msgid "ist jetzt eine symbolische Verknüpfung – nicht zurückgesetzt"
 msgstr "agora é um link simbólico – não restaurado"
 
-#: src/replacefiles.rs:750
+#: src/replacefiles.rs:747
 msgid "durch eine andere Datei ersetzt – nicht zurückgesetzt"
 msgstr "substituído por outro arquivo – não restaurado"
 
-#: src/replacefiles.rs:778
+#: src/replacefiles.rs:775
 msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "alterado desde então – não restaurado"
 
-#: src/replacefiles.rs:257
-#: src/searchcore.rs:576
+#: src/replacefiles.rs:254
+#: src/searchcore.rs:622
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Filtro inválido “{f}”: {e}"
 
-#: src/replacefiles.rs:330
+#: src/replacefiles.rs:327
 #, rust-format
 msgid "dieselbe Datei wie „{first}“ (harte Verknüpfung) – einmal ersetzt"
 msgstr "o mesmo arquivo que “{first}” (link físico) – substituído uma vez"
 
-#: src/replacefiles.rs:362
+#: src/replacefiles.rs:359
 #, rust-format
 msgid "ließe sich in {} nicht Byte für Byte zurückschreiben"
 msgstr "não pôde ser regravado byte a byte em {}"
 
-#: src/replacefiles.rs:622
+#: src/replacefiles.rs:619
 #, rust-format
 msgid "keine Sicherungskopie möglich ({e}) – nichts geändert"
 msgstr "backup impossível ({e}) – nada foi alterado"
 
-#: src/replacefiles.rs:651
+#: src/replacefiles.rs:648
 #, rust-format
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "a substituição não pode ser representada em {} ({e}) – pulado"
 
-#: src/replacefiles.rs:655
-#: src/replacefiles.rs:661
+#: src/replacefiles.rs:652
+#: src/replacefiles.rs:658
 #, rust-format
 msgid "Sicherungskopie: {e}"
 msgstr "Cópia de segurança: {e}"
 
-#: src/replacefiles.rs:680
+#: src/replacefiles.rs:677
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
 msgstr "lista de backup não gravada ({e}) – nada foi alterado"
 
-#: src/replacefiles.rs:687
+#: src/replacefiles.rs:684
 #, rust-format
 msgid "nicht geschrieben: {e}"
 msgstr "não gravado: {e}"
 
-#: src/replacefiles.rs:741
-#: src/replacefiles.rs:779
+#: src/replacefiles.rs:738
+#: src/replacefiles.rs:776
 #, rust-format
 msgid "nicht lesbar: {e}"
 msgstr "ilegível: {e}"
 
-#: src/replacefiles.rs:764
-#: src/replacefiles.rs:774
+#: src/replacefiles.rs:761
+#: src/replacefiles.rs:771
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "não regravado: {e}"
 
-#: src/replacefiles.rs:776
+#: src/replacefiles.rs:773
 #, rust-format
 msgid "Sicherungskopie fehlt: {e}"
 msgstr "Cópia de segurança ausente: {e}"
@@ -7085,12 +7087,12 @@ msgstr "Expressão regular inválida: {}"
 msgid "Suche abgebrochen: {message}"
 msgstr "Pesquisa cancelada: {message}"
 
-#: src/searchcore.rs:397
+#: src/searchcore.rs:443
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Substituição inválida: {}"
 
-#: src/searchcore.rs:501
+#: src/searchcore.rs:547
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (a partir da linha {line})"

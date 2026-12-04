@@ -1644,17 +1644,19 @@ msgstr "Pencereler"
 msgid "Dokumente"
 msgstr "Belgeler"
 
-#: src/docreplace.rs:40
+#: src/docreplace.rs:34
+#: src/docreplace.rs:51
 msgid "Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden."
 msgstr "Boş karakter (\\0) aranamaz ve eklenemez."
 
-#: src/docreplace.rs:45
+#: src/docreplace.rs:39
+#: src/docreplace.rs:56
 #: src/panels.rs:308
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "Boş karakter (\\0) eklenemez."
 
-#: src/docreplace.rs:49
+#: src/docreplace.rs:60
 #, rust-format
 msgid "Mehr als {MAX} Treffer – bitte die Suche eingrenzen. Nichts wurde geändert."
 msgstr "{MAX} taneden fazla eşleşme – aramayı daraltın. Hiçbir şey değiştirilmedi."
@@ -1777,7 +1779,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Bir dosya aç (Ctrl+O)"
 
 #: src/editor.rs:246
-#: src/panels.rs:536
+#: src/panels.rs:544
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Son açılanlar"
@@ -1873,7 +1875,7 @@ msgstr "Dosyalarını burada görmek için bir klasör açın."
 #: src/editor.rs:405
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:538
+#: src/panels.rs:546
 msgid "Ordner öffnen …"
 msgstr "Klasör aç…"
 
@@ -2145,7 +2147,7 @@ msgid "Datei nicht gefunden"
 msgstr "Dosya bulunamadı"
 
 #: src/fileio.rs:657
-#: src/replacefiles.rs:337
+#: src/replacefiles.rs:334
 msgid "Binärdatei"
 msgstr "ikili dosya"
 
@@ -2414,7 +2416,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\" {ms} ms içinde yüklendi"
 
 #: src/fileio.rs:509
-#: src/main.rs:462
+#: src/main.rs:463
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} dosya açılsın mı?"
@@ -4122,65 +4124,65 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro içe aktarıldı – her şey alınmadı"
 
-#: src/main.rs:464
+#: src/main.rs:465
 #: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Aç"
 
-#: src/main.rs:595
+#: src/main.rs:596
 msgid "Einstellungen teilweise ungültig"
 msgstr "Tercihler kısmen geçersiz"
 
-#: src/main.rs:598
+#: src/main.rs:599
 msgid "Einstellungen beschädigt"
 msgstr "Tercihler hasarlı"
 
-#: src/main.rs:599
+#: src/main.rs:600
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"Üzerine yazma\": bu oturumun değişiklikleri ayrı bir dosyaya gider (settings.json.ungespeichert) ve kaybolmaz."
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "_Nicht überschreiben"
 msgstr "Üzerine _yazma"
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "Einstellungen neu _speichern"
 msgstr "Tercihleri yeniden _kaydet"
 
-#: src/main.rs:1319
+#: src/main.rs:1320
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1685
+#: src/main.rs:1686
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ bu ayar klasörüyle zaten çalışıyor: bu ek bir pencere – oturum, son kullanılanlar listesi ve ayarlar değişmeden kalır"
 
-#: src/main.rs:1687
+#: src/main.rs:1688
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Ek Kladde++ penceresi: ana pencerenin oturumu, son kullanılanlar listesi ve ayarları değişmeden kalır"
 
-#: src/main.rs:391
+#: src/main.rs:392
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Kullanıcı tanımlı dil \"{n}\" içe aktarılmıyor"
 
-#: src/main.rs:463
+#: src/main.rs:464
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" {n} eşleşen dosya buldu{note}."
 
-#: src/main.rs:473
+#: src/main.rs:474
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": arama kısaltıldı{note}"
 
-#: src/main.rs:477
+#: src/main.rs:478
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": eşleşen dosya yok{note}"
 
-#: src/main.rs:613
+#: src/main.rs:614
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Bu oturumun değişiklikleri \"{}\" içinde tutulur – settings.json'a dokunulmaz."
@@ -5828,28 +5830,28 @@ msgstr "…"
 msgid "Keine Treffer"
 msgstr "Eşleşme yok"
 
-#: src/panels.rs:444
-#: src/panels.rs:467
+#: src/panels.rs:441
+#: src/panels.rs:475
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Değiştirme yapılamıyor"
 
-#: src/panels.rs:455
-#: src/panels.rs:483
-#: src/panels.rs:500
+#: src/panels.rs:463
+#: src/panels.rs:491
+#: src/panels.rs:508
 msgid "Ersetzen fehlgeschlagen"
 msgstr "Değiştirme başarısız oldu"
 
-#: src/panels.rs:534
+#: src/panels.rs:542
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Son açılan dosya yok"
 
-#: src/panels.rs:539
+#: src/panels.rs:547
 msgid "Liste leeren"
 msgstr "Listeyi temizle"
 
-#: src/panels.rs:646
+#: src/panels.rs:654
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"Seçimde\" için önce biraz metin seçin"
 
@@ -5908,7 +5910,7 @@ msgstr "Seçimde {}/{n}"
 msgid "{pos} von {count}"
 msgstr "{pos}/{count}"
 
-#: src/panels.rs:482
+#: src/panels.rs:490
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "Seçimde {n} eşleşme değiştirildi"
@@ -5944,7 +5946,7 @@ msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
 msgstr[0] "Seçimde {n} eşleşme"
 
-#: src/panels.rs:505
+#: src/panels.rs:513
 #, rust-format
 msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
@@ -6358,127 +6360,127 @@ msgid "{odd} Dateiname ist kein UTF-8: als file://-Adresse gespeichert (Notepad+
 msgid_plural "{odd} Dateinamen sind kein UTF-8: als file://-Adresse gespeichert (Notepad++ kann sie so nicht öffnen)"
 msgstr[0] "{odd} dosya adı UTF-8 değil: file:// adresi olarak kaydedildi (Notepad++ bunları bu şekilde açamaz)"
 
-#: src/replacefiles.rs:288
+#: src/replacefiles.rs:285
 msgid "Verknüpfung auf eine Datei außerhalb des Ordners"
 msgstr "Klasörün dışındaki bir dosyaya bağlantı"
 
-#: src/replacefiles.rs:293
+#: src/replacefiles.rs:290
 msgid "keine normale Datei (FIFO, Gerät, Socket)"
 msgstr "normal dosya değil (FIFO, aygıt, soket)"
 
-#: src/replacefiles.rs:321
+#: src/replacefiles.rs:318
 msgid "größer als 16 MB"
 msgstr "16 MB'tan büyük"
 
-#: src/replacefiles.rs:325
+#: src/replacefiles.rs:322
 msgid "nicht lesbar"
 msgstr "okunamıyor"
 
-#: src/replacefiles.rs:358
+#: src/replacefiles.rs:355
 msgid "nicht verlustfrei lesbar (Kodierung)"
 msgstr "kayıpsız okunamıyor (kodlama)"
 
-#: src/replacefiles.rs:366
+#: src/replacefiles.rs:363
 msgid "schreibgeschützt"
 msgstr "salt okunur"
 
-#: src/replacefiles.rs:370
+#: src/replacefiles.rs:367
 msgid "Ordner schreibgeschützt"
 msgstr "klasör salt okunur"
 
-#: src/replacefiles.rs:576
+#: src/replacefiles.rs:573
 msgid "kein freier Name für die Sicherung"
 msgstr "yedek için boş ad yok"
 
-#: src/replacefiles.rs:587
+#: src/replacefiles.rs:584
 msgid "ist eine symbolische Verknüpfung"
 msgstr "sembolik bir bağlantı"
 
-#: src/replacefiles.rs:637
+#: src/replacefiles.rs:634
 msgid "ist jetzt eine symbolische Verknüpfung – übersprungen"
 msgstr "artık sembolik bir bağlantı – atlandı"
 
-#: src/replacefiles.rs:640
-#: src/replacefiles.rs:647
-#: src/replacefiles.rs:686
+#: src/replacefiles.rs:637
+#: src/replacefiles.rs:644
+#: src/replacefiles.rs:683
 msgid "seit der Vorschau geändert – übersprungen"
 msgstr "önizlemeden beri değişti – atlandı"
 
-#: src/replacefiles.rs:643
+#: src/replacefiles.rs:640
 msgid "Rechte seit der Vorschau geändert – übersprungen"
 msgstr "izinler önizlemeden beri değişti – atlandı"
 
-#: src/replacefiles.rs:734
+#: src/replacefiles.rs:731
 msgid "Es gibt kein Ersetzen in Dateien, das rückgängig gemacht werden kann."
 msgstr "Geri alınabilecek bir dosyalarda değiştirme yok."
 
-#: src/replacefiles.rs:746
+#: src/replacefiles.rs:743
 msgid "ist jetzt eine symbolische Verknüpfung – nicht zurückgesetzt"
 msgstr "artık sembolik bir bağlantı – geri yüklenmedi"
 
-#: src/replacefiles.rs:750
+#: src/replacefiles.rs:747
 msgid "durch eine andere Datei ersetzt – nicht zurückgesetzt"
 msgstr "başka bir dosyayla değiştirildi – geri yüklenmedi"
 
-#: src/replacefiles.rs:778
+#: src/replacefiles.rs:775
 msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "o zamandan beri değişti – geri yüklenmedi"
 
-#: src/replacefiles.rs:257
-#: src/searchcore.rs:576
+#: src/replacefiles.rs:254
+#: src/searchcore.rs:622
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Geçersiz süzgeç \"{f}\": {e}"
 
-#: src/replacefiles.rs:330
+#: src/replacefiles.rs:327
 #, rust-format
 msgid "dieselbe Datei wie „{first}“ (harte Verknüpfung) – einmal ersetzt"
 msgstr "\"{first}\" ile aynı dosya (sabit bağlantı) – bir kez değiştirildi"
 
-#: src/replacefiles.rs:362
+#: src/replacefiles.rs:359
 #, rust-format
 msgid "ließe sich in {} nicht Byte für Byte zurückschreiben"
 msgstr "{} içinde bayt bayt geri yazılamadı"
 
-#: src/replacefiles.rs:622
+#: src/replacefiles.rs:619
 #, rust-format
 msgid "keine Sicherungskopie möglich ({e}) – nichts geändert"
 msgstr "yedek alınamıyor ({e}) – hiçbir şey değişmedi"
 
-#: src/replacefiles.rs:651
+#: src/replacefiles.rs:648
 #, rust-format
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "değiştirme {} içinde gösterilemiyor ({e}) – atlandı"
 
-#: src/replacefiles.rs:655
-#: src/replacefiles.rs:661
+#: src/replacefiles.rs:652
+#: src/replacefiles.rs:658
 #, rust-format
 msgid "Sicherungskopie: {e}"
 msgstr "Yedek kopya: {e}"
 
-#: src/replacefiles.rs:680
+#: src/replacefiles.rs:677
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
 msgstr "yedek listesi yazılmadı ({e}) – hiçbir şey değişmedi"
 
-#: src/replacefiles.rs:687
+#: src/replacefiles.rs:684
 #, rust-format
 msgid "nicht geschrieben: {e}"
 msgstr "yazılmadı: {e}"
 
-#: src/replacefiles.rs:741
-#: src/replacefiles.rs:779
+#: src/replacefiles.rs:738
+#: src/replacefiles.rs:776
 #, rust-format
 msgid "nicht lesbar: {e}"
 msgstr "okunamıyor: {e}"
 
-#: src/replacefiles.rs:764
-#: src/replacefiles.rs:774
+#: src/replacefiles.rs:761
+#: src/replacefiles.rs:771
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "geri yazılmadı: {e}"
 
-#: src/replacefiles.rs:776
+#: src/replacefiles.rs:773
 #, rust-format
 msgid "Sicherungskopie fehlt: {e}"
 msgstr "Yedek kopya eksik: {e}"
@@ -7043,12 +7045,12 @@ msgstr "Geçersiz düzenli ifade: {}"
 msgid "Suche abgebrochen: {message}"
 msgstr "Arama iptal edildi: {message}"
 
-#: src/searchcore.rs:397
+#: src/searchcore.rs:443
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Geçersiz değiştirme: {}"
 
-#: src/searchcore.rs:501
+#: src/searchcore.rs:547
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} ({line}. satırdan itibaren)"

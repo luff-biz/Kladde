@@ -1653,17 +1653,19 @@ msgstr "Fönster"
 msgid "Dokumente"
 msgstr "Dokument"
 
-#: src/docreplace.rs:40
+#: src/docreplace.rs:34
+#: src/docreplace.rs:51
 msgid "Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden."
 msgstr "Nolltecknet (\\0) kan inte sökas efter eller infogas."
 
-#: src/docreplace.rs:45
+#: src/docreplace.rs:39
+#: src/docreplace.rs:56
 #: src/panels.rs:308
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "Nolltecknet (\\0) kan inte infogas."
 
-#: src/docreplace.rs:49
+#: src/docreplace.rs:60
 #, rust-format
 msgid "Mehr als {MAX} Treffer – bitte die Suche eingrenzen. Nichts wurde geändert."
 msgstr "Fler än {MAX} träffar – begränsa sökningen. Inget har ändrats."
@@ -1787,7 +1789,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Öppna en fil (Ctrl+O)"
 
 #: src/editor.rs:246
-#: src/panels.rs:536
+#: src/panels.rs:544
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Senast öppnade"
@@ -1883,7 +1885,7 @@ msgstr "Öppna en mapp för att se dess filer här."
 #: src/editor.rs:405
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:538
+#: src/panels.rs:546
 msgid "Ordner öffnen …"
 msgstr "Öppna mapp…"
 
@@ -2155,7 +2157,7 @@ msgid "Datei nicht gefunden"
 msgstr "Filen hittades inte"
 
 #: src/fileio.rs:657
-#: src/replacefiles.rs:337
+#: src/replacefiles.rs:334
 msgid "Binärdatei"
 msgstr "binär fil"
 
@@ -2424,7 +2426,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "”{}” inläst på {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:462
+#: src/main.rs:463
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Öppna {n} filer?"
@@ -4142,65 +4144,65 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro importerat – inte allt övertogs"
 msgstr[1] "{n} makron importerade – inte allt togs över"
 
-#: src/main.rs:464
+#: src/main.rs:465
 #: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Öppna"
 
-#: src/main.rs:595
+#: src/main.rs:596
 msgid "Einstellungen teilweise ungültig"
 msgstr "Inställningarna delvis ogiltiga"
 
-#: src/main.rs:598
+#: src/main.rs:599
 msgid "Einstellungen beschädigt"
 msgstr "Inställningarna är skadade"
 
-#: src/main.rs:599
+#: src/main.rs:600
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "”Skriv inte över”: ändringarna från den här sessionen hamnar i en egen fil (settings.json.ungespeichert) och går inte förlorade."
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "_Nicht überschreiben"
 msgstr "Skriv _inte över"
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "Einstellungen neu _speichern"
 msgstr "_Spara inställningarna igen"
 
-#: src/main.rs:1319
+#: src/main.rs:1320
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1685
+#: src/main.rs:1686
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ körs redan med den här inställningsmappen: detta är ett extra fönster – session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:1687
+#: src/main.rs:1688
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Extra Kladde++-fönster: huvudfönstrets session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:391
+#: src/main.rs:392
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Det användardefinierade språket ”{n}” importeras inte"
 
-#: src/main.rs:463
+#: src/main.rs:464
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "”-r” hittade {n} matchande filer{note}."
 
-#: src/main.rs:473
+#: src/main.rs:474
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "”-r”: sökningen avkortades{note}"
 
-#: src/main.rs:477
+#: src/main.rs:478
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "”-r”: inga matchande filer{note}"
 
-#: src/main.rs:613
+#: src/main.rs:614
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Ändringarna från den här sessionen sparas i ”{}” – settings.json lämnas orörd."
@@ -5854,28 +5856,28 @@ msgstr "…"
 msgid "Keine Treffer"
 msgstr "Inga träffar"
 
-#: src/panels.rs:444
-#: src/panels.rs:467
+#: src/panels.rs:441
+#: src/panels.rs:475
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Ersättning inte möjlig"
 
-#: src/panels.rs:455
-#: src/panels.rs:483
-#: src/panels.rs:500
+#: src/panels.rs:463
+#: src/panels.rs:491
+#: src/panels.rs:508
 msgid "Ersetzen fehlgeschlagen"
 msgstr "Ersättningen misslyckades"
 
-#: src/panels.rs:534
+#: src/panels.rs:542
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Inga senast öppnade filer"
 
-#: src/panels.rs:539
+#: src/panels.rs:547
 msgid "Liste leeren"
 msgstr "Töm listan"
 
-#: src/panels.rs:646
+#: src/panels.rs:654
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "För ”I markeringen” markera först lite text"
 
@@ -5934,7 +5936,7 @@ msgstr "{} av {n} i markeringen"
 msgid "{pos} von {count}"
 msgstr "{pos} av {count}"
 
-#: src/panels.rs:482
+#: src/panels.rs:490
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "{n} träffar ersatta i markeringen"
@@ -5975,7 +5977,7 @@ msgid_plural "{n} Treffer in der Auswahl"
 msgstr[0] "{n} träff i markeringen"
 msgstr[1] "{n} träffar i markeringen"
 
-#: src/panels.rs:505
+#: src/panels.rs:513
 #, rust-format
 msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
@@ -6391,127 +6393,127 @@ msgid_plural "{odd} Dateinamen sind kein UTF-8: als file://-Adresse gespeichert 
 msgstr[0] "{odd} filnamn är inte UTF-8: sparat som file://-adress (Notepad++ kan inte öppna det så)"
 msgstr[1] "{odd} filnamn är inte UTF-8: sparade som file://-adresser (Notepad++ kan inte öppna dem så)"
 
-#: src/replacefiles.rs:288
+#: src/replacefiles.rs:285
 msgid "Verknüpfung auf eine Datei außerhalb des Ordners"
 msgstr "Länk till en fil utanför mappen"
 
-#: src/replacefiles.rs:293
+#: src/replacefiles.rs:290
 msgid "keine normale Datei (FIFO, Gerät, Socket)"
 msgstr "ingen vanlig fil (FIFO, enhet, socket)"
 
-#: src/replacefiles.rs:321
+#: src/replacefiles.rs:318
 msgid "größer als 16 MB"
 msgstr "större än 16 MB"
 
-#: src/replacefiles.rs:325
+#: src/replacefiles.rs:322
 msgid "nicht lesbar"
 msgstr "kan inte läsas"
 
-#: src/replacefiles.rs:358
+#: src/replacefiles.rs:355
 msgid "nicht verlustfrei lesbar (Kodierung)"
 msgstr "kan inte läsas förlustfritt (kodning)"
 
-#: src/replacefiles.rs:366
+#: src/replacefiles.rs:363
 msgid "schreibgeschützt"
 msgstr "skrivskyddad"
 
-#: src/replacefiles.rs:370
+#: src/replacefiles.rs:367
 msgid "Ordner schreibgeschützt"
 msgstr "mappen är skrivskyddad"
 
-#: src/replacefiles.rs:576
+#: src/replacefiles.rs:573
 msgid "kein freier Name für die Sicherung"
 msgstr "inget ledigt namn för säkerhetskopian"
 
-#: src/replacefiles.rs:587
+#: src/replacefiles.rs:584
 msgid "ist eine symbolische Verknüpfung"
 msgstr "är en symbolisk länk"
 
-#: src/replacefiles.rs:637
+#: src/replacefiles.rs:634
 msgid "ist jetzt eine symbolische Verknüpfung – übersprungen"
 msgstr "är nu en symbolisk länk – överhoppad"
 
-#: src/replacefiles.rs:640
-#: src/replacefiles.rs:647
-#: src/replacefiles.rs:686
+#: src/replacefiles.rs:637
+#: src/replacefiles.rs:644
+#: src/replacefiles.rs:683
 msgid "seit der Vorschau geändert – übersprungen"
 msgstr "ändrad sedan förhandsvisningen – överhoppad"
 
-#: src/replacefiles.rs:643
+#: src/replacefiles.rs:640
 msgid "Rechte seit der Vorschau geändert – übersprungen"
 msgstr "behörigheter ändrade sedan förhandsvisningen – överhoppad"
 
-#: src/replacefiles.rs:734
+#: src/replacefiles.rs:731
 msgid "Es gibt kein Ersetzen in Dateien, das rückgängig gemacht werden kann."
 msgstr "Det finns ingen ersättning i filer som kan ångras."
 
-#: src/replacefiles.rs:746
+#: src/replacefiles.rs:743
 msgid "ist jetzt eine symbolische Verknüpfung – nicht zurückgesetzt"
 msgstr "är nu en symbolisk länk – inte återställd"
 
-#: src/replacefiles.rs:750
+#: src/replacefiles.rs:747
 msgid "durch eine andere Datei ersetzt – nicht zurückgesetzt"
 msgstr "ersatt av en annan fil – inte återställd"
 
-#: src/replacefiles.rs:778
+#: src/replacefiles.rs:775
 msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "ändrad sedan dess – inte återställd"
 
-#: src/replacefiles.rs:257
-#: src/searchcore.rs:576
+#: src/replacefiles.rs:254
+#: src/searchcore.rs:622
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Ogiltigt filter ”{f}”: {e}"
 
-#: src/replacefiles.rs:330
+#: src/replacefiles.rs:327
 #, rust-format
 msgid "dieselbe Datei wie „{first}“ (harte Verknüpfung) – einmal ersetzt"
 msgstr "samma fil som ”{first}” (hård länk) – ersatt en gång"
 
-#: src/replacefiles.rs:362
+#: src/replacefiles.rs:359
 #, rust-format
 msgid "ließe sich in {} nicht Byte für Byte zurückschreiben"
 msgstr "kunde inte skrivas tillbaka byte för byte i {}"
 
-#: src/replacefiles.rs:622
+#: src/replacefiles.rs:619
 #, rust-format
 msgid "keine Sicherungskopie möglich ({e}) – nichts geändert"
 msgstr "ingen säkerhetskopia möjlig ({e}) – inget ändrat"
 
-#: src/replacefiles.rs:651
+#: src/replacefiles.rs:648
 #, rust-format
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "ersättningen kan inte representeras i {} ({e}) – överhoppad"
 
-#: src/replacefiles.rs:655
-#: src/replacefiles.rs:661
+#: src/replacefiles.rs:652
+#: src/replacefiles.rs:658
 #, rust-format
 msgid "Sicherungskopie: {e}"
 msgstr "Säkerhetskopia: {e}"
 
-#: src/replacefiles.rs:680
+#: src/replacefiles.rs:677
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
 msgstr "säkerhetskopielistan skrevs inte ({e}) – inget ändrat"
 
-#: src/replacefiles.rs:687
+#: src/replacefiles.rs:684
 #, rust-format
 msgid "nicht geschrieben: {e}"
 msgstr "inte skriven: {e}"
 
-#: src/replacefiles.rs:741
-#: src/replacefiles.rs:779
+#: src/replacefiles.rs:738
+#: src/replacefiles.rs:776
 #, rust-format
 msgid "nicht lesbar: {e}"
 msgstr "kan inte läsas: {e}"
 
-#: src/replacefiles.rs:764
-#: src/replacefiles.rs:774
+#: src/replacefiles.rs:761
+#: src/replacefiles.rs:771
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "inte tillbakaskriven: {e}"
 
-#: src/replacefiles.rs:776
+#: src/replacefiles.rs:773
 #, rust-format
 msgid "Sicherungskopie fehlt: {e}"
 msgstr "Säkerhetskopia saknas: {e}"
@@ -7085,12 +7087,12 @@ msgstr "Ogiltigt reguljärt uttryck: {}"
 msgid "Suche abgebrochen: {message}"
 msgstr "Sökningen avbröts: {message}"
 
-#: src/searchcore.rs:397
+#: src/searchcore.rs:443
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Ogiltig ersättning: {}"
 
-#: src/searchcore.rs:501
+#: src/searchcore.rs:547
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (från rad {line})"

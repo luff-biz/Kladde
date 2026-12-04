@@ -1644,17 +1644,19 @@ msgstr "창"
 msgid "Dokumente"
 msgstr "문서"
 
-#: src/docreplace.rs:40
+#: src/docreplace.rs:34
+#: src/docreplace.rs:51
 msgid "Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden."
 msgstr "널 문자(\\0)는 검색하거나 삽입할 수 없습니다."
 
-#: src/docreplace.rs:45
+#: src/docreplace.rs:39
+#: src/docreplace.rs:56
 #: src/panels.rs:308
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "널 문자(\\0)는 삽입할 수 없습니다."
 
-#: src/docreplace.rs:49
+#: src/docreplace.rs:60
 #, rust-format
 msgid "Mehr als {MAX} Treffer – bitte die Suche eingrenzen. Nichts wurde geändert."
 msgstr "일치 항목이 {MAX}개를 넘습니다 – 검색 범위를 좁히십시오. 아무것도 바꾸지 않았습니다."
@@ -1777,7 +1779,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "파일 열기 (Ctrl+O)"
 
 #: src/editor.rs:246
-#: src/panels.rs:536
+#: src/panels.rs:544
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "최근에 연 파일"
@@ -1873,7 +1875,7 @@ msgstr "폴더를 열면 여기에 파일이 표시됩니다."
 #: src/editor.rs:405
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:538
+#: src/panels.rs:546
 msgid "Ordner öffnen …"
 msgstr "폴더 열기…"
 
@@ -2145,7 +2147,7 @@ msgid "Datei nicht gefunden"
 msgstr "파일을 찾을 수 없음"
 
 #: src/fileio.rs:657
-#: src/replacefiles.rs:337
+#: src/replacefiles.rs:334
 msgid "Binärdatei"
 msgstr "이진 파일"
 
@@ -2414,7 +2416,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\"을(를) {ms}ms 만에 불러왔습니다"
 
 #: src/fileio.rs:509
-#: src/main.rs:462
+#: src/main.rs:463
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "파일 {n}개를 열까요?"
@@ -4122,65 +4124,65 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "매크로 {n}개를 가져왔습니다 – 일부는 반영되지 않았습니다"
 
-#: src/main.rs:464
+#: src/main.rs:465
 #: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "열기(_O)"
 
-#: src/main.rs:595
+#: src/main.rs:596
 msgid "Einstellungen teilweise ungültig"
 msgstr "환경설정 일부가 잘못됨"
 
-#: src/main.rs:598
+#: src/main.rs:599
 msgid "Einstellungen beschädigt"
 msgstr "환경설정이 손상됨"
 
-#: src/main.rs:599
+#: src/main.rs:600
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"덮어쓰지 않기\": 이 세션의 변경 사항은 별도 파일 (settings.json.ungespeichert)에 저장되어 사라지지 않습니다."
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "_Nicht überschreiben"
 msgstr "덮어쓰지 않기(_D)"
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "Einstellungen neu _speichern"
 msgstr "환경설정 다시 저장(_A)"
 
-#: src/main.rs:1319
+#: src/main.rs:1320
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1685
+#: src/main.rs:1686
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++가 이미 이 설정 폴더로 실행 중입니다: 이 창은 추가 창입니다 – 세션, 최근 목록, 설정은 바뀌지 않습니다"
 
-#: src/main.rs:1687
+#: src/main.rs:1688
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "추가 Kladde++ 창: 주 창의 세션, 최근 목록, 설정은 바뀌지 않습니다"
 
-#: src/main.rs:391
+#: src/main.rs:392
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "사용자 정의 언어 \"{n}\"을(를) 가져오지 않습니다"
 
-#: src/main.rs:463
+#: src/main.rs:464
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\"이 일치하는 파일 {n}개를 찾았습니다{note}."
 
-#: src/main.rs:473
+#: src/main.rs:474
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": 검색이 잘렸습니다{note}"
 
-#: src/main.rs:477
+#: src/main.rs:478
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": 일치하는 파일 없음{note}"
 
-#: src/main.rs:613
+#: src/main.rs:614
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "이 세션의 변경 사항은 \"{}\"에 보관됩니다 – settings.json은 그대로입니다."
@@ -5828,28 +5830,28 @@ msgstr "…"
 msgid "Keine Treffer"
 msgstr "일치 항목 없음"
 
-#: src/panels.rs:444
-#: src/panels.rs:467
+#: src/panels.rs:441
+#: src/panels.rs:475
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "바꿀 수 없음"
 
-#: src/panels.rs:455
-#: src/panels.rs:483
-#: src/panels.rs:500
+#: src/panels.rs:463
+#: src/panels.rs:491
+#: src/panels.rs:508
 msgid "Ersetzen fehlgeschlagen"
 msgstr "바꾸기에 실패했습니다"
 
-#: src/panels.rs:534
+#: src/panels.rs:542
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "최근에 연 파일 없음"
 
-#: src/panels.rs:539
+#: src/panels.rs:547
 msgid "Liste leeren"
 msgstr "목록 비우기"
 
-#: src/panels.rs:646
+#: src/panels.rs:654
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"선택 영역에서\"를 쓰려면 먼저 텍스트를 선택하십시오"
 
@@ -5908,7 +5910,7 @@ msgstr "선택 영역에서 {}/{n}"
 msgid "{pos} von {count}"
 msgstr "{pos}/{count}"
 
-#: src/panels.rs:482
+#: src/panels.rs:490
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "선택 영역에서 일치 항목 {n}개를 바꿈"
@@ -5944,7 +5946,7 @@ msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
 msgstr[0] "선택 영역에 일치 항목 {n}개"
 
-#: src/panels.rs:505
+#: src/panels.rs:513
 #, rust-format
 msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
@@ -6358,127 +6360,127 @@ msgid "{odd} Dateiname ist kein UTF-8: als file://-Adresse gespeichert (Notepad+
 msgid_plural "{odd} Dateinamen sind kein UTF-8: als file://-Adresse gespeichert (Notepad++ kann sie so nicht öffnen)"
 msgstr[0] "파일 이름 {odd}개가 UTF-8이 아닙니다: file:// 주소로 저장함 (Notepad++는 이렇게 열 수 없음)"
 
-#: src/replacefiles.rs:288
+#: src/replacefiles.rs:285
 msgid "Verknüpfung auf eine Datei außerhalb des Ordners"
 msgstr "폴더 밖 파일로의 링크"
 
-#: src/replacefiles.rs:293
+#: src/replacefiles.rs:290
 msgid "keine normale Datei (FIFO, Gerät, Socket)"
 msgstr "일반 파일이 아님 (FIFO, 장치, 소켓)"
 
-#: src/replacefiles.rs:321
+#: src/replacefiles.rs:318
 msgid "größer als 16 MB"
 msgstr "16 MB보다 큼"
 
-#: src/replacefiles.rs:325
+#: src/replacefiles.rs:322
 msgid "nicht lesbar"
 msgstr "읽을 수 없음"
 
-#: src/replacefiles.rs:358
+#: src/replacefiles.rs:355
 msgid "nicht verlustfrei lesbar (Kodierung)"
 msgstr "손실 없이 읽을 수 없음 (인코딩)"
 
-#: src/replacefiles.rs:366
+#: src/replacefiles.rs:363
 msgid "schreibgeschützt"
 msgstr "읽기 전용"
 
-#: src/replacefiles.rs:370
+#: src/replacefiles.rs:367
 msgid "Ordner schreibgeschützt"
 msgstr "폴더가 읽기 전용임"
 
-#: src/replacefiles.rs:576
+#: src/replacefiles.rs:573
 msgid "kein freier Name für die Sicherung"
 msgstr "백업에 쓸 빈 이름이 없음"
 
-#: src/replacefiles.rs:587
+#: src/replacefiles.rs:584
 msgid "ist eine symbolische Verknüpfung"
 msgstr "심볼릭 링크임"
 
-#: src/replacefiles.rs:637
+#: src/replacefiles.rs:634
 msgid "ist jetzt eine symbolische Verknüpfung – übersprungen"
 msgstr "이제 심볼릭 링크임 – 건너뜀"
 
-#: src/replacefiles.rs:640
-#: src/replacefiles.rs:647
-#: src/replacefiles.rs:686
+#: src/replacefiles.rs:637
+#: src/replacefiles.rs:644
+#: src/replacefiles.rs:683
 msgid "seit der Vorschau geändert – übersprungen"
 msgstr "미리 보기 이후 바뀜 – 건너뜀"
 
-#: src/replacefiles.rs:643
+#: src/replacefiles.rs:640
 msgid "Rechte seit der Vorschau geändert – übersprungen"
 msgstr "미리 보기 이후 권한이 바뀜 – 건너뜀"
 
-#: src/replacefiles.rs:734
+#: src/replacefiles.rs:731
 msgid "Es gibt kein Ersetzen in Dateien, das rückgängig gemacht werden kann."
 msgstr "실행 취소할 수 있는 파일에서 바꾸기가 없습니다."
 
-#: src/replacefiles.rs:746
+#: src/replacefiles.rs:743
 msgid "ist jetzt eine symbolische Verknüpfung – nicht zurückgesetzt"
 msgstr "이제 심볼릭 링크임 – 복원 안 함"
 
-#: src/replacefiles.rs:750
+#: src/replacefiles.rs:747
 msgid "durch eine andere Datei ersetzt – nicht zurückgesetzt"
 msgstr "다른 파일로 바뀜 – 복원 안 함"
 
-#: src/replacefiles.rs:778
+#: src/replacefiles.rs:775
 msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "그 뒤로 바뀜 – 복원 안 함"
 
-#: src/replacefiles.rs:257
-#: src/searchcore.rs:576
+#: src/replacefiles.rs:254
+#: src/searchcore.rs:622
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "잘못된 필터 \"{f}\": {e}"
 
-#: src/replacefiles.rs:330
+#: src/replacefiles.rs:327
 #, rust-format
 msgid "dieselbe Datei wie „{first}“ (harte Verknüpfung) – einmal ersetzt"
 msgstr "\"{first}\"와 같은 파일 (하드 링크) – 한 번만 바꿈"
 
-#: src/replacefiles.rs:362
+#: src/replacefiles.rs:359
 #, rust-format
 msgid "ließe sich in {} nicht Byte für Byte zurückschreiben"
 msgstr "{}에서 바이트 단위로 다시 쓸 수 없었음"
 
-#: src/replacefiles.rs:622
+#: src/replacefiles.rs:619
 #, rust-format
 msgid "keine Sicherungskopie möglich ({e}) – nichts geändert"
 msgstr "백업 불가 ({e}) – 아무것도 바꾸지 않음"
 
-#: src/replacefiles.rs:651
+#: src/replacefiles.rs:648
 #, rust-format
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "바꿀 내용을 {}에서 표현할 수 없음 ({e}) – 건너뜀"
 
-#: src/replacefiles.rs:655
-#: src/replacefiles.rs:661
+#: src/replacefiles.rs:652
+#: src/replacefiles.rs:658
 #, rust-format
 msgid "Sicherungskopie: {e}"
 msgstr "백업 사본: {e}"
 
-#: src/replacefiles.rs:680
+#: src/replacefiles.rs:677
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
 msgstr "백업 목록을 쓰지 못함 ({e}) – 아무것도 바꾸지 않음"
 
-#: src/replacefiles.rs:687
+#: src/replacefiles.rs:684
 #, rust-format
 msgid "nicht geschrieben: {e}"
 msgstr "쓰지 않음: {e}"
 
-#: src/replacefiles.rs:741
-#: src/replacefiles.rs:779
+#: src/replacefiles.rs:738
+#: src/replacefiles.rs:776
 #, rust-format
 msgid "nicht lesbar: {e}"
 msgstr "읽을 수 없음: {e}"
 
-#: src/replacefiles.rs:764
-#: src/replacefiles.rs:774
+#: src/replacefiles.rs:761
+#: src/replacefiles.rs:771
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "다시 쓰지 않음: {e}"
 
-#: src/replacefiles.rs:776
+#: src/replacefiles.rs:773
 #, rust-format
 msgid "Sicherungskopie fehlt: {e}"
 msgstr "백업 사본 없음: {e}"
@@ -7043,12 +7045,12 @@ msgstr "잘못된 정규 표현식: {}"
 msgid "Suche abgebrochen: {message}"
 msgstr "검색 취소됨: {message}"
 
-#: src/searchcore.rs:397
+#: src/searchcore.rs:443
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "잘못된 바꿀 내용: {}"
 
-#: src/searchcore.rs:501
+#: src/searchcore.rs:547
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} ({line}번째 줄부터)"

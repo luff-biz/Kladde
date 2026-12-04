@@ -1662,17 +1662,19 @@ msgstr "Okna"
 msgid "Dokumente"
 msgstr "Dokumenty"
 
-#: src/docreplace.rs:40
+#: src/docreplace.rs:34
+#: src/docreplace.rs:51
 msgid "Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden."
 msgstr "Znaku zerowego (\\0) nie można wyszukać ani wstawić."
 
-#: src/docreplace.rs:45
+#: src/docreplace.rs:39
+#: src/docreplace.rs:56
 #: src/panels.rs:308
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "Znaku zerowego (\\0) nie można wstawić."
 
-#: src/docreplace.rs:49
+#: src/docreplace.rs:60
 #, rust-format
 msgid "Mehr als {MAX} Treffer – bitte die Suche eingrenzen. Nichts wurde geändert."
 msgstr "Ponad {MAX} trafień – zawęź wyszukiwanie. Niczego nie zmieniono."
@@ -1797,7 +1799,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Otwórz plik (Ctrl+O)"
 
 #: src/editor.rs:246
-#: src/panels.rs:536
+#: src/panels.rs:544
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Ostatnio otwierane"
@@ -1893,7 +1895,7 @@ msgstr "Otwórz folder, aby zobaczyć tu jego pliki."
 #: src/editor.rs:405
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:538
+#: src/panels.rs:546
 msgid "Ordner öffnen …"
 msgstr "Otwórz folder…"
 
@@ -2165,7 +2167,7 @@ msgid "Datei nicht gefunden"
 msgstr "Nie znaleziono pliku"
 
 #: src/fileio.rs:657
-#: src/replacefiles.rs:337
+#: src/replacefiles.rs:334
 msgid "Binärdatei"
 msgstr "plik binarny"
 
@@ -2434,7 +2436,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}” wczytano w {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:462
+#: src/main.rs:463
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Otworzyć {n} plików?"
@@ -4162,65 +4164,65 @@ msgstr[0] "Zaimportowane makra: {n} – nie wszystko przejęto"
 msgstr[1] "Zaimportowane makra: {n} – nie wszystko przejęto"
 msgstr[2] "Zaimportowane makra: {n} – nie wszystko przejęto"
 
-#: src/main.rs:464
+#: src/main.rs:465
 #: src/mcp_tools.rs:654
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Otwórz"
 
-#: src/main.rs:595
+#: src/main.rs:596
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferencje częściowo nieprawidłowe"
 
-#: src/main.rs:598
+#: src/main.rs:599
 msgid "Einstellungen beschädigt"
 msgstr "Preferencje uszkodzone"
 
-#: src/main.rs:599
+#: src/main.rs:600
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Nie zastępuj”: zmiany z tej sesji trafiają do osobnego pliku (settings.json.ungespeichert) i nie przepadają."
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "_Nicht überschreiben"
 msgstr "_Nie zastępuj"
 
-#: src/main.rs:600
+#: src/main.rs:601
 msgid "Einstellungen neu _speichern"
 msgstr "Zapisz preferencje _ponownie"
 
-#: src/main.rs:1319
+#: src/main.rs:1320
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1685
+#: src/main.rs:1686
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ już działa z tym folderem ustawień: to jest dodatkowe okno – sesja, lista ostatnich i ustawienia pozostają bez zmian"
 
-#: src/main.rs:1687
+#: src/main.rs:1688
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Dodatkowe okno Kladde++: sesja, lista ostatnich i ustawienia głównego okna pozostają bez zmian"
 
-#: src/main.rs:391
+#: src/main.rs:392
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Język zdefiniowany przez użytkownika „{n}” nie zostanie zaimportowany"
 
-#: src/main.rs:463
+#: src/main.rs:464
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "„-r” znalazł pasujące pliki: {n}{note}."
 
-#: src/main.rs:473
+#: src/main.rs:474
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r”: wyszukiwanie skrócone{note}"
 
-#: src/main.rs:477
+#: src/main.rs:478
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r”: brak pasujących plików{note}"
 
-#: src/main.rs:613
+#: src/main.rs:614
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Zmiany z tej sesji są przechowywane w „{}” – settings.json pozostaje nietknięty."
@@ -5880,28 +5882,28 @@ msgstr "…"
 msgid "Keine Treffer"
 msgstr "Brak trafień"
 
-#: src/panels.rs:444
-#: src/panels.rs:467
+#: src/panels.rs:441
+#: src/panels.rs:475
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Zastępowanie niemożliwe"
 
-#: src/panels.rs:455
-#: src/panels.rs:483
-#: src/panels.rs:500
+#: src/panels.rs:463
+#: src/panels.rs:491
+#: src/panels.rs:508
 msgid "Ersetzen fehlgeschlagen"
 msgstr "Zastępowanie nie powiodło się"
 
-#: src/panels.rs:534
+#: src/panels.rs:542
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Brak ostatnio otwieranych plików"
 
-#: src/panels.rs:539
+#: src/panels.rs:547
 msgid "Liste leeren"
 msgstr "Wyczyść listę"
 
-#: src/panels.rs:646
+#: src/panels.rs:654
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Dla „W zaznaczeniu” najpierw zaznacz tekst"
 
@@ -5960,7 +5962,7 @@ msgstr "{} z {n} w zaznaczeniu"
 msgid "{pos} von {count}"
 msgstr "{pos} z {count}"
 
-#: src/panels.rs:482
+#: src/panels.rs:490
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "Zastąpione trafienia w zaznaczeniu: {n}"
@@ -6006,7 +6008,7 @@ msgstr[0] "Trafienia w zaznaczeniu: {n}"
 msgstr[1] "Trafienia w zaznaczeniu: {n}"
 msgstr[2] "Trafienia w zaznaczeniu: {n}"
 
-#: src/panels.rs:505
+#: src/panels.rs:513
 #, rust-format
 msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
@@ -6424,127 +6426,127 @@ msgstr[0] "Nazwy plików spoza UTF-8: {odd} – zapisane jako adresy file:// (No
 msgstr[1] "Nazwy plików spoza UTF-8: {odd} – zapisane jako adresy file:// (Notepad++ nie otworzy ich w ten sposób)"
 msgstr[2] "Nazwy plików spoza UTF-8: {odd} – zapisane jako adresy file:// (Notepad++ nie otworzy ich w ten sposób)"
 
-#: src/replacefiles.rs:288
+#: src/replacefiles.rs:285
 msgid "Verknüpfung auf eine Datei außerhalb des Ordners"
 msgstr "Dowiązanie do pliku poza folderem"
 
-#: src/replacefiles.rs:293
+#: src/replacefiles.rs:290
 msgid "keine normale Datei (FIFO, Gerät, Socket)"
 msgstr "to nie jest zwykły plik (FIFO, urządzenie, gniazdo)"
 
-#: src/replacefiles.rs:321
+#: src/replacefiles.rs:318
 msgid "größer als 16 MB"
 msgstr "większy niż 16 MB"
 
-#: src/replacefiles.rs:325
+#: src/replacefiles.rs:322
 msgid "nicht lesbar"
 msgstr "nieczytelny"
 
-#: src/replacefiles.rs:358
+#: src/replacefiles.rs:355
 msgid "nicht verlustfrei lesbar (Kodierung)"
 msgstr "nieczytelny bez strat (kodowanie)"
 
-#: src/replacefiles.rs:366
+#: src/replacefiles.rs:363
 msgid "schreibgeschützt"
 msgstr "tylko do odczytu"
 
-#: src/replacefiles.rs:370
+#: src/replacefiles.rs:367
 msgid "Ordner schreibgeschützt"
 msgstr "folder jest tylko do odczytu"
 
-#: src/replacefiles.rs:576
+#: src/replacefiles.rs:573
 msgid "kein freier Name für die Sicherung"
 msgstr "brak wolnej nazwy dla kopii zapasowej"
 
-#: src/replacefiles.rs:587
+#: src/replacefiles.rs:584
 msgid "ist eine symbolische Verknüpfung"
 msgstr "jest dowiązaniem symbolicznym"
 
-#: src/replacefiles.rs:637
+#: src/replacefiles.rs:634
 msgid "ist jetzt eine symbolische Verknüpfung – übersprungen"
 msgstr "jest teraz dowiązaniem symbolicznym – pominięto"
 
-#: src/replacefiles.rs:640
-#: src/replacefiles.rs:647
-#: src/replacefiles.rs:686
+#: src/replacefiles.rs:637
+#: src/replacefiles.rs:644
+#: src/replacefiles.rs:683
 msgid "seit der Vorschau geändert – übersprungen"
 msgstr "zmieniony od podglądu – pominięto"
 
-#: src/replacefiles.rs:643
+#: src/replacefiles.rs:640
 msgid "Rechte seit der Vorschau geändert – übersprungen"
 msgstr "uprawnienia zmienione od podglądu – pominięto"
 
-#: src/replacefiles.rs:734
+#: src/replacefiles.rs:731
 msgid "Es gibt kein Ersetzen in Dateien, das rückgängig gemacht werden kann."
 msgstr "Nie ma zastąpienia w plikach, które można cofnąć."
 
-#: src/replacefiles.rs:746
+#: src/replacefiles.rs:743
 msgid "ist jetzt eine symbolische Verknüpfung – nicht zurückgesetzt"
 msgstr "jest teraz dowiązaniem symbolicznym – nie przywrócono"
 
-#: src/replacefiles.rs:750
+#: src/replacefiles.rs:747
 msgid "durch eine andere Datei ersetzt – nicht zurückgesetzt"
 msgstr "zastąpiony innym plikiem – nie przywrócono"
 
-#: src/replacefiles.rs:778
+#: src/replacefiles.rs:775
 msgid "seitdem geändert – nicht zurückgesetzt"
 msgstr "zmieniony od tego czasu – nie przywrócono"
 
-#: src/replacefiles.rs:257
-#: src/searchcore.rs:576
+#: src/replacefiles.rs:254
+#: src/searchcore.rs:622
 #, rust-format
 msgid "Ungültiger Filter „{f}“: {e}"
 msgstr "Nieprawidłowy filtr „{f}”: {e}"
 
-#: src/replacefiles.rs:330
+#: src/replacefiles.rs:327
 #, rust-format
 msgid "dieselbe Datei wie „{first}“ (harte Verknüpfung) – einmal ersetzt"
 msgstr "ten sam plik co „{first}” (dowiązanie twarde) – zastąpiono raz"
 
-#: src/replacefiles.rs:362
+#: src/replacefiles.rs:359
 #, rust-format
 msgid "ließe sich in {} nicht Byte für Byte zurückschreiben"
 msgstr "nie udało się zapisać z powrotem bajt po bajcie w {}"
 
-#: src/replacefiles.rs:622
+#: src/replacefiles.rs:619
 #, rust-format
 msgid "keine Sicherungskopie möglich ({e}) – nichts geändert"
 msgstr "kopia zapasowa niemożliwa ({e}) – nic nie zmieniono"
 
-#: src/replacefiles.rs:651
+#: src/replacefiles.rs:648
 #, rust-format
 msgid "Ersetzung in {} nicht darstellbar ({e}) – übersprungen"
 msgstr "zastąpienia nie da się przedstawić w {} ({e}) – pominięto"
 
-#: src/replacefiles.rs:655
-#: src/replacefiles.rs:661
+#: src/replacefiles.rs:652
+#: src/replacefiles.rs:658
 #, rust-format
 msgid "Sicherungskopie: {e}"
 msgstr "Kopia zapasowa: {e}"
 
-#: src/replacefiles.rs:680
+#: src/replacefiles.rs:677
 #, rust-format
 msgid "Sicherungsliste nicht geschrieben ({e}) – nichts geändert"
 msgstr "nie zapisano listy kopii ({e}) – nic nie zmieniono"
 
-#: src/replacefiles.rs:687
+#: src/replacefiles.rs:684
 #, rust-format
 msgid "nicht geschrieben: {e}"
 msgstr "nie zapisano: {e}"
 
-#: src/replacefiles.rs:741
-#: src/replacefiles.rs:779
+#: src/replacefiles.rs:738
+#: src/replacefiles.rs:776
 #, rust-format
 msgid "nicht lesbar: {e}"
 msgstr "nieczytelny: {e}"
 
-#: src/replacefiles.rs:764
-#: src/replacefiles.rs:774
+#: src/replacefiles.rs:761
+#: src/replacefiles.rs:771
 #, rust-format
 msgid "nicht zurückgeschrieben: {e}"
 msgstr "nie zapisano z powrotem: {e}"
 
-#: src/replacefiles.rs:776
+#: src/replacefiles.rs:773
 #, rust-format
 msgid "Sicherungskopie fehlt: {e}"
 msgstr "Brak kopii zapasowej: {e}"
@@ -7127,12 +7129,12 @@ msgstr "Nieprawidłowe wyrażenie regularne: {}"
 msgid "Suche abgebrochen: {message}"
 msgstr "Wyszukiwanie przerwane: {message}"
 
-#: src/searchcore.rs:397
+#: src/searchcore.rs:443
 #, rust-format
 msgid "Ersetzung ungültig: {}"
 msgstr "Nieprawidłowe zastąpienie: {}"
 
-#: src/searchcore.rs:501
+#: src/searchcore.rs:547
 #, rust-format
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (od wiersza {line})"

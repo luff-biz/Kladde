@@ -132,11 +132,8 @@ fn hex(h: &[u8; 32]) -> String {
 
 /// The replacement as it goes into a file with line ending `eol`.
 fn replacement_for(what: &What, eol: Eol) -> String {
-    match what.mode {
-        Mode::Regex => searchcore::eol_escapes(&what.replacement, eol),
-        Mode::Extended => textio::with_eol(&textio::normalize_eol(&searchcore::unescape_search(&what.replacement)), eol),
-        Mode::Normal => textio::with_eol(&textio::normalize_eol(&what.replacement), eol),
-    }
+    // issue #33: the one preparation of the search bar, macros and MCP
+    searchcore::replacement_text(&what.replacement, what.mode, eol)
 }
 
 fn short(s: &str) -> String {

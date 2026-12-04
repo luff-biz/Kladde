@@ -437,23 +437,31 @@ impl Editor {
             return;
         }
         if let Some((s, e)) = crate::selection::selected_iters(&d) {
-            if d.search.occurrence_position(&s, &e) > 0 {
-                let r = match self.replacement() {
-                    Ok(r) => r,
-                    Err(e) => {
-                        self.show_error(crate::i18n::t("Ersetzen nicht möglich"), &e);
-                        return;
+            if let Err(e) = self.replacement() {
+                self.show_error(crate::i18n::t("Ersetzen nicht möglich"), &e);
+                return;
+            }
+            // issue #33: the engine of "Alle ersetzen" ($1, $&, ${name} like Notepad++) –
+            // GtkSourceView's own replace knew only \1 and put "$1" in literally
+            let (so, eo) = (s.offset(), e.offset());
+            match crate::docreplace::replacement_for_match(&d.text(), &self.bar_query(), &self.replace_entry.text(), d.eol.get(), (so, eo)) {
+                Ok(Some(new)) => {
+                    let n = new.chars().count() as i32;
+                    let res = d.edit(Origin::Command, |buf| {
+                        let (mut a, mut b) = (buf.iter_at_offset(so), buf.iter_at_offset(eo));
+                        buf.delete(&mut a, &mut b);
+                        buf.insert(&mut a, &new);
+                    });
+                    match res {
+                        Ok(()) => d.buffer.place_cursor(&d.buffer.iter_at_offset(so + n)),
+                        Err(b) => self.toast(b.de()),
                     }
-                };
-                let (so, eo) = (s.offset(), e.offset());
-                let res = d.edit(Origin::Command, |buf| {
-                    let (mut s, mut e) = (buf.iter_at_offset(so), buf.iter_at_offset(eo));
-                    d.search.replace(&mut s, &mut e, &r).map(|_| e.offset())
-                });
-                match res {
-                    Ok(Ok(end)) => d.buffer.place_cursor(&d.buffer.iter_at_offset(end)),
-                    Ok(Err(err)) => self.show_error(crate::i18n::t("Ersetzen fehlgeschlagen"), err.message()),
-                    Err(b) => self.toast(b.de()),
+                }
+                // the selection is no match: only the next one is found
+                Ok(None) => {}
+                Err(err) => {
+                    self.show_error(crate::i18n::t("Ersetzen fehlgeschlagen"), &err);
+                    return;
                 }
             }
         }

@@ -547,7 +547,8 @@ invalid input leaves the text unchanged and shows why.
   in the search (`\n`, `\r\n` or a literal one) finds every line break, a line break in
   the replacement becomes exactly one line ending of the file, `$1`/`${name}` work besides
   `\1`/`\g<name>`, `$&` and `$0` are the whole match (issue #15, like Notepad++), `$$` is a
-  `$`, and it is one undo step. With folded or hidden lines the search bar
+  `$`, and it is one undo step. Issue #33: the single „Ersetzen“ (also as a macro step)
+  uses the same engine – before, it put `$1` or `$&` in literally. With folded or hidden lines the search bar
   finds inside them too (and shows them). Option **„. findet Zeilenumbruch“**
   (search options menu, find-in-files dialog, mark dialog; recorded in macros).
 - **Find all** in the current document or in all tabs, and **find in files**

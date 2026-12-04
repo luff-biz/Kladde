@@ -22,15 +22,26 @@ pub const MAX: usize = 2_000_000;
 /// literal line breaks (and, in regex mode, "\n" or "\r\n" escapes) become one
 /// `eol` each; "Erweitert" escapes (\t, \x41 …) are resolved.
 pub fn doc_replacement(r: &str, mode: Mode, eol: Eol) -> String {
-    let r = match mode {
-        Mode::Extended => searchcore::unescape_search(r),
-        _ => r.to_string(),
-    };
-    let r = crate::textio::with_eol(&crate::textio::normalize_eol(&r), eol);
-    match mode {
-        Mode::Regex => searchcore::eol_escapes(&r, eol),
-        _ => r,
+    searchcore::replacement_text(r, mode, eol)
+}
+
+/// Issue #33: the replacement of the match that covers exactly the character
+/// offsets `sel` – with the engine of "Alle ersetzen" ($1, $&, ${name}, \1 in
+/// regex mode); None when `sel` is not a match. Used by the single "Ersetzen"
+/// (search bar, macros).
+pub fn replacement_for_match(text: &str, q: &Query, replacement: &str, eol: Eol, sel: (i32, i32)) -> Result<Option<String>, String> {
+    if q.text.contains('\0') || replacement.contains('\0') {
+        return Err(crate::i18n::t("Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden.").into());
     }
+    let m = searchcore::build_regex(q)?.matcher();
+    let rep = doc_replacement(replacement, q.mode, eol);
+    if rep.contains('\0') {
+        return Err(crate::i18n::t("Das Nullzeichen (\\0) kann nicht eingefügt werden.").into());
+    }
+    let byte = |c: i32| text.char_indices().nth(c.max(0) as usize).map(|x| x.0).unwrap_or(text.len());
+    let (bs, be) = (byte(sel.0), byte(sel.1));
+    let (found, _, _) = searchcore::replacements_from(&m, text, &rep, q.mode == Mode::Regex, bs, 1, &AtomicBool::new(false))?;
+    Ok(found.into_iter().next().filter(|(s, e, _)| *s == bs && *e == be).map(|(_, _, new)| new))
 }
 
 /// The replacements of `q` in `text` as character offsets (start, end, new);

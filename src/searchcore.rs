@@ -339,6 +339,37 @@ impl Crlf {
     pub fn orig(&self, p: usize) -> usize {
         p + self.removed.partition_point(|r| *r < p)
     }
+    /// The position in `text` of original byte position `o` (issue #33).
+    pub fn norm(&self, o: usize) -> usize {
+        // the i-th removed CR stood at removed[i] + i in the original (increasing)
+        let (mut lo, mut hi) = (0usize, self.removed.len());
+        while lo < hi {
+            let mid = (lo + hi) / 2;
+            if self.removed[mid] + mid < o {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        o - lo
+    }
+}
+
+/// Issue #33: the ONE preparation of a replacement text (search bar, "In
+/// Dateien ersetzen", macros, MCP): "Erweitert" escapes (\t, \x41 …) are
+/// resolved, literal line breaks become one `eol` each, and in regex mode the
+/// escapes "\n" / "\r\n" too. The references ($1, $&, \1, ${name}) are filled
+/// in per match by `replacements_from`.
+pub fn replacement_text(r: &str, mode: Mode, eol: crate::textio::Eol) -> String {
+    let r = match mode {
+        Mode::Extended => unescape_search(r),
+        _ => r.to_string(),
+    };
+    let r = crate::textio::with_eol(&crate::textio::normalize_eol(&r), eol);
+    match mode {
+        Mode::Regex => eol_escapes(&r, eol),
+        _ => r,
+    }
 }
 
 /// Every match with its replacement: (start, end, new text) in bytes of
@@ -352,6 +383,21 @@ pub fn replacements_cancellable(
     text: &str,
     replacement: &str,
     expand: bool,
+    max: usize,
+    cancel: &AtomicBool,
+) -> Result<(Vec<(usize, usize, String)>, bool, bool), String> {
+    replacements_from(m, text, replacement, expand, 0, max, cancel)
+}
+
+/// `replacements_cancellable` from byte `start` of `text` on (issue #33: one
+/// replacement at the selection – the text before it still counts for "^",
+/// "\b" and lookbehind).
+pub fn replacements_from(
+    m: &Matcher,
+    text: &str,
+    replacement: &str,
+    expand: bool,
+    start: usize,
     max: usize,
     cancel: &AtomicBool,
 ) -> Result<(Vec<(usize, usize, String)>, bool, bool), String> {
@@ -370,7 +416,7 @@ pub fn replacements_cancellable(
         let mut info: *mut glib::ffi::GMatchInfo = std::ptr::null_mut();
         let mut err: *mut glib::ffi::GError = std::ptr::null_mut();
         let regex: *mut glib::ffi::GRegex = m.0.to_glib_none().0;
-        glib::ffi::g_regex_match_full(regex, gtext.as_ptr(), gtext.len() as isize, 0, 0, &mut info, &mut err);
+        glib::ffi::g_regex_match_full(regex, gtext.as_ptr(), gtext.len() as isize, norm.norm(start) as i32, 0, &mut info, &mut err);
         let result = loop {
             if !err.is_null() {
                 let e: glib::Error = from_glib_full(err);
