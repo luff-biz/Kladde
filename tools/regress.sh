@@ -196,6 +196,16 @@ done
 sh tools/check-appdata37.sh > .tmp/r_APPDATA37.log 2>&1 || echo "check-appdata37: FAIL" >> .tmp/r_APPDATA37.log
 timeout --foreground -k5 2000 sh tools/check-env37.sh > .tmp/r_ENV37.log 2>&1 || echo "check-env37: FAIL" >> .tmp/r_ENV37.log
 echo "ROUND37 done"
+# round 38 (Korrekturrunde R, GitHub issues #24–#31): every part of ROUND38 (labels with an
+# English interface; macro and f1 with real keys through mutter's RemoteDesktop API on the
+# isolated bus), the owner check in its own user and mount namespace
+for part in labels macro primary guess raw f1; do
+    case $part in labels) lang=en ;; *) lang= ;; esac
+    case $part in macro | f1) keys=1 ;; *) keys= ;; esac
+    env ${lang:+KLADDE_LANG=$lang} ${keys:+KLADDE_CHECK_KEYS=1} timeout --foreground -k5 500 sh tools/run-r38.sh $part > /dev/null 2>&1
+done
+timeout --foreground -k5 300 sh tools/check-owner38.sh > .tmp/r_OWNER38.log 2>&1 || echo "check-owner38: FAIL" >> .tmp/r_OWNER38.log
+echo "ROUND38 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
