@@ -87,6 +87,37 @@ enum Outcome {
     Confirm { heading: String, body: String, accept: &'static str, run: Action },
 }
 
+/// Issue #6: closes the document's tab for close_document. A hex window with
+/// unsaved bytes asks first; the answer says what really happened, and
+/// "modified" is cleared only right before the tab closes. `discard_ok`: the
+/// person agreed to discard the document's changes (they were there before).
+fn mcp_close_now(ed: &Rc<Editor>, d: &Rc<Document>, discard_ok: bool, reply: Reply) {
+    let hexes = crate::hexview::unsaved(Some(d));
+    let modified_before = d.is_modified();
+    let (ed2, d2) = (ed.clone(), d.clone());
+    let finish = move |ok: bool| {
+        if !ok {
+            return reply(Err("The user kept the document open (its hex view has unsaved bytes).".into()));
+        }
+        // the hex question's „Speichern“ put the bytes into the document: those
+        // changes were not part of the agreement – the document stays open
+        if d2.is_modified() && !(discard_ok && modified_before) {
+            return reply(Err("The document stays open: it has unsaved changes now (the bytes of its hex view were applied).".into()));
+        }
+        d2.buffer.set_modified(false);
+        ed2.close_doc(&d2);
+        if ed2.docs.borrow().iter().any(|x| Rc::ptr_eq(x, &d2)) {
+            return reply(Err("The document is still open.".into()));
+        }
+        reply(Ok(json!({ "closed": d2.id })))
+    };
+    if hexes.is_empty() {
+        finish(true);
+    } else {
+        crate::hexview::confirm_unsaved(ed, hexes, finish);
+    }
+}
+
 /// Longest wait for file system checks of one call (network shares can hang).
 const FS_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
 const FS_TIMEOUT_MSG: &str = "Timeout: the file system did not answer within 10 seconds (network share?).";
@@ -689,13 +720,9 @@ impl Editor {
             Ok(d) => d,
             Err(e) => return Outcome::Done(Err(e)),
         };
-        let close = |ed: &Rc<Editor>, d: &Rc<Document>| -> Result<Value, String> {
-            d.buffer.set_modified(false);
-            ed.close_doc(d);
-            Ok(json!({ "closed": d.id }))
-        };
         if !d.is_modified() {
-            return Outcome::Done(close(self, &d));
+            let doc = d.clone();
+            return Outcome::Async(Box::new(move |ed: &Rc<Editor>, reply: Reply, _guard: Guard| mcp_close_now(ed, &doc, false, reply)));
         }
         if !arg_b(args, "discard_changes") {
             return Outcome::Done(Err(
@@ -710,8 +737,17 @@ impl Editor {
                 d.title()
             ),
             accept: "_Verwerfen",
-            run: Box::new(move |ed: &Rc<Editor>, reply: Reply, _guard: Guard| reply(close(ed, &doc))),
+            run: Box::new(move |ed: &Rc<Editor>, reply: Reply, _guard: Guard| mcp_close_now(ed, &doc, true, reply)),
         }
+    }
+
+    /// (checks, debug builds) a whole tool call as a client makes it – with its
+    /// questions; `reply` gets the answer.
+    #[allow(dead_code)]
+    pub(crate) fn mcp_call_for_checks(self: &Rc<Self>, name: &str, args: &Value, reply: impl FnOnce(Result<Value, String>) + 'static) {
+        let guard = Guard { deadline: Instant::now() + std::time::Duration::from_secs(120), cancelled: Default::default() };
+        let outcome = self.mcp_call(name, args);
+        self.mcp_finish(outcome, Box::new(reply), guard);
     }
 
     /// compare_documents: a unified diff, read only (never a comparison in the editor).

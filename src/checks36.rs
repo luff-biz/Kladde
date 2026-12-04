@@ -108,6 +108,7 @@ pub fn round36_checks(ed: &Rc<Editor>) {
         "race" => race(),
         "quit" => quit(),
         "eol" => eol(),
+        "mcpclose" => mcpclose(),
         _ => VecDeque::new(),
     };
     go(
@@ -388,5 +389,90 @@ fn eol() -> VecDeque<S> {
             W::Ms(300)
         }));
     }
+    s
+}
+
+// ------------------------------------------------------------------ #6
+thread_local! {
+    static REPLY: std::cell::RefCell<Option<Result<serde_json::Value, String>>> = const { std::cell::RefCell::new(None) };
+}
+fn reply_of() -> Option<Result<serde_json::Value, String>> {
+    REPLY.with(|r| r.borrow().clone())
+}
+fn call_close(ed: &Rc<Editor>, d: &crate::document::Document, discard: bool) {
+    REPLY.with(|r| *r.borrow_mut() = None);
+    ed.mcp_call_for_checks("close_document", &serde_json::json!({ "document_id": d.id, "discard_changes": discard }), |r| REPLY.with(|x| *x.borrow_mut() = Some(r)));
+}
+
+fn mcpclose() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    // A: unchanged document, its hex window has unsaved bytes; the person cancels
+    s.push_back(Box::new(|ed| {
+        ed.settings.borrow_mut().mcp_mode = 1;
+        let d = doc(ed, "Hallo Welt\n", Eol::Lf);
+        d.buffer.set_modified(false);
+        put("a", &d);
+        ed.select_doc(&d);
+        let h = crate::hexview::open_doc(ed).unwrap();
+        h.set_cursor(0);
+        h.put(b'h');
+        call_close(ed, &d, false);
+        W::Ms(500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let pending = reply_of().is_none();
+        let q = dialog(ed);
+        check("6-close-waits-for-the-hex-question", pending && q.is_some(), format!("reply {:?} question {q:?}", reply_of()));
+        answer(ed, "cancel");
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("a");
+        let open = ed.docs.borrow().iter().any(|x| Rc::ptr_eq(x, &d));
+        check("6-cancelled-close-says-so", open && reply_of().is_some_and(|r| r.is_err()), format!("open {open} reply {:?}", reply_of()));
+        close_dialogs(ed);
+        hexes_close();
+        // B: changed document, discard_changes agreed, then the hex question cancelled
+        let d = doc(ed, "WICHTIG\n", Eol::Lf);
+        d.buffer.set_modified(true);
+        put("b", &d);
+        ed.select_doc(&d);
+        let h = crate::hexview::open_doc(ed).unwrap();
+        h.set_cursor(0);
+        h.put(b'w');
+        std::env::set_var("KLADDE_MCP_AUTO_CONFIRM", "allow");
+        call_close(ed, &d, true);
+        W::Ms(2500)
+    }));
+    s.push_back(Box::new(|ed| {
+        std::env::remove_var("KLADDE_MCP_AUTO_CONFIRM");
+        answer(ed, "cancel");
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("b");
+        let open = ed.docs.borrow().iter().any(|x| Rc::ptr_eq(x, &d));
+        check("6-modified-stays-set-when-not-closed", open && d.buffer.is_modified() && d.text().contains("WICHTIG") && reply_of().is_some_and(|r| r.is_err()), format!("open {open} modified {} reply {:?}", d.buffer.is_modified(), reply_of()));
+        close_dialogs(ed);
+        hexes_close();
+        // C: nothing in the way: closed, and the answer says so
+        let d = doc(ed, "x\n", Eol::Lf);
+        d.buffer.set_modified(false);
+        put("c", &d);
+        call_close(ed, &d, false);
+        W::Ms(500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("c");
+        let open = ed.docs.borrow().iter().any(|x| Rc::ptr_eq(x, &d));
+        check("6-plain-close-closes", !open && reply_of().is_some_and(|r| r.is_ok()), format!("open {open} reply {:?}", reply_of()));
+        for k in ["a", "b"] {
+            let d = get(k);
+            d.buffer.set_modified(false);
+            ed.close_doc(&d);
+        }
+        close_dialogs(ed);
+        W::Ms(10)
+    }));
     s
 }
