@@ -634,7 +634,7 @@ const TOOLS: &[ToolDef] = &[
         description: "Set the syntax-highlighting language of a document by id or name.",
         props: || json!({ "document_id": doc_id_prop(), "language": { "type": "string" } }) },
     ToolDef { name: "run_command", title: "Befehl ausführen", access: Access::Edit, destructive: true, idempotent: false, returns_text: false, required: &["command"],
-        description: "Run an editing command on the active tab: duplicate-line, delete-line, move-line-up, move-line-down, sort-lines, sort-lines-desc, remove-duplicates, remove-empty-lines, trim-trailing, trim-leading, uppercase, lowercase, titlecase, toggle-comment, join-lines, tabs-to-spaces, spaces-to-tabs, insert-date, fold-all, unfold-all, undo, redo.",
+        description: "Run an editing command on the active tab: duplicate-line, delete-line, move-line-up, move-line-down, sort-lines, sort-lines-desc, remove-duplicates, remove-empty-lines, trim-trailing, trim-leading, uppercase, lowercase, titlecase, toggle-comment, join-lines, tabs-to-spaces, spaces-to-tabs, insert-date, fold-all, unfold-all, undo, redo (an explicit allow-list of editing commands; no command that reads or writes the clipboard).",
         props: || json!({ "command": { "type": "string" } }) },
     ToolDef { name: "close_document", title: "Schließen", access: Access::Edit, destructive: true, idempotent: false, returns_text: false, required: &[],
         description: "Close a tab. Refuses when there are unsaved changes; with discard_changes the user must confirm in the editor.",
@@ -760,7 +760,7 @@ mod run_safety {
             assert!(!d.contains("run-") && !d.contains("ausführen") && !d.contains("terminal"), "tool {} mentions Ausführen", t.name);
         }
         // run_command only allows editing commands: none of "Ausführen"
-        let allowed: Vec<&str> = crate::editor::RECORDABLE.iter().copied().chain(["fold-all", "unfold-all", "undo", "redo"]).collect();
+        let allowed: Vec<&str> = crate::mcp_tools::MCP_COMMANDS.to_vec();
         for a in &allowed {
             assert!(!crate::runner::is_run_action(a) && !a.contains("terminal") && !a.contains("browser"), "{a} reachable through run_command");
         }

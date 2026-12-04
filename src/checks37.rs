@@ -101,6 +101,7 @@ pub fn round37_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r37: part {part}");
     let s = match part.as_str() {
         "fulldisk" => fulldisk(),
+        "clipboard" => clipboard(),
         _ => VecDeque::new(),
     };
     go(
@@ -275,6 +276,103 @@ fn fulldisk() -> VecDeque<S> {
         }
         close_dialogs(ed);
         W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #12 clipboard
+
+thread_local! {
+    static CLIP: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
+    static NAMES: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
+    static BAD: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+const SECRET: &str = "GEHEIM-r37-Zwischenablage";
+
+fn read_clip(ed: &Editor) {
+    CLIP.with(|c| *c.borrow_mut() = None);
+    ed.window.clipboard().read_text_async(None::<&gio::Cancellable>, |r| {
+        let t = r.ok().flatten().map(|s| s.to_string()).unwrap_or_else(|| "<none>".into());
+        CLIP.with(|c| *c.borrow_mut() = Some(t));
+    });
+}
+fn clip() -> Option<String> {
+    CLIP.with(|c| c.borrow().clone())
+}
+
+/// Every command of the window is tried through MCP's run_command (those MCP
+/// refuses do nothing); after each one the system clipboard must still hold
+/// the secret, and the document must not contain it.
+fn clipboard() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let mut names: Vec<String> = ed.actions.list_actions().iter().map(|n| n.to_string()).collect();
+        names.sort();
+        eprintln!("kladde-r37: {} window commands", names.len());
+        NAMES.with(|n| *n.borrow_mut() = names);
+        ed.window.clipboard().set_text(SECRET);
+        let d = doc(ed, "erste Zeile\nzweite Zeile\ndritte Zeile\n", Eol::Lf);
+        put("c", &d);
+        ed.select_doc(&d);
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let names = NAMES.with(|n| n.borrow().clone());
+        let tried = Rc::new(Cell::new(0u32));
+        let mut steps: VecDeque<S> = VecDeque::new();
+        for name in names {
+            let n2 = name.clone();
+            let t2 = tried.clone();
+            steps.push_back(Box::new(move |ed| {
+                let d = get("c");
+                d.set_initial_text("erste Zeile\nzweite Zeile\ndritte Zeile\n");
+                if !d.bookmark_lines().contains(&0) {
+                    d.toggle_bookmark(0);
+                }
+                d.buffer.select_range(&d.buffer.start_iter(), &d.buffer.iter_at_offset(5));
+                ed.select_doc(&d);
+                let r = ed.mcp_simple("run_command", &serde_json::json!({ "command": n2 }));
+                if r.is_ok() {
+                    t2.set(t2.get() + 1);
+                    eprintln!("kladde-r37: (ran {n2})");
+                }
+                W::Ms(150)
+            }));
+            let n3 = name.clone();
+            steps.push_back(Box::new(move |ed| {
+                close_dialogs(ed);
+                if ed.current().is_some_and(|c| !Rc::ptr_eq(&c, &get("c"))) {
+                    ed.select_doc(&get("c"));
+                }
+                if get("c").text().contains(SECRET) {
+                    BAD.with(|b| b.borrow_mut().push(format!("{n3} read it into the document")));
+                }
+                read_clip(ed);
+                W::Until(Box::new(|| clip().is_some()), 3000)
+            }));
+            let n4 = name;
+            steps.push_back(Box::new(move |ed| {
+                let c = clip().unwrap_or_default();
+                if c != SECRET {
+                    BAD.with(|b| b.borrow_mut().push(format!("{n4} wrote {:?}", c.chars().take(40).collect::<String>())));
+                    ed.window.clipboard().set_text(SECRET);
+                }
+                W::Ms(5)
+            }));
+        }
+        let t3 = tried.clone();
+        steps.push_back(Box::new(move |ed| {
+            let bad = BAD.with(|b| b.borrow().clone());
+            check("12-no-mcp-command-touches-the-clipboard", bad.is_empty() && t3.get() > 50, format!("{} commands ran through MCP; {bad:?}", t3.get()));
+            let d = get("c");
+            d.buffer.set_modified(false);
+            ed.close_doc(&d);
+            W::Ms(10)
+        }));
+        let ed2 = ed.clone();
+        go(ed2, steps, Box::new(|_| set_flag(9)));
+        set_flag(0);
+        W::Until(Box::new(|| flag() == 9), 300_000)
     }));
     s
 }

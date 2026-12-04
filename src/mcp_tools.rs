@@ -160,6 +160,40 @@ fn compare_reply(a: &str, b: &str, name_a: &str, name_b: &str, o: crate::compare
     Ok(Value::String(format!("{head}\n{text}")))
 }
 
+/// Issue #12: the commands MCP's `run_command` may run – an explicit list of
+/// its own (editing the text of the active tab), not the list of what a macro
+/// records. No command that reads or writes the system clipboard may ever be
+/// in it: "cut-line" (Ctrl+L puts the line into the clipboard), "bookmark-cut",
+/// "bookmark-copy" and "bookmark-paste" are left out on purpose (an assistant
+/// could read whatever the person copied, a password say, or put a command
+/// into the clipboard that the person pastes later).
+pub const MCP_COMMANDS: &[&str] = &[
+    "duplicate-line", "delete-line", "transpose-line", "split-lines", "join-lines", "move-line-up",
+    "move-line-down", "blank-line-above", "blank-line-below", "sort-lines", "sort-lines-desc",
+    "sort-lines-nocase", "sort-lines-nocase-desc", "sort-lines-number", "sort-lines-number-desc",
+    "sort-lines-length", "sort-lines-length-desc", "reverse-lines", "shuffle-lines", "sort-lines-locale",
+    "sort-lines-locale-desc", "sort-lines-integer", "sort-lines-integer-desc", "sort-lines-decimal-comma",
+    "sort-lines-decimal-comma-desc", "sort-lines-decimal-dot", "sort-lines-decimal-dot-desc",
+    "spaces-to-tabs-all", "remove-duplicates", "remove-consecutive-duplicates", "remove-empty-lines",
+    "remove-blank-lines", "trim-trailing", "trim-leading", "uppercase", "lowercase", "titlecase",
+    "toggle-comment", "comment-add", "comment-remove", "block-comment", "tabs-to-spaces", "spaces-to-tabs",
+    "insert-date", "find-next", "find-previous", "goto-brace", "bookmark-toggle", "mark-1", "mark-2",
+    "mark-3", "mark-4", "mark-5", "clear-marks", "bookmark-next", "bookmark-previous", "undo", "redo",
+    "unmark-1", "unmark-2", "unmark-3", "unmark-4", "unmark-5", "mark-next", "mark-previous", "sentencecase",
+    "sentencecase-blend", "invertcase", "randomcase", "trim-both", "eol-to-space", "remove-unneeded-blanks",
+    "select-between-braces", "select-find-next", "select-find-previous", "insert-date-long",
+    "insert-date-custom", "bookmark-delete", "bookmark-delete-unmarked", "bookmark-invert", "json-format",
+    "json-minify", "xml-format", "xml-minify", "base64-encode", "base64-decode", "base64url-encode",
+    "base64url-decode", "url-encode", "url-decode", "hex-encode", "hex-decode", "fold", "unfold", "fold-all",
+    "unfold-all", "fold-level-1", "fold-level-2", "fold-level-3", "fold-level-4", "fold-level-5",
+    "fold-level-6", "fold-level-7", "fold-level-8", "unfold-level-1", "unfold-level-2", "unfold-level-3",
+    "unfold-level-4", "unfold-level-5", "unfold-level-6", "unfold-level-7", "unfold-level-8",
+];
+
+/// Commands that touch the system clipboard (never in `MCP_COMMANDS`).
+#[cfg_attr(not(test), allow(dead_code))]
+pub const CLIPBOARD_COMMANDS: &[&str] = &["cut-line", "bookmark-cut", "bookmark-copy", "bookmark-paste", "copy", "cut", "paste", "clipboard-history"];
+
 impl Editor {
     // ------------------------------------------------------------------
     // server lifecycle
@@ -1054,13 +1088,12 @@ impl Editor {
             }
             "run_command" => {
                 let cmd = arg_str(args, "command").ok_or("command is required")?;
-                // editing commands only – never save, open or close
-                let allowed = crate::editor::RECORDABLE.contains(&cmd.as_str())
-                    || ["fold-all", "unfold-all", "undo", "redo"].contains(&cmd.as_str());
-                if !allowed {
+                // editing commands only – never save, open or close; issue #12: an
+                // explicit list of its own, without any clipboard command
+                if !MCP_COMMANDS.contains(&cmd.as_str()) {
                     return Err(format!("Unknown or not allowed command '{cmd}'"));
                 }
-                if crate::views::MUTATING.contains(&cmd.as_str()) || crate::editor::RECORDABLE.contains(&cmd.as_str()) {
+                {
                     if let Some(b) = self.current().and_then(|d| d.edit_block()) {
                         if crate::views::MUTATING.contains(&cmd.as_str()) || matches!(cmd.as_str(), "undo" | "redo") {
                             return Err(b.en().to_string());

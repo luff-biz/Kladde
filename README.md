@@ -115,6 +115,7 @@ loses unsaved text.
 - **MCP is off by default.** When you switch it on (Preferences → General), every first connection of a program in a session has to be confirmed in a dialog, a banner shows while an assistant is connected, and "Disconnect" ends it at any time.
 - **Access modes**: read only, edit open tabs, or open and save files. Outside the folders you share, opening and saving always asks. Hidden files, links, `/proc`, `/sys` and `/dev` are always blocked.
 - **MCP can never trigger, change or read "Run"**, and macros never record or play run steps. Nothing runs without an explicit action of yours.
+- **MCP never reads or writes the clipboard.** `run_command` has an allow-list of its own with editing commands only – without "Cut line" and the bookmark commands that copy, cut or paste through the clipboard. A test tries every command of the window through MCP and compares the clipboard before and after.
 - The Flatpak has no network access, no filesystem permission and no access to the host (`org.freedesktop.Flatpak`) unless you grant it for "Run".
 
 Please report security problems privately – see [SECURITY.md](SECURITY.md).

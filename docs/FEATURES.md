@@ -1015,6 +1015,8 @@ Switched on in Preferences → Ausführen (see **Security** below). Then:
   close button. (`org.gtk.Application` Open/CommandLine stay exported: they only open files,
   like starting `kladde datei`.)
 - **MCP can never use it**: no MCP tool for it, `run_command` only allows editing commands
+  (issue #12: an explicit list of its own, `mcp_tools::MCP_COMMANDS`, without any command
+  that reads or writes the clipboard)
   (a test checks every tool against a block list), no MCP code reads or writes the switch,
   the history or the saved commands (also a test).
 - **Macros never record or play it**: its actions don't go through the macro recorder,

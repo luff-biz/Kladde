@@ -147,6 +147,11 @@ KI-Assistenten und eine Sitzung, die nie ungespeicherten Text verliert.
 - **MCP kann „Ausführen“ nie auslösen, ändern oder lesen**, und Makros zeichnen
   Ausführen-Schritte weder auf noch spielen sie sie ab. Nichts läuft ohne Ihre ausdrückliche
   Handlung.
+- **MCP liest und schreibt nie die Zwischenablage.** `run_command` hat eine eigene
+  Erlaubnisliste nur mit Bearbeitungsbefehlen – ohne „Zeile ausschneiden“ und die
+  Lesezeichen-Befehle, die über die Zwischenablage kopieren, ausschneiden oder einfügen. Ein
+  Test probiert jeden Befehl des Fensters über MCP und vergleicht die Zwischenablage davor und
+  danach.
 - Das Flatpak hat keinen Netzzugang, keine Dateisystem-Berechtigung und keinen Zugriff auf
   den Host (`org.freedesktop.Flatpak`), außer Sie erteilen ihn für „Ausführen“.
 
