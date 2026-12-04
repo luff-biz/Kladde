@@ -107,6 +107,7 @@ pub fn round37_checks(ed: &Rc<Editor>) {
         "badutf8" => badutf8(),
         "mcperr" => mcperr(),
         "rtl" => rtl(),
+        "about" => about(),
         _ => VecDeque::new(),
     };
     go(
@@ -740,6 +741,23 @@ fn rtl() -> VecDeque<S> {
             d.buffer.set_modified(false);
         }
         W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #23 release 0.2.0
+
+/// Issue #23: the About dialog shows the version of Cargo.toml.
+fn about() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        run(ed, "about");
+        W::Ms(800)
+    }));
+    s.push_back(Box::new(|ed| {
+        let v = ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AboutDialog>().ok()).map(|a| a.version().to_string());
+        check("23-about-shows-the-version", v.as_deref() == Some(env!("CARGO_PKG_VERSION")) && v.as_deref() == Some("0.2.0"), format!("{v:?}"));
+        W::Ms(300)
     }));
     s
 }

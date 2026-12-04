@@ -4,7 +4,7 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
-## Unreleased
+## 0.2.0 – 2026-12-04
 
 Korrekturrunde P – the GitHub issues #11–#21, one commit per issue; each bug has a test that
 fails on v0.1.0 (ROUND37 parts in `tools/run-r37.sh`, unit tests `i11_`–`i21_` in

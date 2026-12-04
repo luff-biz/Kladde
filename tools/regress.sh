@@ -189,7 +189,7 @@ echo "ROUND36 done"
 # round 37 (Korrekturrunde P, GitHub issues #11–#21): every part of ROUND37 (fulldisk in its
 # own user and mount namespace with a 4 MB tmpfs; mcperr with a German interface; rtl in
 # Arabic), the appdata and environment checks
-for part in fulldisk clipboard deleted readonly badutf8 mcperr rtl; do
+for part in fulldisk clipboard deleted readonly badutf8 mcperr rtl about; do
     case $part in mcperr) lang=de ;; rtl) lang=ar ;; *) lang= ;; esac
     env ${lang:+KLADDE_LANG=$lang} timeout --foreground -k5 500 sh tools/run-r37.sh $part > /dev/null 2>&1
 done

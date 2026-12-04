@@ -417,6 +417,42 @@ T = {
  rel="wa'DIch lI'; 22 Holmey HIDjolev."),
 }
 
+# Issue #23: the notes of each release. The newest release's version and date come from
+# Cargo.toml and CHANGELOG.md (release(), #17) – its notes must be here; older releases keep
+# their version, date and notes fixed (never regenerated with a new date). Newest first.
+NOTES_0_2_0 = {
+"en": "Safe saving on a full disk (the file is never left empty or half written), MCP without any access to the clipboard, files deleted outside Kladde++ and write-protected files are handled safely, UTF-8 files with a few broken bytes keep them, $& in regex replacements, four new interface languages (Arabic, Chinese Traditional, Hungarian, Greek – 26 in total) and a comparison with Notepadqq and NotepadNext in the README.",
+"de": "Sicheres Speichern bei voller Platte (die Datei bleibt nie leer oder halb geschrieben), MCP ohne jeden Zugriff auf die Zwischenablage, außen gelöschte und schreibgeschützte Dateien werden sicher behandelt, UTF-8-Dateien mit einzelnen kaputten Bytes behalten sie, $& in Regex-Ersetzungen, vier neue Oberflächensprachen (Arabisch, Chinesisch traditionell, Ungarisch, Griechisch – insgesamt 26) und ein Vergleich mit Notepadqq und NotepadNext in der README.",
+"fr": "Enregistrement sûr sur un disque plein (le fichier n’est jamais laissé vide ou à moitié écrit), MCP sans aucun accès au presse-papiers, fichiers supprimés hors de Kladde++ et fichiers protégés en écriture traités sûrement, fichiers UTF-8 avec quelques octets invalides conservés tels quels, $& dans les remplacements regex, quatre nouvelles langues (arabe, chinois traditionnel, hongrois, grec – 26 au total) et une comparaison avec Notepadqq et NotepadNext dans le README.",
+"es": "Guardado seguro con el disco lleno (el archivo nunca queda vacío ni a medio escribir), MCP sin acceso al portapapeles, archivos eliminados fuera de Kladde++ y archivos protegidos contra escritura tratados con seguridad, archivos UTF-8 con algunos bytes dañados que los conservan, $& en reemplazos con expresiones regulares, cuatro idiomas nuevos (árabe, chino tradicional, húngaro, griego – 26 en total) y una comparación con Notepadqq y NotepadNext en el README.",
+"it": "Salvataggio sicuro con il disco pieno (il file non resta mai vuoto o scritto a metà), MCP senza accesso agli appunti, file eliminati fuori da Kladde++ e file protetti da scrittura gestiti in sicurezza, file UTF-8 con pochi byte danneggiati che li conservano, $& nelle sostituzioni regex, quattro nuove lingue (arabo, cinese tradizionale, ungherese, greco – 26 in tutto) e un confronto con Notepadqq e NotepadNext nel README.",
+"nl": "Veilig opslaan bij een volle schijf (het bestand blijft nooit leeg of half geschreven), MCP zonder toegang tot het klembord, buiten Kladde++ verwijderde en schrijfbeveiligde bestanden veilig behandeld, UTF-8-bestanden met enkele kapotte bytes behouden ze, $& in regex-vervangingen, vier nieuwe talen (Arabisch, traditioneel Chinees, Hongaars, Grieks – 26 in totaal) en een vergelijking met Notepadqq en NotepadNext in de README.",
+"pl": "Bezpieczny zapis przy pełnym dysku (plik nigdy nie zostaje pusty ani zapisany do połowy), MCP bez dostępu do schowka, bezpieczna obsługa plików usuniętych poza Kladde++ i plików chronionych przed zapisem, pliki UTF-8 z kilkoma uszkodzonymi bajtami je zachowują, $& w zamianach regex, cztery nowe języki (arabski, chiński tradycyjny, węgierski, grecki – razem 26) i porównanie z Notepadqq i NotepadNext w README.",
+"pt": "Gravação segura com o disco cheio (o ficheiro nunca fica vazio nem meio escrito), MCP sem acesso à área de transferência, ficheiros eliminados fora do Kladde++ e ficheiros protegidos contra escrita tratados com segurança, ficheiros UTF-8 com alguns bytes danificados mantêm-nos, $& nas substituições regex, quatro novos idiomas (árabe, chinês tradicional, húngaro, grego – 26 no total) e uma comparação com o Notepadqq e o NotepadNext no README.",
+"pt_BR": "Salvamento seguro com o disco cheio (o arquivo nunca fica vazio nem gravado pela metade), MCP sem acesso à área de transferência, arquivos excluídos fora do Kladde++ e arquivos protegidos contra gravação tratados com segurança, arquivos UTF-8 com alguns bytes corrompidos os mantêm, $& nas substituições regex, quatro novos idiomas (árabe, chinês tradicional, húngaro, grego – 26 no total) e uma comparação com Notepadqq e NotepadNext no README.",
+"cs": "Bezpečné ukládání při plném disku (soubor nikdy nezůstane prázdný ani napůl zapsaný), MCP bez přístupu ke schránce, bezpečné zacházení se soubory smazanými mimo Kladde++ a se soubory chráněnými proti zápisu, soubory UTF-8 s několika poškozenými bajty si je ponechají, $& v regulárních náhradách, čtyři nové jazyky (arabština, tradiční čínština, maďarština, řečtina – celkem 26) a srovnání s Notepadqq a NotepadNext v README.",
+"hu": "Biztonságos mentés teli lemeznél (a fájl soha nem marad üres vagy félig írt), MCP vágólap-hozzáférés nélkül, a Kladde++-on kívül törölt és az írásvédett fájlok biztonságos kezelése, a néhány hibás bájtot tartalmazó UTF-8 fájlok megtartják azokat, $& a reguláris cserékben, négy új nyelv (arab, hagyományos kínai, magyar, görög – összesen 26) és összehasonlítás a Notepadqq-val és a NotepadNexttel a README-ben.",
+"sv": "Säker sparning på full disk (filen blir aldrig tom eller halvskriven), MCP utan åtkomst till urklipp, filer som tagits bort utanför Kladde++ och skrivskyddade filer hanteras säkert, UTF-8-filer med några trasiga byte behåller dem, $& i regex-ersättningar, fyra nya språk (arabiska, traditionell kinesiska, ungerska, grekiska – 26 totalt) och en jämförelse med Notepadqq och NotepadNext i README.",
+"da": "Sikker gemning på en fuld disk (filen efterlades aldrig tom eller halvt skrevet), MCP uden adgang til udklipsholderen, filer slettet uden for Kladde++ og skrivebeskyttede filer håndteres sikkert, UTF-8-filer med enkelte ødelagte byte beholder dem, $& i regex-erstatninger, fire nye sprog (arabisk, traditionelt kinesisk, ungarsk, græsk – 26 i alt) og en sammenligning med Notepadqq og NotepadNext i README.",
+"nb": "Sikker lagring på full disk (filen blir aldri tom eller halvveis skrevet), MCP uten tilgang til utklippstavlen, filer slettet utenfor Kladde++ og skrivebeskyttede filer håndteres sikkert, UTF-8-filer med noen ødelagte byte beholder dem, $& i regex-erstatninger, fire nye språk (arabisk, tradisjonell kinesisk, ungarsk, gresk – 26 totalt) og en sammenligning med Notepadqq og NotepadNext i README.",
+"fi": "Turvallinen tallennus täydelle levylle (tiedosto ei koskaan jää tyhjäksi tai puoliksi kirjoitetuksi), MCP ilman pääsyä leikepöydälle, Kladde++:n ulkopuolella poistetut ja kirjoitussuojatut tiedostot käsitellään turvallisesti, UTF-8-tiedostot säilyttävät muutaman rikkinäisen tavunsa, $& säännöllisten lausekkeiden korvauksissa, neljä uutta kieltä (arabia, perinteinen kiina, unkari, kreikka – yhteensä 26) ja vertailu Notepadqq:hun ja NotepadNextiin README-tiedostossa.",
+"tr": "Dolu diskte güvenli kaydetme (dosya asla boş ya da yarım yazılmış kalmaz), panoya erişimi olmayan MCP, Kladde++ dışında silinen ve yazmaya karşı korumalı dosyaların güvenli işlenmesi, birkaç bozuk baytı olan UTF-8 dosyaları bunları korur, regex değiştirmelerinde $&, dört yeni dil (Arapça, Geleneksel Çince, Macarca, Yunanca – toplam 26) ve README’de Notepadqq ve NotepadNext ile karşılaştırma.",
+"el": "Ασφαλής αποθήκευση σε γεμάτο δίσκο (το αρχείο δεν μένει ποτέ κενό ή μισογραμμένο), MCP χωρίς πρόσβαση στο πρόχειρο, ασφαλής χειρισμός αρχείων που διαγράφηκαν εκτός Kladde++ και αρχείων με προστασία εγγραφής, τα αρχεία UTF-8 με λίγα κατεστραμμένα byte τα διατηρούν, $& στις αντικαταστάσεις regex, τέσσερις νέες γλώσσες (αραβικά, παραδοσιακά κινεζικά, ουγγρικά, ελληνικά – 26 συνολικά) και σύγκριση με το Notepadqq και το NotepadNext στο README.",
+"ru": "Безопасное сохранение при заполненном диске (файл никогда не остаётся пустым или записанным наполовину), MCP без доступа к буферу обмена, безопасная работа с файлами, удалёнными вне Kladde++, и с файлами, защищёнными от записи, файлы UTF-8 с несколькими повреждёнными байтами сохраняют их, $& в заменах регулярных выражений, четыре новых языка (арабский, традиционный китайский, венгерский, греческий – всего 26) и сравнение с Notepadqq и NotepadNext в README.",
+"uk": "Безпечне збереження на заповненому диску (файл ніколи не лишається порожнім чи записаним наполовину), MCP без доступу до буфера обміну, безпечна робота з файлами, видаленими поза Kladde++, і з файлами, захищеними від запису, файли UTF-8 з кількома пошкодженими байтами зберігають їх, $& у замінах регулярних виразів, чотири нові мови (арабська, традиційна китайська, угорська, грецька – усього 26) і порівняння з Notepadqq та NotepadNext у README.",
+"ja": "ディスクが満杯でも安全に保存（ファイルが空や書きかけになることはありません）、クリップボードにアクセスしない MCP、Kladde++ の外で削除されたファイルと書き込み禁止ファイルの安全な扱い、壊れたバイトが少しある UTF-8 ファイルはそのバイトを保持、正規表現の置換で $&、4 つの新しい言語（アラビア語、繁体字中国語、ハンガリー語、ギリシャ語 – 合計 26）、README に Notepadqq と NotepadNext との比較。",
+"zh_CN": "磁盘已满时安全保存（文件绝不会变为空或只写一半），MCP 不访问剪贴板，安全处理在 Kladde++ 之外删除的文件和写保护文件，含少量损坏字节的 UTF-8 文件保留这些字节，正则替换支持 $&，四种新界面语言（阿拉伯语、繁体中文、匈牙利语、希腊语——共 26 种），README 中增加与 Notepadqq 和 NotepadNext 的比较。",
+"zh_TW": "磁碟已滿時安全儲存（檔案絕不會變成空白或只寫一半），MCP 不存取剪貼簿，安全處理在 Kladde++ 之外刪除的檔案與防寫檔案，含少量損壞位元組的 UTF-8 檔案保留這些位元組，正規表示式取代支援 $&，四種新介面語言（阿拉伯語、繁體中文、匈牙利語、希臘語 – 共 26 種），README 中新增與 Notepadqq 和 NotepadNext 的比較。",
+"ko": "디스크가 가득 차도 안전하게 저장(파일이 비거나 반만 쓰인 채로 남지 않음), 클립보드에 접근하지 않는 MCP, Kladde++ 밖에서 삭제된 파일과 쓰기 금지 파일의 안전한 처리, 깨진 바이트가 몇 개 있는 UTF-8 파일은 그 바이트를 유지, 정규식 바꾸기에서 $&, 네 가지 새 언어(아랍어, 중국어 번체, 헝가리어, 그리스어 – 모두 26개), README에 Notepadqq 및 NotepadNext와의 비교.",
+"hi": "भरी डिस्क पर सुरक्षित सहेजना (फ़ाइल कभी ख़ाली या आधी लिखी नहीं रहती), क्लिपबोर्ड तक पहुँच के बिना MCP, Kladde++ के बाहर हटाई गई और लिखने से सुरक्षित फ़ाइलों का सुरक्षित प्रबंधन, कुछ टूटे बाइट वाली UTF-8 फ़ाइलें उन्हें बनाए रखती हैं, regex बदलाव में $&, चार नई भाषाएँ (अरबी, पारंपरिक चीनी, हंगेरियन, यूनानी – कुल 26) और README में Notepadqq व NotepadNext से तुलना।",
+"ar": "حفظ آمن عند امتلاء القرص (لا يبقى الملف فارغًا أو مكتوبًا جزئيًا أبدًا)، وMCP دون أي وصول إلى الحافظة، ومعالجة آمنة للملفات المحذوفة خارج Kladde++ والملفات المحمية من الكتابة، وملفات UTF-8 التي فيها بايتات تالفة قليلة تحتفظ بها، و$& في الاستبدال بالتعابير النمطية، وأربع لغات واجهة جديدة (العربية والصينية التقليدية والمجرية واليونانية – 26 إجمالًا)، ومقارنة مع Notepadqq وNotepadNext في ملف README.",
+"tlh": "ghItlh pollu'DI' De'wI' teywI' naQ Qan (De'wI' QIn chIm pagh bID ghItlhlu'pu'bogh not), MCP lo'DI' poQ Hoch tevbe'lu', Kladde++ Hurgh Qaw'lu'pu'bogh De'wI' QInmey ghItlh Qanlu'bogh QInmey je Qan, UTF-8 QInmey ghajbogh 'ay'mey ghorlu'pu'bogh polmoH, regex tamDI' $&, loS Holmey chu' (Arabic, Chinese Hant, Hungarian, Greek – 26 Hoch) README Daq Notepadqq NotepadNext je ngevmeH qel.",
+}
+NOTES = {"0.2.0": NOTES_0_2_0}
+# older releases: (version, date, the key of the note in T) – fixed, never regenerated
+OLDER = [("0.1.0", "2026-12-04", "rel")]
+
+
 LANGS = [l.strip() for l in open("po/LINGUAS", encoding="utf-8") if l.strip() and not l.startswith("#")]
 assert set(LANGS) == set(T), set(LANGS) ^ set(T)
 ORDER = ["en"] + [l for l in LANGS if l != "en"]
@@ -481,10 +517,22 @@ def metainfo():
           "  <requires>", '    <display_length compare="ge">360</display_length>', "  </requires>",
           "  <supports>", "    <control>keyboard</control>", "    <control>pointing</control>", "  </supports>",
           "  <provides>", "    <binary>kladde</binary>", "  </provides>",
-          "  <releases>", '    <release version="{}" date="{}">'.format(*release()), "      <description>"]
-    for l in ORDER:
-        o.append(f"        <p{attr(l)}>{x(T[l]['rel'])}</p>")
-    o += ["      </description>", "    </release>", "  </releases>", "</component>"]
+          "  <releases>"]
+    # issue #23: the release history, newest first – the newest from Cargo.toml/CHANGELOG
+    version, date = release()
+    history = []
+    if version not in [v for v, _, _ in OLDER]:
+        if version not in NOTES:
+            raise SystemExit(f"gen_appdata: no release notes for {version} in NOTES (tools/gen_appdata.py)")
+        history.append((version, date, NOTES[version]))
+    history += [(v, d, {l: T[l][key] for l in ORDER}) for v, d, key in OLDER]
+    for v, d, notes in history:
+        assert set(notes) == set(ORDER), (v, set(ORDER) ^ set(notes))
+        o += [f'    <release version="{v}" date="{d}">', "      <description>"]
+        for l in ORDER:
+            o.append(f"        <p{attr(l)}>{x(notes[l])}</p>")
+        o += ["      </description>", "    </release>"]
+    o += ["  </releases>", "</component>"]
     return "\n".join(o) + "\n"
 
 
