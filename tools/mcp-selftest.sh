@@ -57,7 +57,7 @@ def check(name, cond, detail=""):
     if not cond:
         failures.append(name)
 
-def start(tag, mode, auto_confirm=None, frames=3000, shot=None, choose=None):
+def start(tag, mode, auto_confirm=None, frames=3000, shot=None, choose=None, lang=None):
     sock = os.path.join(tmp, tag, "run", "mcp.sock")
     env = dict(os.environ)
     env.update({
@@ -75,6 +75,9 @@ def start(tag, mode, auto_confirm=None, frames=3000, shot=None, choose=None):
         del env["KLADDE_TEST_CHOOSE"]
     if choose:
         env["KLADDE_TEST_CHOOSE"] = choose
+    env.pop("KLADDE_LANG", None)
+    if lang:
+        env["KLADDE_LANG"] = lang
     p = subprocess.Popen([gui, "--screenshot", shot or os.path.join(tmp, tag + ".png")], env=env,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(100):
@@ -155,8 +158,18 @@ check("protocol version negotiated", r["result"]["protocolVersion"] == "2025-03-
 stop(p, b)
 
 # 3. files mode, the person declines every confirmation
-p, b = start("files-deny", 2, auto_confirm="deny")
+p, b = start("files-deny", 2, auto_confirm="deny", lang="de")
 init(b)
+# issue #30: the tool titles of tools/list are English (also with a German interface)
+GERMAN = ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü", "lesen", "ersetzen", "einfügen", "Datei", "Dokument", "Sprache",
+          "Befehl", "Ordner", "Speichern", "Schließen", "Suchen", "Ansicht", "Offene", "aktivieren", "Gehe",
+          "Neues", "vergleichen", "Auswahl", "Bereich", "setzen", "Texteditor"]
+info = rpc(b, "initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "selftest", "version": "1"}})
+listed = rpc(b, "tools/list")["result"]["tools"]
+texts = [t.get("title", "") for t in listed] + [t.get("annotations", {}).get("title", "") for t in listed]
+texts.append(info.get("result", {}).get("serverInfo", {}).get("title", ""))
+german = [x for x in texts if any(w in x for w in GERMAN)]
+check("issue #30: tool titles and server title in English", len(listed) == 22 and not german and all(texts), str(german or [t.get("name") for t in listed]))
 err, text = call(b, "list_shared_folders", {})
 check("list_shared_folders names the share", (not err) and shared in text, text[:300])
 err, text = call(b, "list_directory", {"path": shared})
@@ -256,11 +269,13 @@ check("no temporary files left", not [f for f in os.listdir(shared) if f.startsw
 stop(p, b)
 
 # 7. without the self-test shortcut the first connection must be allowed in the editor
-p, b = start("approval", 0, auto_confirm="deny", frames=1500)
+p, b = start("approval", 0, auto_confirm="deny", frames=1500, lang="de")
 b.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}) + "\n"); b.stdin.flush()
 line = b.stdout.readline()
 msg = json.loads(line) if line.strip() else {}
 check("first connection needs approval (declined -> refused)", "error" in msg and msg.get("id") is None, line.strip())
+# issue #30: the refusal is English, also with a German interface
+check("issue #30: refusal in English", msg.get("error", {}).get("message") == "The connection was not allowed in the editor.", line.strip())
 stop(p, b)
 
 print()
