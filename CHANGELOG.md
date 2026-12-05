@@ -6,6 +6,37 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde U – the GitHub issues #42–#46, one commit per issue; each has a test that
+fails on origin/main of 5 December 2026 (70de266): ROUND41 parts in `tools/run-r41.sh`,
+the scenario `restart44` of `tools/run-r40.sh`, `tools/check-copr42.sh`,
+`tools/check-packages41.sh`, `tools/check-appimage46.sh`.
+
+- #42 COPR's `make srpm` works in a clean Fedora builder: `tools/make-release.sh` creates its
+  work folder and takes cargo from the system when there is no rustup. `tools/check-copr42.sh`
+  runs it exactly like COPR in a fresh container and rebuilds the SRPM without network
+  (release checklist).
+- #43 „Alle ersetzen“ with „In Auswahl“ takes the background way of #34 (progress,
+  „Abbrechen“); undo and redo of a bulk step are quiet whichever way they come (GTK's own
+  Ctrl+Z, MCP, macros). Measured in the optimised build: 50 MB in a selection 1.97 s, its
+  undo 1.09 s; the undo in 10 MB 0.23 s (+2 MB) – before 6.9 s frozen and more than 1.5 GB.
+- #44 „Neu starten“ after an update asks the questions of ending first (running command,
+  unsaved hex windows and project panels; „Abbrechen“ offers it again) and cancels a running
+  replacement before the session is written – also when the program ends.
+- #45 „Abbrechen“ of a replacement is always in sight (a message of high priority and a button
+  in the search bar); a cancelled replacement leaves no step that redo could bring back.
+- #46 The RPM leaves a repository file of `dnf copr enable` alone (it only writes its own copy
+  where there is none, and only removes that, unchanged); its `%changelog` comes from this
+  file (`tools/rpm-changelog.py`), COPYING is in it; PKGBUILD with a maintainer line; the
+  AppImage uses the system's style. README: what the AppImage needs from the system (glibc
+  2.42 or newer and the graphics, display and font libraries), the bundle's remote
+  `kladde-origin`.
+- Limits: the window pauses about 0.3–0.4 s (optimised build) when „In Auswahl“ is switched on
+  or the search runs over a 50 MB selection – not part of #43, not changed; GTK cannot drop a
+  history entry, so a cancelled replacement leaves an empty step that undo and redo pass over
+  (also several in a row); the AppImage needs glibc 2.42 (built on Fedora 43) – older systems
+  such as Debian 13 use the Flatpak; the live `.flatpakrepo` on gh-pages and the COPR build
+  itself were not touched (no uploads).
+
 Runde T – distribution and updates, the GitHub issues #39–#41, one commit per issue.
 
 - #41 Packages besides the Flatpak: an RPM for Fedora 43+ (COPR `lufi77/kladde`; the RPM
