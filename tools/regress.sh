@@ -226,9 +226,20 @@ echo "ROUND39 done"
 # (RPM, AUR, AppImage, Flatpak repository) are checked in containers at release time
 # (CONTRIBUTING.md: tools/check-packages41.sh, check-paths41.sh with the AppImage,
 # check-flatpak-repo39.sh) – they need network and much time.
-timeout --foreground -k5 1500 sh tools/run-r40.sh > /dev/null 2>&1
+# (run-r40.sh also runs the scenario restart44 of Korrekturrunde U, issue #44)
+timeout --foreground -k5 1800 sh tools/run-r40.sh > /dev/null 2>&1
 timeout --foreground -k5 600 sh tools/check-paths41.sh > .tmp/r_PATHS41.log 2>&1 || echo "check-paths41: FAIL" >> .tmp/r_PATHS41.log
 echo "ROUND40 done"
+# round 41 (Korrekturrunde U, GitHub issues #42–#46): "Alle ersetzen" in a 50 MB selection
+# in the background and the quiet undo (#43), "Abbrechen" in sight and the dropped step
+# (#45); the RPM's %changelog generated from CHANGELOG.md (#46). The package checks
+# (tools/check-copr42.sh, check-packages41.sh, check-appimage46.sh) need network and
+# much time: release checklist in CONTRIBUTING.md
+for part in insel cancel45; do
+    RUN_R41_TIMEOUT=600 timeout --foreground -k5 700 sh tools/run-r41.sh $part > /dev/null 2>&1
+done
+python3 tools/rpm-changelog.py packaging/rpm/kladde.spec --check > .tmp/r_RPMCL46.log 2>&1 || echo "rpm-changelog: FAIL" >> .tmp/r_RPMCL46.log
+echo "ROUND41 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
