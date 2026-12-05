@@ -70,13 +70,13 @@ msgstr "Nincs több előfordulás"
 
 #: src/actions.rs:751
 #: src/document.rs:532
-#: src/editor.rs:523
+#: src/editor.rs:525
 #: src/panels.rs:181
 msgid "Normaler Text"
 msgstr "Egyszerű szöveg"
 
 #: src/actions.rs:752
-#: src/editor.rs:509
+#: src/editor.rs:511
 msgid "Sprache suchen"
 msgstr "Nyelv keresése"
 
@@ -102,7 +102,7 @@ msgid "Dateien öffnen"
 msgstr "Fájlok megnyitása"
 
 #: src/actions.rs:836
-#: src/editor.rs:372
+#: src/editor.rs:374
 msgid "Ordner öffnen"
 msgstr "Mappa megnyitása"
 
@@ -225,37 +225,45 @@ msgstr "A helyesírás-ellenőrzés nyelve"
 msgid "Keine Wörterbücher gefunden (hunspell/enchant)"
 msgstr "Nem találhatók szótárak (hunspell/enchant)"
 
-#: src/actions25.rs:95
+#: src/actions25.rs:96
 msgid "XML/HTML: schließendes Tag einfügen"
 msgstr "XML/HTML: záró címke beszúrása"
 
-#: src/actions25.rs:95
+#: src/actions25.rs:96
 msgid "Nach „>“ eines öffnenden Tags (nicht bei <br>, <img> …, „/>“, in Kommentaren und CDATA)"
 msgstr "Egy nyitó címke „>” jele után (nem <br>, <img> … és „/>” esetén, megjegyzésekben és CDATA-ban sem)"
 
-#: src/actions25.rs:96
+#: src/actions25.rs:97
 msgid "XML/HTML: passende Tags hervorheben"
 msgstr "XML/HTML: összetartozó címkék kiemelése"
 
-#: src/actions25.rs:97
+#: src/actions25.rs:98
 msgid "… mit Attributen (ganzes Tag)"
 msgstr "… attribútumokkal (a teljes címke)"
 
-#: src/actions25.rs:99
+#: src/actions25.rs:100
 msgid "Zwischenablage-Verlauf: Kopien anderer Programme übernehmen"
 msgstr "Vágólap-előzmények: más programok másolatainak átvétele"
 
-#: src/actions25.rs:100
+#: src/actions25.rs:101
 msgid "Aus: nur in Kladde++ Kopiertes. Inhalte, die Passwortmanager als geheim markieren, und Texte über 1 MB werden nie übernommen."
 msgstr "Ki: csak ami a Kladde++-ban lett másolva. A jelszókezelők által titkosnak jelölt tartalom és az 1 MB-nál nagyobb szövegek soha nem kerülnek át."
 
-#: src/actions25.rs:104
+#: src/actions25.rs:105
 msgid "Export mit Zeilennummern"
 msgstr "Exportálás sorszámokkal"
 
-#: src/actions25.rs:104
+#: src/actions25.rs:105
 msgid "HTML und RTF (Datei und Zwischenablage)"
 msgstr "HTML és RTF (fájl és vágólap)"
+
+#: src/actions25.rs:108
+msgid "Auf neue Versionen hinweisen"
+msgstr "Új verziók jelzése"
+
+#: src/actions25.rs:109
+msgid "Im Flatpak aus dem Kladde++-Repository: das Flatpak-Portal des Systems sucht nach Updates – Kladde++ selbst hat keinen Netzzugang."
+msgstr "A Kladde++ tárolójából telepített Flatpakban: a rendszer Flatpak-portálja keres frissítéseket – a Kladde++-nak magának nincs hálózati hozzáférése."
 
 #: src/actions25.rs:61
 #, rust-format
@@ -371,7 +379,7 @@ msgstr "Bájtpozíció"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:975
+#: src/editor.rs:978
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "Mé_gse"
@@ -642,49 +650,49 @@ msgid_plural "{first} … ({lines} Zeilen)"
 msgstr[0] "{first} … ({lines} sor)"
 msgstr[1] "{first} … ({lines} sor)"
 
-#: src/cmdline.rs:268
+#: src/cmdline.rs:271
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "A --screenshot fájlnevet igényel"
 
-#: src/cmdline.rs:288
+#: src/cmdline.rs:291
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "A -settingsDir= mappát igényel (pl. -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:304
+#: src/cmdline.rs:307
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "Az -openSession munkamenetfájlt igényel"
 
-#: src/cmdline.rs:106
+#: src/cmdline.rs:108
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "leállt {max_dirs} mappa után"
 
-#: src/cmdline.rs:111
+#: src/cmdline.rs:113
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "leállt {} mp után"
 
-#: src/cmdline.rs:129
+#: src/cmdline.rs:131
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "leállt {} fájl után"
 
-#: src/cmdline.rs:295
+#: src/cmdline.rs:298
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "„{a}”: a -p kapcsolónak bájtpozíció kell számként 0-tól (pl. -p1500)"
 
-#: src/cmdline.rs:310
+#: src/cmdline.rs:313
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "Ismeretlen kapcsoló: „{a}” (figyelmen kívül hagyva)"
 
-#: src/cmdline.rs:328
+#: src/cmdline.rs:331
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "Használat: kladde [OPTIONS] [FILES …]\n\n  file:line[:column]    a fájl megnyitása és ugrás a sorra (és oszlopra)\n  -n<line>              ugrás a sorra (pl. -n120)\n  -c<column>            ugrás az oszlopra (pl. -c5)\n  -l<language>          a szintaxiskiemelés nyelve (pl. -lpython)\n  -p<position>          ugrás a bájtpozícióra (pl. -p1500)\n  -ro                   a fájlok megnyitása írásvédetten\n  -fullReadOnly         ennek a futtatásnak minden fájlja írásvédett (a később megnyitottak is)\n  -fullReadOnlySavingForbidden\n                        mint a -fullReadOnly, és a mentés teljesen le van zárva\n  -udl=NAME             importált (felhasználói) nyelv a neve alapján\n  -titleAdd=TEXT        szöveg hozzáadása az ablak címéhez\n  -settingsDir=FOLDER   a teljes konfiguráció a FOLDER mappában (hordozható; saját\n                        ablak, a főablak munkamenete érintetlen marad)\n  -r                    a fájlnévminták keresése az almappákban is\n                        (pl. -r \"src/*.rs\"; 50 fájltól rákérdez; legfeljebb\n                        1000 fájl, 20 000 mappa, 5 mp; csatolt mappák nélkül)\n  -monitor              a fájlok figyelése (mint a „tail -f”)\n  -quickPrint           nyomtatás – párbeszédablak nélkül, ha korábban volt választott nyomtató\n  -notabbar             lapsáv nélkül\n  -loadingTime          a megnyitás időtartamának megjelenítése\n  --new                 új üres lap megnyitása\n  -nosession            az utolsó munkamenet se nem töltődik be, se nem íródik felül\n  -multiInst            saját Kladde++ ablak a futó helyett\n  -openSession FILE     elnevezett munkamenet betöltése (Kladde++ vagy Notepad++ session.xml);\n                        az automatikus munkamenet érintetlen marad\n  --                    minden utána fájlnév\n  --mcp                 MCP-kiszolgáló stdin/stdout felett (a futó szerkesztőhöz csatlakozik)\n  --screenshot FILE     az ablak megrajzolása, mentése PNG-ként és kilépés\n  --help                ez a súgó\n  --version             a verzió megjelenítése\n\nHa a Kladde++ már fut, ott nyitja meg a fájlokat. Ezek a kapcsolók ehelyett\nsaját ablakot indítanak, és a futót változatlanul hagyják: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. A -settingsDir kivételével (saját mappa) ezek az ablakok\nnem olvassák és nem írják a munkamenetet, a vészmásolatokat, a legutóbbi listát és\na főablak beállításait.\nHa egy másik Kladde++ már ugyanazt a beállítási mappát használja (hivatkozáson keresztül vagy\nmunkamenetbusz nélkül is), ez az ablak is további ablak: nem ír oda semmit."
 
 #: src/compare.rs:364
-#: src/editor.rs:404
+#: src/editor.rs:406
 msgid "Kein Ordner"
 msgstr "Nincs mappa"
 
@@ -1237,8 +1245,8 @@ msgid "Randlinie bei Spalte"
 msgstr "Jobb margó az oszlopnál"
 
 #: src/dialogs.rs:117
-#: src/editor.rs:529
-#: src/editor.rs:542
+#: src/editor.rs:531
+#: src/editor.rs:544
 msgid "Einrückung"
 msgstr "Behúzás"
 
@@ -1274,7 +1282,7 @@ msgid "Allgemein"
 msgstr "Általános"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1746
+#: src/fileio.rs:1747
 msgid "Sitzung"
 msgstr "Munkamenet"
 
@@ -1633,7 +1641,7 @@ msgid "Aktivieren"
 msgstr "Engedélyezés"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:274
+#: src/editor.rs:276
 #: src/hexview.rs:963
 #: src/menus.rs:261
 msgid "Speichern"
@@ -1791,221 +1799,221 @@ msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (an
 msgstr[0] "UTF-8-ként megnyitva, bár {} bájt nem érvényes UTF-8 (EFxx feliratú dobozként látszik). Mentéskor változatlan marad. Ha a fájl más kódolású, töltse újra azzal."
 msgstr[1] "UTF-8-ként megnyitva, bár {} bájt nem érvényes UTF-8 (EFxx feliratú dobozokként látszanak). Mentéskor változatlanok maradnak. Ha a fájl más kódolású, töltse újra azzal."
 
-#: src/editor.rs:225
+#: src/editor.rs:227
 #: src/tabs.rs:733
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:247
+#: src/editor.rs:249
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "Megnyitás"
 
-#: src/editor.rs:250
+#: src/editor.rs:252
 msgid "Datei öffnen (Strg+O)"
 msgstr "Fájl megnyitása (Ctrl+O)"
 
-#: src/editor.rs:251
+#: src/editor.rs:253
 #: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Legutóbb megnyitott"
 
-#: src/editor.rs:257
+#: src/editor.rs:259
 msgid "Neuer Tab (Strg+N)"
 msgstr "Új lap (Ctrl+N)"
 
-#: src/editor.rs:262
+#: src/editor.rs:264
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "Mappa oldalsáv (F9)"
 
-#: src/editor.rs:270
+#: src/editor.rs:272
 msgid "Hauptmenü"
 msgstr "Főmenü"
 
-#: src/editor.rs:276
+#: src/editor.rs:278
 msgid "Speichern (Strg+S)"
 msgstr "Mentés (Ctrl+S)"
 
-#: src/editor.rs:281
+#: src/editor.rs:283
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "Keresés és csere (Ctrl+F)"
 
-#: src/editor.rs:295
+#: src/editor.rs:297
 msgid "Alle Tabs anzeigen"
 msgstr "Összes lap megjelenítése"
 
-#: src/editor.rs:301
+#: src/editor.rs:303
 #: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "Keresés"
 
-#: src/editor.rs:306
+#: src/editor.rs:308
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "Előző találat (Shift+F3)"
 
-#: src/editor.rs:311
+#: src/editor.rs:313
 msgid "Nächster Treffer (F3)"
 msgstr "Következő találat (F3)"
 
-#: src/editor.rs:319
+#: src/editor.rs:321
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "Csere megjelenítése (Ctrl+H)"
 
-#: src/editor.rs:324
+#: src/editor.rs:326
 msgid "Suchoptionen"
 msgstr "Keresési beállítások"
 
-#: src/editor.rs:329
+#: src/editor.rs:331
 msgid "Suche schließen (Esc)"
 msgstr "Keresés bezárása (Esc)"
 
-#: src/editor.rs:340
+#: src/editor.rs:342
 msgid "Ersetzen durch"
 msgstr "Csere erre"
 
-#: src/editor.rs:341
+#: src/editor.rs:343
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "Csere"
 
-#: src/editor.rs:342
+#: src/editor.rs:344
 msgid "Alle ersetzen"
 msgstr "Összes cseréje"
 
-#: src/editor.rs:363
-#: src/editor.rs:431
+#: src/editor.rs:365
+#: src/editor.rs:433
 #: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Mappa"
 
-#: src/editor.rs:384
+#: src/editor.rs:386
 msgid "Versteckte Dateien zeigen"
 msgstr "Rejtett fájlok megjelenítése"
 
-#: src/editor.rs:388
+#: src/editor.rs:390
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "Mappa hozzáadása a munkaterülethez"
 
-#: src/editor.rs:391
+#: src/editor.rs:393
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "Fájlok szűrése (pl. *.rs)"
 
-#: src/editor.rs:405
+#: src/editor.rs:407
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "Nyisson meg egy mappát, hogy itt lássa a fájljait."
 
-#: src/editor.rs:410
+#: src/editor.rs:412
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "Mappa megnyitása…"
 
-#: src/editor.rs:432
+#: src/editor.rs:434
 msgid "Funktionen"
 msgstr "Függvények"
 
-#: src/editor.rs:490
+#: src/editor.rs:492
 msgid "● Aufnahme"
 msgstr "● Rögzítés"
 
-#: src/editor.rs:493
+#: src/editor.rs:495
 msgid "Umwandeln"
 msgstr "Átalakítás"
 
-#: src/editor.rs:493
+#: src/editor.rs:495
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "Minden sorvég a .editorconfig szerint (egy visszavonási lépés)"
 
-#: src/editor.rs:499
+#: src/editor.rs:501
 #: src/panels.rs:164
 msgid "EINF"
 msgstr "BESZ"
 
-#: src/editor.rs:501
+#: src/editor.rs:503
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "Beszúrás/felülírás (Ins)"
 
-#: src/editor.rs:506
+#: src/editor.rs:508
 msgid "Zoom (Strg+Mausrad)"
 msgstr "Nagyítás (Ctrl+egérgörgő)"
 
-#: src/editor.rs:523
+#: src/editor.rs:525
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "A szintaxiskiemelés nyelve"
 
-#: src/editor.rs:525
+#: src/editor.rs:527
 #: src/panels.rs:154
 msgid "Zeichenkodierung"
 msgstr "Karakterkódolás"
 
-#: src/editor.rs:527
-#: src/editor.rs:541
+#: src/editor.rs:529
+#: src/editor.rs:543
 #: src/menus.rs:760
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "Sorvég"
 
-#: src/editor.rs:529
+#: src/editor.rs:531
 msgid "Leerzeichen: 4"
 msgstr "Szóközök: 4"
 
-#: src/editor.rs:536
+#: src/editor.rs:538
 msgid "Sprache …"
 msgstr "Nyelv…"
 
-#: src/editor.rs:537
+#: src/editor.rs:539
 #: src/menus.rs:520
 #: src/menus.rs:629
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "Felhasználói nyelvek…"
 
-#: src/editor.rs:540
+#: src/editor.rs:542
 #: src/menus.rs:622
 #: src/menus.rs:748
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "Kódolás"
 
-#: src/editor.rs:548
+#: src/editor.rs:550
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "Nyelv, kódolás, sorvég, behúzás"
 
-#: src/editor.rs:578
+#: src/editor.rs:580
 msgid "Menüleiste"
 msgstr "Menüsor"
 
-#: src/editor.rs:582
+#: src/editor.rs:584
 msgid "KI-Assistent verbunden"
 msgstr "MI-asszisztens kapcsolódva"
 
-#: src/editor.rs:583
+#: src/editor.rs:585
 msgid "Trennen"
 msgstr "Kapcsolat bontása"
 
-#: src/editor.rs:614
+#: src/editor.rs:616
 msgid "Alle"
 msgstr "Összes"
 
-#: src/editor.rs:742
+#: src/editor.rs:745
 msgid "Zwischenablage"
 msgstr "Vágólap"
 
-#: src/editor.rs:972
-#: src/fileio.rs:1701
+#: src/editor.rs:975
+#: src/fileio.rs:1702
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "A munkamenet nem menthető"
 
-#: src/editor.rs:976
+#: src/editor.rs:979
 msgid "Dokumente _speichern …"
 msgstr "_Dokumentumok mentése…"
 
-#: src/editor.rs:973
+#: src/editor.rs:976
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nKilépéskor a nem mentett lapok elvesznének. Mentse most egyenként a dokumentumokat, vagy szakítsa meg."
@@ -2381,35 +2389,36 @@ msgstr "_Elvetés"
 msgid "_Speichern"
 msgstr "_Mentés"
 
-#: src/fileio.rs:1644
+#: src/fileio.rs:1645
+#: src/updates.rs:269
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "A laplista éppen változik"
 
-#: src/fileio.rs:1659
+#: src/fileio.rs:1660
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "A laplista zárolva volt"
 
-#: src/fileio.rs:1690
+#: src/fileio.rs:1691
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Időtúllépés a munkamenet mentésekor (20 mp)"
 
-#: src/fileio.rs:1787
+#: src/fileio.rs:1789
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "A nem mentett lapok megmentve"
 
-#: src/fileio.rs:1788
+#: src/fileio.rs:1790
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "A Kladde++ legutóbb kérdés nélkül zárult be. A nem mentett lapok visszaállítva."
 
-#: src/fileio.rs:1841
+#: src/fileio.rs:1843
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "A fájl a legutóbbi munkamenet óta a Kladde++-on kívül módosult. A nem mentett szövege megmarad; a Kladde++ mentés előtt rákérdez."
 
-#: src/fileio.rs:1849
+#: src/fileio.rs:1851
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Ez a fájl nem veszteségmentesen lett beolvasva; mentés csak kérdés után."
 
-#: src/fileio.rs:1993
+#: src/fileio.rs:1995
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Nincs visszaállítható bezárt lap"
 
@@ -2444,7 +2453,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}” betöltve {ms} ms alatt"
 
 #: src/fileio.rs:509
-#: src/main.rs:507
+#: src/main.rs:513
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Megnyit {n} fájlt?"
@@ -2569,17 +2578,17 @@ msgstr "• {} (a fájl törölve vagy áthelyezve)"
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Különben a nem mentett módosítások elvesznek.\n\n{}"
 
-#: src/fileio.rs:1702
+#: src/fileio.rs:1703
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nA nem mentett lapok jelenleg csak a szerkesztőben léteznek. Mentse a fontos dokumentumokat."
 
-#: src/fileio.rs:1827
+#: src/fileio.rs:1829
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "„{}” jelenleg nem létezik. A nem mentett szöveg a munkamenetből lett visszaállítva; a mentés ott újra létrehozza a fájlt."
 
-#: src/fileio.rs:1834
+#: src/fileio.rs:1836
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "„{}” jelenleg nem érhető el ({e}). A nem mentett szöveg a munkamenetből lett visszaállítva."
@@ -4165,69 +4174,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makró importálva – nem minden került át"
 msgstr[1] "{n} makró importálva – nem minden került át"
 
-#: src/main.rs:230
+#: src/main.rs:232
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               megmutatja, hol vannak a beállítások, a munkamenet, az adatok és a fordítások"
 
-#: src/main.rs:509
+#: src/main.rs:515
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Megnyitás"
 
-#: src/main.rs:640
+#: src/main.rs:650
 msgid "Einstellungen teilweise ungültig"
 msgstr "A beállítások részben érvénytelenek"
 
-#: src/main.rs:643
+#: src/main.rs:653
 msgid "Einstellungen beschädigt"
 msgstr "A beállítások sérültek"
 
-#: src/main.rs:644
+#: src/main.rs:654
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Ne írja felül”: ennek a munkamenetnek a módosításai saját fájlba kerülnek (settings.json.ungespeichert), és nem vesznek el."
 
-#: src/main.rs:645
+#: src/main.rs:655
 msgid "_Nicht überschreiben"
 msgstr "_Ne írja felül"
 
-#: src/main.rs:645
+#: src/main.rs:655
 msgid "Einstellungen neu _speichern"
 msgstr "Beállítások mentése _újra"
 
-#: src/main.rs:1364
+#: src/main.rs:1374
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1730
+#: src/main.rs:1746
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "A Kladde++ már fut ezzel a beállítási mappával: ez egy további ablak – a munkamenet, a legutóbbi lista és a beállítások változatlanok maradnak"
 
-#: src/main.rs:1732
+#: src/main.rs:1748
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "További Kladde++ ablak: a főablak munkamenete, legutóbbi listája és beállításai változatlanok maradnak"
 
-#: src/main.rs:436
+#: src/main.rs:442
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "A(z) „{n}” felhasználói nyelv nincs importálva"
 
-#: src/main.rs:508
+#: src/main.rs:514
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "A „-r” {n} egyező fájlt talált{note}."
 
-#: src/main.rs:518
+#: src/main.rs:524
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r”: a keresés megszakítva{note}"
 
-#: src/main.rs:522
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r”: nincsenek egyező fájlok{note}"
 
-#: src/main.rs:658
+#: src/main.rs:668
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Ennek a munkamenetnek a módosításai itt maradnak: „{}” – a settings.json érintetlen marad."
@@ -7150,65 +7159,65 @@ msgstr "Érvénytelen csere: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} ({line}. sortól)"
 
-#: src/settings.rs:306
+#: src/settings.rs:309
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "$(CURRENT_PRINTING_PAGE). oldal / $(TOTAL_PAGES)"
 
-#: src/settings.rs:750
+#: src/settings.rs:756
 msgid "Einstellungen nicht gespeichert"
 msgstr "A beállítások nincsenek mentve"
 
-#: src/settings.rs:537
+#: src/settings.rs:543
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "A megengedett tartományon kívüli értékek módosítva: {}."
 
-#: src/settings.rs:628
+#: src/settings.rs:634
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " Az eredeti fájl itt van: „{}”."
 
-#: src/settings.rs:631
+#: src/settings.rs:637
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "A beállítások érvénytelen értékei ({}) az alapértékre lettek állítva; minden más beállítás megmarad.{kept} ({e})"
 
-#: src/settings.rs:641
+#: src/settings.rs:647
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " Egy másolat itt van: „{}”."
 
-#: src/settings.rs:645
+#: src/settings.rs:651
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "A beállítások (settings.json) sérültek ({e}).{kept} A(z) „{g}” biztonsági másolat van használatban. A sérült fájl csak az Ön beleegyezésével íródik felül."
 
-#: src/settings.rs:649
+#: src/settings.rs:655
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "A beállítások (settings.json) sérültek ({e}).{kept} Egyelőre az alapértékek érvényesek; a sérült fájl csak az Ön beleegyezésével íródik felül."
 
-#: src/settings.rs:833
+#: src/settings.rs:839
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "A munkamenetfájl hiányzott; a(z) „{g}” biztonsági másolat lett visszaállítva."
 
-#: src/settings.rs:839
+#: src/settings.rs:845
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " Megőrizve ezen a néven: „{}”."
 
-#: src/settings.rs:844
+#: src/settings.rs:850
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "A munkamenetfájl sérült volt ({e}).{kept} A(z) „{g}” biztonsági másolat lett betöltve."
 
-#: src/settings.rs:848
+#: src/settings.rs:854
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "A munkamenetfájl sérült volt ({e}).{kept}"
 
-#: src/settings.rs:592
+#: src/settings.rs:598
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -9209,6 +9218,40 @@ msgstr "Eltávolítja: „{name}”?"
 #, rust-format
 msgid "Importiert: {}"
 msgstr "Importálva: {}"
+
+#: src/updates.rs:172
+msgid "Eine neue Version von Kladde++ ist verfügbar"
+msgstr "A Kladde++ új verziója érhető el"
+
+#: src/updates.rs:173
+msgid "_Aktualisieren"
+msgstr "_Frissítés"
+
+#: src/updates.rs:193
+msgid "Kladde++ wird aktualisiert …"
+msgstr "A Kladde++ frissül …"
+
+#: src/updates.rs:230
+msgid "Kladde++ ist auf dem neuesten Stand"
+msgstr "A Kladde++ naprakész"
+
+#: src/updates.rs:237
+msgid "Kladde++ wurde aktualisiert"
+msgstr "A Kladde++ frissült"
+
+#: src/updates.rs:238
+msgid "_Neu starten"
+msgstr "Új_raindítás"
+
+#: src/updates.rs:224
+#, rust-format
+msgid "Kladde++ wird aktualisiert … {} %"
+msgstr "A Kladde++ frissül … {} %"
+
+#: src/updates.rs:261
+#, rust-format
+msgid "Aktualisierung fehlgeschlagen: {}"
+msgstr "A frissítés nem sikerült: {}"
 
 #: src/views.rs:231
 #, rust-format

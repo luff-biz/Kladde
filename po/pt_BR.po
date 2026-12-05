@@ -70,13 +70,13 @@ msgstr "Nenhuma outra ocorrência"
 
 #: src/actions.rs:751
 #: src/document.rs:532
-#: src/editor.rs:523
+#: src/editor.rs:525
 #: src/panels.rs:181
 msgid "Normaler Text"
 msgstr "Texto simples"
 
 #: src/actions.rs:752
-#: src/editor.rs:509
+#: src/editor.rs:511
 msgid "Sprache suchen"
 msgstr "Pesquisar linguagem"
 
@@ -102,7 +102,7 @@ msgid "Dateien öffnen"
 msgstr "Abrir arquivos"
 
 #: src/actions.rs:836
-#: src/editor.rs:372
+#: src/editor.rs:374
 msgid "Ordner öffnen"
 msgstr "Abrir pasta"
 
@@ -225,37 +225,45 @@ msgstr "Idioma da verificação ortográfica"
 msgid "Keine Wörterbücher gefunden (hunspell/enchant)"
 msgstr "Nenhum dicionário encontrado (hunspell/enchant)"
 
-#: src/actions25.rs:95
+#: src/actions25.rs:96
 msgid "XML/HTML: schließendes Tag einfügen"
 msgstr "XML/HTML: inserir a tag de fechamento"
 
-#: src/actions25.rs:95
+#: src/actions25.rs:96
 msgid "Nach „>“ eines öffnenden Tags (nicht bei <br>, <img> …, „/>“, in Kommentaren und CDATA)"
 msgstr "Depois do “>” de uma tag de abertura (não para <br>, <img> …, “/>”, em comentários e CDATA)"
 
-#: src/actions25.rs:96
+#: src/actions25.rs:97
 msgid "XML/HTML: passende Tags hervorheben"
 msgstr "XML/HTML: destacar as tags correspondentes"
 
-#: src/actions25.rs:97
+#: src/actions25.rs:98
 msgid "… mit Attributen (ganzes Tag)"
 msgstr "… com atributos (tag inteira)"
 
-#: src/actions25.rs:99
+#: src/actions25.rs:100
 msgid "Zwischenablage-Verlauf: Kopien anderer Programme übernehmen"
 msgstr "Histórico da área de transferência: aceitar cópias de outros programas"
 
-#: src/actions25.rs:100
+#: src/actions25.rs:101
 msgid "Aus: nur in Kladde++ Kopiertes. Inhalte, die Passwortmanager als geheim markieren, und Texte über 1 MB werden nie übernommen."
 msgstr "Desativado: apenas o que foi copiado no Kladde++. Conteúdos que gerenciadores de senhas marcam como secretos e textos com mais de 1 MB nunca são aceitos."
 
-#: src/actions25.rs:104
+#: src/actions25.rs:105
 msgid "Export mit Zeilennummern"
 msgstr "Exportar com números de linha"
 
-#: src/actions25.rs:104
+#: src/actions25.rs:105
 msgid "HTML und RTF (Datei und Zwischenablage)"
 msgstr "HTML e RTF (arquivo e área de transferência)"
+
+#: src/actions25.rs:108
+msgid "Auf neue Versionen hinweisen"
+msgstr "Avisar sobre novas versões"
+
+#: src/actions25.rs:109
+msgid "Im Flatpak aus dem Kladde++-Repository: das Flatpak-Portal des Systems sucht nach Updates – Kladde++ selbst hat keinen Netzzugang."
+msgstr "No Flatpak do repositório do Kladde++: o portal Flatpak do sistema procura atualizações – o próprio Kladde++ não tem acesso à rede."
 
 #: src/actions25.rs:61
 #, rust-format
@@ -371,7 +379,7 @@ msgstr "Posição do byte"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:975
+#: src/editor.rs:978
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "_Cancelar"
@@ -642,49 +650,49 @@ msgid_plural "{first} … ({lines} Zeilen)"
 msgstr[0] "{first} … ({lines} linha)"
 msgstr[1] "{first} … ({lines} linhas)"
 
-#: src/cmdline.rs:268
+#: src/cmdline.rs:271
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "--screenshot precisa de um nome de arquivo"
 
-#: src/cmdline.rs:288
+#: src/cmdline.rs:291
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "-settingsDir= precisa de uma pasta (ex.: -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:304
+#: src/cmdline.rs:307
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "-openSession precisa de um arquivo de sessão"
 
-#: src/cmdline.rs:106
+#: src/cmdline.rs:108
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "interrompido após {max_dirs} pastas"
 
-#: src/cmdline.rs:111
+#: src/cmdline.rs:113
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "interrompido após {} s"
 
-#: src/cmdline.rs:129
+#: src/cmdline.rs:131
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "interrompido após {} arquivos"
 
-#: src/cmdline.rs:295
+#: src/cmdline.rs:298
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "“{a}”: -p precisa de uma posição de byte como número a partir de 0 (ex.: -p1500)"
 
-#: src/cmdline.rs:310
+#: src/cmdline.rs:313
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "Opção desconhecida “{a}” (ignorada)"
 
-#: src/cmdline.rs:328
+#: src/cmdline.rs:331
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "Uso: kladde [OPÇÕES] [ARQUIVOS …]\n\n  arquivo:linha[:coluna]  abrir o arquivo e ir para a linha (e coluna)\n  -n<linha>             ir para a linha (ex.: -n120)\n  -c<coluna>            ir para a coluna (ex.: -c5)\n  -l<linguagem>         linguagem do realce de sintaxe (ex.: -lpython)\n  -p<posição>           ir para a posição de byte (ex.: -p1500)\n  -ro                   abrir os arquivos somente leitura\n  -fullReadOnly         todos os arquivos desta execução somente leitura (também os abertos depois)\n  -fullReadOnlySavingForbidden\n                        como -fullReadOnly, e salvar fica totalmente bloqueado\n  -udl=NOME             linguagem importada (definida pelo usuário) pelo nome\n  -titleAdd=TEXTO       adicionar texto ao título da janela\n  -settingsDir=PASTA    toda a configuração em PASTA (portátil; uma janela\n                        própria, a sessão da janela principal fica intacta)\n  -r                    procurar os padrões de nomes também em subpastas\n                        (ex.: -r \"src/*.rs\"; pergunta a partir de 50 arquivos; no máximo\n                        1000 arquivos, 20 000 pastas, 5 s; sem pastas vinculadas)\n  -monitor              monitorar os arquivos (como “tail -f”)\n  -quickPrint           imprimir – sem diálogo se uma impressora já foi escolhida\n  -notabbar             sem barra de abas\n  -loadingTime          mostrar quanto tempo levou a abertura\n  --new                 abrir uma nova aba vazia\n  -nosession            não carregar nem sobrescrever a última sessão\n  -multiInst            uma janela do Kladde++ própria em vez da que está em execução\n  -openSession ARQUIVO  carregar uma sessão nomeada (Kladde++ ou session.xml do Notepad++);\n                        a sessão automática fica intacta\n  --                    tudo o que vem depois são nomes de arquivo\n  --mcp                 servidor MCP via stdin/stdout (conecta-se ao editor em execução)\n  --screenshot ARQUIVO  desenhar a janela, salvá-la como PNG e sair\n  --help                esta ajuda\n  --version             mostrar a versão\n\nSe o Kladde++ já estiver em execução, ele abre os arquivos lá. Estas opções iniciam\nem vez disso uma janela própria e deixam a outra inalterada: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Exceto -settingsDir (uma pasta própria), essas janelas\nnão leem nem gravam a sessão, as cópias de emergência, a lista de recentes nem\nas preferências da janela principal.\nSe outro Kladde++ já usar a mesma pasta de preferências (também por um link ou\nsem barramento de sessão), esta janela também é secundária: não grava nada lá."
 
 #: src/compare.rs:364
-#: src/editor.rs:404
+#: src/editor.rs:406
 msgid "Kein Ordner"
 msgstr "Nenhuma pasta"
 
@@ -1237,8 +1245,8 @@ msgid "Randlinie bei Spalte"
 msgstr "Margem direita na coluna"
 
 #: src/dialogs.rs:117
-#: src/editor.rs:529
-#: src/editor.rs:542
+#: src/editor.rs:531
+#: src/editor.rs:544
 msgid "Einrückung"
 msgstr "Recuo"
 
@@ -1274,7 +1282,7 @@ msgid "Allgemein"
 msgstr "Geral"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1746
+#: src/fileio.rs:1747
 msgid "Sitzung"
 msgstr "Sessão"
 
@@ -1633,7 +1641,7 @@ msgid "Aktivieren"
 msgstr "Ativar"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:274
+#: src/editor.rs:276
 #: src/hexview.rs:963
 #: src/menus.rs:261
 msgid "Speichern"
@@ -1791,221 +1799,221 @@ msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (an
 msgstr[0] "Aberto como UTF-8 embora {} byte não seja UTF-8 válido (mostrado como uma caixa com EFxx). Ele fica inalterado ao salvar. Se o arquivo usar outra codificação, recarregue-o com ela."
 msgstr[1] "Aberto como UTF-8 embora {} bytes não sejam UTF-8 válido (mostrados como caixas com EFxx). Eles ficam inalterados ao salvar. Se o arquivo usar outra codificação, recarregue-o com ela."
 
-#: src/editor.rs:225
+#: src/editor.rs:227
 #: src/tabs.rs:733
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:247
+#: src/editor.rs:249
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "Abrir"
 
-#: src/editor.rs:250
+#: src/editor.rs:252
 msgid "Datei öffnen (Strg+O)"
 msgstr "Abrir um arquivo (Ctrl+O)"
 
-#: src/editor.rs:251
+#: src/editor.rs:253
 #: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Abertos recentemente"
 
-#: src/editor.rs:257
+#: src/editor.rs:259
 msgid "Neuer Tab (Strg+N)"
 msgstr "Nova aba (Ctrl+N)"
 
-#: src/editor.rs:262
+#: src/editor.rs:264
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "Barra lateral de pastas (F9)"
 
-#: src/editor.rs:270
+#: src/editor.rs:272
 msgid "Hauptmenü"
 msgstr "Menu principal"
 
-#: src/editor.rs:276
+#: src/editor.rs:278
 msgid "Speichern (Strg+S)"
 msgstr "Salvar (Ctrl+S)"
 
-#: src/editor.rs:281
+#: src/editor.rs:283
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "Localizar e substituir (Ctrl+F)"
 
-#: src/editor.rs:295
+#: src/editor.rs:297
 msgid "Alle Tabs anzeigen"
 msgstr "Mostrar todas as abas"
 
-#: src/editor.rs:301
+#: src/editor.rs:303
 #: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "Localizar"
 
-#: src/editor.rs:306
+#: src/editor.rs:308
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "Ocorrência anterior (Shift+F3)"
 
-#: src/editor.rs:311
+#: src/editor.rs:313
 msgid "Nächster Treffer (F3)"
 msgstr "Próxima ocorrência (F3)"
 
-#: src/editor.rs:319
+#: src/editor.rs:321
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "Mostrar substituir (Ctrl+H)"
 
-#: src/editor.rs:324
+#: src/editor.rs:326
 msgid "Suchoptionen"
 msgstr "Opções de pesquisa"
 
-#: src/editor.rs:329
+#: src/editor.rs:331
 msgid "Suche schließen (Esc)"
 msgstr "Fechar pesquisa (Esc)"
 
-#: src/editor.rs:340
+#: src/editor.rs:342
 msgid "Ersetzen durch"
 msgstr "Substituir por"
 
-#: src/editor.rs:341
+#: src/editor.rs:343
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "Substituir"
 
-#: src/editor.rs:342
+#: src/editor.rs:344
 msgid "Alle ersetzen"
 msgstr "Substituir tudo"
 
-#: src/editor.rs:363
-#: src/editor.rs:431
+#: src/editor.rs:365
+#: src/editor.rs:433
 #: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Pasta"
 
-#: src/editor.rs:384
+#: src/editor.rs:386
 msgid "Versteckte Dateien zeigen"
 msgstr "Mostrar arquivos ocultos"
 
-#: src/editor.rs:388
+#: src/editor.rs:390
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "Adicionar uma pasta à área de trabalho"
 
-#: src/editor.rs:391
+#: src/editor.rs:393
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "Filtrar arquivos (ex. *.rs)"
 
-#: src/editor.rs:405
+#: src/editor.rs:407
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "Abra uma pasta para ver os arquivos dela aqui."
 
-#: src/editor.rs:410
+#: src/editor.rs:412
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "Abrir pasta…"
 
-#: src/editor.rs:432
+#: src/editor.rs:434
 msgid "Funktionen"
 msgstr "Funções"
 
-#: src/editor.rs:490
+#: src/editor.rs:492
 msgid "● Aufnahme"
 msgstr "● Gravando"
 
-#: src/editor.rs:493
+#: src/editor.rs:495
 msgid "Umwandeln"
 msgstr "Converter"
 
-#: src/editor.rs:493
+#: src/editor.rs:495
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "Todos os fins de linha como o .editorconfig pede (uma única etapa de desfazer)"
 
-#: src/editor.rs:499
+#: src/editor.rs:501
 #: src/panels.rs:164
 msgid "EINF"
 msgstr "INS"
 
-#: src/editor.rs:501
+#: src/editor.rs:503
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "Inserir/Sobrescrever (Insert)"
 
-#: src/editor.rs:506
+#: src/editor.rs:508
 msgid "Zoom (Strg+Mausrad)"
 msgstr "Zoom (Ctrl+roda do mouse)"
 
-#: src/editor.rs:523
+#: src/editor.rs:525
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "Linguagem do realce de sintaxe"
 
-#: src/editor.rs:525
+#: src/editor.rs:527
 #: src/panels.rs:154
 msgid "Zeichenkodierung"
 msgstr "Codificação de caracteres"
 
-#: src/editor.rs:527
-#: src/editor.rs:541
+#: src/editor.rs:529
+#: src/editor.rs:543
 #: src/menus.rs:760
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "Fim de linha"
 
-#: src/editor.rs:529
+#: src/editor.rs:531
 msgid "Leerzeichen: 4"
 msgstr "Espaços: 4"
 
-#: src/editor.rs:536
+#: src/editor.rs:538
 msgid "Sprache …"
 msgstr "Linguagem…"
 
-#: src/editor.rs:537
+#: src/editor.rs:539
 #: src/menus.rs:520
 #: src/menus.rs:629
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "Linguagens definidas pelo usuário…"
 
-#: src/editor.rs:540
+#: src/editor.rs:542
 #: src/menus.rs:622
 #: src/menus.rs:748
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "Codificação"
 
-#: src/editor.rs:548
+#: src/editor.rs:550
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "Linguagem, codificação, fim de linha, recuo"
 
-#: src/editor.rs:578
+#: src/editor.rs:580
 msgid "Menüleiste"
 msgstr "Barra de menus"
 
-#: src/editor.rs:582
+#: src/editor.rs:584
 msgid "KI-Assistent verbunden"
 msgstr "Assistente de IA conectado"
 
-#: src/editor.rs:583
+#: src/editor.rs:585
 msgid "Trennen"
 msgstr "Desconectar"
 
-#: src/editor.rs:614
+#: src/editor.rs:616
 msgid "Alle"
 msgstr "Tudo"
 
-#: src/editor.rs:742
+#: src/editor.rs:745
 msgid "Zwischenablage"
 msgstr "Área de transferência"
 
-#: src/editor.rs:972
-#: src/fileio.rs:1701
+#: src/editor.rs:975
+#: src/fileio.rs:1702
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Não foi possível salvar a sessão"
 
-#: src/editor.rs:976
+#: src/editor.rs:979
 msgid "Dokumente _speichern …"
 msgstr "_Salvar documentos…"
 
-#: src/editor.rs:973
+#: src/editor.rs:976
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nAbas não salvas seriam perdidas ao sair. Salve agora os documentos um a um ou cancele."
@@ -2381,35 +2389,36 @@ msgstr "_Descartar"
 msgid "_Speichern"
 msgstr "_Salvar"
 
-#: src/fileio.rs:1644
+#: src/fileio.rs:1645
+#: src/updates.rs:269
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "A lista de abas está sendo alterada"
 
-#: src/fileio.rs:1659
+#: src/fileio.rs:1660
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "A lista de abas estava bloqueada"
 
-#: src/fileio.rs:1690
+#: src/fileio.rs:1691
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Tempo esgotado ao salvar a sessão (20 s)"
 
-#: src/fileio.rs:1787
+#: src/fileio.rs:1789
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Abas não salvas recuperadas"
 
-#: src/fileio.rs:1788
+#: src/fileio.rs:1790
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Na última vez o Kladde++ foi fechado sem perguntar. As abas não salvas foram restauradas."
 
-#: src/fileio.rs:1841
+#: src/fileio.rs:1843
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "O arquivo foi alterado fora do Kladde++ desde a última sessão. Seu texto não salvo é mantido; o Kladde++ pergunta antes de salvar."
 
-#: src/fileio.rs:1849
+#: src/fileio.rs:1851
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Este arquivo não foi lido sem perdas; salvar só depois de perguntar."
 
-#: src/fileio.rs:1993
+#: src/fileio.rs:1995
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Nenhuma aba fechada para restaurar"
 
@@ -2444,7 +2453,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "“{}” carregado em {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:507
+#: src/main.rs:513
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Abrir {n} arquivos?"
@@ -2569,17 +2578,17 @@ msgstr "• {} (arquivo excluído ou movido)"
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Caso contrário, as alterações não salvas serão perdidas.\n\n{}"
 
-#: src/fileio.rs:1702
+#: src/fileio.rs:1703
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nNo momento, as abas não salvas existem só no editor. Salve os documentos importantes."
 
-#: src/fileio.rs:1827
+#: src/fileio.rs:1829
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "“{}” não existe no momento. O texto não salvo foi restaurado da sessão; salvar cria o arquivo lá de novo."
 
-#: src/fileio.rs:1834
+#: src/fileio.rs:1836
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "“{}” não pode ser acessado no momento ({e}). O texto não salvo foi restaurado da sessão."
@@ -4165,69 +4174,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro importada – nem tudo foi adotado"
 msgstr[1] "{n} macros importadas – nem tudo foi aceito"
 
-#: src/main.rs:230
+#: src/main.rs:232
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               mostrar onde ficam as configurações, a sessão, os dados e as traduções"
 
-#: src/main.rs:509
+#: src/main.rs:515
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Abrir"
 
-#: src/main.rs:640
+#: src/main.rs:650
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferências parcialmente inválidas"
 
-#: src/main.rs:643
+#: src/main.rs:653
 msgid "Einstellungen beschädigt"
 msgstr "Preferências danificadas"
 
-#: src/main.rs:644
+#: src/main.rs:654
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“Não sobrescrever”: as alterações desta sessão vão para um arquivo próprio (settings.json.ungespeichert) e não se perdem."
 
-#: src/main.rs:645
+#: src/main.rs:655
 msgid "_Nicht überschreiben"
 msgstr "_Não sobrescrever"
 
-#: src/main.rs:645
+#: src/main.rs:655
 msgid "Einstellungen neu _speichern"
 msgstr "_Salvar as preferências novamente"
 
-#: src/main.rs:1364
+#: src/main.rs:1374
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1730
+#: src/main.rs:1746
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "O Kladde++ já está rodando com esta pasta de configurações: esta é uma janela adicional – sessão, lista de recentes e configurações não mudam"
 
-#: src/main.rs:1732
+#: src/main.rs:1748
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Janela adicional do Kladde++: a sessão, a lista de recentes e as configurações da janela principal não mudam"
 
-#: src/main.rs:436
+#: src/main.rs:442
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "A linguagem definida pelo usuário “{n}” não é importada"
 
-#: src/main.rs:508
+#: src/main.rs:514
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "“-r” encontrou {n} arquivos correspondentes{note}."
 
-#: src/main.rs:518
+#: src/main.rs:524
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: pesquisa encurtada{note}"
 
-#: src/main.rs:522
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: nenhum arquivo correspondente{note}"
 
-#: src/main.rs:658
+#: src/main.rs:668
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "As alterações desta sessão ficam em “{}” – o settings.json não é tocado."
@@ -7150,65 +7159,65 @@ msgstr "Substituição inválida: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (a partir da linha {line})"
 
-#: src/settings.rs:306
+#: src/settings.rs:309
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "Página $(CURRENT_PRINTING_PAGE) de $(TOTAL_PAGES)"
 
-#: src/settings.rs:750
+#: src/settings.rs:756
 msgid "Einstellungen nicht gespeichert"
 msgstr "Configurações não salvas"
 
-#: src/settings.rs:537
+#: src/settings.rs:543
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "Valores fora do intervalo permitido foram ajustados: {}."
 
-#: src/settings.rs:628
+#: src/settings.rs:634
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " O arquivo original está em “{}”."
 
-#: src/settings.rs:631
+#: src/settings.rs:637
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "Valores inválidos nas preferências ({}) voltaram ao padrão; todas as outras preferências continuam.{kept} ({e})"
 
-#: src/settings.rs:641
+#: src/settings.rs:647
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " Há uma cópia em “{}”."
 
-#: src/settings.rs:645
+#: src/settings.rs:651
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "As preferências (settings.json) estão danificadas ({e}).{kept} O backup “{g}” é usado. O arquivo danificado só é sobrescrito com a sua concordância."
 
-#: src/settings.rs:649
+#: src/settings.rs:655
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "As preferências (settings.json) estão danificadas ({e}).{kept} Por enquanto valem os padrões; o arquivo danificado só é sobrescrito com a sua concordância."
 
-#: src/settings.rs:833
+#: src/settings.rs:839
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "O arquivo de sessão estava faltando; o backup “{g}” foi restaurado."
 
-#: src/settings.rs:839
+#: src/settings.rs:845
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " Ele foi mantido como “{}”."
 
-#: src/settings.rs:844
+#: src/settings.rs:850
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "O arquivo de sessão estava danificado ({e}).{kept} O backup “{g}” foi carregado."
 
-#: src/settings.rs:848
+#: src/settings.rs:854
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "O arquivo de sessão estava danificado ({e}).{kept}"
 
-#: src/settings.rs:592
+#: src/settings.rs:598
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -9209,6 +9218,40 @@ msgstr "Remover “{name}”?"
 #, rust-format
 msgid "Importiert: {}"
 msgstr "Importado: {}"
+
+#: src/updates.rs:172
+msgid "Eine neue Version von Kladde++ ist verfügbar"
+msgstr "Uma nova versão do Kladde++ está disponível"
+
+#: src/updates.rs:173
+msgid "_Aktualisieren"
+msgstr "_Atualizar"
+
+#: src/updates.rs:193
+msgid "Kladde++ wird aktualisiert …"
+msgstr "Atualizando o Kladde++ …"
+
+#: src/updates.rs:230
+msgid "Kladde++ ist auf dem neuesten Stand"
+msgstr "O Kladde++ está atualizado"
+
+#: src/updates.rs:237
+msgid "Kladde++ wurde aktualisiert"
+msgstr "O Kladde++ foi atualizado"
+
+#: src/updates.rs:238
+msgid "_Neu starten"
+msgstr "_Reiniciar"
+
+#: src/updates.rs:224
+#, rust-format
+msgid "Kladde++ wird aktualisiert … {} %"
+msgstr "Atualizando o Kladde++ … {} %"
+
+#: src/updates.rs:261
+#, rust-format
+msgid "Aktualisierung fehlgeschlagen: {}"
+msgstr "A atualização falhou: {}"
 
 #: src/views.rs:231
 #, rust-format

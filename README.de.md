@@ -239,7 +239,7 @@ Sicherheitsprobleme bitte vertraulich melden – siehe [SECURITY.md](SECURITY.md
 
 ## Datenschutz
 
-- Kladde++ sendet nichts: keine Telemetrie, keine Update-Prüfung, kein Netzzugang.
+- Kladde++ sendet nichts: keine Telemetrie, kein eigener Netzzugang. Als Flatpak aus seinem Repository installiert, fragt es das Flatpak-Portal Ihres Systems, ob eine neuere Version da ist – die Prüfung macht das System (wie GNOME Software), aktualisiert wird erst nach einem Klick auf „Aktualisieren“. Einstellungen → „Auf neue Versionen hinweisen“ schaltet den Hinweis ab; außerhalb des Flatpaks gibt es ihn nicht.
 - Der Zwischenablage-Verlauf liegt **nur im Speicher** – nie in der Sitzung oder einer
   Datei – und überspringt Inhalte, die ein Passwortmanager als geheim kennzeichnet.
 - Die Debug-Info (? → Debug-Info) enthält Versionen, Berechtigungen und Einstellungen, aber

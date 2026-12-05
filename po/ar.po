@@ -70,13 +70,13 @@ msgstr "لا يوجد تطابق آخر"
 
 #: src/actions.rs:751
 #: src/document.rs:532
-#: src/editor.rs:523
+#: src/editor.rs:525
 #: src/panels.rs:181
 msgid "Normaler Text"
 msgstr "نص عادي"
 
 #: src/actions.rs:752
-#: src/editor.rs:509
+#: src/editor.rs:511
 msgid "Sprache suchen"
 msgstr "ابحث عن لغة"
 
@@ -102,7 +102,7 @@ msgid "Dateien öffnen"
 msgstr "فتح ملفات"
 
 #: src/actions.rs:836
-#: src/editor.rs:372
+#: src/editor.rs:374
 msgid "Ordner öffnen"
 msgstr "فتح مجلد"
 
@@ -241,37 +241,45 @@ msgstr "لغة التدقيق الإملائي"
 msgid "Keine Wörterbücher gefunden (hunspell/enchant)"
 msgstr "لم يُعثر على قواميس (hunspell/enchant)"
 
-#: src/actions25.rs:95
+#: src/actions25.rs:96
 msgid "XML/HTML: schließendes Tag einfügen"
 msgstr "XML/HTML: إدراج الوسم الختامي"
 
-#: src/actions25.rs:95
+#: src/actions25.rs:96
 msgid "Nach „>“ eines öffnenden Tags (nicht bei <br>, <img> …, „/>“, in Kommentaren und CDATA)"
 msgstr "بعد “>” لوسم افتتاحي (ليس لـ <br> و<img> …، و“/>”، وفي التعليقات وCDATA)"
 
-#: src/actions25.rs:96
+#: src/actions25.rs:97
 msgid "XML/HTML: passende Tags hervorheben"
 msgstr "XML/HTML: تمييز الوسوم المتطابقة"
 
-#: src/actions25.rs:97
+#: src/actions25.rs:98
 msgid "… mit Attributen (ganzes Tag)"
 msgstr "… مع السمات (الوسم كاملًا)"
 
-#: src/actions25.rs:99
+#: src/actions25.rs:100
 msgid "Zwischenablage-Verlauf: Kopien anderer Programme übernehmen"
 msgstr "سجل الحافظة: أخذ ما تنسخه البرامج الأخرى"
 
-#: src/actions25.rs:100
+#: src/actions25.rs:101
 msgid "Aus: nur in Kladde++ Kopiertes. Inhalte, die Passwortmanager als geheim markieren, und Texte über 1 MB werden nie übernommen."
 msgstr "معطّل: فقط ما نُسخ في Kladde++. المحتوى الذي تعلّمه مديرات كلمات المرور كسري والنصوص التي تتجاوز 1 MB لا تؤخذ أبدًا."
 
-#: src/actions25.rs:104
+#: src/actions25.rs:105
 msgid "Export mit Zeilennummern"
 msgstr "التصدير مع أرقام الأسطر"
 
-#: src/actions25.rs:104
+#: src/actions25.rs:105
 msgid "HTML und RTF (Datei und Zwischenablage)"
 msgstr "HTML وRTF (ملف وحافظة)"
+
+#: src/actions25.rs:108
+msgid "Auf neue Versionen hinweisen"
+msgstr "التنبيه إلى الإصدارات الجديدة"
+
+#: src/actions25.rs:109
+msgid "Im Flatpak aus dem Kladde++-Repository: das Flatpak-Portal des Systems sucht nach Updates – Kladde++ selbst hat keinen Netzzugang."
+msgstr "في Flatpak من مستودع Kladde++: يبحث بوابة Flatpak في نظامك عن التحديثات – Kladde++ نفسه لا يصل إلى الشبكة."
 
 #: src/actions25.rs:61
 #, rust-format
@@ -387,7 +395,7 @@ msgstr "موضع البايت"
 
 #: src/actions_extra.rs:235
 #: src/dialogs.rs:313
-#: src/editor.rs:975
+#: src/editor.rs:978
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "إلغاء(_C)"
@@ -670,49 +678,49 @@ msgstr[3] "{first} … ({lines} أسطر)"
 msgstr[4] "{first} … ({lines} سطرًا)"
 msgstr[5] "{first} … ({lines} سطر)"
 
-#: src/cmdline.rs:268
+#: src/cmdline.rs:271
 msgid "--screenshot braucht einen Dateinamen"
 msgstr "--screenshot يحتاج إلى اسم ملف"
 
-#: src/cmdline.rs:288
+#: src/cmdline.rs:291
 msgid "-settingsDir= braucht einen Ordner (z. B. -settingsDir=~/kladde-portabel)"
 msgstr "-settingsDir= يحتاج إلى مجلد (مثلًا -settingsDir=~/kladde-portable)"
 
-#: src/cmdline.rs:304
+#: src/cmdline.rs:307
 msgid "-openSession braucht eine Sitzungsdatei"
 msgstr "-openSession يحتاج إلى ملف جلسة"
 
-#: src/cmdline.rs:106
+#: src/cmdline.rs:108
 #, rust-format
 msgid "nach {max_dirs} Ordnern beendet"
 msgstr "توقف بعد {max_dirs} مجلد"
 
-#: src/cmdline.rs:111
+#: src/cmdline.rs:113
 #, rust-format
 msgid "nach {} s beendet"
 msgstr "توقف بعد {} ث"
 
-#: src/cmdline.rs:129
+#: src/cmdline.rs:131
 #, rust-format
 msgid "nach {} Dateien beendet"
 msgstr "توقف بعد {} ملف"
 
-#: src/cmdline.rs:295
+#: src/cmdline.rs:298
 #, rust-format
 msgid "„{a}“: -p braucht eine Byte-Position als Zahl ab 0 (z. B. -p1500)"
 msgstr "“{a}”: الخيار -p يحتاج إلى موضع بايت كرقم ابتداءً من 0 (مثلًا -p1500)"
 
-#: src/cmdline.rs:310
+#: src/cmdline.rs:313
 #, rust-format
 msgid "Unbekannte Option „{a}“ (ignoriert)"
 msgstr "خيار غير معروف “{a}” (تم تجاهله)"
 
-#: src/cmdline.rs:328
+#: src/cmdline.rs:331
 msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 msgstr "الاستخدام: kladde [OPTIONS] [FILES …]\n\n  file:line[:column]    افتح الملف وانتقل إلى السطر (والعمود)\n  -n<line>              انتقل إلى السطر (مثلًا -n120)\n  -c<column>            انتقل إلى العمود (مثلًا -c5)\n  -l<language>          لغة تلوين الصياغة (مثلًا -lpython)\n  -p<position>          انتقل إلى موضع البايت (مثلًا -p1500)\n  -ro                   افتح الملفات للقراءة فقط\n  -fullReadOnly         كل ملف في هذا التشغيل للقراءة فقط (والملفات المفتوحة لاحقًا أيضًا)\n  -fullReadOnlySavingForbidden\n                        مثل -fullReadOnly، والحفظ مقفل تمامًا\n  -udl=NAME             لغة مستوردة (معرّفة من المستخدم) باسمها\n  -titleAdd=TEXT        أضف نصًا إلى عنوان النافذة\n  -settingsDir=FOLDER   كل الإعدادات في FOLDER (محمول؛ نافذة\n                        خاصة، وجلسة النافذة الرئيسية تبقى كما هي)\n  -r                    ابحث عن أنماط أسماء الملفات في المجلدات الفرعية أيضًا\n                        (مثلًا -r \"src/*.rs\"؛ يسأل ابتداءً من 50 ملفًا؛ على الأكثر\n                        1000 ملف و20 000 مجلد و5 ث؛ دون المجلدات المرتبطة)\n  -monitor              راقب الملفات (مثل “tail -f”)\n  -quickPrint           اطبع – دون الحوار إن اختيرت طابعة من قبل\n  -notabbar             دون شريط الألسنة\n  -loadingTime          اعرض المدة التي استغرقها الفتح\n  --new                 افتح لسانًا فارغًا جديدًا\n  -nosession            لا تحمّل الجلسة الأخيرة ولا تكتب فوقها\n  -multiInst            نافذة Kladde++ خاصة بدل النافذة العاملة\n  -openSession FILE     حمّل جلسة مسماة (جلسة Kladde++ أو session.xml من Notepad++)؛\n                        الجلسة التلقائية تبقى كما هي\n  --                    كل ما بعده اسم ملف\n  --mcp                 خادم MCP عبر stdin/stdout (يتصل بالمحرر العامل)\n  --screenshot FILE     ارسم النافذة واحفظها بصيغة PNG ثم اخرج\n  --help                هذه المساعدة\n  --version             اعرض الإصدار\n\nإن كان Kladde++ يعمل بالفعل، يفتح الملفات هناك. هذه الخيارات تبدأ\nنافذة خاصة بدلًا من ذلك وتترك النافذة العاملة دون تغيير: -nosession و-multiInst\nو-openSession و-settingsDir و-fullReadOnly و-fullReadOnlySavingForbidden\nو-notabbar و-titleAdd. باستثناء -settingsDir (مجلد خاص بها)، هذه النوافذ\nلا تقرأ ولا تكتب الجلسة ولا النسخ الطارئة ولا قائمة الملفات الأخيرة ولا\nإعدادات النافذة الرئيسية.\nإن كان Kladde++ آخر يستخدم مجلد الإعدادات نفسه (ولو عبر رابط أو\nدون ناقل جلسة)، فهذه النافذة إضافية أيضًا: لا تكتب شيئًا هناك."
 
 #: src/compare.rs:364
-#: src/editor.rs:404
+#: src/editor.rs:406
 msgid "Kein Ordner"
 msgstr "لا يوجد مجلد"
 
@@ -1273,8 +1281,8 @@ msgid "Randlinie bei Spalte"
 msgstr "الهامش الأيمن عند العمود"
 
 #: src/dialogs.rs:117
-#: src/editor.rs:529
-#: src/editor.rs:542
+#: src/editor.rs:531
+#: src/editor.rs:544
 msgid "Einrückung"
 msgstr "المسافة البادئة"
 
@@ -1310,7 +1318,7 @@ msgid "Allgemein"
 msgstr "عام"
 
 #: src/dialogs.rs:141
-#: src/fileio.rs:1746
+#: src/fileio.rs:1747
 msgid "Sitzung"
 msgstr "الجلسة"
 
@@ -1669,7 +1677,7 @@ msgid "Aktivieren"
 msgstr "تفعيل"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:274
+#: src/editor.rs:276
 #: src/hexview.rs:963
 #: src/menus.rs:261
 msgid "Speichern"
@@ -1831,221 +1839,221 @@ msgstr[3] "فُتح بترميز UTF-8 رغم أن {} بايتات ليست UTF-
 msgstr[4] "فُتح بترميز UTF-8 رغم أن {} بايتًا ليست UTF-8 صالحًا (تظهر كمربعات فيها EFxx). تبقى دون تغيير عند الحفظ. إن كان الملف بترميز آخر، فأعد تحميله به."
 msgstr[5] "فُتح بترميز UTF-8 رغم أن {} بايت ليست UTF-8 صالحًا (تظهر كمربعات فيها EFxx). تبقى دون تغيير عند الحفظ. إن كان الملف بترميز آخر، فأعد تحميله به."
 
-#: src/editor.rs:225
+#: src/editor.rs:227
 #: src/tabs.rs:733
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:247
+#: src/editor.rs:249
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "فتح"
 
-#: src/editor.rs:250
+#: src/editor.rs:252
 msgid "Datei öffnen (Strg+O)"
 msgstr "فتح ملف (Ctrl+O)"
 
-#: src/editor.rs:251
+#: src/editor.rs:253
 #: src/panels.rs:648
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "المفتوحة مؤخرًا"
 
-#: src/editor.rs:257
+#: src/editor.rs:259
 msgid "Neuer Tab (Strg+N)"
 msgstr "لسان جديد (Ctrl+N)"
 
-#: src/editor.rs:262
+#: src/editor.rs:264
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "الشريط الجانبي للمجلدات (F9)"
 
-#: src/editor.rs:270
+#: src/editor.rs:272
 msgid "Hauptmenü"
 msgstr "القائمة الرئيسية"
 
-#: src/editor.rs:276
+#: src/editor.rs:278
 msgid "Speichern (Strg+S)"
 msgstr "حفظ (Ctrl+S)"
 
-#: src/editor.rs:281
+#: src/editor.rs:283
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "بحث واستبدال (Ctrl+F)"
 
-#: src/editor.rs:295
+#: src/editor.rs:297
 msgid "Alle Tabs anzeigen"
 msgstr "عرض كل الألسنة"
 
-#: src/editor.rs:301
+#: src/editor.rs:303
 #: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "بحث"
 
-#: src/editor.rs:306
+#: src/editor.rs:308
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "التطابق السابق (Shift+F3)"
 
-#: src/editor.rs:311
+#: src/editor.rs:313
 msgid "Nächster Treffer (F3)"
 msgstr "التطابق التالي (F3)"
 
-#: src/editor.rs:319
+#: src/editor.rs:321
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "إظهار الاستبدال (Ctrl+H)"
 
-#: src/editor.rs:324
+#: src/editor.rs:326
 msgid "Suchoptionen"
 msgstr "خيارات البحث"
 
-#: src/editor.rs:329
+#: src/editor.rs:331
 msgid "Suche schließen (Esc)"
 msgstr "إغلاق البحث (Esc)"
 
-#: src/editor.rs:340
+#: src/editor.rs:342
 msgid "Ersetzen durch"
 msgstr "استبدل بـ"
 
-#: src/editor.rs:341
+#: src/editor.rs:343
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "استبدال"
 
-#: src/editor.rs:342
+#: src/editor.rs:344
 msgid "Alle ersetzen"
 msgstr "استبدال الكل"
 
-#: src/editor.rs:363
-#: src/editor.rs:431
+#: src/editor.rs:365
+#: src/editor.rs:433
 #: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "المجلد"
 
-#: src/editor.rs:384
+#: src/editor.rs:386
 msgid "Versteckte Dateien zeigen"
 msgstr "إظهار الملفات المخفية"
 
-#: src/editor.rs:388
+#: src/editor.rs:390
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "إضافة مجلد إلى مساحة العمل"
 
-#: src/editor.rs:391
+#: src/editor.rs:393
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "تصفية الملفات (مثلًا *.rs)"
 
-#: src/editor.rs:405
+#: src/editor.rs:407
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "افتح مجلدًا لترى ملفاته هنا."
 
-#: src/editor.rs:410
+#: src/editor.rs:412
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:650
 msgid "Ordner öffnen …"
 msgstr "فتح مجلد…"
 
-#: src/editor.rs:432
+#: src/editor.rs:434
 msgid "Funktionen"
 msgstr "الدوال"
 
-#: src/editor.rs:490
+#: src/editor.rs:492
 msgid "● Aufnahme"
 msgstr "● تسجيل"
 
-#: src/editor.rs:493
+#: src/editor.rs:495
 msgid "Umwandeln"
 msgstr "تحويل"
 
-#: src/editor.rs:493
+#: src/editor.rs:495
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "كل نهايات الأسطر كما يطلب .editorconfig (خطوة تراجع واحدة)"
 
-#: src/editor.rs:499
+#: src/editor.rs:501
 #: src/panels.rs:164
 msgid "EINF"
 msgstr "إدراج"
 
-#: src/editor.rs:501
+#: src/editor.rs:503
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "إدراج/كتابة فوق (Ins)"
 
-#: src/editor.rs:506
+#: src/editor.rs:508
 msgid "Zoom (Strg+Mausrad)"
 msgstr "التكبير (Ctrl+عجلة الفأرة)"
 
-#: src/editor.rs:523
+#: src/editor.rs:525
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "لغة تلوين الصياغة"
 
-#: src/editor.rs:525
+#: src/editor.rs:527
 #: src/panels.rs:154
 msgid "Zeichenkodierung"
 msgstr "ترميز المحارف"
 
-#: src/editor.rs:527
-#: src/editor.rs:541
+#: src/editor.rs:529
+#: src/editor.rs:543
 #: src/menus.rs:760
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "نهاية السطر"
 
-#: src/editor.rs:529
+#: src/editor.rs:531
 msgid "Leerzeichen: 4"
 msgstr "مسافات: 4"
 
-#: src/editor.rs:536
+#: src/editor.rs:538
 msgid "Sprache …"
 msgstr "اللغة…"
 
-#: src/editor.rs:537
+#: src/editor.rs:539
 #: src/menus.rs:520
 #: src/menus.rs:629
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "اللغات المعرّفة من المستخدم…"
 
-#: src/editor.rs:540
+#: src/editor.rs:542
 #: src/menus.rs:622
 #: src/menus.rs:748
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "الترميز"
 
-#: src/editor.rs:548
+#: src/editor.rs:550
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "اللغة، الترميز، نهاية السطر، المسافة البادئة"
 
-#: src/editor.rs:578
+#: src/editor.rs:580
 msgid "Menüleiste"
 msgstr "شريط القوائم"
 
-#: src/editor.rs:582
+#: src/editor.rs:584
 msgid "KI-Assistent verbunden"
 msgstr "مساعد ذكاء اصطناعي متصل"
 
-#: src/editor.rs:583
+#: src/editor.rs:585
 msgid "Trennen"
 msgstr "قطع الاتصال"
 
-#: src/editor.rs:614
+#: src/editor.rs:616
 msgid "Alle"
 msgstr "الكل"
 
-#: src/editor.rs:742
+#: src/editor.rs:745
 msgid "Zwischenablage"
 msgstr "الحافظة"
 
-#: src/editor.rs:972
-#: src/fileio.rs:1701
+#: src/editor.rs:975
+#: src/fileio.rs:1702
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "تعذر حفظ الجلسة"
 
-#: src/editor.rs:976
+#: src/editor.rs:979
 msgid "Dokumente _speichern …"
 msgstr "حفظ المستندات(_S)…"
 
-#: src/editor.rs:973
+#: src/editor.rs:976
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nستضيع الألسنة غير المحفوظة عند الخروج. احفظ المستندات الآن واحدًا تلو الآخر أو ألغِ."
@@ -2421,35 +2429,36 @@ msgstr "تجاهل(_D)"
 msgid "_Speichern"
 msgstr "حفظ(_S)"
 
-#: src/fileio.rs:1644
+#: src/fileio.rs:1645
+#: src/updates.rs:269
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "تتغير قائمة الألسنة الآن"
 
-#: src/fileio.rs:1659
+#: src/fileio.rs:1660
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "قائمة الألسنة كانت مقفلة"
 
-#: src/fileio.rs:1690
+#: src/fileio.rs:1691
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "انتهت المهلة أثناء حفظ الجلسة (20 ث)"
 
-#: src/fileio.rs:1787
+#: src/fileio.rs:1789
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "أُنقذت الألسنة غير المحفوظة"
 
-#: src/fileio.rs:1788
+#: src/fileio.rs:1790
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "أُغلق Kladde++ آخر مرة دون سؤال. استُعيدت الألسنة غير المحفوظة."
 
-#: src/fileio.rs:1841
+#: src/fileio.rs:1843
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "تغيّر الملف خارج Kladde++ منذ الجلسة الأخيرة. نصك غير المحفوظ باقٍ؛ يسأل Kladde++ قبل الحفظ."
 
-#: src/fileio.rs:1849
+#: src/fileio.rs:1851
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "لم يُقرأ هذا الملف دون فقد؛ الحفظ فقط بعد السؤال."
 
-#: src/fileio.rs:1993
+#: src/fileio.rs:1995
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "لا يوجد لسان مغلق لاستعادته"
 
@@ -2484,7 +2493,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "حُمّل “{}” في {ms} مللي ثانية"
 
 #: src/fileio.rs:509
-#: src/main.rs:507
+#: src/main.rs:513
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "فتح {n} ملفات؟"
@@ -2609,17 +2618,17 @@ msgstr "• {} (حُذف الملف أو نُقل)"
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "وإلا ستضيع التغييرات غير المحفوظة.\n\n{}"
 
-#: src/fileio.rs:1702
+#: src/fileio.rs:1703
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nالألسنة غير المحفوظة موجودة الآن في المحرر فقط. يُرجى حفظ المستندات المهمة."
 
-#: src/fileio.rs:1827
+#: src/fileio.rs:1829
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "“{}” غير موجود حاليًا. استُعيد النص غير المحفوظ من الجلسة؛ الحفظ يُنشئ الملف هناك من جديد."
 
-#: src/fileio.rs:1834
+#: src/fileio.rs:1836
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "تعذر الوصول إلى “{}” حاليًا ({e}). استُعيد النص غير المحفوظ من الجلسة."
@@ -4245,69 +4254,69 @@ msgstr[3] "استُوردت {n} ماكرو – لم يؤخذ كل شيء"
 msgstr[4] "استُورد {n} ماكرو – لم يؤخذ كل شيء"
 msgstr[5] "استُورد {n} ماكرو – لم يؤخذ كل شيء"
 
-#: src/main.rs:230
+#: src/main.rs:232
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               عرض أماكن الإعدادات والجلسة والبيانات والترجمات"
 
-#: src/main.rs:509
+#: src/main.rs:515
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "فتح(_O)"
 
-#: src/main.rs:640
+#: src/main.rs:650
 msgid "Einstellungen teilweise ungültig"
 msgstr "التفضيلات غير صالحة جزئيًا"
 
-#: src/main.rs:643
+#: src/main.rs:653
 msgid "Einstellungen beschädigt"
 msgstr "التفضيلات تالفة"
 
-#: src/main.rs:644
+#: src/main.rs:654
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“عدم الكتابة فوقها”: تذهب تغييرات هذه الجلسة إلى ملف خاص (settings.json.ungespeichert) ولا تضيع."
 
-#: src/main.rs:645
+#: src/main.rs:655
 msgid "_Nicht überschreiben"
 msgstr "عدم الكتابة فوقها(_D)"
 
-#: src/main.rs:645
+#: src/main.rs:655
 msgid "Einstellungen neu _speichern"
 msgstr "حفظ التفضيلات مجددًا(_A)"
 
-#: src/main.rs:1364
+#: src/main.rs:1374
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1730
+#: src/main.rs:1746
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "يعمل Kladde++ بالفعل بمجلد الإعدادات هذا: هذه نافذة إضافية – الجلسة وقائمة الملفات الأخيرة والإعدادات تبقى دون تغيير"
 
-#: src/main.rs:1732
+#: src/main.rs:1748
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "نافذة Kladde++ إضافية: جلسة النافذة الرئيسية وقائمتها الأخيرة وإعداداتها تبقى دون تغيير"
 
-#: src/main.rs:436
+#: src/main.rs:442
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "اللغة المعرّفة من المستخدم “{n}” غير مستوردة"
 
-#: src/main.rs:508
+#: src/main.rs:514
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "وجد “-r” عدد {n} ملفات مطابقة{note}."
 
-#: src/main.rs:518
+#: src/main.rs:524
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: البحث مقتطع{note}"
 
-#: src/main.rs:522
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: لا توجد ملفات مطابقة{note}"
 
-#: src/main.rs:658
+#: src/main.rs:668
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "تغييرات هذه الجلسة محفوظة في “{}” – ملف settings.json لم يُمس."
@@ -7318,65 +7327,65 @@ msgstr "استبدال غير صالح: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (من السطر {line})"
 
-#: src/settings.rs:306
+#: src/settings.rs:309
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "الصفحة $(CURRENT_PRINTING_PAGE) من $(TOTAL_PAGES)"
 
-#: src/settings.rs:750
+#: src/settings.rs:756
 msgid "Einstellungen nicht gespeichert"
 msgstr "لم تُحفظ الإعدادات"
 
-#: src/settings.rs:537
+#: src/settings.rs:543
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "عُدّلت القيم الخارجة عن النطاق المسموح: {}."
 
-#: src/settings.rs:628
+#: src/settings.rs:634
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " الملف الأصلي في “{}”."
 
-#: src/settings.rs:631
+#: src/settings.rs:637
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "القيم غير الصالحة في التفضيلات ({}) أُعيدت إلى الافتراضي؛ وتبقى كل التفضيلات الأخرى.{kept} ({e})"
 
-#: src/settings.rs:641
+#: src/settings.rs:647
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " توجد نسخة في “{}”."
 
-#: src/settings.rs:645
+#: src/settings.rs:651
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "التفضيلات (settings.json) تالفة ({e}).{kept} تُستخدم النسخة الاحتياطية “{g}”. لا يُكتب فوق الملف التالف إلا بموافقتك."
 
-#: src/settings.rs:649
+#: src/settings.rs:655
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "التفضيلات (settings.json) تالفة ({e}).{kept} تسري الآن القيم الافتراضية؛ لا يُكتب فوق الملف التالف إلا بموافقتك."
 
-#: src/settings.rs:833
+#: src/settings.rs:839
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "كان ملف الجلسة مفقودًا؛ استُعيدت النسخة الاحتياطية “{g}”."
 
-#: src/settings.rs:839
+#: src/settings.rs:845
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " احتُفظ به باسم “{}”."
 
-#: src/settings.rs:844
+#: src/settings.rs:850
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "كان ملف الجلسة تالفًا ({e}).{kept} حُمّلت النسخة الاحتياطية “{g}”."
 
-#: src/settings.rs:848
+#: src/settings.rs:854
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "كان ملف الجلسة تالفًا ({e}).{kept}"
 
-#: src/settings.rs:592
+#: src/settings.rs:598
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -9393,6 +9402,40 @@ msgstr "إزالة “{name}”؟"
 #, rust-format
 msgid "Importiert: {}"
 msgstr "مستوردة: {}"
+
+#: src/updates.rs:172
+msgid "Eine neue Version von Kladde++ ist verfügbar"
+msgstr "يتوفر إصدار جديد من Kladde++"
+
+#: src/updates.rs:173
+msgid "_Aktualisieren"
+msgstr "تحديث (_U)"
+
+#: src/updates.rs:193
+msgid "Kladde++ wird aktualisiert …"
+msgstr "جارٍ تحديث Kladde++ …"
+
+#: src/updates.rs:230
+msgid "Kladde++ ist auf dem neuesten Stand"
+msgstr "Kladde++ محدّث"
+
+#: src/updates.rs:237
+msgid "Kladde++ wurde aktualisiert"
+msgstr "تم تحديث Kladde++"
+
+#: src/updates.rs:238
+msgid "_Neu starten"
+msgstr "إعادة التشغيل (_R)"
+
+#: src/updates.rs:224
+#, rust-format
+msgid "Kladde++ wird aktualisiert … {} %"
+msgstr "جارٍ تحديث Kladde++ … {} %"
+
+#: src/updates.rs:261
+#, rust-format
+msgid "Aktualisierung fehlgeschlagen: {}"
+msgstr "فشل التحديث: {}"
 
 #: src/views.rs:231
 #, rust-format

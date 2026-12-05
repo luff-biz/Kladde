@@ -101,6 +101,8 @@ pub struct Editor {
     pub session_saving: Cell<bool>,
     /// the emergency save ran (signal/crash): nothing may overwrite it anymore
     pub emergency_done: Cell<bool>,
+    /// issue #40: the restart after an update runs – its session is written
+    pub restarting: Cell<bool>,
     /// document ids, most recently used first (Ctrl+Tab)
     pub mru: RefCell<Vec<u32>>,
     pub results: crate::findui::Panel,
@@ -698,6 +700,7 @@ impl Editor {
             session_dirty: Cell::new(false),
             session_saving: Cell::new(false),
             emergency_done: Cell::new(false),
+            restarting: Cell::new(false),
             mru: RefCell::new(Vec::new()),
             results,
             run,

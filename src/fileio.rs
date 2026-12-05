@@ -1638,7 +1638,8 @@ impl Editor {
 
     /// Writes the session now, on this thread (closing, shutdown). Errors are returned.
     pub fn save_session_now(&self) -> Result<(), String> {
-        if self.screenshot_mode || self.restoring.get() || self.emergency_done.get() || self.nosession.get() {
+        // issue #40: the session of the restart after an update stays as written
+        if self.screenshot_mode || self.restoring.get() || self.emergency_done.get() || self.nosession.get() || self.restarting.get() {
             return Ok(());
         }
         let session = self.regular_session().ok_or(crate::i18n::t("Die Tab-Liste wird gerade verändert"))?;
@@ -1709,7 +1710,7 @@ impl Editor {
 
     /// Saves the session 3 seconds after the last change (and at least every 30 s, see `start_session_clock`).
     pub fn schedule_session_save(self: &Rc<Self>) {
-        if self.screenshot_mode || self.restoring.get() {
+        if self.screenshot_mode || self.restoring.get() || self.restarting.get() {
             return;
         }
         self.session_dirty.set(true);
@@ -1770,7 +1771,8 @@ impl Editor {
         for f in &session.folders {
             crate::workspace::add_root(self, std::path::Path::new(f));
         }
-        let restore_all = self.settings.borrow().restore_session;
+        // issue #40: after "Neu starten" (update) every tab comes back
+        let restore_all = self.settings.borrow().restore_session || session.restart;
         if !restore_all {
             if !session.emergency {
                 return;

@@ -1523,6 +1523,30 @@ file; Kladde++ then explains how to open it instead of showing an empty tab. Nee
 `org.gnome.Sdk//50` and `org.freedesktop.Sdk.Extension.rust-stable//25.08`; cargo
 downloads crates while *building*.
 
+- **Repository and updates** (issues #39, #40): the signed repository on GitHub Pages
+  (`tools/publish-flatpak-repo.sh`, remote `kladde`, branch `stable`, the runtime from
+  Flathub). Installed from there, Kladde++ asks the **Flatpak portal**
+  (`org.freedesktop.portal.Flatpak`: `CreateUpdateMonitor`, `UpdateAvailable`, `Update`,
+  `Spawn`) – no network permission and no `org.freedesktop.Flatpak` talk right. A quiet
+  message „Eine neue Version von Kladde++ ist verfügbar – Aktualisieren“ (closing it is
+  „later“ for this run), the progress of the portal's update, then „Neu starten“: the whole
+  session – also unsaved tabs, also with „Sitzung wiederherstellen“ off – is written for
+  the new version, which the portal starts (`--after-update` waits until this one has
+  ended); never a restart on its own. Silent outside the Flatpak, without the portal and
+  when installed from a bundle without a repository (the portal refuses). Einstellungen →
+  „Auf neue Versionen hinweisen“ switches it off. No window action: MCP and macros cannot
+  reach it. Checked with a mock portal on the isolated bus (`tools/run-r40.sh`). The portal
+  says no version number, so the message names none.
+
+## Other packages (issue #41)
+
+RPM/COPR (Fedora 43+), AUR and AppImage – see `packaging/README.md`. They build offline
+from the release tarball and the tarball of vendored crates and use the system's GNOME
+libraries (libadwaita ≥ 1.8). Outside the Flatpak the folders are those of any GNOME
+application (`~/.config/kladde`, `~/.local/share/kladde`, translations in
+`<prefix>/share/locale` next to the program); `kladde --paths` shows them; from an
+AppImage the MCP command is the AppImage file itself.
+
 ## Bundled themes and licenses
 
 `data/npp-themes/` holds GtkSourceView schemes converted from Notepad++ theme files of

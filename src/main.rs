@@ -92,6 +92,7 @@ mod audit36;
 mod audit37;
 mod audit38;
 mod audit39;
+mod audit40;
 mod checks31;
 mod checks32;
 mod checks33;
@@ -100,7 +101,9 @@ mod checks36;
 mod checks37;
 mod checks38;
 mod checks39;
+mod checks40;
 mod primary;
+mod updates;
 mod rawbytes;
 mod testdir;
 mod a11y;
@@ -322,6 +325,10 @@ fn main() -> glib::ExitCode {
     if cmd.paths {
         print_paths();
         return glib::ExitCode::SUCCESS;
+    }
+    // issue #40: the restart after an update – the old Kladde++ is still ending
+    if cmd.after_update {
+        updates::wait_for_the_old_one(&settings::config_dir());
     }
 
     if opts_screenshot.is_some() {
@@ -631,6 +638,10 @@ fn show(ed: &Rc<Editor>) {
     ed.update_title();
     ed.update_status();
     ed.sync_doc_action_states();
+    // issue #40: updates through the Flatpak portal (silent outside the Flatpak)
+    if !ed.screenshot_mode || dev_env("KLADDE_TEST_UPDATE_PORTAL").is_ok() {
+        updates::start(ed);
+    }
     // round 21: icon buttons get their tooltip as accessible name
     crate::a11y::name_icon_buttons(ed.window.upcast_ref());
     // round 20: a damaged settings.json – the person decides whether it may be overwritten
@@ -1543,6 +1554,12 @@ fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>
                             e3.apply_settings_to_all();
                         }
                     });
+                });
+            }
+            if dev_env("KLADDE_SCREENSHOT_ROUND40").is_ok() {
+                let ed2 = ed.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+                    checks40::round40_checks(&ed2);
                 });
             }
             if dev_env("KLADDE_SCREENSHOT_ROUND39").is_ok() {

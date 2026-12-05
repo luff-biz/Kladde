@@ -198,7 +198,7 @@ Please report security problems privately – see [SECURITY.md](SECURITY.md).
 
 ## Privacy
 
-- Kladde++ sends nothing anywhere: no telemetry, no update check, no network access.
+- Kladde++ sends nothing anywhere: no telemetry, no network access of its own. Installed as a Flatpak from its repository, it asks your system's Flatpak portal whether a newer version is there – the system does the checking (as GNOME Software does), and updating only starts when you click "Update". Preferences → "Tell me about new versions" switches the notice off; outside the Flatpak there is none.
 - The clipboard history is kept **only in memory** – never in the session or a file – and skips content that a password manager marks as secret.
 - The debug information (? → Debug info) contains versions, permissions and settings, but no document content, no file or folder names, no user name and no computer name.
 - The session (open tabs, unsaved text) is stored in your own data folder of the Flatpak.

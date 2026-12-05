@@ -173,6 +173,8 @@ pub struct Settings {
     /// round 27: the clipboard history takes texts copied in OTHER programs
     /// too (off by default – only Kladde++'s own copies)
     pub clip_foreign: bool,
+    /// issue #40: a notice when the Flatpak portal knows a newer version
+    pub update_notice: bool,
     // ---- Paket H ----
     /// printing: header and footer (left, centre, right – with $(…) variables),
     /// margins in mm (top, bottom, left, right), colours (0 as on screen,
@@ -302,6 +304,7 @@ impl Default for Settings {
             show_nonprint: false,
             export_line_numbers: false,
             clip_foreign: false,
+            update_notice: true,
             print_header: [String::new(), "$(FILE_NAME)".into(), String::new()],
             print_footer: [String::new(), crate::i18n::t("Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)").into(), "$(SHORT_DATE)".into()],
             print_margins: [15.0, 15.0, 15.0, 15.0],
@@ -417,6 +420,9 @@ pub struct Session {
     /// written by the emergency save (signal or crash): restore the unsaved tabs
     /// even when "Sitzung wiederherstellen" is off
     pub emergency: bool,
+    /// issue #40: written for the restart after an update – the new version
+    /// restores every tab, also when "Sitzung wiederherstellen" is off
+    pub restart: bool,
     /// the tab selected in the other view (index into `tabs`) and the active view
     pub active2: Option<usize>,
     pub active_pane: usize,
@@ -991,6 +997,7 @@ mod tests {
             folder: Some("/tmp".into()),
             closed: vec![SessionTab { uri: Some("file:///tmp/closed.txt".into()), ..Default::default() }],
             emergency: false,
+            restart: false,
             active2: None,
             active_pane: 0,
             split_vertical: Some(true),

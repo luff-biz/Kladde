@@ -86,6 +86,7 @@ pub fn preferences_group(ed: &Rc<Editor>) -> adw::PreferencesGroup {
             if let Some(ed) = w.upgrade() {
                 set(&mut ed.settings.borrow_mut(), r.is_active());
                 ed.apply_settings_to_all();
+                crate::updates::settings_changed(&ed);
                 ed.sync_toggle_states();
             }
         });
@@ -102,5 +103,12 @@ pub fn preferences_group(ed: &Rc<Editor>) -> adw::PreferencesGroup {
         |s, v| s.clip_foreign = v,
     ));
     g.add(&row(crate::i18n::t("Export mit Zeilennummern"), crate::i18n::t("HTML und RTF (Datei und Zwischenablage)"), |s| s.export_line_numbers, |s, v| s.export_line_numbers = v));
+    // issue #40
+    g.add(&row(
+        crate::i18n::t("Auf neue Versionen hinweisen"),
+        crate::i18n::t("Im Flatpak aus dem Kladde++-Repository: das Flatpak-Portal des Systems sucht nach Updates – Kladde++ selbst hat keinen Netzzugang."),
+        |s| s.update_notice,
+        |s, v| s.update_notice = v,
+    ));
     g
 }
