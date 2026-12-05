@@ -28,6 +28,7 @@ pub fn round41_checks(ed: &Rc<Editor>) {
     let s: VecDeque<S> = match part.as_str() {
         "insel" => insel(),
         "restart44" => restart44(),
+        "cancel45" => cancel45(),
         _ => VecDeque::new(),
     };
     go(
@@ -386,6 +387,133 @@ fn restart44() -> VecDeque<S> {
     s.push_back(Box::new(|_ed| {
         check("44-restart-ends-this-run", false, format!("still running: {:?} spawned {}", crate::updates::state(), spawned()));
         W::Ms(10)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #45
+
+/// A shown (mapped) label below `w` whose text contains `t`.
+fn shown_label(w: &gtk::Widget, t: &str) -> bool {
+    if let Some(l) = w.downcast_ref::<gtk::Label>() {
+        if l.is_mapped() && l.text().contains(t) {
+            return true;
+        }
+    }
+    let mut c = w.first_child();
+    while let Some(x) = c {
+        if shown_label(&x, t) {
+            return true;
+        }
+        c = x.next_sibling();
+    }
+    false
+}
+
+fn find_named(w: &gtk::Widget, name: &str) -> Option<gtk::Widget> {
+    if w.widget_name() == name {
+        return Some(w.clone());
+    }
+    let mut c = w.first_child();
+    while let Some(x) = c {
+        if let Some(f) = find_named(&x, name) {
+            return Some(f);
+        }
+        c = x.next_sibling();
+    }
+    None
+}
+
+const BEFORE45: &str = "VORHER-45 ";
+
+/// Issue #45: "Abbrechen" of a running "Alle ersetzen" (50 MB) is in sight
+/// although another message without time limit came first (like the update
+/// notice): the message of the replacement shows, and the search bar has the
+/// button. After a cancel the step is dropped: the text and its "modified"
+/// state are as before, redo brings nothing back, undo goes to the step before
+/// the replacement (a small edit), redo to it again – and no further.
+fn cancel45() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let p = make_file("r41-cancel.txt", 50);
+        open_big(ed, "c", &p)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let d = get("c");
+        ed.select_doc(&d);
+        // a small step of its own before the replacement
+        d.buffer.begin_user_action();
+        d.buffer.insert(&mut d.buffer.start_iter(), BEFORE45);
+        d.buffer.end_user_action();
+        ORIG.with(|o| *o.borrow_mut() = d.text());
+        // another message without time limit first
+        ed.toasts.add_toast(adw::Toast::builder().title("ANDERE-MELDUNG-45").timeout(0).build());
+        ed.show_search(true);
+        ed.actions.change_action_state("search-in-selection", &false.to_variant());
+        bar(ed, "Zeile (\\d+)", true);
+        ed.replace_entry.set_text("L$1");
+        ed.replace_all(false);
+        let ed = ed.clone();
+        W::Until(
+            Box::new(move || {
+                let l = ed.search_info.label();
+                crate::docreplace::running(&get("c")) && l.ends_with('%') && !l.ends_with(" 0 %")
+            }),
+            120_000,
+        )
+    }));
+    s.push_back(Box::new(|_ed| W::Ms(300)));
+    s.push_back(Box::new(|ed| {
+        let d = get("c");
+        let toast_seen = shown_label(ed.toasts.upcast_ref(), "Ersetzen in");
+        let button = find_named(ed.window.upcast_ref(), "kladde-replace-cancel");
+        let button_seen = button.as_ref().is_some_and(|b| b.is_mapped());
+        check(
+            "45-cancel-in-sight-although-another-message-came-first",
+            toast_seen && button_seen,
+            format!("message of the replacement shown {toast_seen}, button in the search bar {button_seen}, running {}", crate::docreplace::running(&d)),
+        );
+        // cancel with the search bar's button (or the message's, without it)
+        match button {
+            Some(b) => {
+                b.downcast::<gtk::Button>().unwrap().emit_clicked();
+            }
+            None => crate::docreplace::cancel(&d),
+        }
+        W::Until(Box::new(|| !crate::docreplace::running(&get("c"))), 120_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("c");
+        let same = back_ok("c");
+        let modified = d.buffer.is_modified();
+        let gone = find_named(ed.window.upcast_ref(), "kladde-replace-cancel").is_none();
+        check("45-cancel-leaves-the-text", same && gone, format!("unchanged {same}, button gone {gone}, modified {modified}"));
+        // redo: nothing comes back
+        let t = Instant::now();
+        run(ed, "redo");
+        let after_redo = back_ok("c");
+        check("45-redo-after-cancel-brings-nothing-back", after_redo, format!("unchanged after redo {after_redo} ({:.2}s)", t.elapsed().as_secs_f64()));
+        // undo: the small step before goes (the empty step is passed over)
+        let t = Instant::now();
+        run(ed, "undo");
+        let text = d.text();
+        let undone = text.starts_with("Zeile 00000000") && !text.contains(BEFORE45);
+        drop(text);
+        let t1 = t.elapsed().as_secs_f64();
+        run(ed, "redo");
+        let redone = back_ok("c");
+        run(ed, "redo");
+        let still = back_ok("c");
+        check(
+            "45-undo-redo-pass-over-the-dropped-step",
+            undone && redone && still,
+            format!("undo removed the step before {undone} ({t1:.2}s), redo brought it back {redone}, a second redo changed nothing {still}"),
+        );
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        let _ = std::fs::remove_file(crate::checks18::dir().join("r41-cancel.txt"));
+        W::Ms(200)
     }));
     s
 }

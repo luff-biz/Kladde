@@ -38,8 +38,16 @@ fn replace_docs(
         return;
     };
     let big = !wait && d.buffer.char_count() >= crate::docreplace::BIG_TEXT;
+    // issue #45: "Abbrechen" always in sight – the message comes first (high
+    // priority: before, another message without time limit, like the update
+    // notice, could keep it waiting), and a button in the search bar
     let toast = big.then(|| {
-        let t = adw::Toast::builder().title(glib::markup_escape_text(&crate::tr!("Ersetzen in „{}“ …", d.title()))).button_label(crate::i18n::t("_Abbrechen")).timeout(0).build();
+        let t = adw::Toast::builder()
+            .title(glib::markup_escape_text(&crate::tr!("Ersetzen in „{}“ …", d.title())))
+            .button_label(crate::i18n::t("_Abbrechen"))
+            .timeout(0)
+            .priority(adw::ToastPriority::High)
+            .build();
         let dw = Rc::downgrade(&d);
         t.connect_button_clicked(move |_| {
             if let Some(d) = dw.upgrade() {
@@ -48,7 +56,18 @@ fn replace_docs(
         });
         ed.toasts.add_toast(t.clone());
         ed.search_info.set_label(crate::i18n::t("Ersetzen …"));
-        t
+        let b = gtk::Button::builder().label(crate::i18n::t("_Abbrechen")).use_underline(true).css_classes(["flat"]).build();
+        b.set_widget_name("kladde-replace-cancel");
+        let dw = Rc::downgrade(&d);
+        b.connect_clicked(move |_| {
+            if let Some(d) = dw.upgrade() {
+                crate::docreplace::cancel(&d);
+            }
+        });
+        if let Some(row) = ed.search_info.parent().and_downcast::<gtk::Box>() {
+            row.insert_child_after(&b, Some(&ed.search_info));
+        }
+        (t, b)
     });
     let (e1, e2) = (Rc::downgrade(&ed), ed.clone());
     let d2 = d.clone();
@@ -67,8 +86,11 @@ fn replace_docs(
             }
         },
         move |res| {
-            if let Some(t) = toast {
+            if let Some((t, b)) = toast {
                 t.dismiss();
+                if let Some(row) = b.parent().and_downcast::<gtk::Box>() {
+                    row.remove(&b);
+                }
             }
             match res {
                 Ok(n) => replace_docs(e2, docs, q2, r2, wait, total + n, range),
