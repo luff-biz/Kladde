@@ -50,10 +50,16 @@ spelling=$(ls /usr/lib64/libspelling-1.so.2 2>/dev/null || true)
     --icon-file "$appdir/usr/share/icons/hicolor/scalable/apps/app.kladde.Kladde.svg" \
     --plugin gtk
 # the GTK plugin's start hook may force X11 ("GDK_BACKEND=x11"): Kladde++ runs on
-# Wayland too – GTK chooses (Wayland first, X11 when there is no Wayland)
+# Wayland too – GTK chooses (Wayland first, X11 when there is no Wayland). It also
+# forces the theme ("GTK_THEME=Adwaita:…", issue #46): the style of the system
+# applies instead (libadwaita follows the system's light/dark setting itself)
 for h in "$appdir"/apprun-hooks/*.sh; do
-    [ -f "$h" ] && sed -i '/GDK_BACKEND=x11/d' "$h"
+    [ -f "$h" ] && sed -i -e '/GDK_BACKEND=x11/d' -e '/GTK_THEME/d' "$h"
 done
+if grep -l -e 'GDK_BACKEND=x11' -e 'GTK_THEME' "$appdir"/apprun-hooks/*.sh 2>/dev/null; then
+    echo "build-appimage: a start hook still forces X11 or the theme" >&2
+    exit 1
+fi
 name="Kladde-$version-$arch.AppImage"
 mkdir -p "$out"
 ARCH=$arch ./appimagetool -u "gh-releases-zsync|luff-biz|Kladde|latest|Kladde-*$arch.AppImage.zsync" "$appdir" "$out/$name"

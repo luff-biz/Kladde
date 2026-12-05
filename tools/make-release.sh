@@ -107,13 +107,22 @@ build_image() {
 }
 
 # --- 4. SRPM and RPM (the RPM built from the SRPM without network) --------------
+# (issue #46: the version of Cargo.toml, the %changelog generated from CHANGELOG.md –
+# an entry for this version too when it is not released yet)
+if [ -z "${epoch:-}" ]; then
+    if [ "$worktree" = 1 ]; then epoch=$(git log -1 --format=%ct); else epoch=$(git log -1 --format=%ct "$ref" 2>/dev/null || git log -1 --format=%ct); fi
+fi
+spec_for() {
+    python3 tools/rpm-changelog.py packaging/rpm/kladde.spec --version "$version" --epoch "$epoch" \
+        | sed "s/^Version:.*/Version:        $version/"
+}
 if [ "$only" = srpm ]; then
     # only the SRPM, with this system's rpmbuild (COPR: .copr/Makefile – no podman there)
     work=$(mktemp -d "$work_root/srpm.XXXXXX")
     tmps="$tmps $work"
     mkdir -p "$work/SOURCES" "$work/SPECS" "$work/SRPMS"
     cp "$tarball" "$vendor" "$work/SOURCES/"
-    sed "s/^Version:.*/Version:        $version/" packaging/rpm/kladde.spec > "$work/SPECS/kladde.spec"
+    spec_for > "$work/SPECS/kladde.spec"
     rpmbuild -bs --define "_topdir $work" "$work/SPECS/kladde.spec" > /dev/null
     cp "$work"/SRPMS/*.src.rpm "$out/"
     rm -rf "$work"
@@ -124,7 +133,7 @@ if want rpm; then
     tmps="$tmps $work"
     mkdir -p "$work/SOURCES" "$work/SPECS" "$work/SRPMS" "$work/RPMS"
     cp "$tarball" "$vendor" "$work/SOURCES/"
-    sed "s/^Version:.*/Version:        $version/" packaging/rpm/kladde.spec > "$work/SPECS/kladde.spec"
+    spec_for > "$work/SPECS/kladde.spec"
     podman run --rm --network=none -v "$work:/w:Z" "$image" \
         rpmbuild -bs --define "_topdir /w" /w/SPECS/kladde.spec > /dev/null
     podman run --rm --network=none -v "$work:/w:Z" "$image" \

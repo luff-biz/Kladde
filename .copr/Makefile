@@ -6,6 +6,6 @@
 outdir ?= $(CURDIR)
 
 srpm:
-	dnf -y install git cargo rpm-build tar xz gzip findutils sed
+	dnf -y install git cargo rpm-build tar xz gzip findutils sed python3
 	git config --global --add safe.directory "$(CURDIR)"
 	sh tools/make-release.sh --ref HEAD --only srpm --out "$(outdir)"

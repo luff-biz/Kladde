@@ -10,13 +10,19 @@
 #   - the SRPM is rebuilt WITHOUT network (podman --network=none) in the build image,
 #     also as release 2 (--define "kladde_release 2") for the upgrade check
 #   - rpmlint on the SRPM and the RPM
+#   - rpmlint knows no incoherent-version-in-changelog; COPYING is in the RPM (#46)
 #   - in a fresh fedora container: `dnf copr enable lufi77/kladde` writes the reference
-#     repo file; then the RPM is installed: the same file, owned by the package
+#     repo file; then the RPM is installed: the same file – not owned by the package
+#     (issue #46: a file of `dnf copr enable` must never become the package's)
 #   - kladde --version, kladde-gtk --paths (translations from /usr/share/locale),
 #     a start in the picture mode under Xvfb (headless) gives a picture
 #   - dnf upgrade finds release 2 in a local repository
 #   - dnf remove: an unchanged repo file goes; a changed one stays as it was
-#   - COPR enabled by hand first, then the RPM: one repo, no .rpmnew
+#   - COPR enabled by hand first, then the RPM: one repo, no .rpmnew; dnf remove
+#     keeps that file as it was (issue #46)
+#   - OLD_SRPM=<SRPM of 0.2.0-1, which still owned the repo file>: rebuilt as
+#     release 0.1, installed, upgraded to this one: the file stays, now not owned,
+#     and goes with the package
 # Arch: makepkg builds and installs the package; makepkg --printsrcinfo equals the
 # .SRCINFO of make-release.sh.
 # Lines "check-packages41: NAME PASS|FAIL detail". Containers go at their end
@@ -64,6 +70,20 @@ fedora() {
     echo "$lint" > "$out/rpmlint-f$rel.txt"
     summary=$(echo "$lint" | tail -1)
     res "$rel-rpmlint-no-errors" "$(echo "$summary" | grep -q " 0 errors" && echo yes)" "($summary; full: rpmlint-f$rel.txt)"
+    res "$rel-rpmlint-changelog-coherent" "$(echo "$lint" | grep -q "incoherent-version-in-changelog" || echo yes)" "($(echo "$lint" | grep "changelog" | head -2 | tr '\n' ' '))"
+    files=$(rpm -qpl "$rpm1" 2>/dev/null)
+    res "$rel-copying-in-the-rpm" "$(echo "$files" | grep -qx "/usr/share/licenses/kladde/COPYING" && echo yes)" ""
+    # (the old package for the upgrade check, release 0.1: older than 1)
+    old=""
+    if [ -n "${OLD_SRPM:-}" ] && [ -f "$OLD_SRPM" ]; then
+        mkdir -p "$work/old"
+        cp "$OLD_SRPM" "$work/old.src.rpm"
+        podman run --rm --network=none -v "$work:/w:Z" "$image" sh -c "
+            rpmbuild --rebuild --define '_topdir /w/topold' --define 'kladde_release 0.1' /w/old.src.rpm > /w/buildold.log 2>&1 \
+            && find /w/topold/RPMS -name '*.rpm' ! -name '*debug*' -exec cp {} /w/old/ \;"
+        old=$(ls "$work"/old/kladde-*.rpm 2>/dev/null | head -1)
+        res "$rel-old-package-built" "$( [ -n "$old" ] && echo yes)" "($(basename "${old:-none}"))"
+    fi
     # 3. install, run, upgrade, remove – in a fresh Fedora (network: its dependencies)
     log=$(podman run --rm -v "$work:/w:Z" "registry.fedoraproject.org/fedora:$rel" sh -c '
         set -u
@@ -75,7 +95,7 @@ fedora() {
         dnf -q -y copr enable lufi77/kladde > /dev/null 2>&1 && cp "$repo" /tmp/ref.repo && rm -f "$repo"
         dnf -q -y install /w/r1/'"$(basename "$rpm1")"' > /tmp/install.log 2>&1 || { tail -5 /tmp/install.log; say install no; exit 0; }
         say install yes
-        cmp -s "$repo" /tmp/ref.repo && rpm -qf "$repo" | grep -q "^kladde-" && say repo-file-same-as-copr-enable yes || say repo-file-same-as-copr-enable no
+        cmp -s "$repo" /tmp/ref.repo && ! rpm -qf "$repo" > /dev/null 2>&1 && say repo-file-same-as-copr-enable yes || say repo-file-same-as-copr-enable "no ($(rpm -qf "$repo" 2>&1))"
         say version "$(kladde --version)"
         say version-gtk "$(kladde-gtk --version)"
         KLADDE_LANG=fr kladde-gtk --paths > /tmp/paths.txt
@@ -87,8 +107,9 @@ fedora() {
         mkdir /tmp/local && cp /w/r2/*.rpm /tmp/local/ && createrepo_c -q /tmp/local
         dnf -q -y upgrade --repofrompath=local,/tmp/local --setopt=local.gpgcheck=0 kladde > /tmp/up.log 2>&1
         say upgrade "$(rpm -q --qf "%{RELEASE}" kladde)"
+        cmp -s "$repo" /tmp/ref.repo && say upgrade-keeps-the-repo-file yes || say upgrade-keeps-the-repo-file no
         dnf -q -y remove kladde > /dev/null 2>&1
-        [ ! -e "$repo" ] && say remove-unchanged-repo-goes yes || say remove-unchanged-repo-goes no
+        [ ! -e "$repo" ] && [ ! -e /var/lib/kladde ] && say remove-unchanged-repo-goes yes || say remove-unchanged-repo-goes "no ($(ls "$repo" /var/lib/kladde 2>&1 | tr "\n" " "))"
         dnf -q -y install /w/r1/'"$(basename "$rpm1")"' > /dev/null 2>&1
         sed -i "s/^enabled=1/enabled=0/" "$repo"
         dnf -q -y remove kladde > /dev/null 2>&1
@@ -98,12 +119,31 @@ fedora() {
         dnf -q -y install /w/r1/'"$(basename "$rpm1")"' > /dev/null 2>&1
         n=$(grep -h "^\[copr:copr.fedorainfracloud.org:lufi77:kladde\]" /etc/yum.repos.d/*.repo | wc -l)
         [ "$n" = 1 ] && [ ! -e "$repo.rpmnew" ] && say copr-first-no-duplicate yes || say copr-first-no-duplicate "no ($n sections)"
+        # issue #46: the file of `dnf copr enable` stays when the package goes
+        cp "$repo" /tmp/mine.repo
+        dnf -q -y remove kladde > /dev/null 2>&1
+        cmp -s "$repo" /tmp/mine.repo && say copr-first-file-stays-after-remove yes || say copr-first-file-stays-after-remove "no ($(ls "$repo"* 2>&1 | tr "\n" " "))"
+        rm -f "$repo" "$repo".rpm*
+        # an update from the package that still owned the file (OLD_SRPM)
+        if ls /w/old/kladde-*.rpm > /dev/null 2>&1; then
+            dnf -q -y install /w/old/kladde-*.rpm > /dev/null 2>&1
+            rpm -qf "$repo" > /dev/null 2>&1 && owned=1 || owned=0
+            dnf -q -y upgrade /w/r1/'"$(basename "$rpm1")"' > /tmp/up-old.log 2>&1
+            [ "$owned" = 1 ] && cmp -s "$repo" /tmp/ref.repo && ! rpm -qf "$repo" > /dev/null 2>&1 && say old-package-upgrade-keeps-the-file yes || say old-package-upgrade-keeps-the-file "no (old owned it: $owned; now: $(ls "$repo"* 2>&1 | tr "\n" " "); $(rpm -q kladde))"
+            dnf -q -y remove kladde > /dev/null 2>&1
+            [ ! -e "$repo" ] && say old-package-upgrade-then-remove-cleans yes || say old-package-upgrade-then-remove-cleans no
+        fi
     ' 2>&1)
     echo "$log" > "$out/install-f$rel.txt"
     r() { echo "$log" | sed -n "s/^RESULT $1 //p" | head -1; }
-    for k in install repo-file-same-as-copr-enable paths headless-start remove-unchanged-repo-goes remove-changed-repo-stays copr-first-no-duplicate; do
+    for k in install repo-file-same-as-copr-enable paths headless-start upgrade-keeps-the-repo-file remove-unchanged-repo-goes remove-changed-repo-stays copr-first-no-duplicate copr-first-file-stays-after-remove; do
         res "$rel-$k" "$( [ "$(r "$k")" = yes ] && echo yes)" "$(r "$k")"
     done
+    if [ -n "$old" ]; then
+        for k in old-package-upgrade-keeps-the-file old-package-upgrade-then-remove-cleans; do
+            res "$rel-$k" "$( [ "$(r "$k")" = yes ] && echo yes)" "$(r "$k")"
+        done
+    fi
     res "$rel-version" "$( [ "$(r version)" = "kladde $version" ] && [ "$(r version-gtk)" = "kladde $version" ] && echo yes)" "($(r version) / $(r version-gtk))"
     res "$rel-no-gtk-critical" "$( [ "$(r criticals)" = 0 ] && echo yes)" "($(r criticals))"
     res "$rel-dnf-upgrade-finds-release-2" "$(r upgrade | grep -q "^2\." && echo yes)" "(release after upgrade: $(r upgrade))"

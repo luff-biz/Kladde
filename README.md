@@ -31,7 +31,9 @@ sudo dnf install kladde
 Updates then come with `dnf upgrade` and in GNOME Software. Prefer a double-click? Download
 the RPM from the [release page](https://github.com/luff-biz/Kladde/releases) and open it –
 it brings the same update source (the repository file `dnf copr enable` writes), so later
-updates arrive the same way.
+updates arrive the same way. The package only writes that file when there is none yet, and
+removes it again only if it wrote it and nobody changed it: a file of `dnf copr enable`
+stays when the package goes.
 
 ### Arch Linux (AUR)
 
@@ -42,8 +44,28 @@ from `packaging/aur/PKGBUILD` with `makepkg -si`.
 
 Download `Kladde-<version>-x86_64.AppImage` from the release page (about 50 MB: GTK 4,
 libadwaita, GtkSourceView 5 and libspelling are inside), make it executable and start it –
-Wayland and X11 both work. [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate)
+Wayland and X11 both work, with the style of your system. [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate)
 finds new versions through the `.zsync` file of the latest release.
+
+It needs **glibc 2.42 or newer** (it is built on Fedora 43; the C library always comes
+from the system) – on an older system, e.g. Debian 13 with glibc 2.41, it does not start:
+use the Flatpak there. Like every AppImage it takes some libraries from the system – those that belong to the
+graphics driver, the display server and the fonts (`tools/check-appimage46.sh` lists them
+from a bare Fedora container); every desktop system has them, a minimal container needs
+them installed:
+
+- graphics: `libEGL.so.1`, `libGLESv2.so.2`, `libGLX.so.0`, `libgbm.so.1`, `libdrm.so.2`
+  (Fedora: `libglvnd-egl libglvnd-gles libglvnd-glx mesa-libgbm libdrm`; Debian/Ubuntu:
+  `libegl1 libgles2 libglx0 libgbm1 libdrm2`)
+- display: `libwayland-client.so.0`, `libX11.so.6`, `libX11-xcb.so.1`, `libxcb.so.1`
+  (Fedora: `libwayland-client libX11 libX11-xcb libxcb`; Debian/Ubuntu:
+  `libwayland-client0 libx11-6 libx11-xcb1 libxcb1`)
+- fonts and text: `libfontconfig.so.1`, `libfreetype.so.6`, `libharfbuzz.so.0`,
+  `libfribidi.so.0` (Fedora: `fontconfig freetype harfbuzz fribidi`; Debian/Ubuntu:
+  `libfontconfig1 libfreetype6 libharfbuzz0b libfribidi0`)
+- the C library and `libcom_err.so.2` (Fedora: `libcom_err`; Debian/Ubuntu: `libcom-err2`),
+  and FUSE 2 (`libfuse.so.2`) to mount the AppImage – without it:
+  `./Kladde-*.AppImage --appimage-extract-and-run`
 
 ```sh
 chmod +x Kladde-*-x86_64.AppImage
@@ -64,7 +86,10 @@ flatpak install --user https://luff-biz.github.io/Kladde/app.kladde.Kladde.flatp
 Updates then come with `flatpak update` and in GNOME Software (the remote is called
 `kladde`). Only the repository:
 `flatpak remote-add --user --if-not-exists kladde https://luff-biz.github.io/Kladde/kladde.flatpakrepo`.
-The `.flatpak` file on the release page adds the same repository when it is installed.
+The `.flatpak` file on the release page adds the same repository when it is installed –
+under the name `kladde-origin` (Flatpak names the remote of a bundle itself). If you already
+added the remote `kladde`, install from it instead of the file
+(`flatpak install --user kladde app.kladde.Kladde`), so there is only one.
 
 To build the Flatpak yourself from this repository:
 

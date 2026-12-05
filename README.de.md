@@ -32,7 +32,9 @@ sudo dnf install kladde
 Updates kommen dann mit `dnf upgrade` und in GNOME Software. Lieber per Doppelklick? Das RPM
 von der [Release-Seite](https://github.com/luff-biz/Kladde/releases) herunterladen und
 öffnen – es bringt dieselbe Update-Quelle mit (die Repository-Datei, die `dnf copr enable`
-schreibt), spätere Updates kommen also genauso.
+schreibt), spätere Updates kommen also genauso. Das Paket legt diese Datei nur an, wenn es
+noch keine gibt, und entfernt sie nur, wenn es sie selbst angelegt hat und niemand sie
+geändert hat: eine Datei von `dnf copr enable` bleibt, wenn das Paket geht.
 
 ### Arch Linux (AUR)
 
@@ -43,9 +45,29 @@ Das AUR-Paket `kladde` mit dem AUR-Helfer installieren (z. B. `paru -S kladde`) 
 
 `Kladde-<Version>-x86_64.AppImage` von der Release-Seite laden (etwa 50 MB: GTK 4,
 libadwaita, GtkSourceView 5 und libspelling sind enthalten), ausführbar machen und starten –
-Wayland und X11 funktionieren beide.
+Wayland und X11 funktionieren beide, im Stil des Systems.
 [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) findet neue Versionen
 über die `.zsync`-Datei des neuesten Releases.
+
+Es braucht **glibc 2.42 oder neuer** (es wird auf Fedora 43 gebaut; die C-Bibliothek kommt
+immer vom System) – auf einem älteren System, z. B. Debian 13 mit glibc 2.41, startet es
+nicht: dort das Flatpak nehmen. Wie jedes AppImage nimmt es einige Bibliotheken vom System – die zum Grafiktreiber, zum
+Display-Server und zu den Schriften gehören (`tools/check-appimage46.sh` ermittelt sie in
+einem nackten Fedora-Container); jedes Desktop-System hat sie, in einem minimalen Container
+müssen sie installiert werden:
+
+- Grafik: `libEGL.so.1`, `libGLESv2.so.2`, `libGLX.so.0`, `libgbm.so.1`, `libdrm.so.2`
+  (Fedora: `libglvnd-egl libglvnd-gles libglvnd-glx mesa-libgbm libdrm`; Debian/Ubuntu:
+  `libegl1 libgles2 libglx0 libgbm1 libdrm2`)
+- Anzeige: `libwayland-client.so.0`, `libX11.so.6`, `libX11-xcb.so.1`, `libxcb.so.1`
+  (Fedora: `libwayland-client libX11 libX11-xcb libxcb`; Debian/Ubuntu:
+  `libwayland-client0 libx11-6 libx11-xcb1 libxcb1`)
+- Schriften und Text: `libfontconfig.so.1`, `libfreetype.so.6`, `libharfbuzz.so.0`,
+  `libfribidi.so.0` (Fedora: `fontconfig freetype harfbuzz fribidi`; Debian/Ubuntu:
+  `libfontconfig1 libfreetype6 libharfbuzz0b libfribidi0`)
+- die C-Bibliothek und `libcom_err.so.2` (Fedora: `libcom_err`; Debian/Ubuntu:
+  `libcom-err2`), dazu FUSE 2 (`libfuse.so.2`) zum Einhängen des AppImages – ohne:
+  `./Kladde-*.AppImage --appimage-extract-and-run`
 
 ```sh
 chmod +x Kladde-*-x86_64.AppImage
@@ -66,7 +88,10 @@ flatpak install --user https://luff-biz.github.io/Kladde/app.kladde.Kladde.flatp
 Updates kommen dann mit `flatpak update` und in GNOME Software (die Quelle heißt
 `kladde`). Nur das Repository:
 `flatpak remote-add --user --if-not-exists kladde https://luff-biz.github.io/Kladde/kladde.flatpakrepo`.
-Die `.flatpak`-Datei auf der Release-Seite fügt beim Installieren dasselbe Repository hinzu.
+Die `.flatpak`-Datei auf der Release-Seite fügt beim Installieren dasselbe Repository hinzu –
+unter dem Namen `kladde-origin` (Flatpak benennt die Quelle eines Bundles selbst). Wer die
+Quelle `kladde` schon hinzugefügt hat, installiert besser aus ihr statt aus der Datei
+(`flatpak install --user kladde app.kladde.Kladde`), dann gibt es nur eine.
 
 Das Flatpak selbst aus diesem Repository bauen:
 

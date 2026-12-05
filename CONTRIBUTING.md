@@ -97,6 +97,10 @@ What that does and does not cover:
    reporting way does not exist).
 3. `python3 tools/gen_crate_licenses.py --check` and `python3 tools/gen_appdata.py --check`
    say "up to date"; the version in `Cargo.toml` and the metainfo `<releases>` match.
+   The RPM's `%changelog` comes from `CHANGELOG.md` (issue #46): after writing the section
+   `## X.Y.Z – YYYY-MM-DD`, run `python3 tools/rpm-changelog.py packaging/rpm/kladde.spec
+   --write` and commit the spec (`--check` says whether it is current; make-release.sh
+   generates it for the SRPM in any case).
 4. The screenshots in `data/screenshots/` are current (`tools/make-screenshots.sh`).
 5. Tag the release (`git tag vX.Y.Z`, pushed with the commit), then make every artifact
    in one folder – nothing is uploaded by the script (issue #41):
@@ -140,7 +144,9 @@ What that does and does not cover:
     and prunes old builds (`--prune --prune-depth=2`, the Pages site stays small), writes
     `Kladde-X.Y.Z.flatpak` (a bundle that adds the repository), `kladde.flatpakrepo` and
     `app.kladde.Kladde.flatpakref` (both with the public key; the runtime comes from Flathub).
-    Commit and push `gh-pages`; attach the bundle to the release. `sh
+    Commit and push `gh-pages` – the `kladde.flatpakrepo` written here has
+    `DefaultBranch=stable` (issue #46: replace an older one there that lacks it); attach the
+    bundle to the release. `sh
     tools/check-flatpak-repo39.sh` checks the whole way with a throwaway key and a local
     repository (own Flatpak folders, never the real installation).
 
