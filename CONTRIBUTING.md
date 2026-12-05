@@ -116,6 +116,10 @@ What that does and does not cover:
    `sh tools/check-packages41.sh ~/kladde-release-X.Y.Z` (Fedora 43 and 45: offline
    rebuild, rpmlint, install, upgrade, removal; Arch: makepkg) and
    `sh tools/check-paths41.sh ~/kladde-release-X.Y.Z/Kladde-X.Y.Z-x86_64.AppImage`.
+   COPR's own way (issue #42): `sh tools/check-copr42.sh vX.Y.Z` runs
+   `make -f .copr/Makefile srpm` in a fresh Fedora container exactly as COPR does (root,
+   plain git checkout, cargo from dnf) and rebuilds the SRPM there without network; all
+   lines must say PASS.
 7. Attach to the GitHub release: both tarballs, the RPM, the AppImage and its `.zsync`,
    `SHA256SUMS`. (The AppImage finds updates through the `.zsync` of the latest release.)
 8. COPR: `copr-cli build lufi77/kladde ~/kladde-release-X.Y.Z/kladde-X.Y.Z-1.fcNN.src.rpm`

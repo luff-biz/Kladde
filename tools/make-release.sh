@@ -46,9 +46,20 @@ version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 [ -n "$ref" ] || ref="v$version"
 cache=${XDG_CACHE_HOME:-$HOME/.cache}
 out=${out:-$cache/kladde-pkg/release-$version}
-mkdir -p "$out"
+# (issue #42: the work folders live there – also with --out, also on a first run)
+work_root="$cache/kladde-pkg"
+mkdir -p "$out" "$work_root"
 out=$(cd "$out" && pwd)
 want() { [ -z "$only" ] || [ "$only" = "$1" ]; }
+# issue #42: cargo of rustup (~/.cargo/bin) or of the system (/usr/bin – COPR's builder)
+cargo=${CARGO:-}
+if [ -z "$cargo" ]; then
+    if [ -x "${CARGO_HOME:-$HOME/.cargo}/bin/cargo" ]; then
+        cargo="${CARGO_HOME:-$HOME/.cargo}/bin/cargo"
+    else
+        cargo=$(command -v cargo) || { echo "make-release: no cargo found (install cargo or rustup)" >&2; exit 2; }
+    fi
+fi
 image="kladde-build-f$fedora"
 name="kladde-$version"
 tarball="$out/$name.tar.gz"
@@ -68,11 +79,11 @@ if want tarballs || [ ! -f "$tarball" ]; then
         git archive --format=tar --prefix="$name/" "$ref" | gzip -n -9 > "$tarball"
     fi
     # --- 2. the vendored crates (from the tarball's own Cargo.lock) ----------
-    tmp=$(mktemp -d "$cache/kladde-pkg/vendor.XXXXXX")
+    tmp=$(mktemp -d "$work_root/vendor.XXXXXX")
     tmps="$tmps $tmp"
     tar -xzf "$tarball" -C "$tmp"
     # (cargo itself – tools/cargo.sh works in this project's folder)
-    "${CARGO:-${CARGO_HOME:-$HOME/.cargo}/bin/cargo}" vendor --quiet --locked --manifest-path "$tmp/$name/Cargo.toml" "$tmp/$name/vendor" > /dev/null
+    "$cargo" vendor --quiet --locked --manifest-path "$tmp/$name/Cargo.toml" "$tmp/$name/vendor" > /dev/null
     [ -d "$tmp/$name/vendor" ] || { echo "make-release: cargo vendor made nothing" >&2; exit 1; }
     (cd "$tmp/$name" && find vendor -print0 | sort -z \
         | tar --null --no-recursion -T - --mtime="@$epoch" --owner=0 --group=0 --numeric-owner --format=gnu -cf - \
@@ -98,7 +109,7 @@ build_image() {
 # --- 4. SRPM and RPM (the RPM built from the SRPM without network) --------------
 if [ "$only" = srpm ]; then
     # only the SRPM, with this system's rpmbuild (COPR: .copr/Makefile – no podman there)
-    work=$(mktemp -d "$cache/kladde-pkg/srpm.XXXXXX")
+    work=$(mktemp -d "$work_root/srpm.XXXXXX")
     tmps="$tmps $work"
     mkdir -p "$work/SOURCES" "$work/SPECS" "$work/SRPMS"
     cp "$tarball" "$vendor" "$work/SOURCES/"
@@ -109,7 +120,7 @@ if [ "$only" = srpm ]; then
 fi
 if want rpm; then
     build_image
-    work=$(mktemp -d "$cache/kladde-pkg/rpm.XXXXXX")
+    work=$(mktemp -d "$work_root/rpm.XXXXXX")
     tmps="$tmps $work"
     mkdir -p "$work/SOURCES" "$work/SPECS" "$work/SRPMS" "$work/RPMS"
     cp "$tarball" "$vendor" "$work/SOURCES/"
@@ -126,7 +137,7 @@ fi
 # --- 5. AppImage (+ zsync) -----------------------------------------------------
 if want appimage; then
     build_image
-    work=$(mktemp -d "$cache/kladde-pkg/appimage.XXXXXX")
+    work=$(mktemp -d "$work_root/appimage.XXXXXX")
     tmps="$tmps $work"
     cp "$tarball" "$vendor" "$work/"
     podman run --rm -v "$work:/w:Z" -v "$here/packaging/appimage:/recipe:ro,Z" -e TMPDIR=/w "$image" \
