@@ -353,7 +353,10 @@ pub fn barriers(d: &Document) -> (Vec<i32>, Vec<(i32, i32)>) {
     let mut tags = Vec::new();
     buf.tag_table().foreach(|t| {
         if let Some(n) = t.name() {
-            if n.starts_with("kladde-") && !matches!(n.as_str(), "kladde-smart" | "kladde-link" | "kladde-tag-match") {
+            // (issue #43: the light background of "In Auswahl" only shows the range –
+            // the marks hold it, show_search_range paints it again afterwards; as a
+            // barrier it kept every change of the range apart: no blocks at all)
+            if n.starts_with("kladde-") && !matches!(n.as_str(), "kladde-smart" | "kladde-link" | "kladde-tag-match" | "kladde-search-range") {
                 tags.push(t.clone());
             }
         }
@@ -384,15 +387,41 @@ pub fn mark_big(d: &Document, changes: usize) {
     }
 }
 
-/// Undo or redo (`f`) – a bulk step quietly (issue #34: 37 s for the undo of
-/// 8 080 replacements in 50 MB before).
-pub fn undo_redo(d: &Document, f: impl FnOnce()) {
-    let big = d.big_steps.borrow().contains(&d.edits.get());
-    if big {
-        quiet(d, f);
-        d.big_steps.borrow_mut().insert(d.edits.get());
-    } else {
-        f();
+/// From this many characters on every undo and redo runs quietly (`attach_undo`).
+const QUIET_UNDO_CHARS: i32 = 200_000;
+
+/// Issue #43: undo and redo of a bulk step run quietly – whichever way they
+/// come (Kladde++'s command, GtkTextView's own Ctrl+Z, MCP `run_command
+/// undo`, a macro): at the buffer's "undo"/"redo" signals themselves. Before,
+/// only Kladde++'s command did, and only when the step was known; GTK's
+/// history then went through GtkSourceView's search contexts change by change
+/// (the undo of a replacement in 10 MB took minutes and more than 1 GB).
+/// Quiet when the step is a known bulk step or the document is big.
+pub fn attach_undo(d: &Rc<Document>) {
+    for sig in ["undo", "redo"] {
+        let held = Rc::new(Cell::new(false));
+        let (w, h) = (Rc::downgrade(d), held.clone());
+        d.buffer.connect_local(sig, false, move |_| {
+            if let Some(d) = w.upgrade() {
+                let big = d.big_steps.borrow().contains(&d.edits.get()) || d.buffer.char_count() >= QUIET_UNDO_CHARS;
+                if big {
+                    quiet_begin(&d);
+                }
+                h.set(big);
+            }
+            None
+        });
+        let w = Rc::downgrade(d);
+        d.buffer.connect_local(sig, true, move |_| {
+            if held.replace(false) {
+                if let Some(d) = w.upgrade() {
+                    quiet_end(&d);
+                    // the step back (or forward again) is a bulk step too
+                    d.big_steps.borrow_mut().insert(d.edits.get());
+                }
+            }
+            None
+        });
     }
 }
 

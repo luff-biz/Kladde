@@ -16,9 +16,24 @@ const SMALL_SELECTION: i32 = 50_000;
 
 /// Issue #34: "Alle ersetzen" in `docs`, one after the other (a big document
 /// with progress in the search bar and a message with "Abbrechen").
-fn replace_docs(ed: Rc<Editor>, mut docs: std::collections::VecDeque<Rc<Document>>, q: crate::searchcore::Query, r: String, wait: bool, total: usize) {
+/// Issue #43: `range` – "In Auswahl" (char offsets in the one document).
+fn replace_docs(
+    ed: Rc<Editor>,
+    mut docs: std::collections::VecDeque<Rc<Document>>,
+    q: crate::searchcore::Query,
+    r: String,
+    wait: bool,
+    total: usize,
+    range: Option<(i32, i32)>,
+) {
     let Some(d) = docs.pop_front() else {
-        ed.toast(&crate::trn!(total, "{total} Treffer ersetzt", "{total} Treffer ersetzt"));
+        if range.is_some() {
+            ed.toast(&crate::tr!("{n} Treffer in der Auswahl ersetzt", n = total));
+            // the range's light background over the new text
+            ed.show_search_range();
+        } else {
+            ed.toast(&crate::trn!(total, "{total} Treffer ersetzt", "{total} Treffer ersetzt"));
+        }
         ed.update_search_info();
         return;
     };
@@ -42,7 +57,7 @@ fn replace_docs(ed: Rc<Editor>, mut docs: std::collections::VecDeque<Rc<Document
         &d,
         q,
         r,
-        None,
+        range,
         wait,
         move |done, all| {
             if let Some(ed) = e1.upgrade() {
@@ -56,12 +71,15 @@ fn replace_docs(ed: Rc<Editor>, mut docs: std::collections::VecDeque<Rc<Document
                 t.dismiss();
             }
             match res {
-                Ok(n) => replace_docs(e2, docs, q2, r2, wait, total + n),
+                Ok(n) => replace_docs(e2, docs, q2, r2, wait, total + n, range),
                 Err(e) => {
                     if e == crate::docreplace::cancelled_text() {
                         e2.toast(&e);
                     } else {
                         e2.show_error(crate::i18n::t("Ersetzen fehlgeschlagen"), &e);
+                    }
+                    if range.is_some() {
+                        e2.show_search_range();
                     }
                     e2.update_search_info();
                 }
@@ -595,16 +613,16 @@ impl Editor {
         let q = self.bar_query();
         let r = self.replace_entry.text().to_string();
         // "In Auswahl": only between the marks set when the option was switched on
+        // issue #43: the same way as the whole document (#34) – in a big document in
+        // the background with progress and "Abbrechen"; before it ran on the main loop
         if !all_docs && self.search_in_selection.get() {
             if let Some(d) = self.current() {
                 if let Some((s, e)) = self.selection_range_for(&d) {
                     let range = (d.buffer.iter_at_mark(&s).offset(), d.buffer.iter_at_mark(&e).offset());
-                    let n = crate::docreplace::replace_all(&d, &q, &r, Some(range), Origin::Command);
-                    match n {
-                        Ok(n) => self.toast(&crate::tr!("{n} Treffer in der Auswahl ersetzt")),
-                        Err(e) => self.show_error(crate::i18n::t("Ersetzen fehlgeschlagen"), &e),
+                    if let Some(ed) = self.me.borrow().upgrade() {
+                        let wait = self.recorder.borrow().is_playing();
+                        replace_docs(ed, std::iter::once(d).collect(), q, r, wait, 0, Some(range));
                     }
-                    self.update_search_info();
                     return;
                 }
             }
@@ -614,7 +632,7 @@ impl Editor {
         if let Some(ed) = self.me.borrow().upgrade() {
             // (macro playback waits for the result: big documents too)
             let wait = self.recorder.borrow().is_playing();
-            replace_docs(ed, docs, q, r, wait, 0);
+            replace_docs(ed, docs, q, r, wait, 0, None);
         }
     }
 

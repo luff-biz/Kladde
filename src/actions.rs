@@ -201,7 +201,8 @@ pub fn install(ed: &Rc<Editor>) {
             let _ = d.edit_undo(|buf| {
                 if buf.can_undo() {
                     // issue #34: a bulk step without the search contexts' rescans
-                    crate::docreplace::undo_redo(d, || buf.undo());
+                    // (issue #43: a bulk step quietly – docreplace::attach_undo)
+                    buf.undo();
                 }
             });
             crate::multicursor::after_undo(&d.active_view(), d, stamp, false);
@@ -212,7 +213,7 @@ pub fn install(ed: &Rc<Editor>) {
             let stamp = d.edits.get();
             let _ = d.edit_undo(|buf| {
                 if buf.can_redo() {
-                    crate::docreplace::undo_redo(d, || buf.redo());
+                    buf.redo();
                 }
             });
             crate::multicursor::after_undo(&d.active_view(), d, stamp, true);
