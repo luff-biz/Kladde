@@ -6,6 +6,31 @@ newest round comes first.
 
 ## Unreleased
 
+Runde T – distribution and updates, the GitHub issues #39–#41, one commit per issue.
+
+- #41 Packages besides the Flatpak: an RPM for Fedora 43+ (COPR `lufi77/kladde`; the RPM
+  brings the COPR repository file, so a downloaded RPM gets updates too), an AUR package
+  and an AppImage (Wayland and X11, update information for AppImageUpdate, about 50 MB) –
+  all built offline from the release tarball and a tarball of vendored crates.
+  `tools/make-release.sh` makes every artifact of a version reproducibly in one folder;
+  `kladde --paths` shows the folders of an installation. README: Fedora with COPR first.
+- #39 `tools/publish-flatpak-repo.sh` builds the signed Flatpak repository for GitHub Pages
+  (branch `stable`, static deltas, old builds pruned), a bundle that adds the repository,
+  and the `.flatpakrepo`/`.flatpakref` files. README: install with one click or one command.
+- #40 Installed from that repository, Kladde++ offers updates through the Flatpak portal:
+  a quiet notice, the update with progress, then „Neu starten“ – the session with unsaved
+  tabs survives. No network permission; silent outside the Flatpak; a setting switches it
+  off; MCP and macros cannot trigger it.
+- Tests: `tools/check-packages41.sh` (Fedora 43/45 and Arch in rootless podman containers:
+  offline rebuild, rpmlint, install, upgrade, removal, makepkg), `tools/check-paths41.sh`
+  (/usr and AppImage), `tools/check-flatpak-repo39.sh` (throwaway key, local repository,
+  own Flatpak folders), `tools/run-r40.sh` (a mock portal on the isolated bus).
+  `tools/isolated.sh` can add an X11 display (`KLADDE_ISOLATED_X11=1`).
+- Limits: the packages need a release tag that contains `packaging/` (v0.2.0 does not); the
+  COPR build itself, the AUR upload and GitHub Pages were not run (no uploads); the update
+  through a real Flatpak portal and remote was not tried – only with the mock portal; the
+  portal gives no version number, so the notice names none.
+
 Korrekturrunde S – the GitHub issues #32–#38, one commit per issue; each bug has a test that
 fails on origin/main of 4 December 2026 (ROUND39 parts in `tools/run-r39.sh`, unit tests in
 `src/audit39.rs`, `tools/check-owner39.sh`, `tools/check-env37.sh`, `tools/check-writes33.py`,
