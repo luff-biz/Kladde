@@ -43,6 +43,8 @@ pub enum State {
     UpToDate,
     Done,
     Failed(String),
+    /// issue #44: "Neu starten" – the questions of ending the program are open
+    Asking,
     Restarting,
 }
 
@@ -229,21 +231,7 @@ fn progress(ed: &Rc<Editor>, info: &glib::Variant) {
             set_state(State::UpToDate);
             show(ed, crate::i18n::t("Kladde++ ist auf dem neuesten Stand"), None, 5, None);
         }
-        2 => {
-            set_state(State::Done);
-            let w = Rc::downgrade(ed);
-            show(
-                ed,
-                crate::i18n::t("Kladde++ wurde aktualisiert"),
-                Some(crate::i18n::t("_Neu starten")),
-                0,
-                Some(Box::new(move || {
-                    if let Some(ed) = w.upgrade() {
-                        restart(&ed);
-                    }
-                })),
-            );
-        }
+        2 => offer_restart(ed),
         _ => {
             let msg = d
                 .lookup::<String>("error_message")
@@ -263,7 +251,61 @@ fn failed(ed: &Editor, msg: &str) {
 
 /// "Neu starten": the whole session (unsaved tabs too) is written for the new
 /// version, which the portal starts; then this one ends.
+///
+/// Issue #44: the same questions as when ending the program first (a running
+/// command, unsaved hex windows and project panels; a running replacement is
+/// cancelled and finished); answered with "Abbrechen", the offer comes back.
 pub fn restart(ed: &Rc<Editor>) {
+    if matches!(state(), State::Restarting) {
+        return;
+    }
+    set_state(State::Asking);
+    if let Some(t) = toast() {
+        t.dismiss();
+    }
+    let (w, w2) = (Rc::downgrade(ed), Rc::downgrade(ed));
+    let go_on = ed.ask_before_close_or(
+        // a question answered: all of them again (like closing the window), the
+        // rest may still ask – then the restart
+        move || {
+            if let Some(ed) = w.upgrade() {
+                if state() == State::Asking {
+                    restart(&ed);
+                }
+            }
+        },
+        // a question answered with "Abbrechen": "Neu starten" is offered again
+        move || {
+            if let Some(ed) = w2.upgrade() {
+                if state() == State::Asking {
+                    offer_restart(&ed);
+                }
+            }
+        },
+    );
+    if go_on {
+        restart_now(ed);
+    }
+}
+
+/// "Kladde++ wurde aktualisiert" with "Neu starten".
+fn offer_restart(ed: &Rc<Editor>) {
+    set_state(State::Done);
+    let w = Rc::downgrade(ed);
+    show(
+        ed,
+        crate::i18n::t("Kladde++ wurde aktualisiert"),
+        Some(crate::i18n::t("_Neu starten")),
+        0,
+        Some(Box::new(move || {
+            if let Some(ed) = w.upgrade() {
+                restart(&ed);
+            }
+        })),
+    );
+}
+
+fn restart_now(ed: &Rc<Editor>) {
     set_state(State::Restarting);
     let Some(mut session) = ed.build_session() else {
         failed(ed, crate::i18n::t("Die Tab-Liste wird gerade verändert"));

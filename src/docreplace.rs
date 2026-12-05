@@ -452,6 +452,21 @@ pub fn cancel(d: &Document) {
     });
 }
 
+/// Whether "Alle ersetzen" runs in any document.
+pub fn any_running() -> bool {
+    JOBS.with(|j| !j.borrow().is_empty())
+}
+
+/// Cancels every running replacement (issue #44: before the program ends or
+/// restarts – the text stays as it was).
+pub fn cancel_all() {
+    JOBS.with(|j| {
+        for (_, c) in j.borrow().iter() {
+            c.set(true);
+        }
+    });
+}
+
 /// The message of a cancelled replacement.
 pub fn cancelled_text() -> &'static str {
     crate::i18n::t("Abgebrochen – nichts wurde geändert.")

@@ -211,7 +211,7 @@ fn unsaved_and_stop(ed: &Rc<Editor>, d: &Rc<crate::document::Document>) {
                 crate::runui::run(&ed4, &crate::runner::test_sleep(953), "lang");
                 let ed5 = ed4.clone();
                 after(500, move || {
-                    let may_close = crate::runui::confirm_close(&ed5);
+                    let may_close = crate::runui::confirm_close(&ed5, |_| {});
                     let mut labels = Vec::new();
                     if let Some(dl) = ed5.window.visible_dialog() {
                         labels_below(dl.upcast_ref(), &mut labels);

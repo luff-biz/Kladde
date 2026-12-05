@@ -997,19 +997,25 @@ pub fn preferences_page(ed: &Rc<Editor>) -> adw::PreferencesPage {
 }
 
 /// Asks before closing while a command runs; true: closing may go on now.
-pub fn confirm_close(ed: &Rc<Editor>) -> bool {
+/// `then(true)` after "Stoppen und beenden" (issue #44: the caller goes on – the
+/// window closes, or the restart after an update), `then(false)` after "Abbrechen".
+pub fn confirm_close(ed: &Rc<Editor>, then: impl FnOnce(bool) + 'static) -> bool {
     if !ed.run.is_running() {
         return true;
     }
     let ed2 = ed.clone();
+    let then = std::cell::Cell::new(Some(then));
     ed.choose(
         crate::i18n::t("Ein Befehl läuft noch"),
         crate::i18n::t("Beim Beenden wird er gestoppt (mit allen Programmen, die er gestartet hat)."),
         &[("cancel", crate::i18n::t("_Abbrechen"), None), ("stop", crate::i18n::t("_Stoppen und beenden"), Some(adw::ResponseAppearance::Destructive))],
         move |r| {
-            if r == "stop" {
+            let stop = r == "stop";
+            if stop {
                 ed2.run.stop_blocking(Duration::from_secs(2));
-                ed2.window.close();
+            }
+            if let Some(f) = then.take() {
+                f(stop);
             }
         },
     );

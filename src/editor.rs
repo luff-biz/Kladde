@@ -187,16 +187,27 @@ impl Editor {
     /// and unsaved project panels ask like documents. true: nothing to ask, go
     /// on; false: a question is open – `again` runs when it allows closing.
     pub fn ask_before_close(self: &Rc<Self>, again: impl Fn() + 'static) -> bool {
+        self.ask_before_close_or(again, || {})
+    }
+
+    /// `ask_before_close`; `cancelled` when a question is answered with
+    /// "Abbrechen" (issue #44: the restart after an update offers itself again).
+    pub fn ask_before_close_or(self: &Rc<Self>, again: impl Fn() + 'static, cancelled: impl Fn() + 'static) -> bool {
+        let again: Rc<dyn Fn()> = Rc::new(again);
+        let cancelled: Rc<dyn Fn()> = Rc::new(cancelled);
         // a running command: ask first, then stop it (no orphans on the host)
-        if !crate::runui::confirm_close(self) {
+        let (a, c) = (again.clone(), cancelled.clone());
+        if !crate::runui::confirm_close(self, move |ok| if ok { a() } else { c() }) {
             return false;
         }
-        let again: Rc<dyn Fn()> = Rc::new(again);
         let hexes = crate::hexview::unsaved(None);
         if !hexes.is_empty() {
+            let c = cancelled.clone();
             crate::hexview::confirm_unsaved(self, hexes, move |ok| {
                 if ok {
                     again();
+                } else {
+                    c();
                 }
             });
             return false;
@@ -207,7 +218,23 @@ impl Editor {
             crate::projects::confirm_quit(self, move |ok| {
                 if ok {
                     again();
+                } else {
+                    cancelled();
                 }
+            });
+            return false;
+        }
+        // issue #44: a running "Alle ersetzen" is cancelled (its text goes back)
+        // and finished before the session is written – never half-replaced text
+        // in it
+        if crate::docreplace::any_running() {
+            crate::docreplace::cancel_all();
+            glib::timeout_add_local(std::time::Duration::from_millis(20), move || {
+                if crate::docreplace::any_running() {
+                    return glib::ControlFlow::Continue;
+                }
+                again();
+                glib::ControlFlow::Break
             });
             return false;
         }

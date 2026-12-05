@@ -9,6 +9,9 @@
 #            restores it although "Sitzung wiederherstellen" is off
 #   fail     the update fails: the message says why
 #   later    closed: not again in this run; the setting off asks the portal no more
+#   restart44 (issue #44, src/checks41.rs) "Neu starten" asks the questions of ending
+#            first (unsaved hex window; "Abbrechen" offers it again) and cancels a
+#            running replacement before the session is written
 #   silent   outside the Flatpak (no KLADDE_TEST_UPDATE_PORTAL) and with a portal
 #            that refuses (a bundle without a repository): nothing happens
 # Usage (host, from app/): sh tools/run-r40.sh [binary]
@@ -51,6 +54,27 @@ scenario() {
                 run_after
                 ;;
             fail) run KLADDE_TEST_UPDATE_PORTAL=1 KLADDE_SCREENSHOT_ROUND40=fail ;;
+            restart44)
+                # issue #44 (src/checks41.rs): the questions of ending first; a
+                # running replacement is cancelled before the session is written
+                out=$(run KLADDE_TEST_UPDATE_PORTAL=1 KLADDE_SCREENSHOT_ROUND41=restart44)
+                printf "%s\n" "$out"
+                for n in 44-restart-asks-about-the-unsaved-hex-window-first 44-cancel-keeps-the-program-and-offers-the-restart-again; do
+                    printf "%s\n" "$out" | grep -q "kladde-r41: $n " || echo "kladde-r41: $n FAIL (no line: the program ended before it)"
+                done
+                echo "kladde-r41: (portal calls: $(tr "\n" "|" < "$MOCK_PORTAL_LOG"))"
+                if [ "$(grep -c "^Spawn argv=\[.kladde., .--after-update.\] flags=2" "$MOCK_PORTAL_LOG")" = 1 ]; then
+                    echo "kladde-r41: 44-restart-after-the-questions PASS"
+                else
+                    echo "kladde-r41: 44-restart-after-the-questions FAIL $(grep -c Spawn "$MOCK_PORTAL_LOG") Spawn calls"
+                fi
+                s="$XDG_CONFIG_HOME/kladde/session.json"
+                if python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); t=[t for t in d[\"tabs\"] if (t.get(\"path\") or \"\").endswith(\"r41-restart.txt\")]; sys.exit(0 if d.get(\"restart\") and len(t) == 1 and t[0].get(\"text\") in (None, open(t[0][\"path\"], encoding=\"utf-8\").read()) else 1)" "$s"; then
+                    echo "kladde-r41: 44-no-half-replaced-text-in-the-session PASS"
+                else
+                    echo "kladde-r41: 44-no-half-replaced-text-in-the-session FAIL $(python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); print([(t.get(\"path\"), len(t.get(\"text\") or \"\"), (t.get(\"text\") or \"\")[:20]) for t in d[\"tabs\"]])" "$s" 2>&1 | head -c 300)"
+                fi
+                ;;
             later)
                 run KLADDE_TEST_UPDATE_PORTAL=1 KLADDE_SCREENSHOT_ROUND40=later
                 n=$(grep -c "^CreateUpdateMonitor" "$MOCK_PORTAL_LOG")
@@ -76,8 +100,8 @@ scenario() {
     MEMGUARD_MB=${MEMGUARD_MB:-1500} sh tools/memguard.sh $job ".tmp/r_ROUND40_$name.mem"
     wait $job
     head -c 20M ".tmp/r_ROUND40_$name.out" >> "$log"
-    grep -a "kladde-r40: \|CRITICAL\|panicked" ".tmp/r_ROUND40_$name.out" | grep -v "kladde-r40: part\|kladde-r40: done"
+    grep -a "kladde-r4[01]: \|CRITICAL\|panicked" ".tmp/r_ROUND40_$name.out" | grep -v "kladde-r4[01]: part\|kladde-r4[01]: done"
 }
-for s in ${PARTS:-update fail later silent}; do
+for s in ${PARTS:-update fail later silent restart44}; do
     scenario "$s"
 done

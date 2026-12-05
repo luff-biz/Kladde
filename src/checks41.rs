@@ -27,6 +27,7 @@ pub fn round41_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r41: part {part}");
     let s: VecDeque<S> = match part.as_str() {
         "insel" => insel(),
+        "restart44" => restart44(),
         _ => VecDeque::new(),
     };
     go(
@@ -260,4 +261,131 @@ fn close_dialogs(ed: &Editor) {
     while let Some(d) = ed.window.visible_dialog() {
         d.force_close();
     }
+}
+
+// ------------------------------------------------------------------ #44
+
+fn press_update() -> bool {
+    match crate::updates::toast() {
+        Some(t) => {
+            t.emit_by_name::<()>("button-clicked", &[]);
+            true
+        }
+        None => false,
+    }
+}
+
+fn update_title() -> String {
+    crate::updates::toast().and_then(|t| t.title()).map(|t| t.to_string()).unwrap_or_default()
+}
+
+/// The calls the mock portal saw (tools/mock-flatpak-portal.py, MOCK_PORTAL_LOG).
+fn portal_calls() -> String {
+    std::env::var("MOCK_PORTAL_LOG").ok().and_then(|p| std::fs::read_to_string(p).ok()).unwrap_or_default()
+}
+
+fn spawned() -> bool {
+    portal_calls().lines().any(|l| l.starts_with("Spawn"))
+}
+
+fn dialog_heading(ed: &Editor) -> String {
+    ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AlertDialog>().ok()).and_then(|a| a.heading()).map(|h| h.to_string()).unwrap_or_default()
+}
+
+fn answer(ed: &Editor, id: &str) -> bool {
+    match ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AlertDialog>().ok()) {
+        Some(a) => {
+            a.emit_by_name::<()>("response", &[&id]);
+            a.force_close();
+            true
+        }
+        None => false,
+    }
+}
+
+/// Issue #44 (with tools/mock-flatpak-portal.py, scenario "restart44" of
+/// tools/run-r40.sh): "Neu starten" after an update asks the questions of
+/// ending the program first – an unsaved hex window; "Abbrechen" keeps the
+/// program and offers the restart again. A running "Alle ersetzen" (50 MB) is
+/// cancelled and finished before the session is written; then the portal
+/// starts the new version (run-r40.sh checks the call and the session: no
+/// half-replaced text).
+fn restart44() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| W::Until(Box::new(|| crate::updates::state() == crate::updates::State::Available), 10_000)));
+    s.push_back(Box::new(|_ed| {
+        press_update();
+        W::Until(Box::new(|| crate::updates::state() == crate::updates::State::Done), 10_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = doc(ed, "Hallo Welt\n", Eol::Lf);
+        put("h", &d);
+        ed.select_doc(&d);
+        run(ed, "hex-view");
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let h = crate::hexview::last().unwrap();
+        h.set_cursor(0);
+        h.put(b'h');
+        eprintln!("kladde-r41: (hex modified {}; pressing \"Neu starten\")", h.modified.get());
+        press_update();
+        W::Ms(400)
+    }));
+    s.push_back(Box::new(|ed| {
+        let head = dialog_heading(ed);
+        let sp = spawned();
+        check(
+            "44-restart-asks-about-the-unsaved-hex-window-first",
+            head == crate::i18n::t("Änderungen der Hex-Ansicht speichern?") && !sp,
+            format!("dialog {head:?}, portal Spawn already {sp}, state {:?}", crate::updates::state()),
+        );
+        answer(ed, "cancel");
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let st = crate::updates::state();
+        let t = update_title();
+        check(
+            "44-cancel-keeps-the-program-and-offers-the-restart-again",
+            st == crate::updates::State::Done && t == crate::i18n::t("Kladde++ wurde aktualisiert") && !spawned() && crate::hexview::unsaved(None).len() == 1,
+            format!("{st:?} {t:?} spawned {}", spawned()),
+        );
+        let p = make_file("r41-restart.txt", 50);
+        open_big(ed, "big", &p)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let d = get("big");
+        ed.select_doc(&d);
+        ed.show_search(true);
+        ed.actions.change_action_state("search-in-selection", &false.to_variant());
+        bar(ed, "Zeile (\\d+)", true);
+        ed.replace_entry.set_text("L$1");
+        ed.replace_all(false);
+        // until pieces of it are in the text
+        let ed = ed.clone();
+        W::Until(
+            Box::new(move || {
+                let l = ed.search_info.label();
+                crate::docreplace::running(&get("big")) && l.ends_with('%') && !l.ends_with(" 0 %")
+            }),
+            120_000,
+        )
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("big");
+        eprintln!("kladde-r41: (replacing: {:?}, running {}; pressing \"Neu starten\", hex: \"Verwerfen\")", ed.search_info.label(), crate::docreplace::running(&d));
+        press_update();
+        let head = dialog_heading(ed);
+        let answered = answer(ed, "discard");
+        eprintln!("kladde-r41: (dialog {head:?} answered {answered}; running {})", crate::docreplace::running(&d));
+        // the program ends after the portal's answer (run-r40.sh checks the rest)
+        W::Ms(15_000)
+    }));
+    s.push_back(Box::new(|_ed| {
+        check("44-restart-ends-this-run", false, format!("still running: {:?} spawned {}", crate::updates::state(), spawned()));
+        W::Ms(10)
+    }));
+    s
 }
