@@ -124,6 +124,21 @@ What that does and does not cover:
    repository file – get the update with `dnf upgrade` / GNOME Software.
 9. AUR: copy `aur/PKGBUILD` and `aur/.SRCINFO` into the AUR repository of `kladde`, commit,
    push.
+10. Flatpak repository (issue #39; hosted on the `gh-pages` branch, served at
+    `https://luff-biz.github.io/Kladde/`): with a checkout of `gh-pages` and the GnuPG folder
+    of the Kladde++ signing key (used for nothing else)
+
+    ```sh
+    sh tools/publish-flatpak-repo.sh <gh-pages>/repo <gnupg-folder> <key-id> --out <gh-pages>
+    ```
+
+    builds into `repo/` (branch `stable`, signed), updates the summary with static deltas
+    and prunes old builds (`--prune --prune-depth=2`, the Pages site stays small), writes
+    `Kladde-X.Y.Z.flatpak` (a bundle that adds the repository), `kladde.flatpakrepo` and
+    `app.kladde.Kladde.flatpakref` (both with the public key; the runtime comes from Flathub).
+    Commit and push `gh-pages`; attach the bundle to the release. `sh
+    tools/check-flatpak-repo39.sh` checks the whole way with a throwaway key and a local
+    repository (own Flatpak folders, never the real installation).
 
 By contributing you agree that your contribution is published under the
 GPL-3.0-or-later, like the rest of Kladde++.

@@ -52,7 +52,21 @@ chmod +x Kladde-*-x86_64.AppImage
 
 ### Flatpak
 
-Kladde++ is not on Flathub yet. Build and install the Flatpak from this repository:
+Kladde++ has a Flatpak repository of its own (signed, branch `stable`; the GNOME runtime
+comes from Flathub). Click
+[app.kladde.Kladde.flatpakref](https://luff-biz.github.io/Kladde/app.kladde.Kladde.flatpakref)
+to install it with GNOME Software, or:
+
+```sh
+flatpak install --user https://luff-biz.github.io/Kladde/app.kladde.Kladde.flatpakref
+```
+
+Updates then come with `flatpak update` and in GNOME Software (the remote is called
+`kladde`). Only the repository:
+`flatpak remote-add --user --if-not-exists kladde https://luff-biz.github.io/Kladde/kladde.flatpakrepo`.
+The `.flatpak` file on the release page adds the same repository when it is installed.
+
+To build the Flatpak yourself from this repository:
 
 ```sh
 git clone https://github.com/luff-biz/Kladde.git kladde
