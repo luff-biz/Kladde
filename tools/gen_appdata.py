@@ -448,9 +448,38 @@ NOTES_0_2_0 = {
 "ar": "حفظ آمن عند امتلاء القرص (لا يبقى الملف فارغًا أو مكتوبًا جزئيًا أبدًا)، وMCP دون أي وصول إلى الحافظة، ومعالجة آمنة للملفات المحذوفة خارج Kladde++ والملفات المحمية من الكتابة، وملفات UTF-8 التي فيها بايتات تالفة قليلة تحتفظ بها، و$& في الاستبدال بالتعابير النمطية، وأربع لغات واجهة جديدة (العربية والصينية التقليدية والمجرية واليونانية – 26 إجمالًا)، ومقارنة مع Notepadqq وNotepadNext في ملف README.",
 "tlh": "ghItlh pollu'DI' De'wI' teywI' naQ Qan (De'wI' QIn chIm pagh bID ghItlhlu'pu'bogh not), MCP lo'DI' poQ Hoch tevbe'lu', Kladde++ Hurgh Qaw'lu'pu'bogh De'wI' QInmey ghItlh Qanlu'bogh QInmey je Qan, UTF-8 QInmey ghajbogh 'ay'mey ghorlu'pu'bogh polmoH, regex tamDI' $&, loS Holmey chu' (Arabic, Chinese Hant, Hungarian, Greek – 26 Hoch) README Daq Notepadqq NotepadNext je ngevmeH qel.",
 }
-NOTES = {"0.2.0": NOTES_0_2_0}
-# older releases: (version, date, the key of the note in T) – fixed, never regenerated
-OLDER = [("0.1.0", "2026-12-04", "rel")]
+NOTES_0_3_0 = {
+"en": "Packages for Fedora (COPR and RPM), Arch Linux (AUR) and as an AppImage; a signed Flatpak repository with updates inside the app; safer saving of files that other programs or users share; fast „Replace All“ in big files, also in a selection, with progress and cancel; many fixes.",
+"de": "Pakete für Fedora (COPR und RPM), Arch Linux (AUR) und als AppImage; ein signiertes Flatpak-Repository mit Updates in der App; sichereres Speichern von Dateien, die andere Programme oder Benutzer teilen; schnelles „Alle ersetzen“ in großen Dateien, auch in einer Auswahl, mit Fortschritt und Abbrechen; viele Fehlerbehebungen.",
+"fr": "Paquets pour Fedora (COPR et RPM), Arch Linux (AUR) et en AppImage ; un dépôt Flatpak signé avec mises à jour dans l’application ; enregistrement plus sûr des fichiers partagés avec d’autres programmes ou utilisateurs ; « Tout remplacer » rapide dans les gros fichiers, aussi dans une sélection, avec progression et annulation ; de nombreuses corrections.",
+"es": "Paquetes para Fedora (COPR y RPM), Arch Linux (AUR) y como AppImage; un repositorio Flatpak firmado con actualizaciones dentro de la aplicación; guardado más seguro de archivos que comparten otros programas o usuarios; «Reemplazar todo» rápido en archivos grandes, también en una selección, con progreso y cancelación; muchas correcciones.",
+"it": "Pacchetti per Fedora (COPR e RPM), Arch Linux (AUR) e come AppImage; un repository Flatpak firmato con aggiornamenti dentro l’app; salvataggio più sicuro dei file condivisi con altri programmi o utenti; «Sostituisci tutto» veloce nei file grandi, anche in una selezione, con avanzamento e annullamento; molte correzioni.",
+"nl": "Pakketten voor Fedora (COPR en RPM), Arch Linux (AUR) en als AppImage; een ondertekende Flatpak-repository met updates in de app; veiliger opslaan van bestanden die andere programma’s of gebruikers delen; snel „Alles vervangen” in grote bestanden, ook in een selectie, met voortgang en annuleren; veel reparaties.",
+"pl": "Pakiety dla Fedory (COPR i RPM), Arch Linux (AUR) i jako AppImage; podpisane repozytorium Flatpak z aktualizacjami w aplikacji; bezpieczniejszy zapis plików współdzielonych z innymi programami lub użytkownikami; szybkie „Zamień wszystko” w dużych plikach, także w zaznaczeniu, z postępem i anulowaniem; wiele poprawek.",
+"pt": "Pacotes para Fedora (COPR e RPM), Arch Linux (AUR) e como AppImage; um repositório Flatpak assinado com atualizações dentro da aplicação; gravação mais segura de ficheiros partilhados com outros programas ou utilizadores; «Substituir tudo» rápido em ficheiros grandes, também numa seleção, com progresso e cancelamento; muitas correções.",
+"pt_BR": "Pacotes para Fedora (COPR e RPM), Arch Linux (AUR) e como AppImage; um repositório Flatpak assinado com atualizações dentro do aplicativo; salvamento mais seguro de arquivos compartilhados com outros programas ou usuários; „Substituir tudo“ rápido em arquivos grandes, também em uma seleção, com progresso e cancelamento; muitas correções.",
+"cs": "Balíčky pro Fedoru (COPR a RPM), Arch Linux (AUR) a jako AppImage; podepsaný repozitář Flatpak s aktualizacemi přímo v aplikaci; bezpečnější ukládání souborů sdílených s jinými programy nebo uživateli; rychlé „Nahradit vše“ ve velkých souborech, i ve výběru, s průběhem a zrušením; mnoho oprav.",
+"hu": "Csomagok Fedorához (COPR és RPM), Arch Linuxhoz (AUR) és AppImage-ként; aláírt Flatpak-tároló alkalmazáson belüli frissítésekkel; más programokkal vagy felhasználókkal megosztott fájlok biztonságosabb mentése; gyors „Összes cseréje” nagy fájlokban, kijelölésben is, folyamatjelzéssel és megszakítással; számos javítás.",
+"sv": "Paket för Fedora (COPR och RPM), Arch Linux (AUR) och som AppImage; ett signerat Flatpak-förråd med uppdateringar i appen; säkrare sparning av filer som delas med andra program eller användare; snabbt ”Ersätt alla” i stora filer, även i en markering, med förlopp och avbryt; många rättningar.",
+"da": "Pakker til Fedora (COPR og RPM), Arch Linux (AUR) og som AppImage; et signeret Flatpak-arkiv med opdateringer i appen; sikrere gemning af filer, som andre programmer eller brugere deler; hurtig „Erstat alle“ i store filer, også i en markering, med fremskridt og annullering; mange rettelser.",
+"nb": "Pakker for Fedora (COPR og RPM), Arch Linux (AUR) og som AppImage; et signert Flatpak-lager med oppdateringer i appen; sikrere lagring av filer som andre programmer eller brukere deler; rask «Erstatt alle» i store filer, også i et utvalg, med fremdrift og avbryt; mange rettelser.",
+"fi": "Paketit Fedoralle (COPR ja RPM), Arch Linuxille (AUR) ja AppImagena; allekirjoitettu Flatpak-varasto ja päivitykset sovelluksen sisällä; turvallisempi tallennus tiedostoille, joita muut ohjelmat tai käyttäjät jakavat; nopea ”Korvaa kaikki” suurissa tiedostoissa, myös valinnassa, edistymisellä ja peruutuksella; paljon korjauksia.",
+"tr": "Fedora (COPR ve RPM), Arch Linux (AUR) için ve AppImage olarak paketler; uygulama içinde güncellemeli imzalı bir Flatpak deposu; başka programların veya kullanıcıların paylaştığı dosyaların daha güvenli kaydedilmesi; büyük dosyalarda, seçimde de, ilerleme ve iptal ile hızlı „Tümünü değiştir”; birçok düzeltme.",
+"el": "Πακέτα για Fedora (COPR και RPM), Arch Linux (AUR) και ως AppImage· υπογεγραμμένο αποθετήριο Flatpak με ενημερώσεις μέσα στην εφαρμογή· ασφαλέστερη αποθήκευση αρχείων που μοιράζονται άλλα προγράμματα ή χρήστες· γρήγορη «Αντικατάσταση όλων» σε μεγάλα αρχεία, και σε επιλογή, με πρόοδο και ακύρωση· πολλές διορθώσεις.",
+"ru": "Пакеты для Fedora (COPR и RPM), Arch Linux (AUR) и в виде AppImage; подписанный репозиторий Flatpak с обновлениями прямо в приложении; более безопасное сохранение файлов, которые используют другие программы или пользователи; быстрая «Заменить все» в больших файлах, в том числе в выделении, с ходом выполнения и отменой; множество исправлений.",
+"uk": "Пакунки для Fedora (COPR і RPM), Arch Linux (AUR) і у вигляді AppImage; підписаний репозиторій Flatpak з оновленнями просто в застосунку; безпечніше збереження файлів, якими користуються інші програми чи користувачі; швидке «Замінити все» у великих файлах, також у виділенні, з поступом і скасуванням; багато виправлень.",
+"ja": "Fedora（COPR と RPM）、Arch Linux（AUR）向けのパッケージと AppImage、アプリ内で更新できる署名付き Flatpak リポジトリ、他のプログラムやユーザーと共有するファイルのより安全な保存、大きなファイルでの高速な「すべて置換」（選択範囲内でも、進行状況とキャンセル付き）、多数の修正。",
+"zh_CN": "适用于 Fedora（COPR 和 RPM）、Arch Linux（AUR）的软件包以及 AppImage；带应用内更新的签名 Flatpak 仓库；更安全地保存与其他程序或用户共享的文件；大文件中快速“全部替换”（也可在选区内，带进度和取消）；大量修复。",
+"zh_TW": "適用於 Fedora（COPR 與 RPM）、Arch Linux（AUR）的套件以及 AppImage；附應用程式內更新的簽署 Flatpak 軟體庫；更安全地儲存與其他程式或使用者共用的檔案；大型檔案中快速「全部取代」（也可在選取範圍內，附進度與取消）；大量修正。",
+"ko": "Fedora(COPR 및 RPM), Arch Linux(AUR)용 패키지와 AppImage, 앱 안에서 업데이트되는 서명된 Flatpak 저장소, 다른 프로그램이나 사용자와 공유하는 파일의 더 안전한 저장, 큰 파일에서 빠른 „모두 바꾸기“(선택 영역에서도, 진행 표시와 취소 포함), 많은 수정.",
+"hi": "Fedora (COPR और RPM), Arch Linux (AUR) के लिए पैकेज और AppImage; ऐप के भीतर अपडेट वाला हस्ताक्षरित Flatpak रिपॉज़िटरी; दूसरे प्रोग्रामों या उपयोगकर्ताओं के साथ साझा फ़ाइलों का अधिक सुरक्षित सहेजना; बड़ी फ़ाइलों में तेज़ „सब बदलें“, चयन में भी, प्रगति और रद्द करने के साथ; कई सुधार।",
+"ar": "حزم لـ Fedora ‏(COPR وRPM) وArch Linux ‏(AUR) وبصيغة AppImage، ومستودع Flatpak موقّع مع تحديثات داخل التطبيق، وحفظ أكثر أمانًا للملفات التي تشاركها برامج أو مستخدمون آخرون، و«استبدال الكل» سريع في الملفات الكبيرة، وفي التحديد أيضًا، مع عرض التقدم والإلغاء، وإصلاحات كثيرة.",
+"tlh": "Fedora (COPR, RPM), Arch Linux (AUR) je ngaSwI'mey, AppImage je; Flatpak De' polmeH Daq Qan, ghItlh chu' ghunmeH QIn lo'lu'; latlh ghunmey lo'wI'pu' je QIn wavlu'bogh pol Qan law'; QIn tInDaq „Hoch tam“ nom, wIvlu'bogh Daq je, ghoS 'ej mevmoH; Qagh law' tI'lu'.",
+}
+NOTES = {"0.3.0": NOTES_0_3_0}
+# older releases: (version, date, notes – a dict by language, or the key of the note in T)
+# – fixed, never regenerated
+OLDER = [("0.2.0", "2026-12-04", NOTES_0_2_0), ("0.1.0", "2026-12-04", "rel")]
 
 
 LANGS = [l.strip() for l in open("po/LINGUAS", encoding="utf-8") if l.strip() and not l.startswith("#")]
@@ -525,7 +554,7 @@ def metainfo():
         if version not in NOTES:
             raise SystemExit(f"gen_appdata: no release notes for {version} in NOTES (tools/gen_appdata.py)")
         history.append((version, date, NOTES[version]))
-    history += [(v, d, {l: T[l][key] for l in ORDER}) for v, d, key in OLDER]
+    history += [(v, d, notes if isinstance(notes, dict) else {l: T[l][notes] for l in ORDER}) for v, d, notes in OLDER]
     for v, d, notes in history:
         assert set(notes) == set(ORDER), (v, set(ORDER) ^ set(notes))
         o += [f'    <release version="{v}" date="{d}">', "      <description>"]

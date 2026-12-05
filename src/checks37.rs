@@ -745,7 +745,7 @@ fn rtl() -> VecDeque<S> {
     s
 }
 
-// ------------------------------------------------------------------ #23 release 0.2.0
+// ------------------------------------------------------------------ #23 release (0.3.0 since issue #50)
 
 /// Issue #23: the About dialog shows the version of Cargo.toml.
 fn about() -> VecDeque<S> {
@@ -756,7 +756,7 @@ fn about() -> VecDeque<S> {
     }));
     s.push_back(Box::new(|ed| {
         let v = ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AboutDialog>().ok()).map(|a| a.version().to_string());
-        check("23-about-shows-the-version", v.as_deref() == Some(env!("CARGO_PKG_VERSION")) && v.as_deref() == Some("0.2.0"), format!("{v:?}"));
+        check("23-about-shows-the-version", v.as_deref() == Some(env!("CARGO_PKG_VERSION")) && v.as_deref() == Some("0.3.0"), format!("{v:?}"));
         W::Ms(300)
     }));
     s

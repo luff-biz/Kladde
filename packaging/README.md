@@ -9,7 +9,7 @@ are in [CONTRIBUTING.md](../CONTRIBUTING.md#release-checklist-maintainers).
 | Folder | What | Checked by |
 |---|---|---|
 | `install.sh` | the one list of installed files (binaries, desktop file, metainfo, icon, translations, licences) | all packages; `tools/check-paths41.sh` |
-| `rpm/kladde.spec` | RPM for Fedora 43+; brings the COPR repository file (`kladde-copr.repo`, the same file `dnf copr enable lufi77/kladde` writes) as `%config(noreplace)` | `tools/check-packages41.sh` (Fedora 43 and 45: rebuilt without network, rpmlint, install, upgrade, removal) |
+| `rpm/kladde.spec` | RPM for Fedora 43+; brings the COPR repository file (`kladde-copr.repo`, the same file `dnf copr enable lufi77/kladde` writes) as a template – written only where there is none, removed only when unchanged (issue #46) | `tools/check-packages41.sh` (Fedora 43 and 45: rebuilt without network, rpmlint, install, upgrade, removal) |
 | `../.copr/Makefile` | COPR "make srpm" from the tagged state (with the vendored crates) | – |
 | `aur/PKGBUILD`, `aur/.SRCINFO` | Arch Linux; `make-release.sh` writes the release's checksums | `tools/check-packages41.sh aur` (makepkg in an Arch container) |
 | `appimage/build-appimage.sh` | AppImage with linuxdeploy (+ GTK plugin) and appimagetool, update information `gh-releases-zsync\|luff-biz\|Kladde\|latest\|Kladde-*x86_64.AppImage.zsync` | `tools/check-paths41.sh <AppImage>` (Wayland and X11 in the isolated session) |

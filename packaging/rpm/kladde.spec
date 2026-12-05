@@ -13,7 +13,7 @@
 %global copr_repo _copr:copr.fedorainfracloud.org:lufi77:kladde.repo
 
 Name:           kladde
-Version:        0.2.0
+Version:        0.3.0
 Release:        %{kladde_release}%{?dist}
 Summary:        Native GNOME text and code editor inspired by Notepad++
 
@@ -126,6 +126,9 @@ fi
 
 # (generated from CHANGELOG.md: tools/rpm-changelog.py packaging/rpm/kladde.spec --write)
 %changelog
+* Sat Dec 05 2026 Steffen Luff <3155294+steffenluff@users.noreply.github.com> - 0.3.0-1
+- Release 0.3.0 (see CHANGELOG.md in the documentation)
+
 * Fri Dec 04 2026 Steffen Luff <3155294+steffenluff@users.noreply.github.com> - 0.2.0-1
 - Release 0.2.0 (see CHANGELOG.md in the documentation)
 

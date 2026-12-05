@@ -4,7 +4,12 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
-## Unreleased
+## 0.3.0 – 2026-12-05
+
+Release 0.3.0 – everything since 0.2.0 (the GitHub issues #24–#46): packages for Fedora
+(COPR, RPM), Arch Linux (AUR) and an AppImage, a signed Flatpak repository with updates
+inside the app, safer saving of shared files, fast „Alle ersetzen“ in big files, and many
+fixes. The rounds that led to it follow.
 
 Korrekturrunde U – the GitHub issues #42–#46, one commit per issue; each has a test that
 fails on origin/main of 5 December 2026 (70de266): ROUND41 parts in `tools/run-r41.sh`,
