@@ -221,6 +221,14 @@ for part in replace big raw35 small36 mcp37 dotdot38; do
 done
 timeout --foreground -k5 300 sh tools/check-owner39.sh > .tmp/r_OWNER39.log 2>&1 || echo "check-owner39: FAIL" >> .tmp/r_OWNER39.log
 echo "ROUND39 done"
+# round 40 (Runde T): the update notice with the mock portal on the isolated bus (#40);
+# the folders outside the Flatpak, installed below /usr (#41). The packages themselves
+# (RPM, AUR, AppImage, Flatpak repository) are checked in containers at release time
+# (CONTRIBUTING.md: tools/check-packages41.sh, check-paths41.sh with the AppImage,
+# check-flatpak-repo39.sh) – they need network and much time.
+timeout --foreground -k5 1500 sh tools/run-r40.sh > /dev/null 2>&1
+timeout --foreground -k5 600 sh tools/check-paths41.sh > .tmp/r_PATHS41.log 2>&1 || echo "check-paths41: FAIL" >> .tmp/r_PATHS41.log
+echo "ROUND40 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
