@@ -417,7 +417,7 @@ const QUIET_UNDO_CHARS: i32 = 200_000;
 pub fn attach_undo(d: &Rc<Document>) {
     for sig in ["undo", "redo"] {
         let held = Rc::new(Cell::new(false));
-        let chain = Rc::new(Cell::new(false));
+        let chain = Rc::new(Cell::new(0u32));
         let (w, h, c) = (Rc::downgrade(d), held.clone(), chain.clone());
         d.buffer.connect_local(sig, false, move |_| {
             if let Some(d) = w.upgrade() {
@@ -426,7 +426,7 @@ pub fn attach_undo(d: &Rc<Document>) {
                     quiet_begin(&d);
                 }
                 h.set(big);
-                c.set(EMPTY.with(|e| e.borrow().contains(&(d.id, sig == "undo", d.edits.get()))));
+                c.set(EMPTY.with(|e| e.borrow().get(&(d.id, sig == "undo", d.edits.get())).copied().unwrap_or(0)));
             }
             None
         });
@@ -438,18 +438,21 @@ pub fn attach_undo(d: &Rc<Document>) {
                 // the step back (or forward again) is a bulk step too
                 d.big_steps.borrow_mut().insert(d.edits.get());
             }
-            // issue #45: the empty step of a cancelled replacement is passed
-            // over – undo goes on to the step before it, redo of that step
-            // brings the empty one along (so the next redo is a real one)
-            if chain.replace(false) {
+            // issue #45: the empty steps of cancelled replacements are passed
+            // over – undo goes on to the real step before them (n more: n - 1
+            // empty ones and the real one), redo of that step brings the n
+            // empty ones along (so the next redo is a real one)
+            let n = chain.replace(0);
+            if n > 0 {
                 let undo = sig == "undo";
-                if undo && d.buffer.can_undo() {
-                    d.buffer.undo();
-                    EMPTY.with(|e| e.borrow_mut().insert((d.id, false, d.edits.get())));
-                } else if !undo && d.buffer.can_redo() {
-                    d.buffer.redo();
-                    EMPTY.with(|e| e.borrow_mut().insert((d.id, true, d.edits.get())));
+                for _ in 0..n {
+                    if undo && d.buffer.can_undo() {
+                        d.buffer.undo();
+                    } else if !undo && d.buffer.can_redo() {
+                        d.buffer.redo();
+                    }
                 }
+                EMPTY.with(|e| e.borrow_mut().insert((d.id, !undo, d.edits.get()), n));
             }
             None
         });
@@ -457,11 +460,12 @@ pub fn attach_undo(d: &Rc<Document>) {
 }
 
 thread_local! {
-    /// Issue #45: (document, undo?, edit count) – at this state the next undo
-    /// (true) is the empty step a cancelled replacement left in GTK's history,
-    /// or the next redo (false) is the step before such an empty step. (The
-    /// edit count only grows: an old entry never matches again.)
-    static EMPTY: RefCell<std::collections::HashSet<(u32, bool, u64)>> = RefCell::new(std::collections::HashSet::new());
+    /// Issue #45: (document, undo?, edit count) → n – at this state the next
+    /// undo (true) is the newest of n empty steps cancelled replacements left
+    /// in GTK's history one after the other, or the next redo (false) is the
+    /// step before n such empty steps. (The edit count only grows: an old
+    /// entry never matches again.)
+    static EMPTY: RefCell<std::collections::HashMap<(u32, bool, u64), u32>> = RefCell::new(std::collections::HashMap::new());
 }
 
 /// Documents with more characters plan in the background and replace with
@@ -591,6 +595,8 @@ pub fn replace_all_bg(
             w.set_visible(false);
         }
         let was_modified = d.buffer.is_modified();
+        // (an empty step of an earlier cancel right below: this one's counts it)
+        let below = EMPTY.with(|e| e.borrow().get(&(d.id, true, d.edits.get())).copied().unwrap_or(0));
         d.buffer.begin_user_action();
         let mut left = pieces;
         // issue #45: after a cancel the pieces done so far go back inside the same
@@ -643,7 +649,7 @@ pub fn replace_all_bg(
                 // the step changes nothing now; GTK keeps it (it has no way to drop
                 // one): undo and redo pass over it (attach_undo)
                 d2.buffer.set_modified(was_modified);
-                EMPTY.with(|e| e.borrow_mut().insert((d2.id, true, d2.edits.get())));
+                EMPTY.with(|e| e.borrow_mut().insert((d2.id, true, d2.edits.get()), below + 1));
             }
             quiet_end(&d2);
             if !cancelled {

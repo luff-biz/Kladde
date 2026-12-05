@@ -510,6 +510,37 @@ fn cancel45() -> VecDeque<S> {
             undone && redone && still,
             format!("undo removed the step before {undone} ({t1:.2}s), redo brought it back {redone}, a second redo changed nothing {still}"),
         );
+        // a second cancel right after the first: two empty steps in a row
+        ed.replace_all(false);
+        let ed = ed.clone();
+        W::Until(
+            Box::new(move || {
+                let l = ed.search_info.label();
+                crate::docreplace::running(&get("c")) && l.ends_with('%') && !l.ends_with(" 0 %")
+            }),
+            120_000,
+        )
+    }));
+    s.push_back(Box::new(|_ed| {
+        crate::docreplace::cancel(&get("c"));
+        W::Until(Box::new(|| !crate::docreplace::running(&get("c"))), 120_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("c");
+        let same = back_ok("c");
+        run(ed, "undo");
+        let text = d.text();
+        let undone = text.starts_with("Zeile 00000000") && !text.contains(BEFORE45);
+        drop(text);
+        run(ed, "redo");
+        let redone = back_ok("c");
+        run(ed, "redo");
+        let still = back_ok("c");
+        check(
+            "45-two-cancels-in-a-row-passed-over",
+            same && undone && redone && still,
+            format!("unchanged {same}, one undo removed the step before {undone}, redo brought it back {redone}, a second redo changed nothing {still}"),
+        );
         d.buffer.set_modified(false);
         ed.close_doc(&d);
         let _ = std::fs::remove_file(crate::checks18::dir().join("r41-cancel.txt"));
