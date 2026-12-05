@@ -15,7 +15,8 @@ import sys
 here = os.path.dirname(os.path.abspath(__file__))
 root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(here)
 WORD = re.compile(r"(?<![./\w])Kladde(?![+\w])")
-ALLOWED = [re.compile(p) for p in [r"app\.kladde\.Kladde", r"KLADDE_", r"[a-z0-9_]Kladde"]]
+# (issue #41: the file names of the AppImage, "Kladde-0.3.0-x86_64.AppImage", "Kladde-*…")
+ALLOWED = [re.compile(p) for p in [r"app\.kladde\.Kladde", r"KLADDE_", r"[a-z0-9_]Kladde", r"Kladde-(\*|<|\d)"]]
 bad = []
 
 

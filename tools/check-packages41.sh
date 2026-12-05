@@ -22,6 +22,9 @@
 # Lines "check-packages41: NAME PASS|FAIL detail". Containers go at their end
 # (--rm), the build images this script made at the end of the run.
 set -u
+# (every work folder goes at the end – also after an error or a stop)
+tmps=""
+trap 'for d in $tmps; do rm -rf "$d"; done' EXIT INT TERM HUP
 out=$(cd "$1" && pwd) || exit 2
 shift
 parts=${*:-"rpm43 rpm45 aur"}
@@ -43,6 +46,7 @@ fedora() {
         made_images="$made_images $image"
     fi
     work=$(mktemp -d "$cache/kladde-pkg/check-f$rel.XXXXXX")
+    tmps="$tmps $work"
     mkdir -p "$work/r1" "$work/r2"
     cp "$srpm" "$work/"
     # 1. rebuilt without network, release 1 and 2
@@ -108,6 +112,7 @@ fedora() {
 
 aur() {
     work=$(mktemp -d "$cache/kladde-pkg/check-aur.XXXXXX")
+    tmps="$tmps $work"
     cp "$out"/kladde-*.tar.gz "$out"/kladde-*-vendor.tar.xz "$out/aur/PKGBUILD" "$out/aur/.SRCINFO" "$work/"
     log=$(podman run --rm -v "$work:/w:Z" docker.io/library/archlinux:latest sh -c '
         say() { echo "RESULT $1 $2"; }

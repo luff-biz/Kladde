@@ -20,6 +20,9 @@
 # The build image (packaging/containers/Containerfile.fedora) is removed at the end
 # unless --keep-image.
 set -eu
+# (every work folder goes at the end – also after an error or a stop)
+tmps=""
+trap 'for d in $tmps; do rm -rf "$d"; done' EXIT INT TERM HUP
 here=$(cd "$(dirname "$0")/.." && pwd)
 cd "$here"
 ref=""
@@ -66,6 +69,7 @@ if want tarballs || [ ! -f "$tarball" ]; then
     fi
     # --- 2. the vendored crates (from the tarball's own Cargo.lock) ----------
     tmp=$(mktemp -d "$cache/kladde-pkg/vendor.XXXXXX")
+    tmps="$tmps $tmp"
     tar -xzf "$tarball" -C "$tmp"
     # (cargo itself – tools/cargo.sh works in this project's folder)
     "${CARGO:-${CARGO_HOME:-$HOME/.cargo}/bin/cargo}" vendor --quiet --locked --manifest-path "$tmp/$name/Cargo.toml" "$tmp/$name/vendor" > /dev/null
@@ -95,6 +99,7 @@ build_image() {
 if [ "$only" = srpm ]; then
     # only the SRPM, with this system's rpmbuild (COPR: .copr/Makefile – no podman there)
     work=$(mktemp -d "$cache/kladde-pkg/srpm.XXXXXX")
+    tmps="$tmps $work"
     mkdir -p "$work/SOURCES" "$work/SPECS" "$work/SRPMS"
     cp "$tarball" "$vendor" "$work/SOURCES/"
     sed "s/^Version:.*/Version:        $version/" packaging/rpm/kladde.spec > "$work/SPECS/kladde.spec"
@@ -105,6 +110,7 @@ fi
 if want rpm; then
     build_image
     work=$(mktemp -d "$cache/kladde-pkg/rpm.XXXXXX")
+    tmps="$tmps $work"
     mkdir -p "$work/SOURCES" "$work/SPECS" "$work/SRPMS" "$work/RPMS"
     cp "$tarball" "$vendor" "$work/SOURCES/"
     sed "s/^Version:.*/Version:        $version/" packaging/rpm/kladde.spec > "$work/SPECS/kladde.spec"
@@ -121,6 +127,7 @@ fi
 if want appimage; then
     build_image
     work=$(mktemp -d "$cache/kladde-pkg/appimage.XXXXXX")
+    tmps="$tmps $work"
     cp "$tarball" "$vendor" "$work/"
     podman run --rm -v "$work:/w:Z" -v "$here/packaging/appimage:/recipe:ro,Z" -e TMPDIR=/w "$image" \
         sh /recipe/build-appimage.sh "/w/$name.tar.gz" "/w/$name-vendor.tar.xz" /w/out > "$out/appimage.log" 2>&1 \
