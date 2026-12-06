@@ -102,49 +102,62 @@ pub fn attach_eol_follow(doc: &Rc<Document>) {
             None
         });
     }
-    // issue #53: in a big document the whole text was copied and read after
-    // EVERY undo and redo (80 ms at 50 MB – a cancelled replacement takes back
-    // one step per turn, and the undo of a replacement goes through many):
-    // there it is looked at once, a moment after the last one, in a worker thread
-    let pending = Rc::new(std::cell::Cell::new(false));
-    for sig in ["undo", "redo"] {
-        let (w, pending) = (Rc::downgrade(doc), pending.clone());
-        doc.buffer.connect_local(sig, true, move |_| {
-            let Some(d) = w.upgrade() else { return None };
-            if d.buffer.char_count() < crate::docreplace::BIG_TEXT {
-                follow_eol(&d, uniform_eol(&d.text()));
-            } else if !pending.replace(true) {
-                later_eol(Rc::downgrade(&d), pending.clone());
-            }
-            None
-        });
-    }
+    // (issue #55: the line ending after an undo or redo – after_undo, called
+    // once per Ctrl+Z / Ctrl+Y by docreplace::attach_undo)
 }
 
-/// Issue #53: `uniform_eol` of a big document a moment later, in a worker thread
-/// (again later while a replacement or a quiet step still changes it).
-fn later_eol(w: std::rc::Weak<Document>, pending: Rc<std::cell::Cell<bool>>) {
-    glib::timeout_add_local_once(Duration::from_millis(300), move || {
-        let Some(d) = w.upgrade() else {
-            pending.set(false);
-            return;
-        };
-        if d.replacing.get() || d.bulk.get() {
-            later_eol(w, pending);
-            return;
-        }
-        pending.set(false);
-        let (text, gen) = (d.text(), d.edits.get());
-        let w = Rc::downgrade(&d);
-        glib::spawn_future_local(async move {
-            let e = gtk::gio::spawn_blocking(move || uniform_eol(&text)).await.ok().flatten();
-            if let Some(d) = w.upgrade() {
-                if d.edits.get() == gen {
-                    follow_eol(&d, e);
-                }
+thread_local! {
+    /// Issue #55: documents (id) whose line ending is being looked for in a
+    /// worker thread after an undo or redo, and the token of that look
+    static EOL_PENDING: std::cell::RefCell<std::collections::HashMap<u32, u64>> = std::cell::RefCell::new(std::collections::HashMap::new());
+    static EOL_TOKEN: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// Round 23 / issues #53, #55: after an undo or redo the tab's line ending follows
+/// the text again when all its line breaks are of one kind. A small document is
+/// looked at at once. A big one (the whole text read after every undo held the
+/// window 80 ms at 50 MB, #53) from a copy in a worker thread, started at once;
+/// a line break typed or pasted before its answer looks at once
+/// (`settle_eol_now`). Before (#53 → #55) it was looked at 300 ms later and
+/// dropped when the person typed meanwhile: the document kept the old ending.
+pub fn after_undo(d: &Rc<Document>) {
+    if d.buffer.char_count() < crate::docreplace::BIG_TEXT {
+        EOL_PENDING.with(|p| p.borrow_mut().remove(&d.id));
+        follow_eol(d, uniform_eol(&d.text()));
+        return;
+    }
+    let token = EOL_TOKEN.with(|t| {
+        t.set(t.get() + 1);
+        t.get()
+    });
+    EOL_PENDING.with(|p| p.borrow_mut().insert(d.id, token));
+    let text = d.text();
+    let w = Rc::downgrade(d);
+    glib::spawn_future_local(async move {
+        let e = gtk::gio::spawn_blocking(move || uniform_eol(&text)).await.ok().flatten();
+        let Some(d) = w.upgrade() else { return };
+        // (only the newest look counts, and only while nobody looked at once)
+        let current = EOL_PENDING.with(|p| {
+            let mut p = p.borrow_mut();
+            if p.get(&d.id) == Some(&token) {
+                p.remove(&d.id);
+                true
+            } else {
+                false
             }
         });
+        if current {
+            follow_eol(&d, e);
+        }
     });
+}
+
+/// Issue #55: a new line break goes into `d` – the line ending after an undo
+/// that is still being looked for is decided now (once, from the whole text).
+pub fn settle_eol_now(d: &Document) {
+    if EOL_PENDING.with(|p| p.borrow_mut().remove(&d.id)).is_some() {
+        follow_eol(d, uniform_eol(&d.text()));
+    }
 }
 
 fn follow_eol(d: &Document, e: Option<crate::textio::Eol>) {

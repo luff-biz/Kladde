@@ -596,6 +596,12 @@ pub fn attach_undo(d: &Rc<Document>) {
                 }
             }
             m2.after_redo.set(!undo);
+            // issue #55: the line ending follows the text – once per Ctrl+Z /
+            // Ctrl+Y (not for the steps a cancel takes back: the text goes back
+            // to where it was)
+            if !d.replacing.get() {
+                crate::editorconfig_ui::after_undo(&d);
+            }
             None
         });
     }

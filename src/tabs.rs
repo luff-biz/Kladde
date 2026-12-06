@@ -196,6 +196,8 @@ impl Editor {
             // (round 30: the cheap questions first – a sort result of 5 MB is not scanned)
             if let Some(d) = d.upgrade().filter(|d| !d.raw_insert.get() && matches!(d.edit_origin.get(), None | Some(crate::macro_rec::Origin::Program))) {
                 if text.contains(['\n', '\r']) {
+                    // issue #55: the ending after an undo that is still being looked for
+                    crate::editorconfig_ui::settle_eol_now(&d);
                     let want = crate::textio::with_eol(&crate::textio::normalize_eol(text), d.eol.get());
                     if want != text {
                         buf.stop_signal_emission_by_name("insert-text");
