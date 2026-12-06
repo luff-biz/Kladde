@@ -11,143 +11,143 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/actions.rs:271
+#: src/actions.rs:272
 msgid "doppelte Zeilen"
 msgstr "重複的行"
 
-#: src/actions.rs:275
+#: src/actions.rs:276
 msgid "aufeinanderfolgende Duplikate"
 msgstr "連續的重複項"
 
-#: src/actions.rs:279
+#: src/actions.rs:280
 msgid "leere Zeilen"
 msgstr "空白行"
 
-#: src/actions.rs:283
+#: src/actions.rs:284
 msgid "leere Zeilen (auch mit Leerraum)"
 msgstr "空白行（含僅有空白字元的行）"
 
-#: src/actions.rs:300
+#: src/actions.rs:301
 msgid "Für diese Sprache ist kein Zeilenkommentar bekannt"
 msgstr "此語言沒有已知的行註解"
 
-#: src/actions.rs:309
+#: src/actions.rs:310
 msgid "Für diese Sprache ist kein Blockkommentar bekannt"
 msgstr "此語言沒有已知的區塊註解"
 
-#: src/actions.rs:414
+#: src/actions.rs:416
 msgid "Keine ausgeblendeten Zeilen"
 msgstr "沒有隱藏的行"
 
-#: src/actions.rs:423
+#: src/actions.rs:425
 msgid "Änderungsverlauf gelöscht"
 msgstr "已清除變更記錄"
 
-#: src/actions.rs:435
+#: src/actions.rs:437
 msgid "Einklappen braucht eine Sprache (Ansicht → Sprache); sehr große Dateien werden nicht eingeklappt"
 msgstr "摺疊需要語言（檢視 → 語言）；非常大的檔案不會摺疊"
 
-#: src/actions.rs:437
+#: src/actions.rs:439
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "此處沒有可摺疊的區塊開頭"
 
-#: src/actions.rs:516
+#: src/actions.rs:518
 #: src/fileio.rs:915
 msgid "Neu laden nicht möglich"
 msgstr "無法重新載入"
 
-#: src/actions.rs:516
+#: src/actions.rs:518
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "只有已儲存的檔案才能以其他編碼重新載入。"
 
-#: src/actions.rs:559
+#: src/actions.rs:561
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "正在錄製巨集 – 以 Ctrl+Shift+R 停止"
 
-#: src/actions.rs:664
+#: src/actions.rs:666
 msgid "Kein weiteres Vorkommen"
 msgstr "沒有其他符合項目"
 
-#: src/actions.rs:751
+#: src/actions.rs:753
 #: src/document.rs:532
-#: src/editor.rs:525
-#: src/panels.rs:181
+#: src/editor.rs:552
+#: src/panels.rs:221
 msgid "Normaler Text"
 msgstr "純文字"
 
-#: src/actions.rs:752
-#: src/editor.rs:511
+#: src/actions.rs:754
+#: src/editor.rs:538
 msgid "Sprache suchen"
 msgstr "搜尋語言"
 
-#: src/actions.rs:778
+#: src/actions.rs:780
 #: src/acui.rs:87
-#: src/menus.rs:623
+#: src/menus.rs:624
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "語言"
 
-#: src/actions.rs:810
+#: src/actions.rs:812
 msgid "Dateipfad kopiert"
 msgstr "已複製檔案路徑"
 
-#: src/actions.rs:812
+#: src/actions.rs:814
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "此文件尚未儲存"
 
-#: src/actions.rs:817
+#: src/actions.rs:819
 msgid "Dateien öffnen"
 msgstr "開啟檔案"
 
-#: src/actions.rs:836
-#: src/editor.rs:374
+#: src/actions.rs:838
+#: src/editor.rs:401
 msgid "Ordner öffnen"
 msgstr "開啟資料夾"
 
-#: src/actions.rs:854
-#: src/actions.rs:870
+#: src/actions.rs:856
+#: src/actions.rs:872
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "請先停止錄製（Ctrl+Shift+R）"
 
-#: src/actions.rs:860
+#: src/actions.rs:862
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
 msgid "Kein Makro aufgenommen"
 msgstr "沒有錄製的巨集"
 
-#: src/actions.rs:267
+#: src/actions.rs:268
 #, rust-format
 msgid "{n} {what} entfernt"
 msgstr "已刪除 {n} 個{what}"
 
-#: src/actions.rs:496
+#: src/actions.rs:498
 #, rust-format
 msgid "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
 msgstr "注意：此檔案的無效位元組（U+EF80–U+EFFF）無法以 {} 儲存——儲存時會詢問。"
 
-#: src/actions.rs:414
+#: src/actions.rs:416
 #, rust-format
 msgid "{n} Block wieder eingeblendet"
 msgid_plural "{n} Blöcke wieder eingeblendet"
 msgstr[0] "已重新顯示 {n} 個區塊"
 
-#: src/actions.rs:556
+#: src/actions.rs:558
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
 msgstr[0] "已錄製巨集（{n} 個步驟）– 以 {key} 播放"
 
-#: src/actions.rs:637
+#: src/actions.rs:639
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
 msgstr[0] "已用樣式 {style} 標記 {n} 處"
 
-#: src/actions.rs:673
+#: src/actions.rs:675
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -374,8 +374,8 @@ msgid "Byte-Position"
 msgstr "位元組位置"
 
 #: src/actions_extra.rs:235
-#: src/dialogs.rs:313
-#: src/editor.rs:978
+#: src/dialogs.rs:322
+#: src/editor.rs:1005
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "取消(_C)"
@@ -509,7 +509,7 @@ msgid "Vorschläge"
 msgstr "建議"
 
 #: src/acui.rs:597
-#: src/tabs.rs:614
+#: src/tabs.rs:623
 msgid "Wörter im Dokument"
 msgstr "文件中的單字"
 
@@ -606,7 +606,7 @@ msgstr "已還原為儲存的狀態"
 msgid "auf Originalstand zurückgenommen"
 msgstr "已還原為原始狀態"
 
-#: src/changehist.rs:650
+#: src/changehist.rs:655
 msgid "Änderungsverlauf: orange geändert, grün gespeichert, gelbgrün auf Gespeichertes zurückgenommen, blau auf Original zurückgenommen"
 msgstr "變更記錄：橘色為已變更，綠色為已儲存，黃綠色為還原成儲存的文字，藍色為還原成原始內容"
 
@@ -685,7 +685,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "用法：kladde [OPTIONS] [FILES …]\n\n  file:line[:column]    開啟檔案並跳至該行（及欄）\n  -n<line>              跳至該行（例如 -n120）\n  -c<column>            跳至該欄（例如 -c5）\n  -l<language>          語法突顯的語言（例如 -lpython）\n  -p<position>          跳至位元組位置（例如 -p1500）\n  -ro                   以唯讀方式開啟檔案\n  -fullReadOnly         本次執行的每個檔案皆為唯讀（包括之後開啟的）\n  -fullReadOnlySavingForbidden\n                        如同 -fullReadOnly，並完全鎖定儲存\n  -udl=NAME             依名稱使用匯入的（使用者自訂）語言\n  -titleAdd=TEXT        在視窗標題加上文字\n  -settingsDir=FOLDER   全部設定都在 FOLDER 中（可攜式；獨立\n                        視窗，主視窗的工作階段保持不變）\n  -r                    也在子資料夾中尋找檔名樣式\n                        （例如 -r \"src/*.rs\"；從 50 個檔案起會詢問；最多\n                        1000 個檔案、20 000 個資料夾、5 秒；不含連結的資料夾）\n  -monitor              監視檔案（如同「tail -f」）\n  -quickPrint           列印 – 若先前已選擇印表機則不顯示對話框\n  -notabbar             不顯示分頁列\n  -loadingTime          顯示開啟所花的時間\n  --new                 開啟新的空白分頁\n  -nosession            既不載入也不覆寫上次的工作階段\n  -multiInst            使用獨立的 Kladde++ 視窗而非執行中的視窗\n  -openSession FILE     載入具名工作階段（Kladde++ 或 Notepad++ 的 session.xml）；\n                        自動工作階段保持不變\n  --                    其後的一切都是檔案名稱\n  --mcp                 透過 stdin/stdout 的 MCP 伺服器（連線至執行中的編輯器）\n  --screenshot FILE     繪製視窗、存成 PNG 並結束\n  --help                此說明\n  --version             顯示版本\n\n若 Kladde++ 已在執行，會在該處開啟檔案。下列選項則會啟動\n獨立的視窗，並保持執行中的視窗不變：-nosession、-multiInst、\n-openSession、-settingsDir、-fullReadOnly、-fullReadOnlySavingForbidden、\n-notabbar、-titleAdd。除了 -settingsDir（擁有自己的資料夾）之外，這些視窗\n既不讀取也不寫入主視窗的工作階段、緊急複本、最近清單或\n設定。\n若另一個 Kladde++ 已在使用同一個設定資料夾（即使透過連結或\n沒有工作階段匯流排），此視窗同樣是額外視窗：不會在該處寫入任何東西。"
 
 #: src/compare.rs:364
-#: src/editor.rs:406
+#: src/editor.rs:433
 msgid "Kein Ordner"
 msgstr "沒有資料夾"
 
@@ -751,43 +751,43 @@ msgid "Vergleiche …"
 msgstr "正在比較…"
 
 #: src/compareui.rs:394
-#: src/menus.rs:602
+#: src/menus.rs:603
 #: src/shortcuts.rs:15
 msgid "Erste Abweichung"
 msgstr "第一個差異"
 
 #: src/compareui.rs:395
-#: src/menus.rs:601
+#: src/menus.rs:602
 #: src/shortcuts.rs:15
 msgid "Vorherige Abweichung"
 msgstr "上一個差異"
 
 #: src/compareui.rs:396
-#: src/menus.rs:600
+#: src/menus.rs:601
 #: src/shortcuts.rs:15
 msgid "Nächste Abweichung"
 msgstr "下一個差異"
 
 #: src/compareui.rs:397
-#: src/menus.rs:603
+#: src/menus.rs:604
 #: src/shortcuts.rs:15
 msgid "Letzte Abweichung"
 msgstr "最後一個差異"
 
 #: src/compareui.rs:398
-#: src/menus.rs:606
+#: src/menus.rs:607
 #: src/shortcuts.rs:15
 msgid "Abweichung nach links übernehmen"
 msgstr "將差異帶到左側"
 
 #: src/compareui.rs:399
-#: src/menus.rs:607
+#: src/menus.rs:608
 #: src/shortcuts.rs:15
 msgid "Abweichung nach rechts übernehmen"
 msgstr "將差異帶到右側"
 
 #: src/compareui.rs:400
-#: src/menus.rs:608
+#: src/menus.rs:609
 #: src/shortcuts.rs:15
 msgid "Vergleich aktualisieren"
 msgstr "重新整理比較"
@@ -832,7 +832,7 @@ msgstr "沒有其他分頁可比較"
 
 #: src/compareui.rs:683
 #: src/docpanel.rs:33
-#: src/shortcuts.rs:783
+#: src/shortcuts.rs:784
 msgid "nicht gespeichert"
 msgstr "未儲存"
 
@@ -1026,7 +1026,7 @@ msgstr "詳細"
 
 #: src/debuginfo.rs:230
 #: src/debuginfo.rs:238
-#: src/menus.rs:662
+#: src/menus.rs:663
 #: src/shortcuts.rs:15
 msgid "Debug-Info"
 msgstr "除錯資訊"
@@ -1137,8 +1137,8 @@ msgid_plural "libspelling: geladen, {} Wörterbücher"
 msgstr[0] "libspelling：已載入，{} 個字典"
 
 #: src/dialogs.rs:44
-#: src/menus.rs:634
-#: src/menus.rs:670
+#: src/menus.rs:635
+#: src/menus.rs:671
 #: src/shortcuts.rs:15
 msgid "Einstellungen"
 msgstr "偏好設定"
@@ -1176,7 +1176,7 @@ msgid "Dunkel"
 msgstr "深色"
 
 #: src/dialogs.rs:84
-#: src/menus.rs:640
+#: src/menus.rs:641
 msgid "Klassische Menüleiste"
 msgstr "傳統選單列"
 
@@ -1194,411 +1194,429 @@ msgstr "顯示"
 msgid "Zeilennummern"
 msgstr "行號"
 
-#: src/dialogs.rs:99
+#: src/dialogs.rs:102
+#: src/menus.rs:526
+msgid "Lesezeichenspalte"
+msgstr "書籤邊欄"
+
+#: src/dialogs.rs:103
+msgid "Ein Klick setzt oder entfernt ein Lesezeichen; ausgeblendete Zeilen zeigen ihr Symbol auch ohne sie"
+msgstr "按一下可設定或取消書籤；隱藏的行即使關閉它也會顯示其符號"
+
+#: src/dialogs.rs:107
+#: src/menus.rs:525
+msgid "Änderungsverlauf"
+msgstr "變更記錄"
+
+#: src/dialogs.rs:107
+msgid "Farbiger Strich neben geänderten Zeilen"
+msgstr "已變更行旁邊的彩色條"
+
+#: src/dialogs.rs:108
 #: src/menus.rs:522
 msgid "Aktuelle Zeile hervorheben"
 msgstr "突顯目前行"
 
-#: src/dialogs.rs:100
+#: src/dialogs.rs:109
 #: src/findui.rs:415
 #: src/menus.rs:437
 #: src/menus.rs:513
 msgid "Zeilenumbruch"
 msgstr "自動換行"
 
-#: src/dialogs.rs:100
+#: src/dialogs.rs:109
 msgid "Lange Zeilen am Fensterrand umbrechen"
 msgstr "在視窗邊緣將長行換行"
 
-#: src/dialogs.rs:101
-#: src/menus.rs:533
+#: src/dialogs.rs:110
+#: src/menus.rs:534
 #: src/shortcuts.rs:15
 msgid "Leerzeichen und Tabs anzeigen"
 msgstr "顯示空格與定位字元"
 
-#: src/dialogs.rs:102
+#: src/dialogs.rs:111
 #: src/menus.rs:524
 #: src/shortcuts.rs:15
 msgid "Übersichtskarte"
 msgstr "總覽地圖"
 
-#: src/dialogs.rs:102
+#: src/dialogs.rs:111
 msgid "Verkleinerte Ansicht des Dokuments am rechten Rand"
 msgstr "在右側邊緣顯示文件的縮小檢視"
 
-#: src/dialogs.rs:103
+#: src/dialogs.rs:112
 #: src/menus.rs:523
 msgid "Randlinie anzeigen"
 msgstr "顯示右邊界"
 
-#: src/dialogs.rs:105
+#: src/dialogs.rs:114
 msgid "Randlinie bei Spalte"
 msgstr "右邊界位於欄"
 
-#: src/dialogs.rs:117
-#: src/editor.rs:531
-#: src/editor.rs:544
+#: src/dialogs.rs:126
+#: src/editor.rs:558
+#: src/editor.rs:571
 msgid "Einrückung"
 msgstr "縮排"
 
-#: src/dialogs.rs:119
+#: src/dialogs.rs:128
 #: src/langsettings.rs:190
 #: src/langsettings.rs:264
-#: src/menus.rs:773
+#: src/menus.rs:774
 msgid "Tabbreite"
 msgstr "定位字元寬度"
 
-#: src/dialogs.rs:129
+#: src/dialogs.rs:138
 #: src/langsettings.rs:191
-#: src/menus.rs:766
+#: src/menus.rs:767
 msgid "Leerzeichen statt Tabs"
 msgstr "以空格取代定位字元"
 
-#: src/dialogs.rs:129
+#: src/dialogs.rs:138
 msgid "Die Tab-Taste fügt Leerzeichen ein"
 msgstr "Tab 鍵插入空格"
 
-#: src/dialogs.rs:130
+#: src/dialogs.rs:139
 #: src/langsettings.rs:192
 msgid "Automatisch einrücken"
 msgstr "自動縮排"
 
-#: src/dialogs.rs:130
+#: src/dialogs.rs:139
 msgid "Neue Zeilen übernehmen die Einrückung"
 msgstr "新行保留縮排"
 
-#: src/dialogs.rs:139
+#: src/dialogs.rs:148
 #: src/shortcuts.rs:15
 msgid "Allgemein"
 msgstr "一般"
 
-#: src/dialogs.rs:141
+#: src/dialogs.rs:150
 #: src/fileio.rs:1747
 msgid "Sitzung"
 msgstr "工作階段"
 
-#: src/dialogs.rs:142
+#: src/dialogs.rs:151
 msgid "Wie bei Notepad++: Beim Schließen bleiben alle Tabs erhalten – auch ungespeicherte."
 msgstr "如同 Notepad++：關閉時會保留所有分頁 – 包括尚未儲存的。"
 
-#: src/dialogs.rs:144
+#: src/dialogs.rs:153
 msgid "Sitzung wiederherstellen"
 msgstr "還原工作階段"
 
-#: src/dialogs.rs:144
+#: src/dialogs.rs:153
 msgid "Offene Tabs beim nächsten Start wieder öffnen"
 msgstr "下次啟動時重新開啟分頁"
 
-#: src/dialogs.rs:150
+#: src/dialogs.rs:159
 msgid "Systemsprache"
 msgstr "系統語言"
 
-#: src/dialogs.rs:156
+#: src/dialogs.rs:165
 msgid "Sprache der Oberfläche"
 msgstr "介面語言"
 
-#: src/dialogs.rs:157
+#: src/dialogs.rs:166
 msgid "Wirkt nach einem Neustart von Kladde++"
 msgstr "重新啟動 Kladde++ 後生效"
 
-#: src/dialogs.rs:167
+#: src/dialogs.rs:176
 msgid "Die Sprache wechselt beim nächsten Start"
 msgstr "語言會在下次啟動時變更"
 
-#: src/dialogs.rs:173
+#: src/dialogs.rs:182
 msgid "Eingabe"
 msgstr "輸入"
 
-#: src/dialogs.rs:175
+#: src/dialogs.rs:184
 msgid "Tastenkürzel-Profil"
 msgstr "鍵盤快速鍵設定檔"
 
-#: src/dialogs.rs:190
-#: src/dialogs.rs:218
-#: src/shortcuts.rs:692
+#: src/dialogs.rs:199
+#: src/dialogs.rs:227
+#: src/shortcuts.rs:693
 msgid "Autovervollständigung"
 msgstr "自動完成"
 
-#: src/dialogs.rs:190
+#: src/dialogs.rs:199
 msgid "Wörter, Funktionen und Schlüsselwörter vorschlagen (auch mit Strg+Leertaste)"
 msgstr "建議單字、函式與關鍵字（也可按 Ctrl+Space）"
 
-#: src/dialogs.rs:192
+#: src/dialogs.rs:201
 msgid "Klammern und Anführungszeichen schließen"
 msgstr "自動關閉括號與引號"
 
-#: src/dialogs.rs:192
+#: src/dialogs.rs:201
 msgid "Zu ( [ { \" ' wird das Gegenstück eingefügt"
 msgstr "輸入 ( [ { \" ' 時插入對應的符號"
 
-#: src/dialogs.rs:194
+#: src/dialogs.rs:203
 msgid "Eigenes Datumsformat (%Y-%m-%d %H:%M …)"
 msgstr "自訂日期格式（%Y-%m-%d %H:%M …）"
 
-#: src/dialogs.rs:198
+#: src/dialogs.rs:207
 msgid "Für „Datum/Uhrzeit einfügen (eigenes Format)“: %d Tag, %m Monat, %Y Jahr, %H Stunde, %M Minute, %S Sekunde, %A Wochentag, %B Monatsname"
 msgstr "用於「插入日期與時間（自訂格式）」：%d 日、%m 月、%Y 年、%H 時、%M 分、%S 秒、%A 星期、%B 月份名稱"
 
-#: src/dialogs.rs:214
+#: src/dialogs.rs:223
 msgid "Mehrfachbearbeitung"
 msgstr "多重編輯"
 
-#: src/dialogs.rs:214
+#: src/dialogs.rs:223
 msgid "Strg+Klick setzt weitere Cursor; Alt+Ziehen wählt ein Rechteck"
 msgstr "Ctrl+點選可加入更多游標；Alt+拖曳可選取矩形"
 
-#: src/dialogs.rs:219
+#: src/dialogs.rs:228
 msgid "Wie in Notepad++: Funktionen und Schlüsselwörter der Sprache (mitgelieferte API-Listen für Python, JavaScript, C, PHP und Shell; eigene Listen im Notepad++-Format lassen sich importieren), dazu die Wörter des Dokuments. Strg+Alt+Leertaste vervollständigt Pfade, Strg+Umschalt+Leertaste zeigt den Parameterhinweis."
 msgstr "如同 Notepad++：語言的函式與關鍵字（內附 Python、JavaScript、C、PHP 與 Shell 的 API 清單；可匯入 Notepad++ 格式的自訂清單），以及文件中的單字。Ctrl+Alt+Space 完成路徑，Ctrl+Shift+Space 顯示參數提示。"
 
-#: src/dialogs.rs:252
-#: src/dialogs.rs:505
+#: src/dialogs.rs:261
+#: src/dialogs.rs:514
 #: src/help.rs:17
-#: src/menus.rs:662
+#: src/menus.rs:663
 msgid "KI-Schnittstelle (MCP)"
 msgstr "AI 介面（MCP）"
 
-#: src/dialogs.rs:253
+#: src/dialogs.rs:262
 msgid "KI-Assistenten können über das Model Context Protocol mit Kladde++ arbeiten. Standardmäßig aus. Jede erste Verbindung pro Sitzung müssen Sie bestätigen; solange ein Assistent verbunden ist, zeigt ein Banner das an."
 msgstr "AI 助理可透過 Model Context Protocol 與 Kladde++ 協作。預設為關閉。每個工作階段中的每個首次連線都必須由您確認；助理連線期間會有橫幅顯示。"
 
-#: src/dialogs.rs:255
+#: src/dialogs.rs:264
 msgid "MCP-Schnittstelle einschalten"
 msgstr "開啟 MCP 介面"
 
-#: src/dialogs.rs:257
+#: src/dialogs.rs:266
 msgid "Was der Assistent darf"
 msgstr "助理可以做什麼"
 
-#: src/dialogs.rs:265
+#: src/dialogs.rs:274
 msgid "Einrichtung anzeigen …"
 msgstr "顯示設定…"
 
-#: src/dialogs.rs:295
+#: src/dialogs.rs:304
 msgid "KI-Schnittstelle einschalten"
 msgstr "啟用 AI 介面"
 
-#: src/dialogs.rs:296
+#: src/dialogs.rs:305
 msgid "Was darf ein verbundener KI-Assistent tun? Sie können das später ändern."
 msgstr "已連線的 AI 助理可以做什麼？之後仍可變更。"
 
-#: src/dialogs.rs:313
+#: src/dialogs.rs:322
 msgid "_Einschalten"
 msgstr "啟用(_S)"
 
-#: src/dialogs.rs:338
+#: src/dialogs.rs:347
 msgid "Freigegebene Ordner"
 msgstr "共用資料夾"
 
-#: src/dialogs.rs:339
+#: src/dialogs.rs:348
 msgid "Hier darf der Assistent im Modus „Dateien öffnen und speichern“ ohne Rückfrage öffnen und speichern. Ordner, die Sie in der Seitenleiste öffnen, werden nur nach Ihrer Bestätigung (Knopf „Freigeben“ im Hinweis) hinzugefügt. Versteckte Dateien, Verknüpfungen, /proc, /sys und /dev bleiben immer gesperrt."
 msgstr "在「開啟與儲存檔案」模式中，助理可以不經詢問在此開啟與儲存。您在側邊欄開啟的資料夾只有在您確認後才會加入（通知中的「共用」按鈕）。隱藏檔案、連結、/proc、/sys 與 /dev 一律封鎖。"
 
-#: src/dialogs.rs:343
+#: src/dialogs.rs:352
 msgid "Ordner freigeben …"
 msgstr "共用資料夾…"
 
-#: src/dialogs.rs:348
+#: src/dialogs.rs:357
 msgid "Ordner für den KI-Assistenten freigeben"
 msgstr "與 AI 助理共用資料夾"
 
-#: src/dialogs.rs:368
+#: src/dialogs.rs:377
 msgid "GNOME: z. B. Strg+Q Beenden, Strg+I Gehe zu Zeile, Strg+K Kommentar, Alt+1…9 Tabs"
 msgstr "GNOME：例如 Ctrl+Q 結束、Ctrl+I 跳至行、Ctrl+K 註解、Alt+1…9 分頁"
 
-#: src/dialogs.rs:370
+#: src/dialogs.rs:379
 msgid "Notepad++: z. B. Strg+Q Kommentar, Strg+G Gehe zu Zeile, Strg+D Zeile duplizieren"
 msgstr "Notepad++：例如 Ctrl+Q 註解、Ctrl+G 跳至行、Ctrl+D 複製行"
 
-#: src/dialogs.rs:380
+#: src/dialogs.rs:389
 msgid "Noch keine Ordner freigegeben"
 msgstr "尚未共用任何資料夾"
 
-#: src/dialogs.rs:392
+#: src/dialogs.rs:401
 msgid "Freigabe entfernen"
 msgstr "移除共用"
 
-#: src/dialogs.rs:416
+#: src/dialogs.rs:425
 msgid "Kladde++-Mitwirkende"
 msgstr "Kladde++ 貢獻者"
 
-#: src/dialogs.rs:417
+#: src/dialogs.rs:426
 msgid "Ein nativer GNOME-Texteditor nach dem Vorbild von Notepad++ – mit Tabs, Syntaxhervorhebung für über 150 Sprachen, Suchen und Ersetzen, Zeilenwerkzeugen, Makros und einer MCP-Schnittstelle für KI-Assistenten."
 msgstr "受 Notepad++ 啟發的 GNOME 原生文字編輯器 – 具備分頁、超過 150 種語言的語法突顯、搜尋與取代、行工具、巨集，以及供 AI 助理使用的 MCP 介面。"
 
-#: src/dialogs.rs:426
+#: src/dialogs.rs:435
 msgid "Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft – Korrekturen sind willkommen (TRANSLATING.md)."
 msgstr "機器翻譯，尚未經母語人士審閱 – 歡迎更正（TRANSLATING.md）。"
 
-#: src/dialogs.rs:429
+#: src/dialogs.rs:438
 msgid "Notepad++"
 msgstr "Notepad++"
 
-#: src/dialogs.rs:432
+#: src/dialogs.rs:441
 msgid "Kladde++ ist ein unabhängiger Nachbau, angelehnt an Notepad++. „Notepad++“ ist eine Marke ihres Inhabers; Kladde++ ist mit Notepad++ weder verbunden noch von dort unterstützt. Der Programmcode wurde unabhängig geschrieben (Clean Room gegenüber dem Vorbild NotepadNext: dessen Code wurde nicht gelesen); er enthält keinen Programmcode von Notepad++. Die Standardfarben (aus PowerEditor/src/stylers.model.xml) und einige Farbschemata sind aus Notepad++ bzw. nppThemes umgewandelt – Lizenzen in THIRD-PARTY.md."
 msgstr "Kladde++ 是以 Notepad++ 為範本的獨立重製。「Notepad++」是其擁有者的商標；Kladde++ 與 Notepad++ 無關，也未獲其認可。程式碼為獨立撰寫（對其範本 NotepadNext 採無塵室方式：未閱讀其程式碼）；不含任何 Notepad++ 的程式碼。預設色彩（來自 PowerEditor/src/stylers.model.xml）與部分配色方案轉換自 Notepad++ 與 nppThemes – 授權見 THIRD-PARTY.md。"
 
-#: src/dialogs.rs:435
+#: src/dialogs.rs:444
 msgid "Farbschemata"
 msgstr "配色方案"
 
-#: src/dialogs.rs:436
+#: src/dialogs.rs:445
 msgid "© die in THIRD-PARTY.md genannten Autorinnen und Autoren"
 msgstr "© THIRD-PARTY.md 中列出的作者"
 
-#: src/dialogs.rs:438
+#: src/dialogs.rs:447
 msgid "„Kladde++ Klassisch“ verwendet die Standardfarben von Notepad++ (GPL-3.0). Die zusätzlichen Themes stammen aus github.com/notepad-plus-plus/notepad-plus-plus und github.com/notepad-plus-plus/nppThemes und stehen unter GPL-3.0 oder MIT; jedes Theme nennt Autor und Lizenz in seinem Dateikopf."
 msgstr "「Kladde++ 經典」使用 Notepad++ 的預設色彩（GPL-3.0）。其他佈景主題來自 github.com/notepad-plus-plus/notepad-plus-plus 與 github.com/notepad-plus-plus/nppThemes，採用 GPL-3.0 或 MIT 授權；每個佈景主題都在其檔案標頭註明作者與授權。"
 
-#: src/dialogs.rs:448
+#: src/dialogs.rs:457
 msgid "Nicht aktiv – ein anderes Kladde++-Fenster stellt die Schnittstelle bereits bereit, oder XDG_RUNTIME_DIR fehlt."
 msgstr "未啟用 – 另一個 Kladde++ 視窗已提供此介面，或缺少 XDG_RUNTIME_DIR。"
 
-#: src/dialogs.rs:449
+#: src/dialogs.rs:458
 msgid "Ausgeschaltet – in den Einstellungen unter „Allgemein“ einschalten."
 msgstr "已關閉 – 請在偏好設定的「一般」中開啟。"
 
-#: src/dialogs.rs:457
+#: src/dialogs.rs:466
 msgid "Status"
 msgstr "狀態"
 
-#: src/dialogs.rs:463
+#: src/dialogs.rs:472
 msgid "Einrichtung im KI-Programm"
 msgstr "在 AI 程式中設定"
 
-#: src/dialogs.rs:464
+#: src/dialogs.rs:473
 msgid "Diesen Eintrag in die MCP-Konfiguration des Assistenten übernehmen (z. B. Claude Desktop, Claude Code oder ein anderer MCP-Client)."
 msgstr "將此項目加入助理的 MCP 設定（例如 Claude Desktop、Claude Code 或其他 MCP 用戶端）。"
 
-#: src/dialogs.rs:479
+#: src/dialogs.rs:488
 msgid "In die Zwischenablage kopieren"
 msgstr "複製到剪貼簿"
 
-#: src/dialogs.rs:489
+#: src/dialogs.rs:498
 msgid "MCP-Konfiguration kopiert"
 msgstr "已複製 MCP 設定"
 
-#: src/dialogs.rs:496
+#: src/dialogs.rs:505
 msgid "Werkzeuge im aktuellen Modus"
 msgstr "目前模式下的工具"
 
-#: src/dialogs.rs:523
-#: src/dialogs.rs:564
+#: src/dialogs.rs:532
+#: src/dialogs.rs:573
 msgid "Einfügen"
 msgstr "插入"
 
-#: src/dialogs.rs:524
-#: src/dialogs.rs:526
+#: src/dialogs.rs:533
+#: src/dialogs.rs:535
 msgid "Text"
 msgstr "文字"
 
-#: src/dialogs.rs:524
+#: src/dialogs.rs:533
 #: src/udleditor.rs:216
 msgid "Zahlen"
 msgstr "數字"
 
-#: src/dialogs.rs:528
+#: src/dialogs.rs:537
 msgid "Anfangszahl"
 msgstr "起始數字"
 
-#: src/dialogs.rs:531
+#: src/dialogs.rs:540
 msgid "Schrittweite"
 msgstr "遞增"
 
-#: src/dialogs.rs:534
+#: src/dialogs.rs:543
 #: src/menus.rs:291
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:696
+#: src/shortcuts.rs:697
 msgid "Wiederholen"
 msgstr "重複"
 
-#: src/dialogs.rs:537
+#: src/dialogs.rs:546
 msgid "Auffüllen"
 msgstr "填補"
 
-#: src/dialogs.rs:538
+#: src/dialogs.rs:547
 msgid "Nicht auffüllen"
 msgstr "不填補"
 
-#: src/dialogs.rs:538
+#: src/dialogs.rs:547
 msgid "Führende Nullen"
 msgstr "前置零"
 
-#: src/dialogs.rs:538
+#: src/dialogs.rs:547
 msgid "Führende Leerzeichen"
 msgstr "前置空格"
 
-#: src/dialogs.rs:541
+#: src/dialogs.rs:550
 msgid "Format"
 msgstr "格式"
 
-#: src/dialogs.rs:542
+#: src/dialogs.rs:551
 msgid "Dezimal"
 msgstr "十進位"
 
-#: src/dialogs.rs:542
+#: src/dialogs.rs:551
 msgid "Hexadezimal"
 msgstr "十六進位"
 
-#: src/dialogs.rs:542
+#: src/dialogs.rs:551
 msgid "Oktal"
 msgstr "八進位"
 
-#: src/dialogs.rs:542
+#: src/dialogs.rs:551
 msgid "Binär"
 msgstr "二進位"
 
-#: src/dialogs.rs:546
+#: src/dialogs.rs:555
 msgid "An der Rechteckauswahl, sonst ab der Cursorspalte bis zum Dateiende. Kurze Zeilen werden mit Leerzeichen aufgefüllt."
 msgstr "在矩形選取處，否則從游標所在欄至檔案結尾。較短的行以空格填補。"
 
-#: src/dialogs.rs:565
+#: src/dialogs.rs:574
 #: src/findui.rs:94
 #: src/findui.rs:977
 #: src/replaceui.rs:137
 msgid "Abbrechen"
 msgstr "取消"
 
-#: src/dialogs.rs:572
+#: src/dialogs.rs:581
 msgid "Spalteneditor"
 msgstr "欄編輯器"
 
-#: src/dialogs.rs:208
+#: src/dialogs.rs:217
 #, rust-format
 msgid "Beispiel: {example}"
 msgstr "範例：{example}"
 
-#: src/dialogs.rs:447
+#: src/dialogs.rs:456
 #, rust-format
 msgid "Aktiv – wartet auf Verbindungen unter\n{}"
 msgstr "已啟用 – 正在等待連線於\n{}"
 
-#: src/dialogs.rs:451
+#: src/dialogs.rs:460
 #, rust-format
 msgid "{}\nModus: {}"
 msgstr "{}\n模式：{}"
 
-#: src/dialogs.rs:241
+#: src/dialogs.rs:250
 msgid "Nur lesen"
 msgstr "唯讀"
 
-#: src/dialogs.rs:241
+#: src/dialogs.rs:250
 msgid "Offene Tabs bearbeiten"
 msgstr "編輯開啟的分頁"
 
-#: src/dialogs.rs:241
+#: src/dialogs.rs:250
 msgid "Dateien öffnen und speichern"
 msgstr "開啟與儲存檔案"
 
-#: src/dialogs.rs:242
+#: src/dialogs.rs:251
 msgid "Dokumente lesen und durchsuchen – nichts ändern"
 msgstr "讀取與搜尋文件 – 不做任何變更"
 
-#: src/dialogs.rs:242
+#: src/dialogs.rs:251
 msgid "Zusätzlich den Text offener Tabs ändern (rückgängig mit Strg+Z), nichts speichern"
 msgstr "也可變更開啟分頁的文字（可用 Ctrl+Z 復原），但不儲存"
 
-#: src/dialogs.rs:242
+#: src/dialogs.rs:251
 msgid "Zusätzlich Dateien öffnen und speichern – außerhalb freigegebener Ordner nur nach Rückfrage"
 msgstr "也可開啟與儲存檔案 – 共用資料夾以外須先詢問"
 
@@ -1607,7 +1625,7 @@ msgid "Ablenkungsfreier Modus – Esc beendet ihn"
 msgstr "專注模式 – 按 Esc 結束"
 
 #: src/distraction.rs:191
-#: src/menus.rs:562
+#: src/menus.rs:563
 #: src/shortcuts.rs:15
 msgid "Ablenkungsfreier Modus"
 msgstr "專注模式"
@@ -1632,7 +1650,7 @@ msgid "Aktivieren"
 msgstr "啟用"
 
 #: src/docpanel.rs:204
-#: src/editor.rs:276
+#: src/editor.rs:303
 #: src/hexview.rs:963
 #: src/menus.rs:261
 msgid "Speichern"
@@ -1648,7 +1666,7 @@ msgid "Mehrere mit Strg/Umschalt wählen"
 msgstr "以 Ctrl/Shift 選取多個"
 
 #: src/docpanel.rs:243
-#: src/menus.rs:643
+#: src/menus.rs:644
 msgid "Fenster"
 msgstr "視窗"
 
@@ -1664,16 +1682,16 @@ msgstr "無法搜尋或插入空字元（\\0）。"
 
 #: src/docreplace.rs:45
 #: src/docreplace.rs:62
-#: src/panels.rs:364
+#: src/panels.rs:404
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "無法插入空字元（\\0）。"
 
-#: src/docreplace.rs:428
+#: src/docreplace.rs:515
 msgid "Abgebrochen – nichts wurde geändert."
 msgstr "已取消——沒有任何變更。"
 
-#: src/docreplace.rs:490
+#: src/docreplace.rs:577
 msgid "Interner Fehler beim Ersetzen"
 msgstr "取代時發生內部錯誤"
 
@@ -1789,221 +1807,221 @@ msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt a
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgstr[0] "雖然有 {} 個位元組不是有效的 UTF-8（顯示為含 EFxx 的方框），仍以 UTF-8 開啟。儲存時保持不變。若檔案使用其他編碼，請以該編碼重新載入。"
 
-#: src/editor.rs:227
-#: src/tabs.rs:733
+#: src/editor.rs:254
+#: src/tabs.rs:742
 msgid "Kladde++"
 msgstr "Kladde++"
 
-#: src/editor.rs:249
+#: src/editor.rs:276
 #: src/workspace.rs:520
 msgid "Öffnen"
 msgstr "開啟"
 
-#: src/editor.rs:252
+#: src/editor.rs:279
 msgid "Datei öffnen (Strg+O)"
 msgstr "開啟檔案（Ctrl+O）"
 
-#: src/editor.rs:253
-#: src/panels.rs:648
+#: src/editor.rs:280
+#: src/panels.rs:688
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "最近開啟"
 
-#: src/editor.rs:259
+#: src/editor.rs:286
 msgid "Neuer Tab (Strg+N)"
 msgstr "新分頁（Ctrl+N）"
 
-#: src/editor.rs:264
+#: src/editor.rs:291
 msgid "Ordner-Seitenleiste (F9)"
 msgstr "資料夾側邊欄（F9）"
 
-#: src/editor.rs:272
+#: src/editor.rs:299
 msgid "Hauptmenü"
 msgstr "主選單"
 
-#: src/editor.rs:278
+#: src/editor.rs:305
 msgid "Speichern (Strg+S)"
 msgstr "儲存（Ctrl+S）"
 
-#: src/editor.rs:283
+#: src/editor.rs:310
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "搜尋與取代（Ctrl+F）"
 
-#: src/editor.rs:297
+#: src/editor.rs:324
 msgid "Alle Tabs anzeigen"
 msgstr "顯示所有分頁"
 
-#: src/editor.rs:303
+#: src/editor.rs:330
 #: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "搜尋"
 
-#: src/editor.rs:308
+#: src/editor.rs:335
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "上一個符合項目（Shift+F3）"
 
-#: src/editor.rs:313
+#: src/editor.rs:340
 msgid "Nächster Treffer (F3)"
 msgstr "下一個符合項目（F3）"
 
-#: src/editor.rs:321
+#: src/editor.rs:348
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "顯示取代（Ctrl+H）"
 
-#: src/editor.rs:326
+#: src/editor.rs:353
 msgid "Suchoptionen"
 msgstr "搜尋選項"
 
-#: src/editor.rs:331
+#: src/editor.rs:358
 msgid "Suche schließen (Esc)"
 msgstr "關閉搜尋（Esc）"
 
-#: src/editor.rs:342
+#: src/editor.rs:369
 msgid "Ersetzen durch"
 msgstr "取代為"
 
-#: src/editor.rs:343
+#: src/editor.rs:370
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "取代"
 
-#: src/editor.rs:344
+#: src/editor.rs:371
 msgid "Alle ersetzen"
 msgstr "全部取代"
 
-#: src/editor.rs:365
-#: src/editor.rs:433
+#: src/editor.rs:392
+#: src/editor.rs:460
 #: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "資料夾"
 
-#: src/editor.rs:386
+#: src/editor.rs:413
 msgid "Versteckte Dateien zeigen"
 msgstr "顯示隱藏檔案"
 
-#: src/editor.rs:390
+#: src/editor.rs:417
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "將資料夾加入工作區"
 
-#: src/editor.rs:393
+#: src/editor.rs:420
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "篩選檔案（例如 *.rs）"
 
-#: src/editor.rs:407
+#: src/editor.rs:434
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "開啟資料夾即可在此看到其中的檔案。"
 
-#: src/editor.rs:412
+#: src/editor.rs:439
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:650
+#: src/panels.rs:690
 msgid "Ordner öffnen …"
 msgstr "開啟資料夾…"
 
-#: src/editor.rs:434
+#: src/editor.rs:461
 msgid "Funktionen"
 msgstr "函式"
 
-#: src/editor.rs:492
+#: src/editor.rs:519
 msgid "● Aufnahme"
 msgstr "● 錄製中"
 
-#: src/editor.rs:495
+#: src/editor.rs:522
 msgid "Umwandeln"
 msgstr "轉換"
 
-#: src/editor.rs:495
+#: src/editor.rs:522
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "依 .editorconfig 的要求轉換所有行尾（一個復原步驟）"
 
-#: src/editor.rs:501
-#: src/panels.rs:164
+#: src/editor.rs:528
+#: src/panels.rs:204
 msgid "EINF"
 msgstr "插入"
 
-#: src/editor.rs:503
+#: src/editor.rs:530
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "插入/覆寫（Ins）"
 
-#: src/editor.rs:508
+#: src/editor.rs:535
 msgid "Zoom (Strg+Mausrad)"
 msgstr "縮放（Ctrl+滑鼠滾輪）"
 
-#: src/editor.rs:525
+#: src/editor.rs:552
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "語法突顯的語言"
 
-#: src/editor.rs:527
-#: src/panels.rs:154
+#: src/editor.rs:554
+#: src/panels.rs:194
 msgid "Zeichenkodierung"
 msgstr "字元編碼"
 
-#: src/editor.rs:529
-#: src/editor.rs:543
-#: src/menus.rs:760
+#: src/editor.rs:556
+#: src/editor.rs:570
+#: src/menus.rs:761
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "行尾"
 
-#: src/editor.rs:531
+#: src/editor.rs:558
 msgid "Leerzeichen: 4"
 msgstr "空格：4"
 
-#: src/editor.rs:538
+#: src/editor.rs:565
 msgid "Sprache …"
 msgstr "語言…"
 
-#: src/editor.rs:539
+#: src/editor.rs:566
 #: src/menus.rs:520
-#: src/menus.rs:629
+#: src/menus.rs:630
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "使用者自訂語言…"
 
-#: src/editor.rs:542
-#: src/menus.rs:622
-#: src/menus.rs:748
+#: src/editor.rs:569
+#: src/menus.rs:623
+#: src/menus.rs:749
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "編碼"
 
-#: src/editor.rs:550
+#: src/editor.rs:577
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "語言、編碼、行尾、縮排"
 
-#: src/editor.rs:580
+#: src/editor.rs:607
 msgid "Menüleiste"
 msgstr "選單列"
 
-#: src/editor.rs:584
+#: src/editor.rs:611
 msgid "KI-Assistent verbunden"
 msgstr "AI 助理已連線"
 
-#: src/editor.rs:585
+#: src/editor.rs:612
 msgid "Trennen"
 msgstr "中斷連線"
 
-#: src/editor.rs:616
+#: src/editor.rs:643
 msgid "Alle"
 msgstr "全部"
 
-#: src/editor.rs:745
+#: src/editor.rs:772
 msgid "Zwischenablage"
 msgstr "剪貼簿"
 
-#: src/editor.rs:975
+#: src/editor.rs:1002
 #: src/fileio.rs:1702
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "無法儲存工作階段"
 
-#: src/editor.rs:979
+#: src/editor.rs:1006
 msgid "Dokumente _speichern …"
 msgstr "儲存文件(_S)…"
 
-#: src/editor.rs:976
+#: src/editor.rs:1003
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\n結束時未儲存的分頁將會遺失。請現在逐一儲存文件，或取消。"
@@ -2278,7 +2296,7 @@ msgstr "覆寫(_O)"
 #: src/fileio.rs:1167
 #: src/fileio.rs:1174
 #: src/fileio.rs:1365
-#: src/tabs.rs:726
+#: src/tabs.rs:735
 msgid "Nicht gespeichert"
 msgstr "未儲存"
 
@@ -2306,7 +2324,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "以其他編碼重新載入(_E)"
 
 #: src/fileio.rs:1250
-#: src/tabs.rs:297
+#: src/tabs.rs:298
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "狀態列 → 編碼 → 群組 →「以編碼重新載入」"
 
@@ -2380,7 +2398,7 @@ msgid "_Speichern"
 msgstr "儲存(_S)"
 
 #: src/fileio.rs:1645
-#: src/updates.rs:269
+#: src/updates.rs:311
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "分頁清單正在變更"
 
@@ -2443,7 +2461,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "已在 {ms} 毫秒內載入「{}」"
 
 #: src/fileio.rs:509
-#: src/main.rs:513
+#: src/main.rs:515
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "要開啟 {n} 個檔案嗎？"
@@ -2616,7 +2634,7 @@ msgstr "全選"
 
 #: src/findui.rs:412
 #: src/menus.rs:434
-#: src/menus.rs:552
+#: src/menus.rs:553
 msgid "Alles einklappen"
 msgstr "全部摺疊"
 
@@ -2663,7 +2681,7 @@ msgid "ganzes Wort"
 msgstr "全字"
 
 #: src/findui.rs:472
-#: src/menus.rs:648
+#: src/menus.rs:649
 msgid "Ergebnisse"
 msgstr "結果"
 
@@ -2709,7 +2727,7 @@ msgstr "搜尋模式"
 
 #: src/findui.rs:940
 #: src/markui.rs:81
-#: src/menus.rs:694
+#: src/menus.rs:695
 msgid "Erweitert (\\n, \\t, \\x…)"
 msgstr "延伸（\\n、\\t、\\x…）"
 
@@ -2725,14 +2743,14 @@ msgstr "搜尋子資料夾"
 #: src/findui.rs:944
 #: src/markui.rs:90
 #: src/menus.rs:364
-#: src/menus.rs:689
+#: src/menus.rs:690
 msgid "Groß-/Kleinschreibung beachten"
 msgstr "區分大小寫"
 
 #: src/findui.rs:945
 #: src/markui.rs:91
 #: src/menus.rs:364
-#: src/menus.rs:690
+#: src/menus.rs:691
 msgid "Nur ganze Wörter"
 msgstr "僅限全字"
 
@@ -2768,7 +2786,7 @@ msgstr "多個項目以「;」或空格分隔，「!」表示排除 – 例如 *
 
 #: src/findui.rs:971
 #: src/menus.rs:416
-#: src/panels.rs:35
+#: src/panels.rs:58
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "取代…"
@@ -2854,7 +2872,7 @@ msgstr " · {} 個發生錯誤：{}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:543
+#: src/panels.rs:583
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -2926,7 +2944,7 @@ msgstr "顯示 GNOME 設定檔的快速鍵"
 #: src/help.rs:175
 #: src/help.rs:181
 #: src/help.rs:187
-#: src/menus.rs:658
+#: src/menus.rs:659
 msgid "Hilfe"
 msgstr "說明"
 
@@ -2957,7 +2975,7 @@ msgstr "Kladde++ 從不永久刪除：「移至垃圾桶」只是移動，且每
 #: src/help.rs:17
 #: src/keymapui.rs:155
 #: src/macros.rs:528
-#: src/menus.rs:661
+#: src/menus.rs:662
 msgid "Tastenkürzel"
 msgstr "快速鍵"
 
@@ -2990,8 +3008,8 @@ msgid "Der Spalteneditor (Alt+C) fügt Text oder fortlaufende Zahlen (auch hexad
 msgstr "欄編輯器（Alt+C）會在矩形的每一行插入文字或連續數字（也可為十六進位，含前置零）。隱藏的行會被略過。"
 
 #: src/help.rs:17
-#: src/menus.rs:590
-#: src/menus.rs:594
+#: src/menus.rs:591
+#: src/menus.rs:595
 #: src/shortcuts.rs:15
 msgid "Vergleichen"
 msgstr "比較"
@@ -3357,15 +3375,15 @@ msgid "{} Byte"
 msgid_plural "{} Bytes"
 msgstr[0] "{} 位元組"
 
-#: src/hidelines.rs:51
+#: src/hidelines.rs:50
 msgid "Mindestens eine Zeile muss sichtbar bleiben"
 msgstr "至少必須保留一行可見"
 
-#: src/hidelines.rs:64
+#: src/hidelines.rs:63
 msgid "Nichts zum Ausblenden"
 msgstr "沒有可隱藏的內容"
 
-#: src/hidelines.rs:177
+#: src/hidelines.rs:178
 #, rust-format
 msgid "{} Zeile ausgeblendet – das Symbol am Rand blendet sie wieder ein"
 msgid_plural "{} Zeilen ausgeblendet – das Symbol am Rand blendet sie wieder ein"
@@ -3441,7 +3459,7 @@ msgid "Schlüssel oder Wert filtern"
 msgstr "篩選鍵或值"
 
 #: src/jsontree.rs:549
-#: src/menus.rs:651
+#: src/menus.rs:652
 #: src/shortcuts.rs:15
 msgid "JSON-Baum"
 msgstr "JSON 樹狀檢視"
@@ -3620,7 +3638,7 @@ msgid "Eigene Kürzel liegen als Schicht über dem gewählten Profil (Notepad++ 
 msgstr "自訂快速鍵是覆蓋在所選設定檔（Notepad++ 或 GNOME）之上的一層。保留的按鍵（剪貼簿、分頁列、Alt+數字、Ctrl+Q、F10 …）無法指定。"
 
 #: src/keymapui.rs:159
-#: src/shortcuts.rs:758
+#: src/shortcuts.rs:759
 msgid "Befehl suchen …"
 msgstr "搜尋指令…"
 
@@ -3971,7 +3989,7 @@ msgid "Aktuelles Makro"
 msgstr "目前的巨集"
 
 #: src/macros.rs:430
-#: src/menus.rs:618
+#: src/menus.rs:619
 #: src/runui.rs:611
 #: src/runui.rs:955
 msgid "Ausführen"
@@ -4154,69 +4172,69 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "已匯入 {n} 個巨集 – 並非全部採用"
 
-#: src/main.rs:232
+#: src/main.rs:234
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               顯示設定、工作階段、資料和翻譯所在的位置"
 
-#: src/main.rs:515
+#: src/main.rs:517
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "開啟(_O)"
 
-#: src/main.rs:650
+#: src/main.rs:652
 msgid "Einstellungen teilweise ungültig"
 msgstr "偏好設定部分無效"
 
-#: src/main.rs:653
+#: src/main.rs:655
 msgid "Einstellungen beschädigt"
 msgstr "偏好設定已損壞"
 
-#: src/main.rs:654
+#: src/main.rs:656
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "「不要覆寫」：本次工作階段的變更會存入獨立的檔案（settings.json.ungespeichert），不會遺失。"
 
-#: src/main.rs:655
+#: src/main.rs:657
 msgid "_Nicht überschreiben"
 msgstr "不要覆寫(_D)"
 
-#: src/main.rs:655
+#: src/main.rs:657
 msgid "Einstellungen neu _speichern"
 msgstr "再次儲存偏好設定(_A)"
 
-#: src/main.rs:1374
+#: src/main.rs:1376
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1746
+#: src/main.rs:1754
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ 已在使用此設定資料夾執行：這是額外視窗 – 工作階段、最近清單與設定保持不變"
 
-#: src/main.rs:1748
+#: src/main.rs:1756
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "額外的 Kladde++ 視窗：主視窗的工作階段、最近清單與設定保持不變"
 
-#: src/main.rs:442
+#: src/main.rs:444
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "使用者自訂語言「{n}」未匯入"
 
-#: src/main.rs:514
+#: src/main.rs:516
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "「-r」找到 {n} 個符合的檔案{note}。"
 
-#: src/main.rs:524
+#: src/main.rs:526
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "「-r」：搜尋已截斷{note}"
 
-#: src/main.rs:528
+#: src/main.rs:530
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "「-r」：沒有符合的檔案{note}"
 
-#: src/main.rs:668
+#: src/main.rs:670
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "本次工作階段的變更保存在「{}」中 – settings.json 保持不變。"
@@ -4619,7 +4637,7 @@ msgstr "開啟…"
 
 #: src/menus.rs:251
 #: src/menus.rs:424
-#: src/menus.rs:703
+#: src/menus.rs:704
 #: src/shortcuts.rs:15
 msgid "In Dateien suchen …"
 msgstr "在檔案中搜尋…"
@@ -4667,7 +4685,7 @@ msgid "Drucken …"
 msgstr "列印…"
 
 #: src/menus.rs:271
-#: src/menus.rs:639
+#: src/menus.rs:640
 #: src/shortcuts.rs:15
 msgid "Druckeinstellungen …"
 msgstr "列印設定 …"
@@ -4966,7 +4984,7 @@ msgid "Unnötige Leerzeichen und Zeilenenden entfernen"
 msgstr "移除不必要的空白與行尾"
 
 #: src/menus.rs:405
-#: src/menus.rs:777
+#: src/menus.rs:778
 #: src/shortcuts.rs:15
 msgid "Tabs in Leerzeichen umwandeln"
 msgstr "定位字元轉為空格"
@@ -5149,245 +5167,241 @@ msgid "Passende Tags hervorheben"
 msgstr "突顯成對的標籤"
 
 #: src/menus.rs:518
-#: src/menus.rs:646
+#: src/menus.rs:647
 #: src/shortcuts.rs:15
 msgid "Fenster …"
 msgstr "視窗…"
 
 #: src/menus.rs:519
-#: src/menus.rs:638
+#: src/menus.rs:639
 #: src/shortcuts.rs:15
 msgid "Stil-Konfigurator …"
 msgstr "樣式設定器 …"
 
-#: src/menus.rs:525
-msgid "Änderungsverlauf"
-msgstr "變更記錄"
-
-#: src/menus.rs:534
+#: src/menus.rs:535
 msgid "Zeilenenden anzeigen"
 msgstr "顯示行尾"
 
-#: src/menus.rs:535
+#: src/menus.rs:536
 #: src/shortcuts.rs:15
 msgid "Umbruchsymbol anzeigen"
 msgstr "顯示換行符號"
 
-#: src/menus.rs:536
+#: src/menus.rs:537
 msgid "Nicht druckbare Zeichen"
 msgstr "不可列印字元"
 
-#: src/menus.rs:542
-#: src/menus.rs:647
+#: src/menus.rs:543
+#: src/menus.rs:648
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:197
 msgid "In andere Ansicht verschieben"
 msgstr "移至另一個檢視"
 
-#: src/menus.rs:543
+#: src/menus.rs:544
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:197
 msgid "In andere Ansicht klonen"
 msgstr "複製到另一個檢視"
 
-#: src/menus.rs:544
-#: src/menus.rs:647
+#: src/menus.rs:545
+#: src/menus.rs:648
 #: src/shortcuts.rs:15
 msgid "Zur anderen Ansicht wechseln"
 msgstr "切換到另一個檢視"
 
-#: src/menus.rs:548
+#: src/menus.rs:549
 #: src/shortcuts.rs:15
 msgid "Überwachen (tail -f)"
 msgstr "監視（tail -f）"
 
-#: src/menus.rs:548
+#: src/menus.rs:549
 #: src/shortcuts.rs:15
 msgid "Zusammenfassung …"
 msgstr "摘要…"
 
-#: src/menus.rs:550
+#: src/menus.rs:551
 msgid "Block einklappen"
 msgstr "摺疊區塊"
 
-#: src/menus.rs:551
+#: src/menus.rs:552
 msgid "Block ausklappen"
 msgstr "展開區塊"
 
-#: src/menus.rs:553
+#: src/menus.rs:554
 msgid "Alles ausklappen"
 msgstr "全部展開"
 
-#: src/menus.rs:555
+#: src/menus.rs:556
 #: src/shortcuts.rs:15
 msgid "Zeilen ausblenden"
 msgstr "隱藏行"
 
-#: src/menus.rs:555
+#: src/menus.rs:556
 #: src/shortcuts.rs:15
 msgid "Ausgeblendete Zeilen einblenden"
 msgstr "顯示隱藏的行"
 
-#: src/menus.rs:558
+#: src/menus.rs:559
 #: src/shortcuts.rs:15
 msgid "Vergrößern"
 msgstr "放大"
 
-#: src/menus.rs:559
+#: src/menus.rs:560
 #: src/shortcuts.rs:15
 msgid "Verkleinern"
 msgstr "縮小"
 
-#: src/menus.rs:560
+#: src/menus.rs:561
 #: src/shortcuts.rs:15
 msgid "Originalgröße"
 msgstr "原始大小"
 
-#: src/menus.rs:561
+#: src/menus.rs:562
 #: src/shortcuts.rs:15
 msgid "Vollbild"
 msgstr "全螢幕"
 
-#: src/menus.rs:569
+#: src/menus.rs:570
 #: src/shortcuts.rs:15
 msgid "JSON prüfen"
 msgstr "檢查 JSON"
 
-#: src/menus.rs:570
+#: src/menus.rs:571
 msgid "XML prüfen"
 msgstr "檢查 XML"
 
-#: src/menus.rs:578
+#: src/menus.rs:579
 #: src/shortcuts.rs:15
 msgid "ASCII → Hex"
 msgstr "ASCII → 十六進位"
 
-#: src/menus.rs:579
+#: src/menus.rs:580
 #: src/shortcuts.rs:15
 msgid "Hex → ASCII"
 msgstr "十六進位 → ASCII"
 
-#: src/menus.rs:586
+#: src/menus.rs:587
 #: src/shortcuts.rs:15
 msgid "Prüfsummen von Dateien …"
 msgstr "檔案的總和檢查碼…"
 
-#: src/menus.rs:595
+#: src/menus.rs:596
 #: src/shortcuts.rs:15
 msgid "Vergleichen mit …"
 msgstr "比較對象…"
 
-#: src/menus.rs:609
+#: src/menus.rs:610
 #: src/shortcuts.rs:15
 msgid "Vergleich beenden"
 msgstr "結束比較"
 
-#: src/menus.rs:613
+#: src/menus.rs:614
 msgid "Groß/Klein ignorieren"
 msgstr "忽略大小寫"
 
-#: src/menus.rs:626
+#: src/menus.rs:627
 #: src/shortcuts.rs:15
 msgid "Sprache wählen …"
 msgstr "選擇語言…"
 
-#: src/menus.rs:628
+#: src/menus.rs:629
 #: src/shortcuts.rs:15
 msgid "Benutzerdefinierte Sprache definieren …"
 msgstr "定義使用者自訂語言 …"
 
-#: src/menus.rs:630
+#: src/menus.rs:631
 #: src/shortcuts.rs:15
 msgid "API-Liste für die Autovervollständigung importieren …"
 msgstr "匯入自動完成用的 API 清單…"
 
-#: src/menus.rs:637
+#: src/menus.rs:638
 msgid "Einstellungen …"
 msgstr "偏好設定…"
 
-#: src/menus.rs:638
+#: src/menus.rs:639
 #: src/shortcuts.rs:15
 #: src/stylecfg.rs:641
 msgid "Notepad++-Theme importieren …"
 msgstr "匯入 Notepad++ 佈景主題…"
 
-#: src/menus.rs:639
+#: src/menus.rs:640
 #: src/shortcuts.rs:15
 msgid "Kontextmenü anpassen …"
 msgstr "自訂右鍵選單 …"
 
-#: src/menus.rs:648
+#: src/menus.rs:649
 msgid "Ordner-Seitenleiste"
 msgstr "資料夾側邊欄"
 
-#: src/menus.rs:652
+#: src/menus.rs:653
 #: src/shortcuts.rs:15
 msgid "Projekt 1"
 msgstr "專案 1"
 
-#: src/menus.rs:653
+#: src/menus.rs:654
 #: src/shortcuts.rs:15
 msgid "Projekt 2"
 msgstr "專案 2"
 
-#: src/menus.rs:654
+#: src/menus.rs:655
 #: src/shortcuts.rs:15
 msgid "Projekt 3"
 msgstr "專案 3"
 
-#: src/menus.rs:662
-#: src/menus.rs:673
+#: src/menus.rs:663
+#: src/menus.rs:674
 #: src/shortcuts.rs:15
 msgid "Über Kladde++"
 msgstr "關於 Kladde++"
 
-#: src/menus.rs:691
+#: src/menus.rs:692
 msgid "Reguläre Ausdrücke"
 msgstr "正規表示式"
 
-#: src/menus.rs:692
+#: src/menus.rs:693
 msgid "„.“ findet Zeilenumbruch (reguläre Ausdrücke)"
 msgstr "「.」符合換行（正規表示式）"
 
-#: src/menus.rs:693
+#: src/menus.rs:694
 msgid "Am Ende von vorn beginnen"
 msgstr "循環搜尋"
 
-#: src/menus.rs:695
+#: src/menus.rs:696
 msgid "In Auswahl (Suchen, Zählen, Markieren, Ersetzen)"
 msgstr "在選取範圍內（尋找、計數、標記、取代）"
 
-#: src/menus.rs:701
+#: src/menus.rs:702
 msgid "Alle finden im Dokument"
 msgstr "在文件中全部尋找"
 
-#: src/menus.rs:702
+#: src/menus.rs:703
 msgid "Alle finden in allen Tabs"
 msgstr "在所有分頁中全部尋找"
 
-#: src/menus.rs:709
+#: src/menus.rs:710
 msgid "In allen Tabs ersetzen"
 msgstr "在所有分頁中取代"
 
-#: src/menus.rs:710
+#: src/menus.rs:711
 #: src/shortcuts.rs:15
 msgid "In Dateien ersetzen …"
 msgstr "在檔案中取代…"
 
-#: src/menus.rs:711
+#: src/menus.rs:712
 #: src/shortcuts.rs:15
 msgid "Letztes Ersetzen in Dateien rückgängig machen"
 msgstr "復原上次在檔案中取代"
 
-#: src/menus.rs:743
+#: src/menus.rs:744
 msgid "Speichern als"
 msgstr "另存新檔"
 
-#: src/menus.rs:744
+#: src/menus.rs:745
 msgid "Mit Kodierung neu laden"
 msgstr "以編碼重新載入"
 
-#: src/menus.rs:778
+#: src/menus.rs:779
 msgid "Leerzeichen in Tabs umwandeln"
 msgstr "空格轉為定位字元"
 
@@ -5430,11 +5444,11 @@ msgstr "結果視窗"
 msgid "Ansicht"
 msgstr "檢視"
 
-#: src/menus.rs:530
+#: src/menus.rs:531
 msgid "Symbol anzeigen"
 msgstr "顯示符號"
 
-#: src/menus.rs:566
+#: src/menus.rs:567
 #: src/shortcuts.rs:15
 msgid "Werkzeuge"
 msgstr "工具"
@@ -5524,106 +5538,106 @@ msgid "Stil 5 entfernen"
 msgstr "移除樣式 5"
 
 #: src/menus.rs:517
-#: src/menus.rs:646
+#: src/menus.rs:647
 #: src/shortcuts.rs:15
 msgid "Dokumentenliste"
 msgstr "文件清單"
 
-#: src/menus.rs:545
+#: src/menus.rs:546
 msgid "Ansichten untereinander"
 msgstr "檢視上下排列"
 
-#: src/menus.rs:547
+#: src/menus.rs:548
 #: src/shortcuts.rs:15
 msgid "Senkrechtes Scrollen synchronisieren"
 msgstr "同步垂直捲動"
 
-#: src/menus.rs:547
+#: src/menus.rs:548
 #: src/shortcuts.rs:15
 msgid "Waagerechtes Scrollen synchronisieren"
 msgstr "同步水平捲動"
 
-#: src/menus.rs:569
+#: src/menus.rs:570
 #: src/shortcuts.rs:15
 msgid "JSON formatieren"
 msgstr "格式化 JSON"
 
-#: src/menus.rs:569
+#: src/menus.rs:570
 #: src/shortcuts.rs:15
 msgid "JSON minimieren"
 msgstr "壓縮 JSON"
 
-#: src/menus.rs:570
+#: src/menus.rs:571
 #: src/shortcuts.rs:15
 msgid "XML formatieren"
 msgstr "格式化 XML"
 
-#: src/menus.rs:570
+#: src/menus.rs:571
 #: src/shortcuts.rs:15
 msgid "XML minimieren"
 msgstr "壓縮 XML"
 
-#: src/menus.rs:572
+#: src/menus.rs:573
 #: src/shortcuts.rs:15
 msgid "Base64 kodieren"
 msgstr "Base64 編碼"
 
-#: src/menus.rs:573
+#: src/menus.rs:574
 #: src/shortcuts.rs:15
 msgid "Base64 dekodieren"
 msgstr "Base64 解碼"
 
-#: src/menus.rs:574
+#: src/menus.rs:575
 #: src/shortcuts.rs:15
 msgid "Base64 kodieren (URL-sicher)"
 msgstr "Base64 編碼（URL 安全）"
 
-#: src/menus.rs:575
+#: src/menus.rs:576
 #: src/shortcuts.rs:15
 msgid "Base64 dekodieren (URL-sicher)"
 msgstr "Base64 解碼（URL 安全）"
 
-#: src/menus.rs:576
+#: src/menus.rs:577
 #: src/shortcuts.rs:15
 msgid "URL kodieren"
 msgstr "URL 編碼"
 
-#: src/menus.rs:577
+#: src/menus.rs:578
 #: src/shortcuts.rs:15
 msgid "URL dekodieren"
 msgstr "URL 解碼"
 
-#: src/menus.rs:582
+#: src/menus.rs:583
 msgid "MD5"
 msgstr "MD5"
 
-#: src/menus.rs:583
+#: src/menus.rs:584
 msgid "SHA-1"
 msgstr "SHA-1"
 
-#: src/menus.rs:584
+#: src/menus.rs:585
 msgid "SHA-256"
 msgstr "SHA-256"
 
-#: src/menus.rs:585
+#: src/menus.rs:586
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: src/menus.rs:596
+#: src/menus.rs:597
 #: src/shortcuts.rs:15
 msgid "Mit gespeicherter Version vergleichen"
 msgstr "與已儲存的版本比較"
 
-#: src/menus.rs:597
+#: src/menus.rs:598
 #: src/shortcuts.rs:15
 msgid "Mit letztem Commit vergleichen (git)"
 msgstr "與最後一次提交比較（git）"
 
-#: src/menus.rs:612
+#: src/menus.rs:613
 msgid "Leerraum ignorieren"
 msgstr "忽略空白"
 
-#: src/menus.rs:614
+#: src/menus.rs:615
 msgid "Zeilenenden ignorieren"
 msgstr "忽略行尾"
 
@@ -5849,166 +5863,165 @@ msgstr "伺服器回應狀態 {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ 佈景主題</description>\n"
 
-#: src/panels.rs:577
-#: src/panels.rs:605
-#: src/panels.rs:64
+#: src/panels.rs:101
+#: src/panels.rs:617
 msgid "Ersetzen fehlgeschlagen"
 msgstr "取代失敗"
 
-#: src/panels.rs:164
+#: src/panels.rs:204
 msgid "ÜB"
 msgstr "覆寫"
 
-#: src/panels.rs:329
+#: src/panels.rs:369
 msgid "\\0 (Nullzeichen) kann nicht gesucht werden"
 msgstr "無法搜尋 \\0（空字元）"
 
-#: src/panels.rs:330
+#: src/panels.rs:370
 msgid "\\0 nicht möglich"
 msgstr "無法使用 \\0"
 
-#: src/panels.rs:452
+#: src/panels.rs:492
 msgid "Interner Fehler beim Zählen"
 msgstr "計數時發生內部錯誤"
 
-#: src/panels.rs:498
+#: src/panels.rs:538
 msgid "Keine Treffer in der Auswahl"
 msgstr "選取範圍中沒有符合項目"
 
-#: src/panels.rs:525
+#: src/panels.rs:565
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:530
+#: src/panels.rs:570
 msgid "Keine Treffer"
 msgstr "沒有符合項目"
 
-#: src/panels.rs:555
-#: src/panels.rs:589
+#: src/panels.rs:595
+#: src/panels.rs:629
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "無法取代"
 
-#: src/panels.rs:646
+#: src/panels.rs:686
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "沒有最近開啟的檔案"
 
-#: src/panels.rs:651
+#: src/panels.rs:691
 msgid "Liste leeren"
 msgstr "清除清單"
 
-#: src/panels.rs:758
+#: src/panels.rs:800
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "使用「在選取範圍內」前請先選取一些文字"
 
-#: src/panels.rs:27
-#, rust-format
-msgid "Ersetzen in „{}“ …"
-msgstr "正在「{}」中取代 …"
-
-#: src/panels.rs:50
-#, rust-format
-msgid "Ersetzen … {} %"
-msgstr "正在取代 … {} %"
-
-#: src/panels.rs:98
-#, rust-format
-msgid "Die Datei hat {}-Zeilenenden, .editorconfig verlangt {}. Kladde++ ändert vorhandene Dateien nicht von sich aus; „Umwandeln“ stellt alle Zeilenenden um (ein Rückgängig-Schritt)."
-msgstr "檔案使用 {} 行尾，.editorconfig 要求 {}。Kladde++ 不會自行變更現有檔案；「轉換」會變更所有行尾（一個復原步驟）。"
-
-#: src/panels.rs:112
-#, rust-format
-msgid "Zeile {}, Spalte {}"
-msgstr "第 {} 行，第 {} 欄"
-
-#: src/panels.rs:116
-#, rust-format
-msgid "  ·  Auswahl: {chars} {in_lines}"
-msgstr "  ·  選取：{chars} {in_lines}"
-
-#: src/panels.rs:141
-#, rust-format
-msgid "{lines}  ·  {chars}{words}"
-msgstr "{lines}  ·  {chars}{words}"
-
-#: src/panels.rs:150
-#, rust-format
-msgid "{enc} (erkannt)"
-msgstr "{enc}（偵測）"
-
-#: src/panels.rs:151
-#, rust-format
-msgid "Zeichenkodierung – {enc} wurde automatisch erkannt (keine BOM, kein UTF-8)"
-msgstr "字元編碼 – 自動偵測為 {enc}（無 BOM，非 UTF-8）"
-
-#: src/panels.rs:159
-#, rust-format
-msgid "Leerzeichen: {}{}"
-msgstr "空格：{}{}"
-
-#: src/panels.rs:161
-#, rust-format
-msgid "Tabbreite: {}{}"
-msgstr "定位字元寬度：{}{}"
-
-#: src/panels.rs:484
-#, rust-format
-msgid "Ungültiger Ausdruck: {m}"
-msgstr "無效的運算式：{m}"
-
-#: src/panels.rs:504
-#, rust-format
-msgid "{} von {n} in der Auswahl"
-msgstr "選取範圍中的第 {} 個，共 {n} 個"
-
-#: src/panels.rs:515
-#, rust-format
-msgid "Mehr als {} Treffer"
-msgstr "超過 {} 個相符項目"
-
-#: src/panels.rs:541
-#, rust-format
-msgid "{pos} von {count}"
-msgstr "第 {pos} 個，共 {count} 個"
-
-#: src/panels.rs:604
+#: src/panels.rs:31
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "已在選取範圍中取代 {n} 個符合項目"
 
-#: src/panels.rs:21
+#: src/panels.rs:46
+#, rust-format
+msgid "Ersetzen in „{}“ …"
+msgstr "正在「{}」中取代 …"
+
+#: src/panels.rs:84
+#, rust-format
+msgid "Ersetzen … {} %"
+msgstr "正在取代 … {} %"
+
+#: src/panels.rs:138
+#, rust-format
+msgid "Die Datei hat {}-Zeilenenden, .editorconfig verlangt {}. Kladde++ ändert vorhandene Dateien nicht von sich aus; „Umwandeln“ stellt alle Zeilenenden um (ein Rückgängig-Schritt)."
+msgstr "檔案使用 {} 行尾，.editorconfig 要求 {}。Kladde++ 不會自行變更現有檔案；「轉換」會變更所有行尾（一個復原步驟）。"
+
+#: src/panels.rs:152
+#, rust-format
+msgid "Zeile {}, Spalte {}"
+msgstr "第 {} 行，第 {} 欄"
+
+#: src/panels.rs:156
+#, rust-format
+msgid "  ·  Auswahl: {chars} {in_lines}"
+msgstr "  ·  選取：{chars} {in_lines}"
+
+#: src/panels.rs:181
+#, rust-format
+msgid "{lines}  ·  {chars}{words}"
+msgstr "{lines}  ·  {chars}{words}"
+
+#: src/panels.rs:190
+#, rust-format
+msgid "{enc} (erkannt)"
+msgstr "{enc}（偵測）"
+
+#: src/panels.rs:191
+#, rust-format
+msgid "Zeichenkodierung – {enc} wurde automatisch erkannt (keine BOM, kein UTF-8)"
+msgstr "字元編碼 – 自動偵測為 {enc}（無 BOM，非 UTF-8）"
+
+#: src/panels.rs:199
+#, rust-format
+msgid "Leerzeichen: {}{}"
+msgstr "空格：{}{}"
+
+#: src/panels.rs:201
+#, rust-format
+msgid "Tabbreite: {}{}"
+msgstr "定位字元寬度：{}{}"
+
+#: src/panels.rs:524
+#, rust-format
+msgid "Ungültiger Ausdruck: {m}"
+msgstr "無效的運算式：{m}"
+
+#: src/panels.rs:544
+#, rust-format
+msgid "{} von {n} in der Auswahl"
+msgstr "選取範圍中的第 {} 個，共 {n} 個"
+
+#: src/panels.rs:555
+#, rust-format
+msgid "Mehr als {} Treffer"
+msgstr "超過 {} 個相符項目"
+
+#: src/panels.rs:581
+#, rust-format
+msgid "{pos} von {count}"
+msgstr "第 {pos} 個，共 {count} 個"
+
+#: src/panels.rs:35
 #, rust-format
 msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
 msgstr[0] "已取代 {total} 個符合項目"
 
-#: src/panels.rs:118
-#: src/panels.rs:144
+#: src/panels.rs:158
+#: src/panels.rs:184
 #, rust-format
 msgid "{} Zeichen"
 msgid_plural "{} Zeichen"
 msgstr[0] "{} 個字元"
 
-#: src/panels.rs:119
+#: src/panels.rs:159
 #, rust-format
 msgid "in {} Zeile"
 msgid_plural "in {} Zeilen"
 msgstr[0] "於 {} 行中"
 
-#: src/panels.rs:140
+#: src/panels.rs:180
 #, rust-format
 msgid "  ·  {n} Wort"
 msgid_plural "  ·  {n} Wörter"
 msgstr[0] "  ·  {n} 個單字"
 
-#: src/panels.rs:143
+#: src/panels.rs:183
 #, rust-format
 msgid "{} Zeile"
 msgid_plural "{} Zeilen"
 msgstr[0] "{} 行"
 
-#: src/panels.rs:505
+#: src/panels.rs:545
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -6936,19 +6949,19 @@ msgstr "授予（在終端機中執行）"
 msgid "Zurücknehmen"
 msgstr "撤銷"
 
-#: src/runui.rs:1006
+#: src/runui.rs:1009
 msgid "Ein Befehl läuft noch"
 msgstr "仍有指令正在執行"
 
-#: src/runui.rs:1007
+#: src/runui.rs:1010
 msgid "Beim Beenden wird er gestoppt (mit allen Programmen, die er gestartet hat)."
 msgstr "結束時會將其停止（連同它啟動的所有程式）。"
 
-#: src/runui.rs:1008
+#: src/runui.rs:1011
 msgid "_Stoppen und beenden"
 msgstr "停止並結束(_S)"
 
-#: src/runui.rs:1042
+#: src/runui.rs:1048
 msgid "wird gestoppt …"
 msgstr "正在停止…"
 
@@ -7117,136 +7130,136 @@ msgstr "無效的取代內容：{}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg}（自第 {line} 行）"
 
-#: src/settings.rs:309
+#: src/settings.rs:312
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "第 $(CURRENT_PRINTING_PAGE) 頁，共 $(TOTAL_PAGES) 頁"
 
-#: src/settings.rs:756
+#: src/settings.rs:759
 msgid "Einstellungen nicht gespeichert"
 msgstr "未儲存設定"
 
-#: src/settings.rs:543
+#: src/settings.rs:546
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "已調整超出允許範圍的值：{}。"
 
-#: src/settings.rs:634
+#: src/settings.rs:637
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " 原始檔案位於「{}」。"
 
-#: src/settings.rs:637
+#: src/settings.rs:640
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "偏好設定中的無效值（{}）已設為預設值；其他偏好設定保持不變。{kept}（{e}）"
 
-#: src/settings.rs:647
+#: src/settings.rs:650
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " 複本位於「{}」。"
 
-#: src/settings.rs:651
+#: src/settings.rs:654
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "偏好設定（settings.json）已損壞（{e}）。{kept} 正在使用備份「{g}」。只有在您同意時才會覆寫損壞的檔案。"
 
-#: src/settings.rs:655
+#: src/settings.rs:658
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "偏好設定（settings.json）已損壞（{e}）。{kept} 目前套用預設值；只有在您同意時才會覆寫損壞的檔案。"
 
-#: src/settings.rs:839
+#: src/settings.rs:842
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "工作階段檔案遺失；已還原備份「{g}」。"
 
-#: src/settings.rs:845
+#: src/settings.rs:848
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " 已保留為「{}」。"
 
-#: src/settings.rs:850
+#: src/settings.rs:853
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "工作階段檔案已損壞（{e}）。{kept} 已載入備份「{g}」。"
 
-#: src/settings.rs:854
+#: src/settings.rs:857
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "工作階段檔案已損壞（{e}）。{kept}"
 
-#: src/settings.rs:598
+#: src/settings.rs:601
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
 msgstr[0] "{k}（{dropped} 個項目）"
 
-#: src/shortcuts.rs:639
+#: src/shortcuts.rs:640
 msgid "Tastenkürzel (Notepad++-Profil)"
 msgstr "鍵盤快速鍵（Notepad++ 設定檔）"
 
-#: src/shortcuts.rs:639
+#: src/shortcuts.rs:640
 msgid "Tastenkürzel (GNOME-Profil)"
 msgstr "鍵盤快速鍵（GNOME 設定檔）"
 
-#: src/shortcuts.rs:693
+#: src/shortcuts.rs:694
 msgid "Überschreibmodus"
 msgstr "覆寫模式"
 
-#: src/shortcuts.rs:694
+#: src/shortcuts.rs:695
 msgid "Rechteck auswählen (Spaltenmodus)"
 msgstr "選取矩形（欄模式）"
 
-#: src/shortcuts.rs:701
+#: src/shortcuts.rs:702
 msgid "Beenden"
 msgstr "結束"
 
-#: src/shortcuts.rs:720
+#: src/shortcuts.rs:721
 msgid "Gespeicherte Befehle und Makros"
 msgstr "已儲存的指令與巨集"
 
-#: src/shortcuts.rs:724
+#: src/shortcuts.rs:725
 msgid "Tabs"
 msgstr "分頁"
 
-#: src/shortcuts.rs:725
+#: src/shortcuts.rs:726
 msgid "Nächster / vorheriger Tab"
 msgstr "下一個/上一個分頁"
 
-#: src/shortcuts.rs:725
+#: src/shortcuts.rs:726
 msgid "Tab verschieben"
 msgstr "移動分頁"
 
 #: src/shortcuts.rs:15
-#: src/shortcuts.rs:773
+#: src/shortcuts.rs:774
 msgid "Befehlspalette"
 msgstr "指令面板"
 
-#: src/shortcuts.rs:814
+#: src/shortcuts.rs:815
 msgid "Im Moment nicht verfügbar"
 msgstr "目前無法使用"
 
-#: src/shortcuts.rs:544
+#: src/shortcuts.rs:545
 #, rust-format
 msgid "Eigene Tastenkürzel entfernt (doppelt oder reserviert): {}"
 msgstr "已移除自訂鍵盤快速鍵（重複或保留）：{}"
 
-#: src/shortcuts.rs:713
+#: src/shortcuts.rs:714
 #, rust-format
 msgid "Befehl „{}“"
 msgstr "指令「{}」"
 
-#: src/shortcuts.rs:717
+#: src/shortcuts.rs:718
 #, rust-format
 msgid "Makro „{}“"
 msgstr "巨集「{}」"
 
-#: src/shortcuts.rs:784
+#: src/shortcuts.rs:785
 #, rust-format
 msgid "Tab · {place}"
 msgstr "分頁 · {place}"
 
-#: src/shortcuts.rs:787
+#: src/shortcuts.rs:788
 #, rust-format
 msgid "{} Tab {place}"
 msgstr "{} 分頁 {place}"
@@ -7563,6 +7576,10 @@ msgstr "傳統選單列開/關"
 #: src/shortcuts.rs:15
 msgid "Änderungsverlauf anzeigen"
 msgstr "顯示變更記錄"
+
+#: src/shortcuts.rs:15
+msgid "Lesezeichenspalte anzeigen"
+msgstr "顯示書籤邊欄"
 
 #: src/shortcuts.rs:15
 msgid "Parameterhinweis zeigen"
@@ -8140,51 +8157,51 @@ msgstr "橘色"
 msgid "Rosa"
 msgstr "粉紅色"
 
-#: src/tabs.rs:668
+#: src/tabs.rs:677
 msgid "Datei nicht erreichbar"
 msgstr "無法存取檔案"
 
-#: src/tabs.rs:670
+#: src/tabs.rs:679
 msgid "Ungespeicherte Änderungen"
 msgstr "未儲存的變更"
 
-#: src/tabs.rs:673
+#: src/tabs.rs:682
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "檔案已刪除或移動 – 文字現在只在編輯器中"
 
-#: src/tabs.rs:686
+#: src/tabs.rs:695
 msgid "Wird überwacht (tail -f)"
 msgstr "監視中（tail -f）"
 
-#: src/tabs.rs:688
+#: src/tabs.rs:697
 msgid "Schreibgeschützt"
 msgstr "唯讀"
 
-#: src/tabs.rs:712
+#: src/tabs.rs:721
 msgid "Noch nicht gespeichert"
 msgstr "尚未儲存"
 
-#: src/tabs.rs:701
+#: src/tabs.rs:710
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}，{l}"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:711
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:708
+#: src/tabs.rs:717
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "文字編輯器 – {label}"
 
-#: src/tabs.rs:729
+#: src/tabs.rs:738
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:765
+#: src/tabs.rs:774
 #, rust-format
 msgid "Neu {n}"
 msgstr "新文件 {n}"
@@ -9173,41 +9190,41 @@ msgstr "要移除「{name}」嗎？"
 msgid "Importiert: {}"
 msgstr "已匯入：{}"
 
-#: src/updates.rs:172
+#: src/updates.rs:174
 msgid "Eine neue Version von Kladde++ ist verfügbar"
 msgstr "Kladde++ 有新版本可用"
 
-#: src/updates.rs:173
+#: src/updates.rs:175
 msgid "_Aktualisieren"
 msgstr "更新(_U)"
 
-#: src/updates.rs:193
+#: src/updates.rs:195
 msgid "Kladde++ wird aktualisiert …"
 msgstr "正在更新 Kladde++ …"
 
-#: src/updates.rs:230
+#: src/updates.rs:232
 msgid "Kladde++ ist auf dem neuesten Stand"
 msgstr "Kladde++ 已是最新版本"
 
-#: src/updates.rs:237
+#: src/updates.rs:297
 msgid "Kladde++ wurde aktualisiert"
 msgstr "Kladde++ 已更新"
 
-#: src/updates.rs:238
+#: src/updates.rs:298
 msgid "_Neu starten"
 msgstr "重新啟動(_R)"
 
-#: src/updates.rs:224
+#: src/updates.rs:226
 #, rust-format
 msgid "Kladde++ wird aktualisiert … {} %"
 msgstr "正在更新 Kladde++ … {} %"
 
-#: src/updates.rs:261
+#: src/updates.rs:249
 #, rust-format
 msgid "Aktualisierung fehlgeschlagen: {}"
 msgstr "更新失敗：{}"
 
-#: src/views.rs:231
+#: src/views.rs:230
 #, rust-format
 msgid "Zweite Ansicht – {}"
 msgstr "第二個檢視 – {}"

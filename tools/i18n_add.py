@@ -25,7 +25,9 @@ ph = lambda s: sorted(re.findall(r"\{[^{}]*\}", s.replace("{{", "").replace("}}"
 for i, k in enumerate(miss):
     assert ph(k) == ph(tr[i]), (k, tr[i])
     en[k] = (tr[i], False)
+# (issue #51: the plural entries keep all their forms)
+forms = x.read_po("po/en.po", forms=True)
 with open("po/en.po", "w", encoding="utf-8") as f:
-    parts = [x.entry(k, en.get(k, ("", 0))[0], refs) for k, refs in found.items()]
+    parts = [x.entry(k, forms.get(k, ([], False))[0], refs, False, "en") if k in x.PLURALS else x.entry(k, en.get(k, ("", 0))[0], refs, False, "en") for k, refs in found.items()]
     f.write(x.header("en") + "\n" + "\n\n".join(parts) + "\n")
 print(len(tr), "added")

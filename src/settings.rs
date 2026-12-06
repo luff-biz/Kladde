@@ -27,6 +27,8 @@ pub struct Settings {
     pub show_map: bool,
     /// round 20: the change history bar in the margin
     pub show_change_history: bool,
+    /// issue #51: the bookmark column (Notepad++: Display bookmark)
+    pub show_bookmark_margin: bool,
     /// round 21: the classic menu bar (off by default)
     pub classic_menubar: bool,
     /// round 20: width of the text column in the distraction free mode (characters)
@@ -217,6 +219,7 @@ impl Default for Settings {
             show_whitespace: false,
             show_map: false,
             show_change_history: true,
+            show_bookmark_margin: true,
             classic_menubar: false,
             df_width: 90,
             show_margin: false,

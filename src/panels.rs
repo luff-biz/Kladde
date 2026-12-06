@@ -701,6 +701,8 @@ impl Editor {
             ("wrap", s.wrap),
             ("show-whitespace", s.show_whitespace),
             ("line-numbers", s.show_line_numbers),
+            ("change-history", s.show_change_history),
+            ("bookmark-margin", s.show_bookmark_margin),
             ("highlight-line", s.highlight_line),
             ("show-margin", s.show_margin),
             ("show-map", s.show_map),

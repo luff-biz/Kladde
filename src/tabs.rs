@@ -31,7 +31,6 @@ impl Editor {
         let (numbers, _) = crate::folding::attach_gutter(&doc, &doc.view, true);
         *doc.line_numbers.borrow_mut() = Some(numbers);
         crate::changehist::attach(&doc);
-        crate::hidelines::attach_marker(&doc, &doc.view);
         crate::hidelines::attach_guard(&doc);
         crate::editorconfig_ui::attach_eol_follow(&doc);
         crate::marks::attach_smart_highlight(&doc);
@@ -278,6 +277,7 @@ impl Editor {
         });
         let _ = self.attach_view_controllers(&doc, &doc.view);
         doc.view.set_show_line_marks(true);
+        crate::folding::show_builtin_marks(&doc.view, false);
 
         // file changed on disk
         let ed = Rc::downgrade(self);
@@ -597,6 +597,14 @@ impl Editor {
         }
         doc.map.set_visible(s.show_map);
         crate::changehist::set_shown(s.show_change_history);
+        // issue #51: the columns that are switched off leave the gutter
+        crate::folding::set_bookmark_margin(s.show_bookmark_margin);
+        crate::folding::sync_marks_column(doc);
+        for v in &views {
+            for w in crate::folding::gutter_parts(v, crate::changehist::BAR_CLASS) {
+                w.set_visible(s.show_change_history);
+            }
+        }
         // round 20: the language's functions/keywords and the settings of the completion
         crate::acui::configure(crate::acui::Config { min_chars: s.ac_min_chars.max(1), mode: s.ac_mode.min(2), ignore_case: s.ac_ignore_case, calltips: s.calltips });
         for v in &views {

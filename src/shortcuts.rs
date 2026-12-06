@@ -235,6 +235,7 @@ pub const ACTIONS: &[(&str, &str, &str)] = &[
     ("help", "Hilfe", "Hilfe"),
     ("complete-path", "Pfad vervollständigen", "Bearbeiten"),
     ("change-history", "Änderungsverlauf anzeigen", "Ansicht"),
+    ("bookmark-margin", "Lesezeichenspalte anzeigen", "Ansicht"),
     ("hide-lines", "Zeilen ausblenden", "Ansicht"),
     ("distraction-free", "Ablenkungsfreier Modus", "Ansicht"),
     ("show-all-lines", "Ausgeblendete Zeilen einblenden", "Ansicht"),

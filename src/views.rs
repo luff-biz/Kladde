@@ -214,7 +214,6 @@ impl Editor {
                 crate::changehist::attach_bar(doc, &second);
                 crate::links::attach_view(self, &second);
                 crate::wordchars::attach_view(&second);
-                crate::hidelines::attach_marker(doc, &second);
                 second.set_smart_backspace(true);
                 second.set_smart_home_end(sourceview5::SmartHomeEndType::Before);
                 second.set_indent_on_tab(true);
@@ -222,6 +221,7 @@ impl Editor {
                 second.set_top_margin(6);
                 second.set_bottom_margin(120);
                 second.set_show_line_marks(true);
+                crate::folding::show_builtin_marks(&second, crate::compareui::comparing(doc));
                 // the buffer watch of this view goes when it closes (and comes back)
                 let handlers = self.attach_view_controllers(doc, &second);
                 doc.clone_handlers.borrow_mut().extend(handlers);

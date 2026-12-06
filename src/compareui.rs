@@ -330,6 +330,8 @@ pub fn start(ed: &Rc<Editor>, a: &Rc<Document>, b: &Rc<Document>, temp_b: bool) 
             // rows must match line by line: no soft wrapping while comparing
             v.set_wrap_mode(gtk::WrapMode::None);
             v.set_show_line_marks(true);
+            // (issue #51: GtkSourceView's mark column only while comparing)
+            crate::folding::show_builtin_marks(&v, true);
             mark_attributes(&v);
         }
     }
@@ -540,6 +542,7 @@ pub fn end(ed: &Rc<Editor>) {
     clear_decorations(&st.b);
     for (v, w) in st.wrap_before {
         v.set_wrap_mode(w);
+        crate::folding::show_builtin_marks(&v, false);
     }
     if let Some(p) = st.bar.parent().and_downcast::<gtk::Box>() {
         p.remove(&st.bar);
@@ -549,6 +552,11 @@ pub fn end(ed: &Rc<Editor>) {
         st.b.buffer.set_modified(false);
         ed.close_doc(&st.b);
     }
+}
+
+/// Issue #51: whether `d` is in the running comparison.
+pub fn comparing(d: &Document) -> bool {
+    STATE.with(|s| s.borrow().as_ref().is_some_and(|st| st.a.id == d.id || st.b.id == d.id))
 }
 
 /// A compared document was closed: the comparison ends.

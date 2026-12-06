@@ -407,6 +407,7 @@ pub fn install(ed: &Rc<Editor>) {
     }
     act(ed, "complete-path", |ed| crate::acui::complete_path(ed));
     toggle(ed, "change-history", |s| s.show_change_history, |s, v| s.show_change_history = v);
+    toggle(ed, "bookmark-margin", |s| s.show_bookmark_margin, |s, v| s.show_bookmark_margin = v);
     act(ed, "hide-lines", |ed| crate::hidelines::hide_selection(ed));
     act(ed, "distraction-free", |ed| crate::distraction::toggle(ed));
     act(ed, "show-all-lines", |ed| {

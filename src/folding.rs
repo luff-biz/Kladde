@@ -1117,15 +1117,29 @@ mod tests {
 pub fn watch_number_width(doc: &Rc<Document>, numbers: &sourceview5::GutterRendererText) -> glib::SignalHandlerId {
     let nr = numbers.downgrade();
     let digits = Rc::new(std::cell::Cell::new(0usize));
-    let resize = move |d: &Document| {
+    let resize = Rc::new(move |d: &Document| {
         let Some(nr) = nr.upgrade() else { return };
         let n = (d.buffer.line_count().max(1) as f64).log10() as usize + 1;
-        if digits.replace(n) != n {
+        if digits.get() != n {
             let (w, _) = sourceview5::prelude::GutterRendererTextExt::measure(&nr, &"0".repeat(n.max(2)));
-            nr.set_width_request(w + 12);
+            // issue #51: the digits and NUMBER_PAD on each side (was 6 + 6)
+            nr.set_width_request(w + 2 * NUMBER_PAD);
+            // (not measurable yet – a column of a view not shown yet: again
+            // when it is mapped)
+            if w > 0 {
+                digits.set(n);
+            }
         }
-    };
+    });
     resize(doc);
+    // issue #51: the second view's column (F8) is made before it can measure –
+    // it kept 8 px until the number of digits changed
+    let (r2, d3) = (resize.clone(), Rc::downgrade(doc));
+    numbers.connect_map(move |_| {
+        if let Some(d) = d3.upgrade() {
+            r2(&d);
+        }
+    });
     let d2 = Rc::downgrade(doc);
     doc.buffer.connect_changed(move |_| {
         if let Some(d) = d2.upgrade() {
@@ -1149,7 +1163,7 @@ pub fn attach_gutter(
 
     let numbers = crate::kview::new_text_renderer();
     numbers.set_xalign(1.0);
-    numbers.set_xpad(6);
+    numbers.set_xpad(NUMBER_PAD);
     numbers.add_css_class("kladde-line-numbers");
     let handler = watch_number_width(doc, &numbers);
     let d = Rc::downgrade(doc);
@@ -1167,26 +1181,103 @@ pub fn attach_gutter(
     gutter.insert(&numbers, -30);
 
     if with_bookmarks {
+        // issue #51: ONE column for bookmarks and the markers of hidden lines
+        // (before, the hidden lines had a 16 px column of their own that was
+        // empty almost always); without the bookmark column (setting) it shows
+        // only while lines are hidden
         let marks = crate::kview::new_pixbuf_renderer();
-        marks.set_width_request(18);
+        marks.set_width_request(MARKS_WIDTH);
+        marks.add_css_class(MARKS_CLASS);
         let d = Rc::downgrade(doc);
         marks.connect_query_data(move |r, _, line| {
             let Some(d) = d.upgrade() else { return };
             let line = line as i32;
-            let on = !d.is_line_hidden(line) && !d.buffer.source_marks_at_line(line, Some("bookmark")).is_empty();
-            r.set_icon_name(if on { Some("user-bookmarks-symbolic") } else { None });
+            let icon = if !d.hidden_lines.borrow().is_empty() && d.hidden_marker_line(line) {
+                Some("view-reveal-symbolic")
+            } else if !d.is_line_hidden(line) && !d.buffer.source_marks_at_line(line, Some("bookmark")).is_empty() {
+                Some("user-bookmarks-symbolic")
+            } else {
+                None
+            };
+            r.set_icon_name(icon);
         });
         marks.connect_query_activatable(|_, _, _| true);
         let d = Rc::downgrade(doc);
         marks.connect_activate(move |r, iter, _, button, _, n| {
             if button == 1 && n == 1 {
                 if let Some(d) = d.upgrade() {
-                    d.toggle_bookmark(iter.line());
+                    // the marker of a hidden block shows it; elsewhere a bookmark
+                    if !(!d.hidden_lines.borrow().is_empty() && d.hidden_marker_line(iter.line()) && d.reveal_hidden_at(iter.line())) {
+                        d.toggle_bookmark(iter.line());
+                    }
                     r.queue_draw();
                 }
             }
         });
+        marks.set_visible(marks_column_shown(doc));
         gutter.insert(&marks, -20);
     }
     (numbers, handler)
+}
+
+/// Issue #51: the space on each side of the line numbers (logical pixels).
+pub const NUMBER_PAD: i32 = 4;
+/// Issue #51: the column of bookmarks and hidden-line markers.
+pub const MARKS_WIDTH: i32 = 16;
+pub const MARKS_CLASS: &str = "kladde-marks-column";
+
+thread_local! {
+    /// Issue #51: the setting "Lesezeichenspalte" (Notepad++: Display bookmark)
+    static BOOKMARK_MARGIN: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
+}
+
+/// Issue #51: the bookmark column on or off (configure_view).
+pub fn set_bookmark_margin(on: bool) {
+    BOOKMARK_MARGIN.with(|b| b.set(on));
+}
+
+/// Whether the column of `doc` shows: switched on, or lines are hidden (their
+/// marker needs it).
+pub fn marks_column_shown(doc: &Document) -> bool {
+    BOOKMARK_MARGIN.with(|b| b.get()) || !doc.hidden_lines.borrow().is_empty()
+}
+
+/// Issue #51: the gutter renderers of `view` with the CSS class `class`.
+pub fn gutter_parts(view: &sourceview5::View, class: &str) -> Vec<gtk::Widget> {
+    let gutter = sourceview5::prelude::ViewExt::gutter(view, gtk::TextWindowType::Left);
+    let mut out = Vec::new();
+    let mut c = gutter.first_child();
+    while let Some(w) = c {
+        if w.has_css_class(class) {
+            out.push(w.clone());
+        }
+        c = w.next_sibling();
+    }
+    out
+}
+
+/// Issue #51: GtkSourceView's own mark column (18 px). Kladde++ draws
+/// bookmarks in its own column (hidden lines leave it empty); GtkSourceView's
+/// is needed only for the symbols of a comparison (compareui). Before, it was
+/// always there – empty, or with every bookmark a second time. ("show line
+/// marks" stays on: the coloured line backgrounds of the marks need it.)
+pub fn show_builtin_marks(view: &sourceview5::View, on: bool) {
+    let gutter = sourceview5::prelude::ViewExt::gutter(view, gtk::TextWindowType::Left);
+    let mut c = gutter.first_child();
+    while let Some(w) = c {
+        if w.type_().name() == "GtkSourceGutterRendererMarks" {
+            w.set_visible(on);
+        }
+        c = w.next_sibling();
+    }
+}
+
+/// Issue #51: the bookmark column of every view of `doc` shown or not.
+pub fn sync_marks_column(doc: &Document) {
+    let on = marks_column_shown(doc);
+    for v in doc.views() {
+        for w in gutter_parts(&v, MARKS_CLASS) {
+            w.set_visible(on);
+        }
+    }
 }

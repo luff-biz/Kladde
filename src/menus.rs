@@ -523,6 +523,7 @@ pub fn main_menu(profile: u32) -> gio::Menu {
                 (crate::i18n::t("Randlinie anzeigen"), "win.show-margin"),
                 (crate::i18n::t("Übersichtskarte"), "win.show-map"),
                 (crate::i18n::t("Änderungsverlauf"), "win.change-history"),
+                (crate::i18n::t("Lesezeichenspalte"), "win.bookmark-margin"),
             ]),
             {
                 // Paket G: Ansicht → Symbol anzeigen

@@ -13,7 +13,6 @@ use std::rc::Rc;
 
 use gtk::glib;
 use gtk::prelude::*;
-use sourceview5::prelude::*;
 
 use crate::document::Document;
 
@@ -144,6 +143,8 @@ impl Document {
 
     fn refresh_hidden_lines(&self) {
         self.apply_hidden_tags();
+        // issue #51: without the bookmark column it shows while lines are hidden
+        crate::folding::sync_marks_column(self);
         for v in self.views() {
             sourceview5::prelude::ViewExt::gutter(&v, gtk::TextWindowType::Left).queue_draw();
         }
@@ -181,29 +182,8 @@ pub fn hide_selection(ed: &Rc<crate::editor::Editor>) {
     }
 }
 
-/// The marker column: a "show" symbol next to each hidden block; a click shows it.
-pub fn attach_marker(doc: &Rc<Document>, view: &sourceview5::View) {
-    let r = crate::kview::new_pixbuf_renderer();
-    r.set_width_request(16);
-    let d = Rc::downgrade(doc);
-    r.connect_query_data(move |r, _, line| {
-        let Some(d) = d.upgrade() else { return };
-        let on = !d.hidden_lines.borrow().is_empty() && d.hidden_marker_line(line as i32);
-        r.set_icon_name(if on { Some("view-reveal-symbolic") } else { None });
-    });
-    let d = Rc::downgrade(doc);
-    r.connect_query_activatable(move |_, iter, _| d.upgrade().is_some_and(|d| !d.hidden_lines.borrow().is_empty() && d.hidden_marker_line(iter.line())));
-    let d = Rc::downgrade(doc);
-    r.connect_activate(move |r, iter, _, button, _, _| {
-        if button == 1 {
-            if let Some(d) = d.upgrade() {
-                d.reveal_hidden_at(iter.line());
-                r.queue_draw();
-            }
-        }
-    });
-    sourceview5::prelude::ViewExt::gutter(view, gtk::TextWindowType::Left).insert(&r, 45);
-}
+// (issue #51: the "show" symbol of a hidden block is in the bookmark column –
+// folding::attach_gutter; the column of its own is gone)
 
 /// The view moved into a hidden block (e.g. by a replacement): show it.
 pub fn reveal_line(d: &Document, line: i32) {

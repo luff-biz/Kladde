@@ -36,8 +36,17 @@ def ph(s):
 
 
 def write(lang, cat):
+    # (issue #51: the plural entries keep all their forms – before, an import
+    # wrote them back empty)
+    forms = x.read_po(f"po/{lang}.po", forms=True)
     with open(f"po/{lang}.po", "w", encoding="utf-8") as f:
-        parts = [x.entry(k, cat.get(k, ("", False))[0], refs) for k, refs in found.items()]
+        parts = []
+        for k, refs in found.items():
+            if k in x.PLURALS:
+                fl, fz = forms.get(k, ([], False))
+                parts.append(x.entry(k, fl, refs, fz, lang))
+            else:
+                parts.append(x.entry(k, cat.get(k, ("", False))[0], refs, False, lang))
         f.write(x.header(lang) + "\n" + "\n\n".join(parts) + "\n")
 
 
@@ -77,9 +86,10 @@ if cmd == "import":
                 continue
             cat[k] = (t, False)
             n += 1
-    # the long help paragraphs: English
+    # the long help paragraphs: English – where there is no translation yet
+    # (issue #51: before, an import replaced translated ones with English)
     for k in keys:
-        if long_help(k):
+        if long_help(k) and not cat.get(k, ("", 0))[0]:
             cat[k] = (en.get(k, ("", 0))[0], False)
     write(lang, cat)
     miss = sum(1 for k in keys if not cat.get(k, ("", 0))[0])

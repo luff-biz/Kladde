@@ -96,6 +96,15 @@ pub fn preferences_at(ed: &Rc<Editor>, page_name: Option<&str>) {
 
     let view = adw::PreferencesGroup::builder().title(crate::i18n::t("Anzeige")).build();
     view.add(&switch_row(ed, crate::i18n::t("Zeilennummern"), "", |s| s.show_line_numbers, |s, v| s.show_line_numbers = v));
+    // issue #51: the columns of the left margin like Notepad++ (Einstellungen → Ränder)
+    view.add(&switch_row(
+        ed,
+        crate::i18n::t("Lesezeichenspalte"),
+        crate::i18n::t("Ein Klick setzt oder entfernt ein Lesezeichen; ausgeblendete Zeilen zeigen ihr Symbol auch ohne sie"),
+        |s| s.show_bookmark_margin,
+        |s, v| s.show_bookmark_margin = v,
+    ));
+    view.add(&switch_row(ed, crate::i18n::t("Änderungsverlauf"), crate::i18n::t("Farbiger Strich neben geänderten Zeilen"), |s| s.show_change_history, |s, v| s.show_change_history = v));
     view.add(&switch_row(ed, crate::i18n::t("Aktuelle Zeile hervorheben"), "", |s| s.highlight_line, |s, v| s.highlight_line = v));
     view.add(&switch_row(ed, crate::i18n::t("Zeilenumbruch"), crate::i18n::t("Lange Zeilen am Fensterrand umbrechen"), |s| s.wrap, |s, v| s.wrap = v));
     view.add(&switch_row(ed, crate::i18n::t("Leerzeichen und Tabs anzeigen"), "", |s| s.show_whitespace, |s, v| s.show_whitespace = v));

@@ -641,12 +641,17 @@ glib::wrapper! {
         @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget;
 }
 
+pub const BAR_CLASS: &str = "kladde-change-bar";
+
 /// The bar for `view` of `doc` (both views of a document get one).
 pub fn attach_bar(doc: &Rc<Document>, view: &sourceview5::View) {
     use gtk::subclass::prelude::ObjectSubclassIsExt;
     let r: ChangeBar = glib::Object::new();
     *r.imp().doc.borrow_mut() = Rc::downgrade(doc);
     r.set_width_request(6);
+    // issue #51: hidden with the setting off (the gutter gets narrower)
+    r.add_css_class(BAR_CLASS);
+    r.set_visible(shown());
     r.set_tooltip_text(Some(crate::i18n::t("Änderungsverlauf: orange geändert, grün gespeichert, gelbgrün auf Gespeichertes zurückgenommen, blau auf Original zurückgenommen")));
     sourceview5::prelude::ViewExt::gutter(view, gtk::TextWindowType::Left).insert(&r, 40);
 }
