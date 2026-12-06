@@ -57,7 +57,7 @@ thread_local! {
 }
 
 /// The longest pause of the main loop since `reset` (a 10 ms timer notes the gaps).
-fn watch_pauses() {
+pub(crate) fn watch_pauses() {
     if WATCHING.with(|w| w.replace(true)) {
         return;
     }
@@ -74,18 +74,18 @@ fn watch_pauses() {
     });
 }
 
-fn reset() {
+pub(crate) fn reset() {
     TICK.with(|t| t.set(Some(Instant::now())));
     GAP.with(|g| g.set(Duration::ZERO));
     T0.with(|t| t.set(Some(Instant::now())));
     RSS0.with(|r| r.set(rss_mb()));
 }
 
-fn gap_ms() -> u128 {
+pub(crate) fn gap_ms() -> u128 {
     GAP.with(|g| g.get().as_millis())
 }
 
-fn el() -> f64 {
+pub(crate) fn el() -> f64 {
     T0.with(|t| t.get().map(|t| t.elapsed().as_secs_f64()).unwrap_or(0.0))
 }
 
@@ -97,7 +97,7 @@ fn grown() -> i64 {
     rss_mb() as i64 - RSS0.with(|r| r.get()) as i64
 }
 
-fn bar(ed: &Rc<Editor>, text: &str, regex: bool) {
+pub(crate) fn bar(ed: &Rc<Editor>, text: &str, regex: bool) {
     let st = &ed.search_settings;
     st.set_case_sensitive(true);
     st.set_at_word_boundaries(false);
@@ -109,7 +109,7 @@ fn bar(ed: &Rc<Editor>, text: &str, regex: bool) {
 }
 
 /// A file of about `mb` MB with the lines of the audit.
-fn make_file(name: &str, mb: usize) -> std::path::PathBuf {
+pub(crate) fn make_file(name: &str, mb: usize) -> std::path::PathBuf {
     let p = crate::checks18::dir().join(name);
     use std::io::Write;
     let mut f = std::io::BufWriter::new(std::fs::File::create(&p).unwrap());
@@ -123,7 +123,7 @@ fn make_file(name: &str, mb: usize) -> std::path::PathBuf {
     p
 }
 
-fn open_big(ed: &Rc<Editor>, key: &'static str, p: &std::path::Path) -> W {
+pub(crate) fn open_big(ed: &Rc<Editor>, key: &'static str, p: &std::path::Path) -> W {
     ed.open_file(gio::File::for_path(p), move |r| match r {
         Ok(d) => put(key, &d),
         Err(e) => eprintln!("kladde-r41: open {key} ERR {e}"),
@@ -258,7 +258,7 @@ fn insel() -> VecDeque<S> {
     s
 }
 
-fn close_dialogs(ed: &Editor) {
+pub(crate) fn close_dialogs(ed: &Editor) {
     while let Some(d) = ed.window.visible_dialog() {
         d.force_close();
     }

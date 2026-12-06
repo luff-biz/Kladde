@@ -14,6 +14,13 @@ use crate::editor::Editor;
 /// Selections up to this size are counted right away.
 const SMALL_SELECTION: i32 = 50_000;
 
+thread_local! {
+    /// Issue #48: the last place of a match counted in the background (key, place)
+    static POSITION: std::cell::RefCell<Option<(String, i32)>> = const { std::cell::RefCell::new(None) };
+    /// … and the key being counted now
+    static POSITION_PENDING: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
+}
+
 /// Issue #34: "Alle ersetzen" in `docs`, one after the other (a big document
 /// with progress in the search bar and a message with "Abbrechen").
 /// Issue #43: `range` – "In Auswahl" (char offsets in the one document).
@@ -422,6 +429,10 @@ impl Editor {
         // round 20: with folded or hidden lines GtkSourceView's plain search skips
         // the invisible text – then the engine of "Alle finden" looks (like Notepad++)
         let hidden_text = !d.folds.borrow().is_empty() || !d.hidden_lines.borrow().is_empty();
+        // issue #48: in a big document GtkSourceView's search looks through the
+        // whole text first when the cursor is near its end (2.7 s for a regular
+        // expression in 50 MB, the window held) – Kladde++'s engine looks from the cursor
+        let big = d.buffer.char_count() >= crate::docreplace::BIG_TEXT;
         // Paket F: "In Auswahl" – only inside the remembered range (it stays while searching)
         let in_sel = self.search_range(&d);
         // Paket F: extra word characters and "nur ganze Wörter": Kladde++'s own engine
@@ -432,10 +443,10 @@ impl Editor {
                 Ok(Some((s, e))) => Some((d.buffer.iter_at_offset(s), d.buffer.iter_at_offset(e), false)),
                 _ => None,
             }
-        } else if hidden_text || own_words {
+        } else if hidden_text || own_words || big {
             let from = if forward { if incremental { start.offset() } else { end.offset() } } else { start.offset() };
             let wrap = self.search_settings.wraps_around();
-            match crate::docreplace::next_match(&d.text(), &self.bar_query(), from, forward, wrap) {
+            match crate::docreplace::next_match_doc(&d, &self.bar_query(), from, forward, wrap) {
                 Ok(Some((s, e))) => Some((d.buffer.iter_at_offset(s), d.buffer.iter_at_offset(e), false)),
                 _ => None,
             }
@@ -499,6 +510,43 @@ impl Editor {
             });
         });
         None
+    }
+
+    /// Issue #48: the place of the selected match among all of the search bar
+    /// (big documents) – from the last count for the same text, search and
+    /// selection, else -1 while a worker thread counts (then the search bar is
+    /// updated).
+    fn background_position(&self, d: &Rc<Document>, sel: (i32, i32)) -> i32 {
+        let q = self.bar_query();
+        let key = format!("{}\u{1}{}\u{1}{:?}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}", d.id, d.edits.get(), q.mode, q.case_sensitive, q.whole_word, q.dot_all, sel.0, sel.1) + "\u{1}" + &q.text;
+        let known = POSITION.with(|p| p.borrow().as_ref().filter(|(k, _)| *k == key).map(|(_, v)| *v));
+        if let Some(v) = known {
+            return v;
+        }
+        let pending = POSITION_PENDING.with(|p| p.borrow().as_deref() == Some(key.as_str()));
+        if pending || d.replacing.get() || d.bulk.get() {
+            return -1;
+        }
+        POSITION_PENDING.with(|p| *p.borrow_mut() = Some(key.clone()));
+        let text = d.text();
+        let me = self.me.borrow().clone();
+        glib::spawn_future_local(async move {
+            let r = gio::spawn_blocking(move || crate::docreplace::match_position(&text, &q, sel)).await;
+            let v = match r {
+                Ok(Ok(n)) => n as i32,
+                _ => 0,
+            };
+            let still = POSITION_PENDING.with(|p| p.borrow().as_deref() == Some(key.as_str()));
+            if !still {
+                return;
+            }
+            POSITION_PENDING.with(|p| *p.borrow_mut() = None);
+            POSITION.with(|p| *p.borrow_mut() = Some((key, v)));
+            if let Some(ed) = me.upgrade() {
+                ed.update_search_info();
+            }
+        });
+        -1
     }
 
     pub fn update_search_info(&self) {
@@ -572,11 +620,12 @@ impl Editor {
             return;
         }
         self.search_entry.remove_css_class("error");
-        let pos = d
-            .buffer
-            .selection_bounds()
-            .map(|(s, e)| d.search.occurrence_position(&s, &e))
-            .unwrap_or(-1);
+        let pos = if d.buffer.char_count() >= crate::docreplace::BIG_TEXT {
+            // issue #48: counted in a worker thread
+            d.buffer.selection_bounds().map(|(s, e)| self.background_position(&d, (s.offset(), e.offset()))).unwrap_or(-1)
+        } else {
+            d.buffer.selection_bounds().map(|(s, e)| d.search.occurrence_position(&s, &e)).unwrap_or(-1)
+        };
         if pos > 0 {
             self.search_info.set_label(&crate::tr!("{pos} von {count}"));
         } else {

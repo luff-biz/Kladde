@@ -27,6 +27,7 @@ pub fn round42_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r42: part {part}");
     let s: VecDeque<S> = match part.as_str() {
         "gutter51" => gutter51(),
+        "end48" => end48(),
         _ => VecDeque::new(),
     };
     go(
@@ -186,6 +187,123 @@ fn gutter51() -> VecDeque<S> {
         let same = second.as_ref().is_some_and(|(w, _)| *w == main);
         check("51-second-view-has-the-same-margin", same, format!("main {main} px, second {:?}", second));
         W::Ms(300)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #47, #48 cancelled replacements
+
+use crate::checks41::{bar, close_dialogs, el, gap_ms, make_file, open_big, reset, watch_pauses};
+
+thread_local! {
+    static BASE: RefCell<String> = const { RefCell::new(String::new()) };
+    static START_GAP: Cell<u128> = const { Cell::new(0) };
+}
+
+fn same_as_base(d: &crate::document::Document) -> bool {
+    BASE.with(|b| d.text() == *b.borrow())
+}
+
+/// A user step of its own: `text` at the start (or the end).
+fn typed(d: &crate::document::Document, text: &str, at_end: bool) {
+    d.buffer.begin_user_action();
+    let mut it = if at_end { d.buffer.end_iter() } else { d.buffer.start_iter() };
+    d.buffer.insert(&mut it, text);
+    d.buffer.end_user_action();
+}
+
+/// "Alle ersetzen" (regex "Zeile (\d+)" → "L$1") until pieces of it are in, then "Abbrechen".
+fn cancelled_replacement(s: &mut VecDeque<S>, tag: &'static str) {
+    s.push_back(Box::new(move |ed| {
+        close_dialogs(ed);
+        ed.show_search(true);
+        ed.actions.change_action_state("search-in-selection", &false.to_variant());
+        bar(ed, "Zeile (\\d+)", true);
+        ed.replace_entry.set_text("L$1");
+        reset();
+        ed.replace_all(false);
+        let ed = ed.clone();
+        W::Until(
+            Box::new(move || {
+                let l = ed.search_info.label();
+                let pct: u32 = std::env::var("R42_CANCEL_PCT").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
+                let at = l.trim_end_matches(" %").rsplit(' ').next().and_then(|v| v.parse::<u32>().ok()).unwrap_or(0);
+                crate::docreplace::running(&get("big")) && l.ends_with('%') && at >= pct
+            }),
+            120_000,
+        )
+    }));
+    s.push_back(Box::new(move |_ed| {
+        START_GAP.with(|g| g.set(gap_ms()));
+        eprintln!("kladde-r42: ({tag}: running after {:.2}s, longest pause so far {} ms)", el(), gap_ms());
+        reset();
+        crate::docreplace::cancel(&get("big"));
+        W::Until(Box::new(|| !crate::docreplace::running(&get("big"))), 120_000)
+    }));
+    s.push_back(Box::new(move |_ed| {
+        let d = get("big");
+        eprintln!("kladde-r42: ({tag}: cancelled after {:.2}s, unchanged {}, can_redo {}, longest pause while cancelling {} ms)", el(), same_as_base(&d), d.buffer.can_redo(), gap_ms());
+        W::Ms(200)
+    }));
+}
+
+fn timed_undo(ed: &Rc<Editor>, redo: bool) -> f64 {
+    let t = Instant::now();
+    run(ed, if redo { "redo" } else { "undo" });
+    t.elapsed().as_secs_f64()
+}
+
+/// Issue #48 (its cause): a fresh 50 MB file, the cursor near its end. Typing
+/// the search (a regular expression) searched from the cursor with
+/// GtkSourceView: 2.7 s for the window, and "x von N" 0.76 s more; then
+/// "Alle ersetzen" (cancelled). The window answers all along (longest pause
+/// < 200 ms), and the search bar shows the place of the match.
+fn end48() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        watch_pauses();
+        let p = make_file("r42-big.txt", 50);
+        open_big(ed, "big", &p)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let d = get("big");
+        ed.select_doc(&d);
+        d.buffer.place_cursor(&d.buffer.iter_at_offset(d.buffer.char_count() - 300));
+        d.view.scroll_to_mark(&d.buffer.get_insert(), 0.0, false, 0.0, 0.0);
+        BASE.with(|b| *b.borrow_mut() = d.text());
+        W::Ms(1500)
+    }));
+    s.push_back(Box::new(|ed| {
+        reset();
+        ed.show_search(true);
+        ed.actions.change_action_state("search-in-selection", &false.to_variant());
+        // as typed: the search field's change searches from the cursor
+        bar(ed, "Zeile (\\d+)", true);
+        let ed = ed.clone();
+        W::Until(Box::new(move || ed.search_info.label().contains(" von ")), 60_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let g = gap_ms();
+        let d = get("big");
+        let sel = d.buffer.selection_bounds().map(|(a, b)| (a.offset(), b.offset()));
+        let label = ed.search_info.label();
+        check(
+            "48-search-from-a-cursor-near-the-end-without-freezing",
+            g < 200 && sel.is_some_and(|(a, _)| a > d.buffer.char_count() - 400) && label.contains(" von "),
+            format!("longest pause {g} ms, found {sel:?}, label {label:?} after {:.2}s", el()),
+        );
+        W::Ms(100)
+    }));
+    cancelled_replacement(&mut s, "e1");
+    s.push_back(Box::new(|ed| {
+        let g = START_GAP.with(|g| g.get());
+        check("48-replacement-from-a-cursor-near-the-end-starts-without-freezing", g < 200, format!("longest pause from „Alle ersetzen“ until it ran: {g} ms"));
+        let d = get("big");
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        let _ = std::fs::remove_file(crate::checks18::dir().join("r42-big.txt"));
+        W::Ms(200)
     }));
     s
 }

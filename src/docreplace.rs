@@ -108,14 +108,93 @@ pub fn next_match_in(text: &str, q: &Query, from: i32, forward: bool, range: (i3
     Ok(found.copied())
 }
 
+///
+/// Issue #48: forward it looks only from `from` on – a cursor inside a match
+/// finds the rest of it, as GtkSourceView's search does (before, every match of
+/// the document was listed first); the search bar uses it in big documents
+/// too, where GtkSourceView's own search from a cursor near the end took
+/// 2.7 s in 50 MB.
 pub fn next_match(text: &str, q: &Query, from: i32, forward: bool, wrap: bool) -> Result<Option<(i32, i32)>, String> {
-    let all = plan(text, q, "", crate::textio::Eol::Lf, None)?;
-    let found = if forward {
-        all.iter().find(|(s, e, _)| *s > from || (*s == from && e > s)).or(if wrap { all.first() } else { None })
-    } else {
-        all.iter().rev().find(|(s, e, _)| *e < from || (*e == from && e > s) || (*s < from && s == e)).or(if wrap { all.last() } else { None })
+    if q.text.contains('\0') {
+        return Err(crate::i18n::t("Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden.").into());
+    }
+    let m = searchcore::build_regex(q)?.matcher();
+    let no = AtomicBool::new(false);
+    let byte_of = |c: i32| text.char_indices().nth(c.max(0) as usize).map(|x| x.0).unwrap_or(text.len());
+    let chars = |s: usize, e: usize| {
+        let cs = text[..s].chars().count() as i32;
+        (cs, cs + text[s..e].chars().count() as i32)
     };
-    Ok(found.map(|(s, e, _)| (*s, *e)))
+    if forward {
+        let b = byte_of(from);
+        let (near, _, _) = searchcore::replacements_from(&m, text, "", false, b, 2, &no)?;
+        let mut hit = near.into_iter().map(|(s, e, _)| (s, e)).find(|&(s, e)| s > b || (s == b && e > s));
+        if hit.is_none() && wrap {
+            let (first, _, _) = searchcore::replacements_from(&m, text, "", false, 0, 1, &no)?;
+            hit = first.into_iter().next().map(|(s, e, _)| (s, e));
+        }
+        return Ok(hit.map(|(s, e)| chars(s, e)));
+    }
+    // back: every match up to `from` (searching back is the rare way)
+    let b = byte_of(from);
+    let (all, _, _) = searchcore::replacements_cancellable(&m, text, "", false, MAX, &no)?;
+    let found = all
+        .iter()
+        .rev()
+        .find(|(s, e, _)| *e < b || (*e == b && e > s) || (*s < b && s == e))
+        .or(if wrap { all.last() } else { None });
+    Ok(found.map(|(s, e, _)| chars(*s, *e)))
+}
+
+/// Issue #48: `next_match` on the document itself – forward it takes only the
+/// text from the start of the cursor's line on (the whole text only to wrap
+/// around), so that a search from a cursor near the end of 50 MB copies and
+/// walks a few lines, not the whole text.
+pub fn next_match_doc(d: &Document, q: &Query, from: i32, forward: bool, wrap: bool) -> Result<Option<(i32, i32)>, String> {
+    let buf = &d.buffer;
+    if !forward {
+        return next_match(&d.text(), q, from, false, wrap);
+    }
+    if q.text.contains('\0') {
+        return Err(crate::i18n::t("Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden.").into());
+    }
+    let m = searchcore::build_regex(q)?.matcher();
+    let no = AtomicBool::new(false);
+    let mut line_start = buf.iter_at_offset(from);
+    line_start.set_line_offset(0);
+    let base = line_start.offset();
+    let tail = buf.slice(&line_start, &buf.end_iter(), true);
+    let rel = (from - base).max(0) as usize;
+    let b = tail.char_indices().nth(rel).map(|x| x.0).unwrap_or(tail.len());
+    let (near, _, _) = searchcore::replacements_from(&m, &tail, "", false, b, 2, &no)?;
+    if let Some((s, e)) = near.into_iter().map(|(s, e, _)| (s, e)).find(|&(s, e)| s > b || (s == b && e > s)) {
+        let cs = base + tail[..s].chars().count() as i32;
+        return Ok(Some((cs, cs + tail[s..e].chars().count() as i32)));
+    }
+    if !wrap {
+        return Ok(None);
+    }
+    let text = d.text();
+    let (first, _, _) = searchcore::replacements_from(&m, &text, "", false, 0, 1, &no)?;
+    Ok(first.into_iter().next().map(|(s, e, _)| {
+        let cs = text[..s].chars().count() as i32;
+        (cs, cs + text[s..e].chars().count() as i32)
+    }))
+}
+
+/// Issue #48: the place (1-based) of the match that covers exactly the
+/// character offsets `sel` among all matches, 0 when `sel` is none – "x von N"
+/// of the search bar in big documents, in a worker thread (GtkSourceView's
+/// occurrence_position held the window 0.76 s in 50 MB).
+pub fn match_position(text: &str, q: &Query, sel: (i32, i32)) -> Result<usize, String> {
+    if q.text.contains('\0') {
+        return Ok(0);
+    }
+    let m = searchcore::build_regex(q)?.matcher();
+    let byte_of = |c: i32| text.char_indices().nth(c.max(0) as usize).map(|x| x.0).unwrap_or(text.len());
+    let (bs, be) = (byte_of(sel.0), byte_of(sel.1));
+    let (all, _, _) = searchcore::replacements_cancellable(&m, text, "", false, MAX, &AtomicBool::new(false))?;
+    Ok(all.iter().position(|(s, e, _)| *s == bs && *e == be).map(|p| p + 1).unwrap_or(0))
 }
 
 /// Replaces every match of `q` in `d` (inside `range` if given) as one undo
@@ -681,6 +760,57 @@ mod tests {
             t.replace_range(bs..be, new);
         }
         t
+    }
+
+    // issue #48: next_match looks only from `from` on – the same matches as
+    // the old way (every match listed first, then chosen)
+    #[test]
+    fn next_match_like_the_full_list() {
+        fn old(text: &str, q: &Query, from: i32, forward: bool, wrap: bool) -> Option<(i32, i32)> {
+            let all = plan(text, q, "", Eol::Lf, None).unwrap();
+            let found = if forward {
+                all.iter().find(|(s, e, _)| *s > from || (*s == from && e > s)).or(if wrap { all.first() } else { None })
+            } else {
+                all.iter().rev().find(|(s, e, _)| *e < from || (*e == from && e > s) || (*s < from && s == e)).or(if wrap { all.last() } else { None })
+            };
+            found.map(|(s, e, _)| (*s, *e))
+        }
+        let texts = ["Zeile 1 äöü foo\nZeile 22 bar\n\nfoo Zeile 333 ß\n", "aaa\r\nbab\r\n", "x", "", "ÄÖÜ foo foo\nfoo"];
+        let pats: &[(&str, Mode)] = &[("Zeile (\\d+)", Mode::Regex), ("foo", Mode::Normal), ("^", Mode::Regex), ("$", Mode::Regex), ("a*", Mode::Regex), ("b", Mode::Normal), ("ß|ü", Mode::Regex)];
+        let mut n = 0;
+        for t in texts {
+            let len = t.chars().count() as i32;
+            for (p, mode) in pats {
+                let q = Query { text: (*p).into(), mode: *mode, case_sensitive: true, whole_word: false, dot_all: false };
+                let all = plan(t, &q, "", Eol::Lf, None).unwrap();
+                for from in 0..=len {
+                    // (a cursor inside a match: forward the search starts there,
+                    // like GtkSourceView's – it finds the rest of that match)
+                    let inside = all.iter().any(|(s, e, _)| *s < from && from < *e);
+                    for forward in [true, false] {
+                        if inside && forward {
+                            continue;
+                        }
+                        for wrap in [true, false] {
+                            assert_eq!(next_match(t, &q, from, forward, wrap).unwrap(), old(t, &q, from, forward, wrap), "{t:?} {p:?} from {from} forward {forward} wrap {wrap}");
+                            n += 1;
+                        }
+                    }
+                }
+            }
+        }
+        assert!(n > 500);
+    }
+
+    // issue #48: the place of a match among all ("x von N")
+    #[test]
+    fn match_position_counts_from_one() {
+        let q = Query { text: "Zeile (\\d+)".into(), mode: Mode::Regex, case_sensitive: true, whole_word: false, dot_all: false };
+        let t = "Zeile 1\nä Zeile 22\nZeile 3\n";
+        assert_eq!(match_position(t, &q, (0, 7)).unwrap(), 1);
+        assert_eq!(match_position(t, &q, (10, 18)).unwrap(), 2);
+        assert_eq!(match_position(t, &q, (19, 26)).unwrap(), 3);
+        assert_eq!(match_position(t, &q, (1, 7)).unwrap(), 0);
     }
 
     // 0h: literal/regex × LF/CRLF × line break in search/replacement
