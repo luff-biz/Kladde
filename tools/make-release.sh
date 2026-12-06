@@ -17,8 +17,9 @@
 #   SHA256SUMS
 # The tarballs are reproducible: the same ref gives the same bytes (file times of
 # the commit, sorted names, owner 0, gzip -n, xz single-threaded).
-# The build image (packaging/containers/Containerfile.fedora) is removed at the end
-# unless --keep-image.
+# The build images (packaging/containers/Containerfile.fedora for the RPM,
+# Containerfile.appimage – Debian 13 – for the AppImage, issue #49) are removed at
+# the end unless --keep-image.
 set -eu
 # (every work folder goes at the end – also after an error or a stop)
 tmps=""
@@ -61,6 +62,8 @@ if [ -z "$cargo" ]; then
     fi
 fi
 image="kladde-build-f$fedora"
+# issue #49: the AppImage is built on Debian 13 (glibc 2.41), not on Fedora (2.42)
+aimage="kladde-appimage-debian13"
 name="kladde-$version"
 tarball="$out/$name.tar.gz"
 vendor="$out/$name-vendor.tar.xz"
@@ -145,18 +148,22 @@ fi
 
 # --- 5. AppImage (+ zsync) -----------------------------------------------------
 if want appimage; then
-    build_image
+    podman image exists "$aimage" || podman build -q -t "$aimage" -f packaging/containers/Containerfile.appimage packaging/containers > /dev/null
     work=$(mktemp -d "$work_root/appimage.XXXXXX")
     tmps="$tmps $work"
     cp "$tarball" "$vendor" "$work/"
-    podman run --rm -v "$work:/w:Z" -v "$here/packaging/appimage:/recipe:ro,Z" -e TMPDIR=/w "$image" \
+    podman run --rm -v "$work:/w:Z" -v "$here/packaging/appimage:/recipe:ro,Z" -e TMPDIR=/w "$aimage" \
         sh /recipe/build-appimage.sh "/w/$name.tar.gz" "/w/$name-vendor.tar.xz" /w/out > "$out/appimage.log" 2>&1 \
         || { tail -30 "$out/appimage.log"; exit 1; }
     cp "$work"/out/Kladde-* "$out/"
     rm -rf "$work"
 fi
 
-[ "$keep" = 1 ] || { podman image exists "$image" && podman rmi -f "$image" > /dev/null; } || true
+if [ "$keep" != 1 ]; then
+    for i in "$image" "$aimage"; do
+        podman image exists "$i" && podman rmi -f "$i" > /dev/null || true
+    done
+fi
 (cd "$out" && find . -maxdepth 1 -type f \( -name '*.tar.*' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.zsync' \) | sort | sed 's,^\./,,' | xargs -r sha256sum > SHA256SUMS)
 echo "make-release: done – $out"
 ls -l "$out"

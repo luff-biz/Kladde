@@ -10,14 +10,26 @@
 #     and README.de.md name each of them
 #   - the newest glibc version any file of the AppImage asks for (the system's C
 #     library is never bundled) – both READMEs name it
-# Usage (host, from app/): sh tools/check-appimage46.sh Kladde-…-x86_64.AppImage [--fedora 43]
-# Lines "check-appimage46: NAME PASS|FAIL detail"; the container goes at its end (--rm).
+#   - issue #49, --start IMAGE (more than once): the AppImage starts in a fresh
+#     container of IMAGE (debian:trixie, ubuntu:24.04 …) that has only the packages
+#     README.md names for Debian/Ubuntu: --version, and a picture in the picture
+#     mode under Xvfb (X11) without Gtk-CRITICAL. Network: the packages.
+# Usage (host, from app/): sh tools/check-appimage46.sh Kladde-…-x86_64.AppImage [--fedora 43] [--start IMAGE]…
+# Lines "check-appimage46: NAME PASS|FAIL detail"; the containers go at their end (--rm),
+# base images this run pulled at the end of the run.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
 ai=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 shift
 fedora=43
-[ "${1:-}" = --fedora ] && fedora=$2
+starts=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --fedora) fedora=$2; shift 2 ;;
+        --start) starts="$starts $2"; shift 2 ;;
+        *) shift ;;
+    esac
+done
 fails=0
 res() {
     if [ "$2" = yes ]; then echo "check-appimage46: $1 PASS $3"; else echo "check-appimage46: $1 FAIL $3"; fails=$((fails + 1)); fi
@@ -52,5 +64,30 @@ done
 glibc=$(r glibc)
 res readme-names-the-glibc-version "$( [ -n "$glibc" ] && grep -q "glibc $glibc or newer" "$here/README.md" && grep -q "glibc $glibc oder neuer" "$here/README.de.md" && echo yes)" "(glibc $glibc)"
 res readme-names-what-the-appimage-needs "$( [ -z "$undoc" ] && echo yes)" "(${undoc:+not named:}${undoc:-all named})"
+# issue #49: the start in other distributions, with the packages of the README
+# (the Debian/Ubuntu names of its list, plus Xvfb for the picture)
+debs=$(sed -n '/^### AppImage/,/^### Flatpak/p' "$here/README.md" | tr '\n' ' ' | grep -o "Debian/Ubuntu: *\`[^\`]*\`" | sed 's/.*`\(.*\)`/\1/' | tr '\n' ' ')
+pulled=""
+for img in $starts; do
+    podman image exists "$img" || pulled="$pulled $img"
+    slog=$(podman run --rm -v "$ai:/a/Kladde.AppImage:ro,Z" -e DEBS="$debs" "$img" sh -c '
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get -qq update > /dev/null 2>&1
+        apt-get -qq install -y --no-install-recommends $DEBS xvfb xauth > /tmp/apt.log 2>&1 || { tail -3 /tmp/apt.log; echo "RESULT apt no"; exit 0; }
+        echo "RESULT glibc $(ldd --version | head -1 | grep -o "[0-9.]*$")"
+        echo "RESULT version $(/a/Kladde.AppImage --appimage-extract-and-run --version 2>&1 | tail -1)"
+        export HOME=/tmp/h XDG_RUNTIME_DIR=/tmp/rt KLADDE_TEST_NO_LAUNCH=1 GSK_RENDERER=cairo GDK_BACKEND=x11
+        mkdir -p $HOME /tmp/rt && chmod 700 /tmp/rt
+        timeout 90 xvfb-run -a -s "-screen 0 1280x800x24" /a/Kladde.AppImage --appimage-extract-and-run --screenshot /tmp/shot.png > /tmp/run.log 2>&1
+        [ -s /tmp/shot.png ] && echo "RESULT picture yes" || { tail -5 /tmp/run.log; echo "RESULT picture no"; }
+        echo "RESULT criticals $(grep -c CRITICAL /tmp/run.log)"
+    ' 2>&1)
+    sr() { echo "$slog" | sed -n "s/^RESULT $1 //p" | head -1; }
+    name=$(echo "$img" | sed 's,.*/,,; s/:/-/')
+    ok=yes
+    [ "$(sr picture)" = yes ] && [ "$(sr criticals)" = 0 ] && echo "$(sr version)" | grep -q "^kladde [0-9]" || ok=no
+    res "starts-in-$name" "$ok" "(glibc $(sr glibc); $(sr version); picture $(sr picture); $(sr criticals) CRITICAL$( [ "$ok" = no ] && echo "; $(echo "$slog" | grep -v '^RESULT' | tail -3 | tr '\n' ' ' | cut -c1-300)"))"
+done
+for img in $pulled; do podman rmi "$img" > /dev/null 2>&1; done
 echo "check-appimage46: $fails failures"
 [ "$fails" = 0 ]

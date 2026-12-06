@@ -120,6 +120,10 @@ What that does and does not cover:
    `sh tools/check-packages41.sh ~/kladde-release-X.Y.Z` (Fedora 43 and 45: offline
    rebuild, rpmlint, install, upgrade, removal; Arch: makepkg) and
    `sh tools/check-paths41.sh ~/kladde-release-X.Y.Z/Kladde-X.Y.Z-x86_64.AppImage`.
+   The AppImage (built on Debian 13, issue #49) in fresh containers with only the packages
+   the README names: `sh tools/check-appimage46.sh ~/kladde-release-X.Y.Z/Kladde-X.Y.Z-x86_64.AppImage
+   --start docker.io/library/debian:trixie --start docker.io/library/ubuntu:24.04` – it also
+   checks that the README names the measured glibc version and every library it needs.
    COPR's own way (issue #42): `sh tools/check-copr42.sh vX.Y.Z` runs
    `make -f .copr/Makefile srpm` in a fresh Fedora container exactly as COPR does (root,
    plain git checkout, cargo from dnf) and rebuilds the SRPM there without network; all

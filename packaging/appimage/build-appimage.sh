@@ -1,10 +1,12 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Issue #41: builds Kladde-<version>-x86_64.AppImage (+ .zsync) from the release
-# tarball and the tarball of vendored crates. Runs inside the Fedora build
-# container (packaging/containers/Containerfile.fedora) – tools/make-release.sh
-# starts it; the tools linuxdeploy (+ GTK plugin) and appimagetool are fetched
-# into the work folder (network for them only; the program builds offline).
+# tarball and the tarball of vendored crates. Runs inside the build container
+# packaging/containers/Containerfile.appimage (issue #49: Debian 13, glibc 2.41,
+# with GTK 4.20, libadwaita 1.8 and wayland 1.24 built into /usr/local) –
+# tools/make-release.sh starts it; the tools linuxdeploy (+ GTK plugin) and
+# appimagetool are fetched into the work folder (network for them only; the
+# program builds offline).
 #
 # Usage: sh build-appimage.sh <kladde-V.tar.gz> <kladde-V-vendor.tar.xz> <output folder>
 # Bundles GTK 4, libadwaita, GtkSourceView 5 (+ its language specs and styles),
@@ -41,11 +43,21 @@ fetch appimagetool https://github.com/AppImage/appimagetool/releases/download/co
 export APPIMAGE_EXTRACT_AND_RUN=1 PATH="$work:$PATH"
 export DEPLOY_GTK_VERSION=4
 # libspelling is loaded when the program runs (dlopen) – named so that it comes along
-spelling=$(ls /usr/lib64/libspelling-1.so.2 2>/dev/null || true)
+spelling=""
+for d in /usr/lib/x86_64-linux-gnu /usr/lib64 /usr/local/lib/x86_64-linux-gnu; do
+    [ -e "$d/libspelling-1.so.2" ] && { spelling="$d/libspelling-1.so.2"; break; }
+done
+# issue #49: GTK 4.20 needs wayland 1.24 – the one built into /usr/local goes along
+# (linuxdeploy would leave libwayland-* to the system, which may be older)
+extra=""
+for l in libwayland-client.so.0 libwayland-egl.so.1 libwayland-cursor.so.0; do
+    [ -e "/usr/local/lib/x86_64-linux-gnu/$l" ] && extra="$extra --library /usr/local/lib/x86_64-linux-gnu/$l"
+done
+# shellcheck disable=SC2086
 ./linuxdeploy --appdir "$appdir" \
     --executable "$appdir/usr/bin/kladde-gtk" \
     --executable "$appdir/usr/bin/kladde" \
-    ${spelling:+--library "$spelling"} \
+    ${spelling:+--library "$spelling"} $extra \
     --desktop-file "$appdir/usr/share/applications/app.kladde.Kladde.desktop" \
     --icon-file "$appdir/usr/share/icons/hicolor/scalable/apps/app.kladde.Kladde.svg" \
     --plugin gtk

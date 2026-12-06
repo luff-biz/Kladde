@@ -19,8 +19,10 @@ einige Farbschemata sind aus Notepad++ bzw. nppThemes umgewandelt – Lizenzen i
 ## Installation
 
 Kladde++ braucht **libadwaita 1.8 oder neuer** (GNOME 49 und später): Fedora 43+, Arch
-Linux, aktuelles openSUSE Tumbleweed. Ubuntu 24.04 und andere ältere Systeme sind für die
-Pakete zu alt – dort das Flatpak nehmen, es bringt seine eigene GNOME-Laufzeit mit.
+Linux, aktuelles openSUSE Tumbleweed. Ubuntu 24.04 und andere ältere Systeme sind für das
+RPM- und das AUR-Paket zu alt – dort das Flatpak nehmen (es bringt seine eigene
+GNOME-Laufzeit mit) oder das AppImage (es bringt GTK und libadwaita mit und braucht
+glibc 2.39).
 
 ### Fedora (bevorzugt)
 
@@ -43,25 +45,24 @@ Das AUR-Paket `kladde` mit dem AUR-Helfer installieren (z. B. `paru -S kladde`) 
 
 ### AppImage (andere Distributionen)
 
-`Kladde-<Version>-x86_64.AppImage` von der Release-Seite laden (etwa 50 MB: GTK 4,
-libadwaita, GtkSourceView 5 und libspelling sind enthalten), ausführbar machen und starten –
-Wayland und X11 funktionieren beide, im Stil des Systems.
-[AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) findet neue Versionen
-über die `.zsync`-Datei des neuesten Releases.
+`Kladde-<Version>-x86_64.AppImage` von der Release-Seite laden (etwa 45 MB: GTK 4.20,
+libadwaita 1.8, GtkSourceView 5, libspelling und Waylands Client-Bibliothek sind
+enthalten), ausführbar machen und starten – Wayland und X11 funktionieren beide, im Stil
+des Systems. [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) findet
+neue Versionen über die `.zsync`-Datei des neuesten Releases.
 
-Es braucht **glibc 2.42 oder neuer** (es wird auf Fedora 43 gebaut; die C-Bibliothek kommt
-immer vom System) – auf einem älteren System, z. B. Debian 13 mit glibc 2.41, startet es
-nicht: dort das Flatpak nehmen. Wie jedes AppImage nimmt es einige Bibliotheken vom System – die zum Grafiktreiber, zum
-Display-Server und zu den Schriften gehören (`tools/check-appimage46.sh` ermittelt sie in
-einem nackten Fedora-Container); jedes Desktop-System hat sie, in einem minimalen Container
-müssen sie installiert werden:
+Es braucht **glibc 2.39 oder neuer** (die C-Bibliothek kommt immer vom System; das AppImage
+wird auf Debian 13 gebaut). Geprüft: es startet in frischen Containern von Debian 13 und
+Ubuntu 24.04 (`tools/check-appimage46.sh --start …`). Auf einem System mit älterer
+C-Bibliothek das Flatpak nehmen. Wie jedes AppImage nimmt es einige Bibliotheken vom
+System – die zum Grafiktreiber, zum Display-Server und zu den Schriften gehören
+(`tools/check-appimage46.sh` ermittelt sie in nackten Containern); jedes Desktop-System hat
+sie, in einem minimalen Container müssen sie installiert werden:
 
-- Grafik: `libEGL.so.1`, `libGLESv2.so.2`, `libGLX.so.0`, `libgbm.so.1`, `libdrm.so.2`
-  (Fedora: `libglvnd-egl libglvnd-gles libglvnd-glx mesa-libgbm libdrm`; Debian/Ubuntu:
-  `libegl1 libgles2 libglx0 libgbm1 libdrm2`)
-- Anzeige: `libwayland-client.so.0`, `libX11.so.6`, `libX11-xcb.so.1`, `libxcb.so.1`
-  (Fedora: `libwayland-client libX11 libX11-xcb libxcb`; Debian/Ubuntu:
-  `libwayland-client0 libx11-6 libx11-xcb1 libxcb1`)
+- Grafik: `libEGL.so.1`, `libGLESv2.so.2` (Fedora: `libglvnd-egl libglvnd-gles`;
+  Debian/Ubuntu: `libegl1 libgles2`)
+- Anzeige: `libX11.so.6`, `libxcb.so.1` (Fedora: `libX11 libxcb`; Debian/Ubuntu:
+  `libx11-6 libxcb1`)
 - Schriften und Text: `libfontconfig.so.1`, `libfreetype.so.6`, `libharfbuzz.so.0`,
   `libfribidi.so.0` (Fedora: `fontconfig freetype harfbuzz fribidi`; Debian/Ubuntu:
   `libfontconfig1 libfreetype6 libharfbuzz0b libfribidi0`)

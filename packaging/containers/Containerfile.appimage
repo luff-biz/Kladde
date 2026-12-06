@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Issue #49: the build environment of the AppImage – Debian 13 (glibc 2.41), so that
+# the AppImage starts on systems with an older C library than Fedora 43's (2.42; the
+# C library always comes from the system). Debian 13 has GTK 4.18 and libadwaita 1.7;
+# Kladde++ needs libadwaita 1.8, which needs GTK 4.19.4 or newer, which needs wayland
+# 1.24 – these three are built here from their release tarballs (checksums of the
+# projects' own .sha256sum files) into /usr/local and go into the AppImage.
+# GtkSourceView 5.16 and libspelling 0.4.8 come from Debian. Rust comes through rustup
+# (the crates need a newer one than Debian's 1.85) – the version of the development build.
+#   podman build -f packaging/containers/Containerfile.appimage -t kladde-appimage-debian13 packaging/containers
+FROM docker.io/library/debian:trixie
+ARG WAYLAND=1.24.0
+ARG WAYLAND_SHA256=82892487a01ad67b334eca83b54317a7c86a03a89cfadacfef5211f11a5d0536
+ARG GTK=4.20.4
+ARG GTK_SHA256=a21f825bd44afc4dd99ba4eea8ff57c8f2e51085cb402a68ed4cbb35299826a4
+ARG ADW=1.8.8
+ARG ADW_SHA256=9e64939959a071cb660090c0e1b380c51ca29e3cfb57f3f23ea42a9922eb6f41
+ARG RUSTUP=1.29.3
+ARG RUSTUP_SHA256=b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55
+ARG RUST=1.100.1
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential meson ninja-build pkg-config cmake curl ca-certificates xz-utils \
+        file patchelf zsync desktop-file-utils appstream gettext sassc python3 \
+        libffi-dev libexpat1-dev libxml2-dev \
+        libglib2.0-dev libglib2.0-bin libcairo2-dev libpango1.0-dev libharfbuzz-dev libfribidi-dev \
+        libgdk-pixbuf-2.0-dev libpng-dev libtiff-dev libjpeg-dev librsvg2-dev libepoxy-dev \
+        libgraphene-1.0-dev libxkbcommon-dev libx11-dev libxrandr-dev libxi-dev libxext-dev \
+        libxcursor-dev libxdamage-dev libxfixes-dev libxinerama-dev wayland-protocols \
+        libegl-dev libgl-dev libdrm-dev iso-codes \
+        libgtksourceview-5-dev libspelling-1-dev libappstream-dev \
+        librsvg2-common adwaita-icon-theme hicolor-icon-theme \
+    && rm -rf /var/lib/apt/lists/*
+RUN set -e; cd /tmp; \
+    get() { curl -fsSL --retry 3 -o "$1" "$2"; echo "$3  $1" | sha256sum -c -; }; \
+    get wayland.tar.xz "https://gitlab.freedesktop.org/wayland/wayland/-/releases/$WAYLAND/downloads/wayland-$WAYLAND.tar.xz" "$WAYLAND_SHA256"; \
+    get gtk.tar.xz "https://download.gnome.org/sources/gtk/${GTK%.*}/gtk-$GTK.tar.xz" "$GTK_SHA256"; \
+    get adw.tar.xz "https://download.gnome.org/sources/libadwaita/${ADW%.*}/libadwaita-$ADW.tar.xz" "$ADW_SHA256"; \
+    for t in wayland gtk adw; do mkdir "$t" && tar -xJf "$t.tar.xz" -C "$t" --strip-components=1; done; \
+    meson setup wayland/b wayland --prefix=/usr/local --buildtype=release \
+        -Ddocumentation=false -Dtests=false -Ddtd_validation=false -Dscanner=true; \
+    ninja -C wayland/b install; ldconfig; \
+    meson setup gtk/b gtk --prefix=/usr/local --buildtype=release \
+        -Dmedia-gstreamer=disabled -Dvulkan=disabled -Dintrospection=disabled \
+        -Dbuild-tests=false -Dbuild-testsuite=false -Dbuild-examples=false -Dbuild-demos=false \
+        -Ddocumentation=false -Dman-pages=false -Dprint-cups=disabled -Dcloudproviders=disabled \
+        -Dsysprof=disabled -Dtracker=disabled -Dcolord=disabled \
+        -Dx11-backend=true -Dwayland-backend=true; \
+    ninja -C gtk/b install; ldconfig; \
+    meson setup adw/b adw --prefix=/usr/local --buildtype=release \
+        -Dintrospection=disabled -Dvapi=false -Dtests=false -Dexamples=false -Ddocumentation=false; \
+    ninja -C adw/b install; ldconfig; \
+    glib-compile-schemas /usr/local/share/glib-2.0/schemas; \
+    cd /; rm -rf /tmp/wayland* /tmp/gtk* /tmp/adw*
+ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:$PATH
+RUN set -e; cd /tmp; \
+    curl -fsSL --retry 3 -o rustup-init "https://static.rust-lang.org/rustup/archive/$RUSTUP/x86_64-unknown-linux-gnu/rustup-init"; \
+    echo "$RUSTUP_SHA256  rustup-init" | sha256sum -c -; \
+    chmod +x rustup-init; ./rustup-init -y --no-modify-path --profile minimal --default-toolchain "$RUST"; \
+    rm rustup-init; rustc --version
+# (GTK without media and print backends makes no module folder; linuxdeploy's GTK
+# plugin copies it)
+RUN mkdir -p /usr/local/lib/x86_64-linux-gnu/gtk-4.0
