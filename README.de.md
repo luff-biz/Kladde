@@ -16,7 +16,7 @@ sudo dnf install kladde
 ```
 
 - Flatpak (jede Distribution): [app.kladde.Kladde.flatpakref](https://luff-biz.github.io/Kladde/app.kladde.Kladde.flatpakref) – [Details](#flatpak)
-- Arch Linux: das AUR-Paket `kladde` – [Details](#arch-linux-aur)
+- Arch Linux: das Paket aus der PKGBUILD mit `makepkg` bauen – [Details](#arch-linux)
 - AppImage (andere Distributionen, glibc 2.39 oder neuer): von der [Release-Seite](https://github.com/luff-biz/Kladde/releases) – [Details](#appimage-andere-distributionen)
 
 Alle Wege und was sie brauchen: [Installation](#installation).
@@ -35,7 +35,7 @@ einige Farbschemata sind aus Notepad++ bzw. nppThemes umgewandelt – Lizenzen i
 
 Kladde++ braucht **libadwaita 1.8 oder neuer** (GNOME 49 und später): Fedora 43+, Arch
 Linux, aktuelles openSUSE Tumbleweed. Ubuntu 24.04 und andere ältere Systeme sind für das
-RPM- und das AUR-Paket zu alt – dort das Flatpak nehmen (es bringt seine eigene
+RPM- und das Arch-Paket zu alt – dort das Flatpak nehmen (es bringt seine eigene
 GNOME-Laufzeit mit) oder das AppImage (es bringt GTK und libadwaita mit und braucht
 glibc 2.39).
 
@@ -53,10 +53,10 @@ schreibt), spätere Updates kommen also genauso. Das Paket legt diese Datei nur 
 noch keine gibt, und entfernt sie nur, wenn es sie selbst angelegt hat und niemand sie
 geändert hat: eine Datei von `dnf copr enable` bleibt, wenn das Paket geht.
 
-### Arch Linux (AUR)
+### Arch Linux
 
-Das AUR-Paket `kladde` mit dem AUR-Helfer installieren (z. B. `paru -S kladde`) oder aus
-`packaging/aur/PKGBUILD` mit `makepkg -si` bauen.
+Im AUR gibt es noch kein Paket. Das Paket aus `packaging/aur/PKGBUILD` mit `makepkg -si`
+bauen und installieren; es lädt den Release-Tarball selbst herunter.
 
 ### AppImage (andere Distributionen)
 
