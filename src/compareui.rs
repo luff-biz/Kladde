@@ -330,8 +330,6 @@ pub fn start(ed: &Rc<Editor>, a: &Rc<Document>, b: &Rc<Document>, temp_b: bool) 
             // rows must match line by line: no soft wrapping while comparing
             v.set_wrap_mode(gtk::WrapMode::None);
             v.set_show_line_marks(true);
-            // (issue #51: GtkSourceView's mark column only while comparing)
-            crate::folding::show_builtin_marks(&v, true);
             mark_attributes(&v);
         }
     }
@@ -362,6 +360,10 @@ pub fn start(ed: &Rc<Editor>, a: &Rc<Document>, b: &Rc<Document>, temp_b: bool) 
             wrap_before,
         })
     });
+    // issue #51: the symbols go into the bookmark column – shown also when the
+    // setting has it off
+    crate::folding::sync_marks_column(a);
+    crate::folding::sync_marks_column(b);
     update_states(ed);
     refresh(ed);
 }
@@ -542,8 +544,10 @@ pub fn end(ed: &Rc<Editor>) {
     clear_decorations(&st.b);
     for (v, w) in st.wrap_before {
         v.set_wrap_mode(w);
-        crate::folding::show_builtin_marks(&v, false);
     }
+    // issue #51: the column of the symbols as the setting wants it again
+    crate::folding::sync_marks_column(&st.a);
+    crate::folding::sync_marks_column(&st.b);
     if let Some(p) = st.bar.parent().and_downcast::<gtk::Box>() {
         p.remove(&st.bar);
     }
@@ -552,6 +556,23 @@ pub fn end(ed: &Rc<Editor>) {
         st.b.buffer.set_modified(false);
         ed.close_doc(&st.b);
     }
+}
+
+/// Issue #51: the symbol of the comparison on `line` of `d` (Kladde++'s
+/// bookmark column shows it – GtkSourceView's own mark column stays hidden:
+/// showing and hiding it changed the margin's width, and the text of a big
+/// document was laid out again, half a second of work at the end of a
+/// comparison of 100 000 lines).
+pub fn mark_icon(d: &Document, line: i32) -> Option<&'static str> {
+    if !comparing(d) {
+        return None;
+    }
+    for (cat, icon) in [(MARK_CHG, "document-edit-symbolic"), (MARK_ADD, "list-add-symbolic"), (MARK_DEL, "list-remove-symbolic")] {
+        if !d.buffer.source_marks_at_line(line, Some(cat)).is_empty() {
+            return Some(icon);
+        }
+    }
+    None
 }
 
 /// Issue #51: whether `d` is in the running comparison.

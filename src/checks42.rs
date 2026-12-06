@@ -181,15 +181,44 @@ fn gutter51() -> VecDeque<S> {
         run(ed, "clone-view");
         W::Ms(800)
     }));
-    s.push_back(Box::new(|_ed| {
+    s.push_back(Box::new(|ed| {
         let d = get("g");
         let main = gutter_width(&d.view);
         let second = d.clone_view_widget().map(|v| (gutter_width(&v), parts(&v)));
         let same = second.as_ref().is_some_and(|(w, _)| *w == main);
         check("51-second-view-has-the-same-margin", same, format!("main {main} px, second {:?}", second));
-        W::Ms(300)
+        // a comparison: its symbols in the same column, the margin keeps its width
+        WIDTH.with(|c| c.set(main));
+        let text = d.text().replacen("Zeile 3\"", "Zeile drei\"", 1);
+        let other = doc(ed, &text, Eol::Lf);
+        put("o", &other);
+        crate::compareui::start(ed, &d, &other, false);
+        W::Diff
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("g");
+        let before = WIDTH.with(|c| c.get());
+        let during = gutter_width(&d.view);
+        let icon = crate::compareui::mark_icon(&d, 2);
+        run(ed, "compare-end");
+        W::Until(
+            Box::new(move || {
+                let after = gutter_width(&get("g").view);
+                check(
+                    "51-comparison-symbols-in-the-same-column-same-width",
+                    icon.is_some() && during == before && after == before,
+                    format!("symbol on line 3 {icon:?}, margin {before} px before, {during} px while comparing, {after} px after"),
+                );
+                true
+            }),
+            2000,
+        )
     }));
     s
+}
+
+thread_local! {
+    static WIDTH: Cell<i32> = const { Cell::new(0) };
 }
 
 // ------------------------------------------------------------------ #47, #48 cancelled replacements

@@ -221,7 +221,7 @@ impl Editor {
                 second.set_top_margin(6);
                 second.set_bottom_margin(120);
                 second.set_show_line_marks(true);
-                crate::folding::show_builtin_marks(&second, crate::compareui::comparing(doc));
+                crate::folding::show_builtin_marks(&second, false);
                 // the buffer watch of this view goes when it closes (and comes back)
                 let handlers = self.attach_view_controllers(doc, &second);
                 doc.clone_handlers.borrow_mut().extend(handlers);

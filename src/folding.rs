@@ -1194,6 +1194,8 @@ pub fn attach_gutter(
             let line = line as i32;
             let icon = if !d.hidden_lines.borrow().is_empty() && d.hidden_marker_line(line) {
                 Some("view-reveal-symbolic")
+            } else if let Some(i) = crate::compareui::mark_icon(&d, line) {
+                Some(i)
             } else if !d.is_line_hidden(line) && !d.buffer.source_marks_at_line(line, Some("bookmark")).is_empty() {
                 Some("user-bookmarks-symbolic")
             } else {
@@ -1237,9 +1239,9 @@ pub fn set_bookmark_margin(on: bool) {
 }
 
 /// Whether the column of `doc` shows: switched on, or lines are hidden (their
-/// marker needs it).
+/// marker needs it), or it is compared (the symbols of the comparison).
 pub fn marks_column_shown(doc: &Document) -> bool {
-    BOOKMARK_MARGIN.with(|b| b.get()) || !doc.hidden_lines.borrow().is_empty()
+    BOOKMARK_MARGIN.with(|b| b.get()) || !doc.hidden_lines.borrow().is_empty() || crate::compareui::comparing(doc)
 }
 
 /// Issue #51: the gutter renderers of `view` with the CSS class `class`.
@@ -1257,10 +1259,10 @@ pub fn gutter_parts(view: &sourceview5::View, class: &str) -> Vec<gtk::Widget> {
 }
 
 /// Issue #51: GtkSourceView's own mark column (18 px). Kladde++ draws
-/// bookmarks in its own column (hidden lines leave it empty); GtkSourceView's
-/// is needed only for the symbols of a comparison (compareui). Before, it was
-/// always there – empty, or with every bookmark a second time. ("show line
-/// marks" stays on: the coloured line backgrounds of the marks need it.)
+/// bookmarks, the markers of hidden lines and the symbols of a comparison in
+/// its own column; GtkSourceView's stays hidden. Before, it was always there
+/// – empty, or with every bookmark a second time. ("show line marks" stays
+/// on: the coloured line backgrounds of the marks need it.)
 pub fn show_builtin_marks(view: &sourceview5::View, on: bool) {
     let gutter = sourceview5::prelude::ViewExt::gutter(view, gtk::TextWindowType::Left);
     let mut c = gutter.first_child();
