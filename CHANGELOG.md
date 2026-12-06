@@ -6,6 +6,21 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde X – the GitHub issues #52 and #53, one commit per issue; the bug #53 has tests
+that fail on origin/main of 6 December 2026 (7adc663): ROUND42 parts cancel53 and redo53.
+
+- #52 README and README.de.md: right under the title the preferred way to install (the two
+  `dnf` lines for COPR), then one line each for Flatpak, Arch and the AppImage; the intro
+  names all four ways; the screenshot placeholder comment is gone.
+- #53 Cancelling „Alle ersetzen“ keeps the window drawing: the replacement is recorded in
+  small steps that a cancel takes back one per turn (a done replacement stays one undo
+  step); in big documents the line ending is no longer looked for in the whole text after
+  every undo and redo. Measured at 50 MB (optimised build): longest pause while cancelling
+  26 and 28 ms at 50 % and 95 % (before 646 and 1110 ms). Typing (or deleting) right after
+  a redo is a step of its own again – GTK had put it into the redone step.
+- Limits: the AppImage and the packages were not rebuilt in this round (their recipes did
+  not change); the Flatpak was built and checked, not installed.
+
 Korrekturrunde W – the GitHub issues #47–#49 and #51, one commit per issue; each has a test
 that fails on origin/main of 5 December 2026 (943df4a): ROUND42 parts in `tools/run-r42.sh`
 (gutter51 at scale 1 and 2, seq47, end48) and `tools/check-appimage46.sh --start`.
