@@ -272,7 +272,13 @@ pub fn quiet_begin(d: &Document) {
             }
         }
     });
-    if !d.bulk.replace(true) {
+    // issue #53: every quiet step that holds `bulk` counts – also a nested one
+    // (an undo inside a running replacement or inside the undo of one); before,
+    // only the first counted, and the first nested quiet_end ended `bulk`: the
+    // per-change work ran again for every piece (an undo of 18 pieces took
+    // 97 ms). A `bulk` of an edit at many cursors (no quiet step) stays theirs.
+    let was = d.bulk.replace(true);
+    if !was || d.bulk_owner.get() > 0 {
         d.bulk_owner.set(d.bulk_owner.get() + 1);
     }
 }
@@ -477,34 +483,53 @@ const QUIET_UNDO_CHARS: i32 = 200_000;
 /// (the undo of a replacement in 10 MB took minutes and more than 1 GB).
 /// Quiet when the step is a known bulk step or the document is big.
 pub fn attach_undo(d: &Rc<Document>) {
-    // issue #47: the marked step of a cancelled replacement is seen while GTK
-    // undoes or redoes it – its marker text comes into the buffer for a moment
-    let stepping = Rc::new(Cell::new(false));
-    let hit = Rc::new(Cell::new(false));
-    // (a step with any other change is a real one: GTK's history may have
-    // taken a typed character into the marked step – then it is not passed over)
-    let real = Rc::new(Cell::new(false));
-    let (s2, h2, r2) = (stepping.clone(), hit.clone(), real.clone());
+    // issues #47, #53: the marked steps are seen while GTK undoes or redoes
+    // them – their marker text comes into the buffer for a moment
+    let m = Rc::new(Marks::default());
+    let m2 = m.clone();
     d.buffer.connect_insert_text(move |_, _, text| {
-        if s2.get() {
-            if text == EMPTY_MARK {
-                h2.set(true);
-            } else {
-                r2.set(true);
+        if m2.stepping.get() {
+            match text {
+                EMPTY_MARK => m2.empty.set(true),
+                BULK_START => m2.start.set(true),
+                BULK_END => m2.end.set(true),
+                _ => m2.real.set(true),
             }
         }
     });
-    let (s2, r2) = (stepping.clone(), real.clone());
-    let mark_len = EMPTY_MARK.chars().count() as i32;
+    let m2 = m.clone();
     d.buffer.connect_delete_range(move |b, s, e| {
-        if s2.get() && !r2.get() && !(e.offset() - s.offset() == mark_len && b.text(s, e, true) == EMPTY_MARK) {
-            r2.set(true);
+        // (a step with any other change is a real one: never passed over)
+        if m2.stepping.get() && !m2.real.get() {
+            let n = e.offset() - s.offset();
+            let marker = [EMPTY_MARK, BULK_START, BULK_END].iter().any(|k| k.chars().count() as i32 == n) && {
+                let t = b.text(s, e, true);
+                t == EMPTY_MARK || t == BULK_START || t == BULK_END
+            };
+            if !marker {
+                m2.real.set(true);
+            }
         }
+    });
+    // issue #53: after a redo GTK's history puts the end mark of the step BEFORE
+    // it (gtktexthistory.c: the barrier moves first) – the next user action then
+    // went into the redone step (typing over a selection, then undo, redo and a
+    // typed character: one undo took both back). The user action that begins
+    // now is ended at once and begun again: that puts the end mark in its place
+    // (the redo steps go with any user action anyway – GTK clears them at its end).
+    let m2 = m.clone();
+    d.buffer.connect_begin_user_action(move |b| {
+        if m2.splitting.get() || !m2.after_redo.replace(false) {
+            return;
+        }
+        m2.splitting.set(true);
+        b.end_user_action();
+        b.begin_user_action();
+        m2.splitting.set(false);
     });
     for sig in ["undo", "redo"] {
         let held = Rc::new(Cell::new(false));
-        let (w, h) = (Rc::downgrade(d), held.clone());
-        let (st, hi, re) = (stepping.clone(), hit.clone(), real.clone());
+        let (w, h, m2) = (Rc::downgrade(d), held.clone(), m.clone());
         d.buffer.connect_local(sig, false, move |_| {
             if let Some(d) = w.upgrade() {
                 let big = d.big_steps.borrow().contains(&d.edits.get()) || d.buffer.char_count() >= QUIET_UNDO_CHARS;
@@ -513,36 +538,104 @@ pub fn attach_undo(d: &Rc<Document>) {
                 }
                 h.set(big);
             }
-            st.set(true);
-            hi.set(false);
-            re.set(false);
+            m2.stepping.set(true);
+            if !m2.chaining.get() {
+                m2.reset();
+            }
             None
         });
-        let w = Rc::downgrade(d);
-        let (st, hi, re) = (stepping.clone(), hit.clone(), real.clone());
+        let (w, m2) = (Rc::downgrade(d), m.clone());
         d.buffer.connect_local(sig, true, move |_| {
-            st.set(false);
+            m2.stepping.set(false);
             let Some(d) = w.upgrade() else { return None };
             if held.replace(false) {
                 quiet_end(&d);
                 // the step back (or forward again) is a bulk step too
                 d.big_steps.borrow_mut().insert(d.edits.get());
             }
-            // issues #45, #47: the empty step of a cancelled replacement is
-            // passed over – one more undo (redo) in the same Ctrl+Z (Ctrl+Y);
-            // several in a row each pass on to the next. Before, the empty
-            // steps were known by the edit count – a real edit in between
-            // (typing) and they each needed a Ctrl+Z of their own.
-            if hi.replace(false) && !re.replace(false) {
-                if sig == "undo" && d.buffer.can_undo() {
-                    d.buffer.undo();
-                } else if sig == "redo" && d.buffer.can_redo() {
-                    d.buffer.redo();
+            if m2.chaining.get() {
+                return None;
+            }
+            let undo = sig == "undo";
+            let buf = &d.buffer;
+            if undo && m2.end.get() && !m2.start.get() {
+                // issue #53: a replacement in several steps of GTK's history (so
+                // that a cancel can take them back one by one) is ONE step for
+                // the person: from its end mark back to its start mark
+                quiet_begin(&d);
+                m2.chaining.set(true);
+                while buf.can_undo() {
+                    m2.start.set(false);
+                    buf.undo();
+                    if m2.start.get() {
+                        break;
+                    }
+                }
+                m2.chaining.set(false);
+                quiet_end(&d);
+            } else if !undo && m2.start.get() && !m2.end.get() {
+                quiet_begin(&d);
+                m2.chaining.set(true);
+                while buf.can_redo() {
+                    m2.end.set(false);
+                    buf.redo();
+                    if m2.end.get() {
+                        break;
+                    }
+                }
+                m2.chaining.set(false);
+                quiet_end(&d);
+            } else if m2.empty.get() && !m2.real.get() && !m2.start.get() && !m2.end.get() {
+                // issues #45, #47: the empty step of a cancelled replacement is
+                // passed over – one more undo (redo) in the same Ctrl+Z
+                // (Ctrl+Y); several in a row each pass on to the next
+                if undo && buf.can_undo() {
+                    buf.undo();
+                } else if !undo && buf.can_redo() {
+                    buf.redo();
                 }
             }
+            m2.after_redo.set(!undo);
             None
         });
     }
+}
+
+/// What `attach_undo` saw in the step GTK undoes or redoes.
+#[derive(Default)]
+struct Marks {
+    stepping: Cell<bool>,
+    empty: Cell<bool>,
+    start: Cell<bool>,
+    end: Cell<bool>,
+    real: Cell<bool>,
+    /// (one Ctrl+Z / Ctrl+Y going through the steps of a replacement)
+    chaining: Cell<bool>,
+    /// the last step was a redo (issue #53)
+    after_redo: Cell<bool>,
+    splitting: Cell<bool>,
+}
+
+impl Marks {
+    fn reset(&self) {
+        for c in [&self.empty, &self.start, &self.end, &self.real] {
+            c.set(false);
+        }
+    }
+}
+
+/// Issue #53: the marks of the first and the last of the steps a replacement
+/// is recorded in (inserted and deleted again inside them – never in the document).
+const BULK_START: &str = "\u{F8FF}\u{F8FE}kladde-replace-start\u{F8FE}\u{F8FF}";
+const BULK_END: &str = "\u{F8FF}\u{F8FE}kladde-replace-end\u{F8FE}\u{F8FF}";
+
+/// A marker inserted and deleted again at `at` (inside the open user action).
+fn put_mark(buf: &sourceview5::Buffer, at: i32, mark: &str) {
+    let mut it = buf.iter_at_offset(at);
+    buf.insert(&mut it, mark);
+    let mut s = buf.iter_at_offset(at);
+    let mut e = buf.iter_at_offset(at + mark.chars().count() as i32);
+    buf.delete(&mut s, &mut e);
 }
 
 /// Issue #47: the text of the marked step a cancelled replacement leaves in
@@ -558,11 +651,7 @@ const EMPTY_MARK: &str = "\u{F8FF}\u{F8FE}kladde-cancelled\u{F8FE}\u{F8FF}";
 fn drop_redo(d: &Document, at: i32) {
     let buf = &d.buffer;
     buf.begin_user_action();
-    let mut it = buf.iter_at_offset(at);
-    buf.insert(&mut it, EMPTY_MARK);
-    let mut s = buf.iter_at_offset(at);
-    let mut e = buf.iter_at_offset(at + EMPTY_MARK.chars().count() as i32);
-    buf.delete(&mut s, &mut e);
+    put_mark(buf, at, EMPTY_MARK);
     buf.end_user_action();
     buf.place_cursor(&buf.iter_at_offset(at));
 }
@@ -570,8 +659,12 @@ fn drop_redo(d: &Document, at: i32) {
 /// Documents with more characters plan in the background and replace with
 /// progress (the window keeps answering).
 pub const BIG_TEXT: i32 = 2_000_000;
-/// Time per piece of work on the main loop while a replacement runs.
-const SLICE: Duration = Duration::from_millis(25);
+/// Time per piece of work on the main loop while a replacement runs. Issue
+/// #53: each piece is one step of GTK's history – a cancel takes them back one
+/// per turn of the main loop (one undo of all of it held the window up to
+/// 1.24 s at 50 MB); GTK's undo of a step takes about two and a half times the
+/// work that made it (measured).
+const SLICE: Duration = Duration::from_millis(20);
 
 thread_local! {
     /// documents (id) with a running replacement and their cancel flag
@@ -696,15 +789,14 @@ pub fn replace_all_bg(
         let was_modified = d.buffer.is_modified();
         // (issue #47: where the cursor goes back to after a cancel)
         let cursor = d.cursor_iter().offset();
-        // issue #47: after a redo GTK's history takes the next user action into
-        // the step just redone (its end mark does not come back) – a cancelled
-        // replacement then went back together with that step. An empty user
-        // action first puts the end mark there (the redo steps go anyway with
-        // this new step).
-        d.buffer.begin_user_action();
-        d.buffer.end_user_action();
-        d.buffer.begin_user_action();
         let mut left = pieces;
+        // issue #53: the steps of GTK's history it is recorded in (the first
+        // with BULK_START, the last – when it is done – with BULK_END), the open
+        // one and its work so far; after a cancel: the steps still to take back
+        let mut groups = 0usize;
+        let mut open = false;
+        let mut back: Option<usize> = None;
+        let mut ended = false;
         let done = RefCell::new(Some(done));
         let finish = RefCell::new(Some(finish));
         let d2 = d.clone();
@@ -713,34 +805,75 @@ pub fn replace_all_bg(
         // keep an idle-priority job waiting for many seconds
         glib::idle_add_local_full(glib::Priority::from(121), move || {
             let t = Instant::now();
+            let buf = &d2.buffer;
             let prev = d2.edit_origin.replace(Some(Origin::Command));
-            while left > 0 && t.elapsed() < SLICE && !stop.get() {
-                left -= 1;
-                let (s, e, new) = &changes[left];
-                apply_one(&d2.buffer, *s, *e, new);
-            }
-            d2.edit_origin.set(prev);
-            if left > 0 && !stop.get() {
-                progress(pieces - left, pieces);
-                return glib::ControlFlow::Continue;
-            }
-            d2.buffer.end_user_action();
-            let cancelled = stop.get();
-            if cancelled && left < pieces {
-                // issues #45, #47: the pieces done go back with GTK's own undo
-                // (quiet, the views still rest), and the redo step goes too
-                d2.buffer.undo();
-                let prev = d2.edit_origin.replace(Some(Origin::Command));
+            // issue #53: a cancel takes the steps back one per turn
+            if ended {
+                d2.edit_origin.set(prev);
+            } else if let Some(n) = back {
+                if n > 0 {
+                    buf.undo();
+                    back = Some(n - 1);
+                    d2.edit_origin.set(prev);
+                    return glib::ControlFlow::Continue;
+                }
+                // all back: the redo steps go too (#47)
                 drop_redo(&d2, cursor);
                 d2.edit_origin.set(prev);
-                d2.buffer.set_modified(was_modified);
+                buf.set_modified(was_modified);
+            } else {
+                if !stop.get() && left > 0 && !open {
+                    buf.begin_user_action();
+                    open = true;
+                    if groups == 0 {
+                        put_mark(buf, cursor, BULK_START);
+                    }
+                    groups += 1;
+                    // (GTK keeps 200 entries, its end marks counted: a long
+                    // replacement must not push its first step out)
+                    let lv = buf.max_undo_levels();
+                    if lv != 0 && (2 * groups as u32 + 100) > lv {
+                        buf.set_max_undo_levels(lv + 100);
+                    }
+                }
+                while left > 0 && t.elapsed() < SLICE && !stop.get() {
+                    left -= 1;
+                    let (s, e, new) = &changes[left];
+                    apply_one(buf, *s, *e, new);
+                }
+                if left == 0 && !stop.get() && open {
+                    put_mark(buf, cursor.min(buf.char_count()), BULK_END);
+                }
+                if open {
+                    buf.end_user_action();
+                    open = false;
+                }
+                d2.edit_origin.set(prev);
+                if left > 0 && !stop.get() {
+                    progress(pieces - left, pieces);
+                    return glib::ControlFlow::Continue;
+                }
+                if stop.get() && groups > 0 {
+                    // issues #45, #47, #53: the pieces done go back with GTK's
+                    // own undo, one step per turn (quiet, the views still rest)
+                    back = Some(groups);
+                    return glib::ControlFlow::Continue;
+                }
             }
-            for w in &shown {
-                w.set_visible(true);
-            }
-            quiet_end(&d2);
-            if !cancelled {
-                mark_big(&d2, total);
+            let cancelled = stop.get();
+            if !ended {
+                // (the end in two turns: the views and the search contexts come
+                // back first, the messages and the search bar's range next turn –
+                // together they held the window about 200 ms at 50 MB)
+                for w in &shown {
+                    w.set_visible(true);
+                }
+                quiet_end(&d2);
+                if !cancelled {
+                    mark_big(&d2, total);
+                }
+                ended = true;
+                return glib::ControlFlow::Continue;
             }
             if let Some(f) = finish.borrow_mut().take() {
                 f();

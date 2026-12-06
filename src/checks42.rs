@@ -29,6 +29,8 @@ pub fn round42_checks(ed: &Rc<Editor>) {
         "gutter51" => gutter51(),
         "seq47" => seq47(),
         "end48" => end48(),
+        "cancel53" => cancel53(),
+        "redo53" => redo53(),
         _ => VecDeque::new(),
     };
     go(
@@ -422,6 +424,167 @@ fn end48() -> VecDeque<S> {
         ed.close_doc(&d);
         let _ = std::fs::remove_file(crate::checks18::dir().join("r42-big.txt"));
         W::Ms(200)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #53 cancelling without holding the window
+
+thread_local! {
+    static CANCEL_GAP: RefCell<Vec<(u32, u128, f64, bool)>> = const { RefCell::new(Vec::new()) };
+}
+
+/// The longest pause allowed while cancelling: KLADDE_R42_MAXPAUSE (ms), 200 by
+/// default (the debug build of the regression); the optimised build is run with 100.
+fn max_pause() -> u128 {
+    std::env::var("KLADDE_R42_MAXPAUSE").ok().and_then(|v| v.parse().ok()).unwrap_or(200)
+}
+
+/// "Alle ersetzen" until `pct` % is done, then "Abbrechen"; notes the longest
+/// pause from the cancel until it is over.
+fn cancel_at(s: &mut VecDeque<S>, pct: u32) {
+    s.push_back(Box::new(move |ed| {
+        close_dialogs(ed);
+        ed.show_search(true);
+        ed.actions.change_action_state("search-in-selection", &false.to_variant());
+        bar(ed, "Zeile (\\d+)", true);
+        ed.replace_entry.set_text("L$1");
+        ed.replace_all(false);
+        let ed = ed.clone();
+        W::Until(
+            Box::new(move || {
+                let l = ed.search_info.label();
+                let at = l.trim_end_matches(" %").rsplit(' ').next().and_then(|v| v.parse::<u32>().ok()).unwrap_or(0);
+                crate::docreplace::running(&get("big")) && l.ends_with('%') && at >= pct
+            }),
+            120_000,
+        )
+    }));
+    s.push_back(Box::new(|_ed| {
+        reset();
+        crate::docreplace::cancel(&get("big"));
+        W::Until(Box::new(|| !crate::docreplace::running(&get("big"))), 120_000)
+    }));
+    s.push_back(Box::new(move |_ed| {
+        let d = get("big");
+        CANCEL_GAP.with(|c| c.borrow_mut().push((pct, gap_ms(), el(), same_as_base(&d))));
+        W::Ms(200)
+    }));
+}
+
+/// Issue #53 (50 MB): a cancel at 50 % and at 95 % of "Alle ersetzen" holds
+/// the window at most 100 ms in the optimised build (200 ms in the debug build;
+/// before: one undo of everything, 0.74 s and 1.24 s in the debug build). The
+/// text is as before, redo brings nothing back, one undo goes to the step
+/// before (#47 stays fixed). A replacement that is done is still one step:
+/// one undo takes it back, one redo brings it again.
+fn cancel53() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        watch_pauses();
+        let p = make_file("r42-big.txt", 50);
+        open_big(ed, "big", &p)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let d = get("big");
+        ed.select_doc(&d);
+        typed(&d, "X", false);
+        BASE.with(|b| *b.borrow_mut() = d.text());
+        W::Ms(300)
+    }));
+    cancel_at(&mut s, 50);
+    cancel_at(&mut s, 95);
+    s.push_back(Box::new(|ed| {
+        let d = get("big");
+        let gaps = CANCEL_GAP.with(|c| c.borrow().clone());
+        let limit = max_pause();
+        let ok = gaps.len() == 2 && gaps.iter().all(|(_, g, _, same)| *g < limit && *same);
+        check(
+            "53-cancel-at-50-and-95-percent-keeps-the-window-drawing",
+            ok,
+            format!("{}; limit {limit} ms", gaps.iter().map(|(p, g, t, same)| format!("at {p} %: longest pause {g} ms, over after {t:.2}s, text as before {same}")).collect::<Vec<_>>().join("; ")),
+        );
+        let redo_nothing = {
+            let t = timed_undo(ed, true);
+            let _ = t;
+            same_as_base(&d)
+        };
+        let t = timed_undo(ed, false);
+        let x_gone = !d.text().starts_with('X');
+        let t2 = timed_undo(ed, true);
+        let x_back = same_as_base(&d);
+        check(
+            "53-after-cancels-redo-nothing-undo-the-step-before",
+            redo_nothing && x_gone && x_back,
+            format!("redo changed nothing {redo_nothing}; one undo took X back {x_gone} ({t:.2}s); redo brought X again {x_back} ({t2:.2}s)"),
+        );
+        // a replacement that is done
+        ed.replace_all(false);
+        W::Until(Box::new(|| !crate::docreplace::running(&get("big"))), 300_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("big");
+        let replaced = d.text().starts_with("XL00000000") && !d.text().contains("Zeile ");
+        let t1 = timed_undo(ed, false);
+        let back = same_as_base(&d);
+        let t2 = timed_undo(ed, true);
+        let again = d.text().starts_with("XL00000000") && !d.text().contains("Zeile ");
+        let t3 = timed_undo(ed, false);
+        let back2 = same_as_base(&d);
+        check(
+            "53-a-done-replacement-is-one-step",
+            replaced && back && again && back2,
+            format!("replaced {replaced}; one undo: as before {back} ({t1:.2}s); one redo: replaced {again} ({t2:.2}s); one undo again {back2} ({t3:.2}s)"),
+        );
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        let _ = std::fs::remove_file(crate::checks18::dir().join("r42-big.txt"));
+        W::Ms(200)
+    }));
+    s
+}
+
+/// Issue #53, second part: after a redo GTK's history put the next user action
+/// into the redone step. Typing over a selection (a step with a deletion and an
+/// insertion), undo, redo, then a typed character: one undo must take back only
+/// the character.
+fn redo53() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        let d = doc(ed, "eins zwei drei\n", Eol::Lf);
+        put("r", &d);
+        ed.select_doc(&d);
+        let b = &d.buffer;
+        // typed over "zwei" (as GtkTextView does it: one user action)
+        b.begin_user_action();
+        let mut st = b.iter_at_offset(5);
+        let mut en = b.iter_at_offset(9);
+        b.delete(&mut st, &mut en);
+        b.insert(&mut b.iter_at_offset(5), "ZWEI");
+        b.end_user_action();
+        run(ed, "undo");
+        let undone = d.text() == "eins zwei drei\n";
+        run(ed, "redo");
+        let redone = d.text() == "eins ZWEI drei\n";
+        typed(&d, "Q", true);
+        run(ed, "undo");
+        let t = d.text();
+        check("53-typing-after-a-redo-is-a-step-of-its-own", undone && redone && t == "eins ZWEI drei\n", format!("undo {undone}, redo {redone}, after Q and one undo {t:?}"));
+        // the same with a key of the second kind: Backspace after a redo
+        b.place_cursor(&b.iter_at_offset(9));
+        run(ed, "undo");
+        run(ed, "redo");
+        b.begin_user_action();
+        let mut st = b.iter_at_offset(8);
+        let mut en = b.iter_at_offset(9);
+        b.delete(&mut st, &mut en);
+        b.end_user_action();
+        run(ed, "undo");
+        let t = d.text();
+        check("53-deleting-after-a-redo-is-a-step-of-its-own", t == "eins ZWEI drei\n", format!("after Backspace and one undo {t:?}"));
+        d.buffer.set_modified(false);
+        W::Ms(100)
     }));
     s
 }

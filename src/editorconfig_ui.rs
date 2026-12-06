@@ -102,21 +102,59 @@ pub fn attach_eol_follow(doc: &Rc<Document>) {
             None
         });
     }
+    // issue #53: in a big document the whole text was copied and read after
+    // EVERY undo and redo (80 ms at 50 MB – a cancelled replacement takes back
+    // one step per turn, and the undo of a replacement goes through many):
+    // there it is looked at once, a moment after the last one, in a worker thread
+    let pending = Rc::new(std::cell::Cell::new(false));
     for sig in ["undo", "redo"] {
-        let w = Rc::downgrade(doc);
+        let (w, pending) = (Rc::downgrade(doc), pending.clone());
         doc.buffer.connect_local(sig, true, move |_| {
-            if let Some(d) = w.upgrade() {
-                if let Some(e) = uniform_eol(&d.text()) {
-                    if e != d.eol.get() {
-                        d.eol.set(e);
-                        if let Some(ed) = crate::fileio::the_editor() {
-                            ed.update_status();
-                        }
-                    }
-                }
+            let Some(d) = w.upgrade() else { return None };
+            if d.buffer.char_count() < crate::docreplace::BIG_TEXT {
+                follow_eol(&d, uniform_eol(&d.text()));
+            } else if !pending.replace(true) {
+                later_eol(Rc::downgrade(&d), pending.clone());
             }
             None
         });
+    }
+}
+
+/// Issue #53: `uniform_eol` of a big document a moment later, in a worker thread
+/// (again later while a replacement or a quiet step still changes it).
+fn later_eol(w: std::rc::Weak<Document>, pending: Rc<std::cell::Cell<bool>>) {
+    glib::timeout_add_local_once(Duration::from_millis(300), move || {
+        let Some(d) = w.upgrade() else {
+            pending.set(false);
+            return;
+        };
+        if d.replacing.get() || d.bulk.get() {
+            later_eol(w, pending);
+            return;
+        }
+        pending.set(false);
+        let (text, gen) = (d.text(), d.edits.get());
+        let w = Rc::downgrade(&d);
+        glib::spawn_future_local(async move {
+            let e = gtk::gio::spawn_blocking(move || uniform_eol(&text)).await.ok().flatten();
+            if let Some(d) = w.upgrade() {
+                if d.edits.get() == gen {
+                    follow_eol(&d, e);
+                }
+            }
+        });
+    });
+}
+
+fn follow_eol(d: &Document, e: Option<crate::textio::Eol>) {
+    if let Some(e) = e {
+        if e != d.eol.get() {
+            d.eol.set(e);
+            if let Some(ed) = crate::fileio::the_editor() {
+                ed.update_status();
+            }
+        }
     }
 }
 
