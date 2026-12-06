@@ -240,6 +240,19 @@ for part in insel cancel45; do
 done
 python3 tools/rpm-changelog.py packaging/rpm/kladde.spec --check > .tmp/r_RPMCL46.log 2>&1 || echo "rpm-changelog: FAIL" >> .tmp/r_RPMCL46.log
 echo "ROUND41 done"
+# round 42 (Korrekturrunde W, GitHub issues #47–#51): the left margin at scale 1 and 2 for 2,
+# 3 and 5 digits (#51), the audit's sequence of cancelled replacements (#47, #48), the search
+# from a cursor near the end of 50 MB (#48). The AppImage of #49 is checked at release time
+# (tools/check-appimage46.sh --start, CONTRIBUTING.md) – it needs network and containers
+for sc in 1 2; do
+    for n in 50 156 12000; do
+        RUN_R42_SCALE=$sc KLADDE_R42_LINES=$n timeout --foreground -k5 500 sh tools/run-r42.sh gutter51 > /dev/null 2>&1
+    done
+done
+for part in seq47 end48; do
+    RUN_R42_TIMEOUT=700 timeout --foreground -k5 800 sh tools/run-r42.sh $part > /dev/null 2>&1
+done
+echo "ROUND42 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
