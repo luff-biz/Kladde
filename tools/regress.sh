@@ -249,8 +249,10 @@ for sc in 1 2; do
         RUN_R42_SCALE=$sc KLADDE_R42_LINES=$n timeout --foreground -k5 500 sh tools/run-r42.sh gutter51 > /dev/null 2>&1
     done
 done
-for part in seq47 end48; do
-    RUN_R42_TIMEOUT=700 timeout --foreground -k5 800 sh tools/run-r42.sh $part > /dev/null 2>&1
+# (Korrekturrunde X: cancel53 and redo53 – #53, cancelling without holding the window,
+# a user action after a redo is a step of its own)
+for part in seq47 end48 cancel53 redo53; do
+    RUN_R42_TIMEOUT=800 timeout --foreground -k5 900 sh tools/run-r42.sh $part > /dev/null 2>&1
 done
 echo "ROUND42 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
