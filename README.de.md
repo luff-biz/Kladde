@@ -3,9 +3,24 @@
 *English: [README.md](README.md)*
 
 Kladde++ ist ein nativer GNOME-Text- und Code-Editor nach dem Vorbild von Notepad++ –
-geschrieben in Rust mit GTK 4, libadwaita und GtkSourceView 5, verpackt als Flatpak.
+geschrieben in Rust mit GTK 4, libadwaita und GtkSourceView 5; erhältlich für Fedora (COPR),
+als Flatpak, für Arch und als AppImage.
 
-<!-- Platzhalter für das Bildschirmfoto: data/screenshots/kladde-light.png durch ein aktuelles Bild ersetzen. -->
+## Installieren
+
+Fedora 43 oder neuer (bevorzugt – Updates kommen mit den Updates des Systems):
+
+```sh
+sudo dnf copr enable lufi77/kladde
+sudo dnf install kladde
+```
+
+- Flatpak (jede Distribution): [app.kladde.Kladde.flatpakref](https://luff-biz.github.io/Kladde/app.kladde.Kladde.flatpakref) – [Details](#flatpak)
+- Arch Linux: das AUR-Paket `kladde` – [Details](#arch-linux-aur)
+- AppImage (andere Distributionen, glibc 2.39 oder neuer): von der [Release-Seite](https://github.com/luff-biz/Kladde/releases) – [Details](#appimage-andere-distributionen)
+
+Alle Wege und was sie brauchen: [Installation](#installation).
+
 ![Kladde++ mit Faltung, Funktionsliste, Änderungsverlauf und Suchergebnissen](data/screenshots/kladde-light.png)
 
 Kladde++ ist ein unabhängiger Klon von Notepad++ für den GNOME-Desktop. Es ist weder mit dem
