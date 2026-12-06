@@ -4,6 +4,38 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
+## Unreleased
+
+Korrekturrunde W – the GitHub issues #47–#49 and #51, one commit per issue; each has a test
+that fails on origin/main of 5 December 2026 (943df4a): ROUND42 parts in `tools/run-r42.sh`
+(gutter51 at scale 1 and 2, seq47, end48) and `tools/check-appimage46.sh --start`.
+
+- #51 The left margin is as narrow as in Notepad++: one column for bookmarks and the
+  markers of hidden lines (before: an extra, almost always empty column, and GtkSourceView's
+  own mark column that drew every bookmark a second time), 4 px instead of 6 px on each side
+  of the line numbers. Measured (156 lines, scale 1): 113 px before, 73 px now; at scale 2:
+  146 device pixels. New setting „Lesezeichenspalte“ (view menu and preferences, all 26
+  languages); „Änderungsverlauf“ in the preferences, and switched off its bar leaves too.
+  The second view (F8) had an 8 px wide number column until the number of digits changed.
+  `tools/i18n_add.py` and `i18n_lang.py` no longer empty plural entries or put English over
+  translated help texts.
+- #48 „Alle ersetzen“ froze 2.7 s at its start in 50 MB – not because of the cancelled
+  replacements, but because the cursor was near the end: setting the search searched from
+  there with GtkSourceView (2.7 s) and counted the place of the match (0.76 s). In big
+  documents the search bar now uses Kladde++'s own engine from the cursor and counts the
+  place in a worker thread: 58 ms.
+- #47 A cancelled replacement is taken back with GTK's undo, and a small marked step drops
+  its redo step; undo and redo pass over that step whatever comes between (before: only
+  while no real edit lay in between, and each empty step cost about a second). Also when
+  typing right after a redo, one undo takes back only the typed text.
+- #49 The AppImage is built on Debian 13 with GTK 4.20, libadwaita 1.8 and wayland 1.24
+  built from their release tarballs: it needs glibc 2.39 (before 2.42) and starts in fresh
+  Debian 13 and Ubuntu 24.04 containers.
+- Limits: a cancel now holds the window while GTK takes the pieces back (debug build, 50 MB:
+  0.74 s at 50 %, 1.24 s at 95 %; before, with the empty step, about 70 ms); the AppImage
+  was not tried on a real Debian or Ubuntu desktop – only in containers under Xvfb (X11);
+  the widths were not compared with a running Notepad++.
+
 ## 0.3.0 – 2026-12-05
 
 Release 0.3.0 – everything since 0.2.0 (the GitHub issues #24–#46): packages for Fedora
