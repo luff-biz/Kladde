@@ -27,6 +27,7 @@ pub fn round42_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r42: part {part}");
     let s: VecDeque<S> = match part.as_str() {
         "gutter51" => gutter51(),
+        "seq47" => seq47(),
         "end48" => end48(),
         _ => VecDeque::new(),
     };
@@ -251,6 +252,94 @@ fn timed_undo(ed: &Rc<Editor>, redo: bool) -> f64 {
     let t = Instant::now();
     run(ed, if redo { "redo" } else { "undo" });
     t.elapsed().as_secs_f64()
+}
+
+/// Issues #47 and #48 (50 MB, the sequence of the audit): "X" typed, two
+/// cancelled replacements, undo, redo, redo; a third replacement – the window
+/// answers from its start on (longest pause < 200 ms; before 2.7 s); cancelled;
+/// "Y" typed at the end. Then every undo is a real step: Y, then X – no empty
+/// step in between that needs a Ctrl+Z of its own (and costs a second); redo
+/// brings X and Y back, and nothing more.
+fn seq47() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        watch_pauses();
+        let p = make_file("r42-big.txt", 50);
+        open_big(ed, "big", &p)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let d = get("big");
+        ed.select_doc(&d);
+        typed(&d, "X", false);
+        BASE.with(|b| *b.borrow_mut() = d.text());
+        W::Ms(300)
+    }));
+    cancelled_replacement(&mut s, "c1");
+    cancelled_replacement(&mut s, "c2");
+    s.push_back(Box::new(|ed| {
+        let d = get("big");
+        let t1 = timed_undo(ed, false);
+        let x_gone = !d.text().starts_with('X');
+        let t2 = timed_undo(ed, true);
+        let x_back = same_as_base(&d);
+        let t3 = timed_undo(ed, true);
+        let still = same_as_base(&d);
+        eprintln!("kladde-r42: (after undo/redo: selection {:?}, cursor {})", d.buffer.selection_bounds().map(|(a, b)| (a.offset(), b.offset())), d.cursor_iter().offset());
+        // typing right after a redo: one undo takes only it back
+        typed(&d, "Z", true);
+        run(ed, "undo");
+        let z_alone = d.text().starts_with('X') && !d.text().ends_with('Z');
+        check("47-typing-right-after-a-redo-one-undo-takes-only-it", z_alone, format!("Z gone and X kept {z_alone}"));
+        if !z_alone {
+            run(ed, "redo");
+        }
+        check(
+            "47-two-cancels-undo-redo",
+            x_gone && x_back && still,
+            format!("undo X gone {x_gone} ({t1:.2}s), redo X back {x_back} ({t2:.2}s), second redo changed nothing {still} ({t3:.2}s)"),
+        );
+        W::Ms(300)
+    }));
+    cancelled_replacement(&mut s, "c3");
+    s.push_back(Box::new(|_ed| {
+        let g = START_GAP.with(|g| g.get());
+        check("48-third-replacement-starts-without-freezing", g < 200, format!("longest pause from „Alle ersetzen“ until it ran: {g} ms"));
+        let d = get("big");
+        typed(&d, "Y", true);
+        W::Ms(300)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("big");
+        let t1 = timed_undo(ed, false);
+        let txt = d.text();
+        let y_gone = !txt.ends_with('Y') && txt.starts_with('X');
+        drop(txt);
+        let t2 = timed_undo(ed, false);
+        let x_gone = !d.text().starts_with('X') && !d.text().ends_with('Y');
+        check(
+            "47-after-a-real-edit-every-undo-is-a-real-step",
+            y_gone && x_gone && t1 < 0.5 && t2 < 2.0,
+            format!("undo 1: Y gone, X there {y_gone} ({t1:.2}s); undo 2: X gone {x_gone} ({t2:.2}s)"),
+        );
+        let r1 = timed_undo(ed, true);
+        let x_back = same_as_base(&d);
+        let r2 = timed_undo(ed, true);
+        let y_back = d.text().ends_with('Y') && d.text().starts_with('X');
+        let before = d.text();
+        let r3 = timed_undo(ed, true);
+        let nothing = d.text() == before;
+        check(
+            "47-redo-brings-x-and-y-back-and-nothing-more",
+            x_back && y_back && nothing,
+            format!("redo X {x_back} ({r1:.2}s), redo Y {y_back} ({r2:.2}s), third redo changed nothing {nothing} ({r3:.2}s)"),
+        );
+        d.buffer.set_modified(false);
+        ed.close_doc(&d);
+        let _ = std::fs::remove_file(crate::checks18::dir().join("r42-big.txt"));
+        W::Ms(200)
+    }));
+    s
 }
 
 /// Issue #48 (its cause): a fresh 50 MB file, the cursor near its end. Typing
