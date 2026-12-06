@@ -10,8 +10,8 @@ Korrekturrunde W – the GitHub issues #47–#49 and #51, one commit per issue; 
 that fails on origin/main of 5 December 2026 (943df4a): ROUND42 parts in `tools/run-r42.sh`
 (gutter51 at scale 1 and 2, seq47, end48) and `tools/check-appimage46.sh --start`.
 
-- #51 The left margin is as narrow as in Notepad++: one column for bookmarks and the
-  markers of hidden lines (before: an extra, almost always empty column, and GtkSourceView's
+- #51 The left margin is as narrow as in Notepad++: one column for bookmarks, the markers of
+  hidden lines and the symbols of a comparison (before: an extra, almost always empty column, and GtkSourceView's
   own mark column that drew every bookmark a second time), 4 px instead of 6 px on each side
   of the line numbers. Measured (156 lines, scale 1): 113 px before, 73 px now; at scale 2:
   146 device pixels. New setting „Lesezeichenspalte“ (view menu and preferences, all 26
