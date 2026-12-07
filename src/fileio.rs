@@ -769,6 +769,13 @@ impl Editor {
             then(Err(crate::i18n::t("Das Dokument wird gerade geladen; bitte einen Moment warten.").into()));
             return;
         }
+        // issue #62: a background job (conversion, "Alle ersetzen") or a big undo
+        // would go on with its remaining blocks on the newly read text – mixed line
+        // endings, matches left unreplaced, or the reload taken back by the undo
+        if doc.replacing.get() {
+            then(Err(crate::document::EditBlock::Replacing.de().into()));
+            return;
+        }
         let ed = self.clone();
         let doc = doc.clone();
         // nothing may be typed while the file is read: it would be replaced
@@ -915,6 +922,11 @@ impl Editor {
             self.show_error(crate::i18n::t("Neu laden nicht möglich"), crate::i18n::t("Dieses Dokument wurde noch nie gespeichert."));
             return;
         };
+        // issue #62: not while a job or a big undo runs on it (menu, tab menu, banner)
+        if doc.replacing.get() {
+            self.toast(crate::document::EditBlock::Replacing.de());
+            return;
+        }
         let ed = self.clone();
         let d = doc.clone();
         let go = move || {

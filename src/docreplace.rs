@@ -851,6 +851,10 @@ fn run_job(
     JOBS.with(|j| j.borrow_mut().push((d.id, stop.clone())));
     d.replacing.set(true);
     d.sync_editable();
+    // reload, undo, save … greyed from the start (issue #62)
+    if let Some(ed) = crate::fileio::the_editor() {
+        ed.update_action_states();
+    }
     let finish = {
         let d = d.clone();
         move || {

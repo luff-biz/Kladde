@@ -58,8 +58,9 @@ impl Editor {
         set_enabled(self, "save-as", has_doc && editable);
         set_enabled(self, "save-all", self.docs.borrow().iter().any(|d| d.unsaved() && d.can_edit()));
         set_enabled(self, "copy-path", has_file);
-        // not while the file is being read (a second load would be refused)
-        let loading = d.as_ref().is_some_and(|d| d.loading.get());
+        // not while the file is being read (a second load would be refused), nor
+        // while a job or a big undo runs on the document (issue #62)
+        let loading = d.as_ref().is_some_and(|d| d.loading.get() || d.replacing.get());
         set_enabled(self, "reload", has_file && !loading);
         set_enabled(self, "tab-reload", !loading);
         set_enabled(self, "print", has_doc && !placeholder);

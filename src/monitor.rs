@@ -74,6 +74,12 @@ pub fn toggle(ed: &Rc<Editor>, d: &Rc<Document>) {
         ed.toast(crate::i18n::t("Überwachen geht nur mit einer gespeicherten lokalen Datei"));
         return;
     };
+    // issue #62: following the file replaces or extends the text – not while a
+    // job or a big undo changes it block by block
+    if d.replacing.get() {
+        ed.toast(crate::document::EditBlock::Replacing.de());
+        return;
+    }
     if d.is_modified() {
         ed.show_error(crate::i18n::t("Erst speichern"), crate::i18n::t("Das Dokument hat ungespeicherte Änderungen. Beim Überwachen wird die Datei neu geladen – bitte erst speichern oder die Änderungen verwerfen."));
         return;
@@ -293,7 +299,7 @@ fn load_all(ed: &Rc<Editor>, d: &Rc<Document>, path: std::path::PathBuf) {
         move |r| {
             let (Some(ed), Some(d)) = (w.upgrade(), wd.upgrade()) else { return };
             d.tail_busy.set(false);
-            if !d.monitoring.get() {
+            if !d.monitoring.get() || d.replacing.get() {
                 return;
             }
             let full = match r {
@@ -348,7 +354,8 @@ fn mark_lossy(d: &Document) {
 
 /// One look at the file: append what is new, or load it again.
 pub fn check(ed: &Rc<Editor>, d: &Rc<Document>) {
-    if d.tail_busy.get() || !d.monitoring.get() {
+    // (issue #62: while a job runs on the text, the next look after it takes the news)
+    if d.tail_busy.get() || !d.monitoring.get() || d.replacing.get() {
         return;
     }
     let Some(path) = d.path() else { return };
@@ -366,7 +373,7 @@ pub fn check(ed: &Rc<Editor>, d: &Rc<Document>) {
         move |l| {
             let (Some(ed), Some(d)) = (w.upgrade(), wd.upgrade()) else { return };
             d.tail_busy.set(false);
-            if !d.monitoring.get() {
+            if !d.monitoring.get() || d.replacing.get() {
                 return;
             }
             match l {

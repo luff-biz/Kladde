@@ -245,7 +245,8 @@ impl Editor {
             let Some(ed) = ed.upgrade() else { return };
             *ed.menu_page.borrow_mut() = page.cloned();
             // "Neu laden" in the tab menu: not while that tab's file is being read
-            let loading = page.and_then(|p| ed.doc_for_page(p)).is_some_and(|d| d.loading.get());
+            // or a job runs on it (issue #62)
+            let loading = page.and_then(|p| ed.doc_for_page(p)).is_some_and(|d| d.loading.get() || d.replacing.get());
             if let Some(a) = ed.actions.lookup_action("tab-reload").and_downcast::<gtk::gio::SimpleAction>() {
                 a.set_enabled(!loading);
             }
