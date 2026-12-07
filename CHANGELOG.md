@@ -14,16 +14,17 @@ ROUND46 (`tools/run-r46.sh`, parts held65, multi65, sp66).
   the document, also „Mit Kodierung neu laden“, „Kopie speichern unter“, trim and save,
   replace in all documents, indent and unindent, „Alle Vorkommen auswählen“, spaces to tabs
   (all), undo the last cursor, the hex view and „In die andere Ansicht“ are greyed (the tab
-  menu too, for its own tab); tried anyway they do nothing. „Alle Vorkommen auswählen“ in
-  big documents uses the search of „Alle ersetzen“: debug build, 4 MB, 62 699 places
-  266–281 ms instead of 695 ms.
+  menu too, for its own tab); tried anyway they do nothing.
 - #66 An encoding, a BOM or the line ending of a text without line breaks changed and
   changed back is unchanged again (before only after typing and Ctrl+Z); „Überschreiben“
   and „Als UTF-8 speichern“ note the save point too, so a failed write followed by Ctrl+Z
   keeps the document changed.
-- Limits: „Alle Vorkommen auswählen“ with 313 491 places (20 MB, release build) still
-  holds the window 0.86 s – GTK's marks of that many cursors; not limited or spread over
-  time. Not tried in a real Wayland session.
+- #68 „Alle Vorkommen auswählen“ uses GTK's search again in big documents too: the faster
+  search of „Alle ersetzen“ (from #65) found other places than in small documents (case
+  folding like „straße“/„STRASSE“, decomposed accents, ligatures, „_“ in whole words, CRLF
+  in multi-line selections). Same places at every size; with very many places (hundreds of
+  thousands) it takes a few seconds again, as in 0.3.1.
+- Not tried in a real Wayland session.
 
 ## 0.3.1 – 2026-12-07
 

@@ -224,14 +224,15 @@ fn held65() -> VecDeque<S> {
     s
 }
 
-/// The limit of "multi-all" in KLADDE_R45_MB MB: KLADDE_R46_MULTIMS (450 ms by
-/// default for the debug build and 4 MB; 3 s in 20 MB before issue #65).
+/// The limit of "multi-all" in KLADDE_R45_MB MB: KLADDE_R46_MULTIMS (1500 ms by
+/// default for the debug build and 4 MB; issue #68 took the faster PCRE path out
+/// again because it found other places than in small documents).
 fn multi_limit() -> u128 {
-    std::env::var("KLADDE_R46_MULTIMS").ok().and_then(|v| v.parse().ok()).unwrap_or(450)
+    std::env::var("KLADDE_R46_MULTIMS").ok().and_then(|v| v.parse().ok()).unwrap_or(1500)
 }
 
-/// Issue #65: "Alle Vorkommen auswählen" in a big document: quick, and the same
-/// places as before – every "Zeile", none in hidden lines.
+/// Issues #65/#68: "Alle Vorkommen auswählen" in a big document: within the limit,
+/// and the same places as before – every "Zeile", none in hidden lines.
 fn multi65() -> VecDeque<S> {
     let mut s: VecDeque<S> = VecDeque::new();
     open_fresh(&mut s, "r46-multi.txt".into());

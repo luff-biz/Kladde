@@ -1348,30 +1348,6 @@ pub fn select_all(view: &sourceview5::View, d: &Document, case: bool, word: bool
     let needle = buf.text(&buf.iter_at_offset(ps), &buf.iter_at_offset(pe), true).to_string();
     let mut found = Vec::new();
     let mut main = 0;
-    // issue #65: in a big document GTK's iterator search with its word test per
-    // match held the window seconds (20 MB) – the search of "Alle ersetzen" on the
-    // text finds them; matches in hidden lines are left out as before
-    if d.buffer.char_count() >= crate::docreplace::BIG_TEXT {
-        let q = crate::searchcore::Query { text: needle, case_sensitive: case, whole_word: word, ..Default::default() };
-        let text = d.text();
-        let all = crate::docreplace::matches_in(&text, &q, (0, i32::MAX)).unwrap_or_default();
-        drop(text);
-        let hidden = d.has_hidden_lines();
-        for (s, e) in all {
-            if hidden && d.is_line_hidden(buf.iter_at_offset(s).line()) {
-                continue;
-            }
-            if s == ps {
-                main = found.len();
-            }
-            found.push(Range::new(s, e));
-        }
-        let n = found.len();
-        if n > 0 {
-            set_ranges(view, d, found, main);
-        }
-        return n;
-    }
     let mut it = buf.start_iter();
     while let Some((s, e)) = it.forward_search(&needle, search_flags(case), None) {
         if !word || (s.starts_word() && e.ends_word()) {
