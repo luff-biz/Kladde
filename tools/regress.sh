@@ -274,6 +274,12 @@ for part in reload62 savepoint63 busy64; do
     RUN_R45_TIMEOUT=1500 timeout --foreground -k5 1600 sh tools/run-r45.sh $part > /dev/null 2>&1
 done
 echo "ROUND45 done"
+# round 46 (Korrekturrunde AC, GitHub issues #65 and #66, the third audit): the remaining
+# actions greyed while a job holds the document, quick multi-all, encoding there and back
+for part in held65 multi65 sp66; do
+    RUN_R46_TIMEOUT=1500 timeout --foreground -k5 1600 sh tools/run-r46.sh $part > /dev/null 2>&1
+done
+echo "ROUND46 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
