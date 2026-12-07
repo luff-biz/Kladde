@@ -281,12 +281,14 @@ one entry it hands over at once, with several it shows a menu.
   und übergeben“, „Abbrechen“, and „Nicht mehr fragen, immer speichern“); a new document is
   saved with „Speichern unter“ first. When the agent changes the file, the usual banner
   „changed by another program – reload“ appears.
-- **With MCP switched on:** Claude Code and Qwen Code get Kladde++'s MCP server for this
-  session only (`--mcp-config` with `kladde --mcp`; your own configuration of the agent is
-  not changed) and can then work on the open document live – every change visible and
-  undoable step by step, with the usual confirmation of the connection. Codex, OpenCode and
-  Codewhale have no such option in their `--help`: the first message names the command
-  (`kladde --mcp`) and asks the agent not to set it up permanently without your consent.
+- **With MCP switched on:** Claude Code, Codex and Qwen Code get Kladde++'s MCP server for
+  this session only (Claude Code and Qwen Code: `--mcp-config` with `kladde --mcp`; Codex:
+  `-c mcp_servers.kladde.command="…" -c mcp_servers.kladde.args=["--mcp"]`, which overrides
+  `~/.codex/config.toml` for this run only; your own configuration of the agent is not
+  changed) and can then work on the open document live – every change visible and undoable
+  step by step, with the usual confirmation of the connection. OpenCode and Codewhale have
+  no such option in their `--help`: the first message names the command (`kladde --mcp`)
+  and asks the agent not to set it up permanently without your consent.
 - **Your own command:** a name and a command line with the placeholders of „Ausführen“ plus
   `$(PROJECT_DIRECTORY)`, e.g. `aider --file $(FULL_CURRENT_PATH)`. Every placeholder becomes
   one argument – a file name never becomes shell code.

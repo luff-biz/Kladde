@@ -27,7 +27,12 @@ pub enum Style {
     /// MCP servers for this session only ("Load MCP servers from JSON files or
     /// strings")
     Claude,
-    /// `codex <prompt>` – "Optional user prompt to start the session"
+    /// `codex <prompt>` – "Optional user prompt to start the session"; issue #82:
+    /// `-c key=value` ("Override a configuration value that would otherwise be
+    /// loaded from ~/.codex/config.toml … The value portion is parsed as TOML")
+    /// gives the MCP server for this session only: `-c mcp_servers.kladde.command=…
+    /// -c mcp_servers.kladde.args=[…]` (the table `mcp_servers` of config.toml with
+    /// the fields `command` and `args` of a stdio server, as Codex documents it)
     Codex,
     /// `opencode <project> --prompt <prompt>` – "start opencode tui", "path to
     /// start opencode in"
@@ -247,19 +252,47 @@ pub struct Mcp {
     pub command_line: String,
     /// the person allows editing (not only reading)
     pub can_edit: bool,
+    /// the program and its arguments (Codex's -c, issue #82)
+    pub command: String,
+    pub args: Vec<String>,
 }
 
 impl Mcp {
     pub fn new(command: &str, args: &[String], can_edit: bool) -> Mcp {
         let config_json = serde_json::json!({ "mcpServers": { "kladde": { "command": command, "args": args } } }).to_string();
         let command_line = std::iter::once(command.to_string()).chain(args.iter().cloned()).map(|a| quote(&a)).collect::<Vec<_>>().join(" ");
-        Mcp { config_json, command_line, can_edit }
+        Mcp { config_json, command_line, can_edit, command: command.to_string(), args: args.to_vec() }
     }
 }
 
 /// Whether the agent takes MCP servers for one session from the command line.
 pub fn session_mcp(style: Style) -> bool {
-    matches!(style, Style::Claude | Style::Qwen)
+    matches!(style, Style::Claude | Style::Codex | Style::Qwen)
+}
+
+/// A TOML basic string (TOML 1.0 "Basic strings": `"` and `\` escaped, control
+/// characters as escapes) – a value of Codex's `-c` (issue #82).
+pub fn toml_string(s: &str) -> String {
+    let mut out = String::from("\"");
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\t' => out.push_str("\\t"),
+            '\r' => out.push_str("\\r"),
+            c if (c as u32) < 0x20 || c as u32 == 0x7f => out.push_str(&format!("\\u{:04X}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// Codex's options for the MCP server of this session (issue #82).
+pub fn codex_mcp(m: &Mcp) -> [String; 4] {
+    let args = m.args.iter().map(|a| toml_string(a)).collect::<Vec<_>>().join(", ");
+    ["-c".into(), format!("mcp_servers.kladde.command={}", toml_string(&m.command)), "-c".into(), format!("mcp_servers.kladde.args=[{args}]")]
 }
 
 /// The first prompt: one line, starting with "Kladde++:" (never an option or a
@@ -297,7 +330,14 @@ pub fn argv(style: Style, program: &OsStr, dir: &Path, prompt: &str, mcp: Option
                 v.extend(["--mcp-config".into(), m.config_json.clone().into()]);
             }
         }
-        Style::Codex | Style::Codewhale => v.push(p),
+        // (issue #82: the options before the prompt)
+        Style::Codex => {
+            if let Some(m) = mcp {
+                v.extend(codex_mcp(m).into_iter().map(OsString::from));
+            }
+            v.push(p);
+        }
+        Style::Codewhale => v.push(p),
         // the folder is absolute: never read as an option
         Style::OpenCode => v.extend([dir.as_os_str().to_os_string(), "--prompt".into(), p]),
         Style::Qwen => {
@@ -586,7 +626,12 @@ mod tests {
         let p = "Kladde++: x";
         assert_eq!(argv(Style::Claude, OsStr::new("/bin/claude"), dir, p, None), ["/bin/claude", p]);
         assert_eq!(argv(Style::Claude, OsStr::new("/bin/claude"), dir, p, Some(&m)), ["/bin/claude", p, "--mcp-config", m.config_json.as_str()]);
-        assert_eq!(argv(Style::Codex, OsStr::new("codex"), dir, p, Some(&m)), ["codex", p]);
+        // issue #82: Codex gets the server for this session through -c
+        assert_eq!(argv(Style::Codex, OsStr::new("codex"), dir, p, None), ["codex", p]);
+        assert_eq!(
+            argv(Style::Codex, OsStr::new("codex"), dir, p, Some(&m)),
+            ["codex", "-c", r#"mcp_servers.kladde.command="/usr/bin/kladde""#, "-c", r#"mcp_servers.kladde.args=["--mcp"]"#, p]
+        );
         assert_eq!(argv(Style::OpenCode, OsStr::new("opencode"), dir, p, None), ["opencode", "/home/u/My Project", "--prompt", p]);
         assert_eq!(argv(Style::Qwen, OsStr::new("qwen"), dir, p, Some(&m)), ["qwen", "-i", p, "--mcp-config", m.config_json.as_str()]);
         assert_eq!(argv(Style::Codewhale, OsStr::new("codewhale"), dir, p, None), ["codewhale", p]);
@@ -609,7 +654,8 @@ mod tests {
             assert!(p.starts_with("Kladde++: ") && !p.contains('\n'), "{p}");
             assert!(p.contains("src/neu zeile.rs"));
         }
-        assert!(prompt("a", Style::Codex, Some(&m)).contains("kladde --mcp"));
+        assert!(prompt("a", Style::OpenCode, Some(&m)).contains("kladde --mcp"));
+        assert!(!prompt("a", Style::Codex, Some(&m)).contains("kladde --mcp"));
         assert!(!prompt("a", Style::Claude, Some(&m)).contains("kladde --mcp"));
         assert!(!prompt("a", Style::Claude, None).contains("MCP"));
     }
@@ -880,6 +926,54 @@ mod tests {
         assert_eq!(out.status.code(), Some(125));
         assert_eq!(String::from_utf8_lossy(&out.stderr), "kladde-terminal-failed: xdg-terminal-exec (1) ptyxis (4)\n");
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// TOML basic strings (TOML 1.0): the escapes read back.
+    fn toml_unquote(t: &str) -> Option<String> {
+        let inner = t.strip_prefix('"')?.strip_suffix('"')?;
+        let c: Vec<char> = inner.chars().collect();
+        let (mut i, mut out) = (0, String::new());
+        while i < c.len() {
+            match c[i] {
+                '\\' => {
+                    let e = *c.get(i + 1)?;
+                    match e {
+                        '"' => out.push('"'),
+                        '\\' => out.push('\\'),
+                        'n' => out.push('\n'),
+                        't' => out.push('\t'),
+                        'r' => out.push('\r'),
+                        'b' => out.push('\u{8}'),
+                        'f' => out.push('\u{c}'),
+                        'u' => {
+                            let h: String = c.get(i + 2..i + 6)?.iter().collect();
+                            out.push(char::from_u32(u32::from_str_radix(&h, 16).ok()?)?);
+                            i += 4;
+                        }
+                        _ => return None,
+                    }
+                    i += 2;
+                }
+                // a bare quote or control character is not allowed in a basic string
+                ch if ch == '"' || (ch as u32) < 0x20 || ch as u32 == 0x7f => return None,
+                ch => {
+                    out.push(ch);
+                    i += 1;
+                }
+            }
+        }
+        Some(out)
+    }
+
+    /// Issue #82: the values of Codex's -c are valid TOML strings for every path.
+    #[test]
+    fn codex_gets_the_server_for_the_session_as_toml() {
+        for s in ["/usr/bin/kladde", "/opt/Kladde \"x\"/kladde", "C:\\a\\b", "zeile\nzwei\t\u{1}", "ä ö ü", "flatpak"] {
+            assert_eq!(toml_unquote(&toml_string(s)).as_deref(), Some(s), "{s:?} -> {}", toml_string(s));
+        }
+        let m = Mcp::new("flatpak", &["run".into(), "app.kladde.Kladde".into(), "--mcp".into()], true);
+        assert_eq!(codex_mcp(&m)[3], r#"mcp_servers.kladde.args=["run", "app.kladde.Kladde", "--mcp"]"#);
+        assert!(session_mcp(Style::Codex) && !session_mcp(Style::OpenCode) && !session_mcp(Style::Codewhale));
     }
 
     /// Issue #79: the guard is on with KLADDE_ISOLATED alone too; a link in the

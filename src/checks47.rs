@@ -233,7 +233,8 @@ fn start71() -> VecDeque<S> {
     let cases: Vec<(&'static str, bool, Want)> = vec![
         ("claude", false, |a, _| a.len() == 1 && a[0].starts_with("Kladde++: ") && a[0].contains("„src/a b.txt“") && !a[0].contains("MCP")),
         ("claude", true, |a, _| a.len() == 3 && a[1] == "--mcp-config" && a[2].contains("\"mcpServers\"") && a[2].contains("\"--mcp\"") && a[0].contains("MCP")),
-        ("codex", true, |a, _| a.len() == 1 && a[0].contains("src/a b.txt") && a[0].contains("--mcp")),
+        // issue #82: Codex gets the server for this session through -c
+        ("codex", true, |a, _| a.len() == 5 && a[0] == "-c" && a[1].starts_with("mcp_servers.kladde.command=\"") && a[2] == "-c" && a[3] == "mcp_servers.kladde.args=[\"--mcp\"]" && a[4].contains("src/a b.txt") && a[4].contains("MCP")),
         ("opencode", false, |a, r| a.len() == 3 && a[0] == r && a[1] == "--prompt" && a[2].starts_with("Kladde++: ")),
         ("qwen", true, |a, _| a.len() == 4 && a[0] == "-i" && a[1].starts_with("Kladde++: ") && a[2] == "--mcp-config"),
         ("codewhale", false, |a, _| a.len() == 1 && a[0].starts_with("Kladde++: ")),

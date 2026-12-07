@@ -41,6 +41,7 @@ pub fn round49_checks(ed: &Rc<Editor>) {
         "terminal78" => terminal78(),
         "home80" => home80(),
         "bytes81" => bytes81(),
+        "codex82" => codex82(),
         _ => VecDeque::new(),
     };
     go(
@@ -445,6 +446,47 @@ fn bytes81() -> VecDeque<S> {
     s.push_back(Box::new(|_ed| {
         let bytes = std::fs::read(log()).unwrap_or_default();
         check("bytes81-file-name-not-utf8-refused", bytes.is_empty(), format!("log {:?}", String::from_utf8_lossy(&bytes)));
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #82
+
+/// Issue #82: with MCP switched on, (the fake) Codex gets Kladde++'s server for this
+/// session through `-c mcp_servers.kladde.command=… -c mcp_servers.kladde.args=[…]`
+/// before the first message – no hint to set it up in the message.
+fn codex82() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|ed| {
+        fake_agent(&sub("agents82"), "codex");
+        fake_terminal(&sub("fakes82"), "ptyxis", 2);
+        std::env::set_var("KLADDE_TEST_AGENT_DIRS", sub("agents82"));
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("fakes82"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("fakes82"), tools(), sub("agents82")]));
+        ed.settings.borrow_mut().mcp_enabled = true;
+        W::Ms(100)
+    }));
+    open_doc(&mut s, "c", sub("repo82").join("a.txt"));
+    s.push_back(Box::new(|ed| {
+        clean();
+        hand(ed, "codex");
+        W::Until(Box::new(|| log_text().contains("\nend")), 5_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let l = log_text();
+        let args: Vec<&str> = l.lines().filter_map(|x| x.strip_prefix("arg ")).collect();
+        let (cmd, _) = crate::mcp::mcp_command();
+        let ok = args.len() == 5
+            && args[0] == "-c"
+            // (the path of the test program has no " or \ – TOML quotes it plainly)
+            && args[1] == format!("mcp_servers.kladde.command=\"{cmd}\"")
+            && args[2] == "-c"
+            && args[3] == "mcp_servers.kladde.args=[\"--mcp\"]"
+            && args[4].starts_with("Kladde++: ")
+            && !args[4].contains("--mcp");
+        ed.settings.borrow_mut().mcp_enabled = false;
+        check("codex82-session-mcp-through-c", ok, format!("args {args:?}"));
         W::Ms(100)
     }));
     s

@@ -549,20 +549,20 @@ msgid "{n} Eintrag für „{lang}“ importiert"
 msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "已为“{lang}”导入 {n} 个条目"
 
-#: src/agents.rs:273
+#: src/agents.rs:306
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "它已在 Kladde++ 中打开：通过 MCP 服务器“kladde”你可以直接编辑打开的文档——每处更改都会在那里显示，并可逐步撤销。"
 
-#: src/agents.rs:275
+#: src/agents.rs:308
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "它已在 Kladde++ 中打开：通过 MCP 服务器“kladde”你可以读取打开的文档。"
 
-#: src/agents.rs:268
+#: src/agents.rs:301
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "读取文件“{}”，然后等待我的指示。"
 
-#: src/agents.rs:278
+#: src/agents.rs:311
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "它已在 Kladde++ 中打开；Kladde++ 为此提供 MCP 服务器（stdio 命令：{}）。本次会话中尚未设置——未经我同意不要永久设置它。"
@@ -645,8 +645,8 @@ msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "已复制第一条消息——请粘贴到代理中"
 
 #: src/agentui.rs:488
-msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
-msgstr "搜索旁边的按钮会把当前文件交给本机上的编程代理：在终端中、在文件的项目文件夹（Git 根目录，否则为其所在文件夹）里，附带一条简短的第一条消息。若 Kladde++ 的 MCP 服务器已开启，代理可以直接编辑打开的文档——Claude Code 和 Qwen Code 会在本次会话中获得它，其他代理则由第一条消息告知命令。"
+msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code, Codex und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
+msgstr "搜索旁边的按钮会把当前文件交给本机上的编程代理：在终端中、在文件的项目文件夹（Git 根目录，否则为其所在文件夹）里，附带一条简短的第一条消息。若 Kladde++ 的 MCP 服务器已开启，代理可以直接编辑打开的文档——Claude Code、Codex 和 Qwen Code 会在本次会话中获得它，其他代理则由第一条消息告知命令。"
 
 #: src/agentui.rs:491
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."

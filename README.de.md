@@ -323,13 +323,16 @@ Mit einem Eintrag übergibt er sofort, mit mehreren zeigt er ein Menü.
   („Speichern und übergeben“, „Abbrechen“ und „Nicht mehr fragen, immer speichern“); ein
   neues Dokument wird zuerst mit „Speichern unter“ gespeichert. Ändert der Agent die Datei,
   erscheint das übliche Banner „von einem anderen Programm geändert – neu laden“.
-- **Mit eingeschaltetem MCP:** Claude Code und Qwen Code bekommen den MCP-Server von
-  Kladde++ nur für diese Sitzung (`--mcp-config` mit `kladde --mcp`; die eigene
-  Konfiguration des Agenten bleibt unverändert) und können dann live am offenen Dokument
-  arbeiten – jede Änderung sichtbar und Schritt für Schritt rückgängig zu machen, mit der
-  üblichen Bestätigung der Verbindung. Codex, OpenCode und Codewhale haben laut ihrer
-  `--help` keine solche Option: Die erste Nachricht nennt den Befehl (`kladde --mcp`) und
-  bittet den Agenten, ihn nicht ohne Ihre Zustimmung dauerhaft einzurichten.
+- **Mit eingeschaltetem MCP:** Claude Code, Codex und Qwen Code bekommen den MCP-Server
+  von Kladde++ nur für diese Sitzung (Claude Code und Qwen Code: `--mcp-config` mit
+  `kladde --mcp`; Codex: `-c mcp_servers.kladde.command="…" -c
+  mcp_servers.kladde.args=["--mcp"]`, das `~/.codex/config.toml` nur für diesen Lauf
+  überschreibt; die eigene Konfiguration des Agenten bleibt unverändert) und können dann
+  live am offenen Dokument arbeiten – jede Änderung sichtbar und Schritt für Schritt
+  rückgängig zu machen, mit der üblichen Bestätigung der Verbindung. OpenCode und Codewhale
+  haben laut ihrer `--help` keine solche Option: Die erste Nachricht nennt den Befehl
+  (`kladde --mcp`) und bittet den Agenten, ihn nicht ohne Ihre Zustimmung dauerhaft
+  einzurichten.
 - **Eigener Befehl:** ein Name und eine Befehlszeile mit den Platzhaltern von „Ausführen“
   und `$(PROJECT_DIRECTORY)`, z. B. `aider --file $(FULL_CURRENT_PATH)`. Jeder Platzhalter
   wird ein Argument – ein Dateiname wird nie Shell-Code.

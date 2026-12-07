@@ -485,7 +485,7 @@ fn copy(ed: &Editor, text: &str) {
 pub fn preferences_group(ed: &Rc<Editor>) -> adw::PreferencesGroup {
     let found: Vec<String> = entries(ed).into_iter().filter(|e| e.agent.is_some()).map(|e| e.label).collect();
     let flatpak = crate::runner::in_flatpak();
-    let mut desc = crate::i18n::t("Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl.").to_string();
+    let mut desc = crate::i18n::t("Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code, Codex und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl.").to_string();
     if flatpak {
         desc.push_str("\n\n");
         desc.push_str(crate::i18n::t("Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."));

@@ -555,20 +555,20 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "{n} item geïmporteerd voor ‘{lang}’"
 msgstr[1] "{n} items geïmporteerd voor „{lang}”"
 
-#: src/agents.rs:273
+#: src/agents.rs:306
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "Het is geopend in Kladde++: via de MCP-server ‘kladde’ kun je het geopende document direct bewerken – elke wijziging is daar zichtbaar en stap voor stap ongedaan te maken."
 
-#: src/agents.rs:275
+#: src/agents.rs:308
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "Het is geopend in Kladde++: via de MCP-server ‘kladde’ kun je het geopende document lezen."
 
-#: src/agents.rs:268
+#: src/agents.rs:301
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "Lees het bestand ‘{}’ en wacht dan op mijn instructies."
 
-#: src/agents.rs:278
+#: src/agents.rs:311
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "Het is geopend in Kladde++; Kladde++ biedt daarvoor een MCP-server aan (stdio-opdracht: {}). Die is in deze sessie niet ingesteld – stel hem niet blijvend in zonder mijn toestemming."
@@ -651,8 +651,8 @@ msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "Eerste bericht gekopieerd – plak het in de agent"
 
 #: src/agentui.rs:488
-msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
-msgstr "De knop naast het zoeken draagt het huidige bestand over aan een coding-agent op deze computer: in een terminal, in de projectmap van het bestand (de Git-root, anders de eigen map), met een kort eerste bericht. Staat de MCP-server van Kladde++ aan, dan kan de agent het geopende document direct bewerken – Claude Code en Qwen Code krijgen hem voor deze sessie, de anderen krijgen de opdracht in het eerste bericht."
+msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code, Codex und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
+msgstr "De knop naast het zoeken draagt het huidige bestand over aan een coding-agent op deze computer: in een terminal, in de projectmap van het bestand (de Git-root, anders de eigen map), met een kort eerste bericht. Staat de MCP-server van Kladde++ aan, dan kan de agent het geopende document direct bewerken – Claude Code, Codex en Qwen Code krijgen hem voor deze sessie, de anderen krijgen de opdracht in het eerste bericht."
 
 #: src/agentui.rs:491
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."

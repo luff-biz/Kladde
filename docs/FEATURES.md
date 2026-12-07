@@ -1022,7 +1022,7 @@ macro, never played and never reachable through MCP.
   `~/.deno/bin`, `~/.claude/local`, `~/.volta/bin`, `~/.local/share/pnpm`, `~/.yarn/bin`,
   `/usr/local/bin`, `/usr/bin`. An executable regular file counts.
 - **Calls** (from each agent's own `--help`: claude 2.1, codex-cli 0.166, opencode 1.19,
-  qwen 0.18, codewhale 0.10): `claude <msg> [--mcp-config <json>]`, `codex <msg>`,
+  qwen 0.18, codewhale 0.10): `claude <msg> [--mcp-config <json>]`, `codex [-c …] <msg>`,
   `opencode <project> --prompt <msg>`, `qwen -i <msg> [--mcp-config <json>]`,
   `codewhale <msg>`; Gemini CLI, Aider, Goose, Crush without arguments (their help was not
   read: no guessed options), the message into the clipboard. The message is one line and
@@ -1031,8 +1031,10 @@ macro, never played and never reachable through MCP.
   issue #80: never $HOME itself, a dotfiles repository there gives the file's folder).
   A unit test checks that no call contains an option that skips confirmations.
 - **MCP:** when the server is on, `--mcp-config {"mcpServers":{"kladde":{"command":…,"args":
-  ["--mcp"]}}}` for Claude Code and Qwen Code (this session only); the others get the
-  command in the message. The connection is confirmed as always; read-only mode says
+  ["--mcp"]}}}` for Claude Code and Qwen Code, and for Codex (issue #82) `-c
+  mcp_servers.kladde.command="…" -c mcp_servers.kladde.args=["--mcp"]` before the message
+  (`-c` overrides config.toml for this run, its value is TOML – `agents::toml_string`);
+  this session only; OpenCode and Codewhale get the command in the message. The connection is confirmed as always; read-only mode says
   „lesen“ in the message.
 - **Terminal:** `sh -c` of a fixed script that takes the first of `xdg-terminal-exec`,
   `ptyxis --new-window --`, `kgx --`, `gnome-terminal --`, `konsole -e`, `xterm -e` (only
