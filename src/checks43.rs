@@ -719,8 +719,10 @@ fn gutter_part() -> VecDeque<S> {
     }));
     s.push_back(Box::new(|ed| {
         let d = get("g");
-        let marker3 = d.hidden_marker_line(3);
-        check("bookmark-on-the-marker-line-is-visible", !marker3, format!("line 4 has a bookmark {} and is the marker line of the hidden block {marker3} – the column shows only one symbol (view-reveal)", d.bookmark_lines().contains(&3)));
+        // issue #57: the marker of the hidden block with the bookmark's badge on it
+        let m3 = crate::folding::marks_for_line(&d, 3);
+        let col = crate::folding::gutter_parts(&d.view, crate::folding::MARKS_CLASS).first().map(|w| w.width());
+        check("57-bookmark-on-the-marker-line-is-visible", m3 == (Some("view-reveal-symbolic"), true) && col == Some(16), format!("line 4 (bookmark, marker line of the hidden block): symbol and badge {m3:?}, column {col:?} px"));
         // comparison: line 10 changed (bookmarked)
         let t2 = d.text().replacen("Zeile 10\n", "Zeile zehn\n", 1);
         let o = doc(ed, &t2, Eol::Lf);
@@ -730,14 +732,16 @@ fn gutter_part() -> VecDeque<S> {
     }));
     s.push_back(Box::new(|ed| {
         let d = get("g");
-        let icon = crate::compareui::mark_icon(&d, 9);
-        check("bookmark-on-a-compared-line-is-visible", icon.is_none(), format!("line 10 bookmarked {}, comparison symbol {icon:?} wins in the column", d.bookmark_lines().contains(&9)));
+        let m9 = crate::folding::marks_for_line(&d, 9);
+        check("57-bookmark-on-a-compared-line-is-visible", m9 == (Some("document-edit-symbolic"), true), format!("line 10 (bookmark, changed in the comparison): symbol and badge {m9:?}"));
         // click on the compared line: bookmark toggled but the symbol stays the same
         if let Some(m) = crate::folding::gutter_parts(&d.view, crate::folding::MARKS_CLASS).into_iter().next().and_then(|m| m.downcast::<sourceview5::GutterRenderer>().ok()) {
             let it = d.buffer.iter_at_line(9).unwrap();
             sourceview5::prelude::GutterRendererExt::activate(&m, &it, &gtk::gdk::Rectangle::new(0, 0, 16, 16), 1, gtk::gdk::ModifierType::empty(), 1);
-            note(format!("click on line 10 while comparing: bookmark now {}, symbol {:?}", d.bookmark_lines().contains(&9), crate::compareui::mark_icon(&d, 9)));
+            let after = crate::folding::marks_for_line(&d, 9);
             sourceview5::prelude::GutterRendererExt::activate(&m, &it, &gtk::gdk::Rectangle::new(0, 0, 16, 16), 1, gtk::gdk::ModifierType::empty(), 1);
+            let again = crate::folding::marks_for_line(&d, 9);
+            check("57-click-on-a-compared-line-changes-what-shows", after == (Some("document-edit-symbolic"), false) && again == (Some("document-edit-symbolic"), true), format!("after a click {after:?}, after a second {again:?}"));
             // click on the marker line (bookmark + hidden block)
             let it = d.buffer.iter_at_line(3).unwrap();
             sourceview5::prelude::GutterRendererExt::activate(&m, &it, &gtk::gdk::Rectangle::new(0, 0, 16, 16), 1, gtk::gdk::ModifierType::empty(), 1);

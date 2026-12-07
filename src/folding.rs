@@ -1191,17 +1191,12 @@ pub fn attach_gutter(
         let d = Rc::downgrade(doc);
         marks.connect_query_data(move |r, _, line| {
             let Some(d) = d.upgrade() else { return };
-            let line = line as i32;
-            let icon = if !d.hidden_lines.borrow().is_empty() && d.hidden_marker_line(line) {
-                Some("view-reveal-symbolic")
-            } else if let Some(i) = crate::compareui::mark_icon(&d, line) {
-                Some(i)
-            } else if !d.is_line_hidden(line) && !d.buffer.source_marks_at_line(line, Some("bookmark")).is_empty() {
-                Some("user-bookmarks-symbolic")
-            } else {
-                None
-            };
+            let (icon, badge) = marks_for_line(&d, line as i32);
             r.set_icon_name(icon);
+            // issue #57: a bookmark under another symbol shows as a badge on it
+            if badge {
+                BADGE.with(|b| r.overlay_paintable(b));
+            }
         });
         marks.connect_query_activatable(|_, _, _| true);
         let d = Rc::downgrade(doc);
@@ -1220,6 +1215,74 @@ pub fn attach_gutter(
         gutter.insert(&marks, -20);
     }
     (numbers, handler)
+}
+
+/// Issues #51, #57: what the column shows on `line` – its symbol (the marker of a
+/// hidden block before a comparison's before a bookmark) and whether a bookmark
+/// lies under it: then a badge on the symbol shows it. Before (#51 → #57) a
+/// bookmark on such a line was not to be seen; a click on it changed nothing
+/// visible. The column stays one symbol wide (16 px).
+pub fn marks_for_line(d: &Document, line: i32) -> (Option<&'static str>, bool) {
+    let bookmark = !d.is_line_hidden(line) && !d.buffer.source_marks_at_line(line, Some("bookmark")).is_empty();
+    if !d.hidden_lines.borrow().is_empty() && d.hidden_marker_line(line) {
+        (Some("view-reveal-symbolic"), bookmark)
+    } else if let Some(i) = crate::compareui::mark_icon(d, line) {
+        (Some(i), bookmark)
+    } else if bookmark {
+        (Some("user-bookmarks-symbolic"), false)
+    } else {
+        (None, false)
+    }
+}
+
+thread_local! {
+    static BADGE: Badge = glib::Object::new();
+}
+
+mod badge_imp {
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
+    use gtk::{gdk, glib, gsk};
+
+    #[derive(Default)]
+    pub struct Badge;
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for Badge {
+        const NAME: &'static str = "KladdeBookmarkBadge";
+        type Type = super::Badge;
+        type Interfaces = (gdk::Paintable,);
+    }
+
+    impl ObjectImpl for Badge {}
+
+    impl PaintableImpl for Badge {
+        /// A small bookmark ribbon in the top right corner of the symbol (the
+        /// blue of the bookmarks' line background), with a light edge so that
+        /// it stands out on the symbol in the light and the dark style.
+        fn snapshot(&self, snapshot: &gdk::Snapshot, width: f64, height: f64) {
+            let Some(snapshot) = snapshot.downcast_ref::<gtk::Snapshot>() else { return };
+            let (w, h) = ((width * 0.5).max(5.0) as f32, (height * 0.7).max(7.0) as f32);
+            let x = width as f32 - w;
+            let ribbon = |grow: f32| {
+                let p = gsk::PathBuilder::new();
+                p.move_to(x - grow, -grow);
+                p.line_to(x + w + grow, -grow);
+                p.line_to(x + w + grow, h + grow);
+                p.line_to(x + w / 2.0, h * 0.7);
+                p.line_to(x - grow, h + grow);
+                p.close();
+                p.to_path()
+            };
+            snapshot.append_fill(&ribbon(1.0), gsk::FillRule::Winding, &gdk::RGBA::new(1.0, 1.0, 1.0, 0.9));
+            snapshot.append_fill(&ribbon(0.0), gsk::FillRule::Winding, &gdk::RGBA::new(0.21, 0.52, 0.89, 1.0));
+        }
+    }
+}
+
+glib::wrapper! {
+    /// Issue #57: the badge of a bookmark on another symbol of the column.
+    pub struct Badge(ObjectSubclass<badge_imp::Badge>) @implements gtk::gdk::Paintable;
 }
 
 /// Issue #51: the space on each side of the line numbers (logical pixels).
