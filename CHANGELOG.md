@@ -4,7 +4,14 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
-## Unreleased
+## 0.3.1 – 2026-12-07
+
+Release 0.3.1 – everything since 0.3.0 (the GitHub issues #47–#49 and #51–#64, found in two
+audits): „Alle ersetzen“ and „Zeilenende umwandeln“ keep the window drawing in big files,
+also when cancelled or undone; the search in big files runs in the background; „geändert“
+follows undo and redo exactly (also encoding and line ending); no reload into a running
+job; a narrower left margin like Notepad++; the AppImage is built on Debian 13. The rounds
+that led to it follow.
 
 Korrekturrunde AA – the findings of the second audit before 0.3.1, the GitHub issues
 #62–#64, one commit per issue; each has a test that fails on origin/main of 7 December 2026
