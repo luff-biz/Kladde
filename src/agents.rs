@@ -134,6 +134,19 @@ pub fn find(dirs: &[PathBuf]) -> Vec<(&'static Agent, PathBuf)> {
     out
 }
 
+/// Issue #74: the PATH of the terminal – the login shell's first (the agent was
+/// found with it: nvm, fnm, asdf, ~/.local/bin …), then the session's; without
+/// doubles, empty or relative entries.
+pub fn merge_paths(login: Option<&str>, session: &str) -> String {
+    let mut out: Vec<&str> = Vec::new();
+    for part in login.unwrap_or("").split(':').chain(session.split(':')) {
+        if part.starts_with('/') && !out.contains(&part) {
+            out.push(part);
+        }
+    }
+    out.join(":")
+}
+
 const PATH_MARK: &str = "__KLADDE_PATH__";
 
 /// The PATH of the person's login shell (`$SHELL -lic`, stdin empty, its own
@@ -753,6 +766,13 @@ mod tests {
         script.push_str(&format!("{}\n", command_line(Path::new("/tmp/a b'c\\d"), &["printf".into(), "[%s]\\n".into(), "Kladde++: x".into()]).replace("cd ", "printf '%s\\n' ")));
         std::fs::write(dir.join("cases.sh"), script).unwrap();
         std::fs::write(dir.join("want.txt"), want).unwrap();
+    }
+
+    /// Issue #74: the login shell's PATH comes first, without doubles.
+    #[test]
+    fn the_terminal_gets_the_login_path() {
+        assert_eq!(merge_paths(Some("/home/u/.nvm/v22/bin:/usr/bin"), "/usr/bin:/bin::rel"), "/home/u/.nvm/v22/bin:/usr/bin:/bin");
+        assert_eq!(merge_paths(None, "/usr/bin:/bin"), "/usr/bin:/bin");
     }
 
     /// Issue #79: the guard is on with KLADDE_ISOLATED alone too; a link in the

@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A fake login shell for the checks of issue #74 (KLADDE_TEST_AGENT_SHELL): Kladde++ calls
+# it as `<shell> -l -i -c <command>`; its PATH is a folder of the check only (inside
+# the isolated run's folder), never the person's shell or system folders.
+shift 3
+PATH="$KLADDE_ISOLATED/r18/r49/login"
+exec /bin/sh -c "$1"

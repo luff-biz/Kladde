@@ -353,13 +353,18 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
         let v = agents::terminal_argv(&dir, &argv, crate::i18n::t("Der Agent wurde beendet – Eingabetaste schließt das Fenster."));
         let mut c = std::process::Command::new(&v[0]);
         c.args(&v[1..]).current_dir(&dir).stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
-        if crate::runner::is_test_run() {
-            // (issue #79: the guard of the script sees every test run)
+        // issue #74: the agent runs with the PATH it was found with (the login
+        // shell's: an npm agent under nvm needs its `node`), then the session's
+        let login = LOGIN_PATH.with(|l| l.borrow().clone().flatten());
+        let session = if crate::runner::is_test_run() {
+            // (issue #79: the guard of the script sees every test run; a check gives
+            // its own PATH of fakes)
             c.env("KLADDE_TEST_NO_LAUNCH", "1");
-            if let Some(p) = std::env::var_os("KLADDE_TEST_AGENT_PATH") {
-                c.env("PATH", p);
-            }
-        }
+            std::env::var("KLADDE_TEST_AGENT_PATH").unwrap_or_default()
+        } else {
+            std::env::var("PATH").unwrap_or_default()
+        };
+        c.env("PATH", agents::merge_paths(login.as_deref(), &session));
         {
             use std::os::unix::process::CommandExt;
             // its own group: "Stoppen" of a command never reaches it

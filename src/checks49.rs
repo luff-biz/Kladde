@@ -35,6 +35,7 @@ pub fn round49_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r49: part {part}");
     let s: VecDeque<S> = match part.as_str() {
         "guard79" => guard79(),
+        "login74" => login74(),
         _ => VecDeque::new(),
     };
     go(
@@ -206,6 +207,37 @@ fn guard79() -> VecDeque<S> {
     }));
     s.push_back(Box::new(|_ed| {
         check("guard79-link-to-outside-never-starts", !marker().exists(), state());
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #74
+
+/// Issue #74: the agent runs with the login shell's PATH it was found with. The
+/// login shell is the fake tools/testdata/agent-login-shell (KLADDE_TEST_AGENT_SHELL,
+/// asked at the start): its PATH is the folder `login` of this check, with a fake
+/// `fakenode` that the fake agent needs (like an npm agent needs node under nvm).
+fn login74() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| {
+        script(&sub("login").join("fakenode"), &format!("echo \"node ran\" >> '{}'\n", log().display()));
+        script(&sub("agents74").join("claude"), &format!("fakenode && echo \"agent ok\" >> '{}'\n", log().display()));
+        fake_terminal(&sub("fakes74"), "ptyxis", 2);
+        std::env::set_var("KLADDE_TEST_AGENT_DIRS", sub("agents74"));
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("fakes74"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("fakes74"), tools(), sub("agents74")]));
+        W::Ms(1500)
+    }));
+    open_doc(&mut s, "f", sub("repo74").join("a.txt"));
+    s.push_back(Box::new(|ed| {
+        clean();
+        hand(ed, "claude");
+        W::Until(Box::new(|| log_text().contains("agent ok") || log_text().contains("node ran")), 5_000)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let shell = std::env::var("KLADDE_TEST_AGENT_SHELL").unwrap_or_default();
+        check("login74-agent-gets-the-login-path", log_text().contains("node ran") && log_text().contains("agent ok"), format!("{}; fake login shell {shell:?}", state()));
         W::Ms(100)
     }));
     s
