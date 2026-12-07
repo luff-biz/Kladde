@@ -286,14 +286,50 @@ pub fn custom_argv(command: &str, value: impl Fn(&str) -> String) -> Vec<String>
     v
 }
 
-/// One argument for a POSIX shell (also fish): in single quotes. (Quotes do not
-/// stop a program from reading "-x" as an option – the calls never put a file
-/// name first: folders are absolute, the file is inside the prompt.)
+/// Characters that stay unquoted: nothing bash, zsh or fish treats specially
+/// anywhere in a word (issue #73: not `=` – zsh expands a leading one – nor `%`).
+const SAFE: &[u8] = b"/._-+:,@";
+
+/// One argument that bash, zsh and fish all read literally (issue #73): runs of
+/// other characters in single quotes; a `'` and a `\` OUTSIDE of them, in double
+/// quotes (`"'"`, `"\\"`) – inside single quotes fish reads `\'` and `\\` as
+/// escapes, so `'\''` (POSIX) could end the quote there. Inside the single quotes
+/// then is neither `'` nor `\`, so all three shells keep everything as it is;
+/// in the double quotes only `\\` is an escape, the same in all three. (Quotes do
+/// not stop a program from reading "-x" as an option – the calls never put a
+/// file name first: folders are absolute, the file is inside the prompt.)
 pub fn quote(s: &str) -> String {
-    if !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric() || b"/._-+=:,@%".contains(&b)) {
+    if !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric() || SAFE.contains(&b)) {
         return s.to_string();
     }
-    format!("'{}'", s.replace('\'', "'\\''"))
+    let mut out = String::new();
+    let mut run = String::new();
+    let flush = |run: &mut String, out: &mut String| {
+        if !run.is_empty() {
+            out.push('\'');
+            out.push_str(run);
+            out.push('\'');
+            run.clear();
+        }
+    };
+    for c in s.chars() {
+        match c {
+            '\'' => {
+                flush(&mut run, &mut out);
+                out.push_str("\"'\"");
+            }
+            '\\' => {
+                flush(&mut run, &mut out);
+                out.push_str("\"\\\\\"");
+            }
+            _ => run.push(c),
+        }
+    }
+    flush(&mut run, &mut out);
+    if out.is_empty() {
+        out.push_str("''");
+    }
+    out
 }
 
 /// The command line to paste into a terminal (Flatpak): `cd <dir> && <argv>`.
@@ -499,7 +535,7 @@ mod tests {
         }
         assert_eq!(quote("/usr/bin/claude"), "/usr/bin/claude");
         assert_eq!(quote("--mcp"), "--mcp");
-        assert_eq!(command_line(Path::new("/a b/c'd"), &["claude".into(), "Kladde++: x".into()]), r#"cd '/a b/c'\''d' && claude 'Kladde++: x'"#);
+        assert_eq!(command_line(Path::new("/a b/c'd"), &["claude".into(), "Kladde++: x".into()]), r#"cd '/a b/c'"'"'d' && claude 'Kladde++: x'"#);
     }
 
     #[test]
@@ -604,6 +640,119 @@ mod tests {
         // both scripts carry the same guard
         assert!(TERMINAL_SCRIPT.contains(crate::runner::TERMINAL_GUARD) && crate::runner::TERMINAL_SCRIPT.contains(crate::runner::TERMINAL_GUARD));
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// The words of fish (its documented quoting rules, fish 3/4 "Quotes"): in
+    /// single quotes `\'` and `\\` are escapes; in double quotes `\"`, `\$`, `\\` and
+    /// a backslash-newline, and `$` expands; outside quotes a backslash escapes and
+    /// many characters are special. None: the text is not read literally.
+    fn fish_word(q: &str) -> Option<String> {
+        let c: Vec<char> = q.chars().collect();
+        let (mut i, mut out) = (0, String::new());
+        while i < c.len() {
+            match c[i] {
+                '\'' => {
+                    i += 1;
+                    loop {
+                        let ch = *c.get(i)?;
+                        if ch == '\'' {
+                            break;
+                        }
+                        if ch == '\\' && matches!(c.get(i + 1), Some('\'') | Some('\\')) {
+                            out.push(c[i + 1]);
+                            i += 2;
+                            continue;
+                        }
+                        out.push(ch);
+                        i += 1;
+                    }
+                    i += 1;
+                }
+                '"' => {
+                    i += 1;
+                    loop {
+                        let ch = *c.get(i)?;
+                        match ch {
+                            '"' => break,
+                            '$' => return None,
+                            '\\' if matches!(c.get(i + 1), Some('"') | Some('$') | Some('\\')) => {
+                                out.push(c[i + 1]);
+                                i += 2;
+                                continue;
+                            }
+                            _ => out.push(ch),
+                        }
+                        i += 1;
+                    }
+                    i += 1;
+                }
+                ch if ch.is_ascii_alphanumeric() || "/._-+:,@".contains(ch) => {
+                    out.push(ch);
+                    i += 1;
+                }
+                _ => return None,
+            }
+        }
+        Some(out)
+    }
+
+    /// zsh beyond POSIX (zshexpn "= expansion", "Filename Expansion"): an unquoted
+    /// leading `=` or `~` and unquoted glob characters are expanded.
+    fn zsh_literal(q: &str) -> bool {
+        let unquoted_head = !q.starts_with('\'') && !q.starts_with('"');
+        !(unquoted_head && (q.starts_with('=') || q.starts_with('~')))
+    }
+
+    /// Issue #73: the copied command line is literal and safe in bash/sh (run),
+    /// fish and zsh (their documented rules) – also for names with `\` and `'`.
+    #[test]
+    fn quoting_is_literal_in_sh_fish_and_zsh() {
+        let cases = [
+            "a\\'; touch /tmp/pwned; #",
+            "it's",
+            "back\\slash",
+            "=notes.txt",
+            "~user",
+            "50%",
+            "$(id)",
+            "a\nb",
+            "x=1",
+            "\\'\\",
+            "",
+            "plain/path-1.txt",
+            "a\"b",
+            "{a,b}",
+            "*",
+        ];
+        let d = tmp("q73");
+        for s in cases {
+            let q = quote(s);
+            assert_eq!(fish_word(&q).as_deref(), Some(s), "fish: {s:?} -> {q}");
+            assert!(zsh_literal(&q), "zsh: {s:?} -> {q}");
+            let out = sealed(Command::new("/bin/sh").args(["-c", &format!("printf '%s' {q}")]), &[&tools(&d)], None, &d).output().unwrap();
+            assert_eq!(String::from_utf8_lossy(&out.stdout), s, "sh: {s:?} -> {q}");
+        }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// (On demand, issue #73: the lines for a check with the real shells in a
+    /// container – `KLADDE_QUOTE_OUT=<folder>`; `printf '[%s]\n' <quoted>` per case
+    /// and the expected output.)
+    #[test]
+    #[ignore]
+    fn write_quoting_cases_for_real_shells() {
+        let Some(dir) = std::env::var_os("KLADDE_QUOTE_OUT") else { return };
+        let dir = PathBuf::from(dir);
+        let cases = ["a\\'; touch /tmp/pwned; #", "it's", "back\\slash", "=notes.txt", "~user", "50%", "$(id)", "a\nb", "x=1", "\\'\\", "", "a\"b", "{a,b}", "*", "ä ö \t tab", "-n"];
+        let mut script = String::new();
+        let mut want = String::new();
+        for s in cases {
+            script.push_str(&format!("printf '[%s]\\n' {}\n", quote(s)));
+            want.push_str(&format!("[{s}]\n"));
+        }
+        script.push_str(&format!("{}\n", command_line(Path::new("/tmp/a b'c\\d"), &["printf".into(), "[%s]\\n".into(), "Kladde++: x".into()]).replace("cd ", "printf '%s\\n' ")));
+        std::fs::write(dir.join("cases.sh"), script).unwrap();
+        std::fs::write(dir.join("want.txt"), want).unwrap();
     }
 
     /// Issue #79: the guard is on with KLADDE_ISOLATED alone too; a link in the
