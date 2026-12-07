@@ -291,7 +291,9 @@ one entry it hands over at once, with several it shows a menu.
   line breaks stay as they are); macros and MCP can never hand over. Files on mounted network
   drives work like local ones – only the path is passed.
 - **Flatpak:** see [the limit of the Flatpak](#flatpak) – the button copies the command
-  line (`cd <project> && claude '<message>'`), every known agent is in the menu.
+  line (`cd <project> && claude '<message>'`), every known agent is in the menu. For Gemini
+  CLI, Aider, Goose and Crush (no message argument) a dialog shows the command and copies
+  the first message with „Nachricht kopieren“ once the agent runs.
 
 ## Privacy
 

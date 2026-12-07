@@ -336,7 +336,9 @@ Mit einem Eintrag übergibt er sofort, mit mehreren zeigt er ein Menü.
   übergeben.
 - **Flatpak:** siehe [die Grenze des Flatpaks](#flatpak) – der Knopf kopiert die
   Befehlszeile (`cd <Projekt> && claude '<Nachricht>'`), im Menü stehen alle bekannten
-  Agenten.
+  Agenten. Bei Gemini CLI, Aider, Goose und Crush (ohne Argument für die Nachricht) zeigt
+  ein Dialog den Befehl und kopiert mit „Nachricht kopieren“ die erste Nachricht, sobald
+  der Agent läuft.
 
 ## Datenschutz
 

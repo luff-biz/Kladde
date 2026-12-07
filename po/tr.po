@@ -374,7 +374,7 @@ msgid "Byte-Position"
 msgstr "Bayt konumu"
 
 #: src/actions_extra.rs:242
-#: src/agentui.rs:245
+#: src/agentui.rs:263
 #: src/dialogs.rs:322
 #: src/editor.rs:1007
 msgid "_Abbrechen"
@@ -549,131 +549,156 @@ msgid "{n} Eintrag für „{lang}“ importiert"
 msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "“{lang}” için {n} giriş içe aktarıldı"
 
-#: src/agents.rs:230
+#: src/agents.rs:243
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "Kladde++ içinde açık: “kladde” MCP sunucusu üzerinden açık belgeyi doğrudan düzenleyebilirsin – her değişiklik orada görünür ve adım adım geri alınabilir."
 
-#: src/agents.rs:232
+#: src/agents.rs:245
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "Kladde++ içinde açık: “kladde” MCP sunucusu üzerinden açık belgeyi okuyabilirsin."
 
-#: src/agents.rs:225
+#: src/agents.rs:238
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "“{}” dosyasını oku ve ardından talimatlarımı bekle."
 
-#: src/agents.rs:235
+#: src/agents.rs:248
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "Kladde++ içinde açık; Kladde++ bunun için bir MCP sunucusu sunuyor (stdio komutu: {}). Bu oturumda ayarlı değil – iznim olmadan kalıcı olarak ayarlama."
 
-#: src/agentui.rs:139
-#: src/agentui.rs:387
+#: src/agentui.rs:157
+#: src/agentui.rs:466
 msgid "Eigener Agent-Befehl"
 msgstr "Kendi ajan komutu"
 
-#: src/agentui.rs:194
+#: src/agentui.rs:212
 msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
 msgstr "Bir ajan için komutu kopyala (Flatpak içinde Kladde++ korumalı alanın dışında program başlatamaz)"
 
-#: src/agentui.rs:196
-#: src/agentui.rs:385
+#: src/agentui.rs:214
+#: src/agentui.rs:464
 msgid "An Agent übergeben"
 msgstr "Ajana devret"
 
-#: src/agentui.rs:207
+#: src/agentui.rs:225
 msgid "Dieser Agent ist nicht mehr da"
 msgstr "Bu ajan artık yok"
 
-#: src/agentui.rs:242
-#: src/agentui.rs:252
+#: src/agentui.rs:260
+#: src/agentui.rs:270
 msgid "Änderungen vor der Übergabe speichern?"
 msgstr "Devretmeden önce değişiklikler kaydedilsin mi?"
 
-#: src/agentui.rs:246
+#: src/agentui.rs:264
 msgid "_Speichern und übergeben"
 msgstr "_Kaydet ve devret"
 
-#: src/agentui.rs:250
+#: src/agentui.rs:268
 msgid "Nicht mehr fragen, immer speichern"
 msgstr "Bir daha sorma, her zaman kaydet"
 
-#: src/agentui.rs:281
+#: src/agentui.rs:299
 msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
 msgstr "Yalnızca bu bilgisayarda yolu olan dosyalar (bağlı ağ sürücüleri de) devredilebilir"
 
-#: src/agentui.rs:326
+#: src/agentui.rs:369
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "Ajan sona erdi – Enter pencereyi kapatır."
 
-#: src/agentui.rs:353
+#: src/agentui.rs:403
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "Uçbirim bulunamadı"
 
-#: src/agentui.rs:354
+#: src/agentui.rs:404
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "Arananlar: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 
-#: src/agentui.rs:360
+#: src/agentui.rs:410
 msgid "Agent nicht gestartet"
 msgstr "Ajan başlatılmadı"
 
-#: src/agentui.rs:374
+#: src/agentui.rs:420
+#: src/agentui.rs:433
+#: src/runui.rs:944
+msgid "Befehl kopiert"
+msgstr "Komut kopyalandı"
+
+#: src/agentui.rs:428
+#: src/runui.rs:854
+#: src/tools_ui.rs:186
+msgid "_Schließen"
+msgstr "_Kapat"
+
+#: src/agentui.rs:429
+msgid "_Nachricht kopieren"
+msgstr "_Mesajı kopyala"
+
+#: src/agentui.rs:438
+msgid "Erste Nachricht kopiert – im Agenten einfügen"
+msgstr "İlk mesaj kopyalandı – ajana yapıştırın"
+
+#: src/agentui.rs:453
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "Aramanın yanındaki düğme geçerli dosyayı bu bilgisayardaki bir kodlama ajanına devreder: bir terminalde, dosyanın proje klasöründe (Git kökü, yoksa kendi klasörü), kısa bir ilk mesajla. Kladde++’ın MCP sunucusu açıksa ajan açık belgeyi doğrudan düzenleyebilir – Claude Code ve Qwen Code bunu bu oturum için alır, diğerlerine ilk mesaj komutu bildirir."
 
-#: src/agentui.rs:377
+#: src/agentui.rs:456
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "Flatpak içinde Kladde++ korumalı alanın dışındaki programları ne görebilir ne başlatabilir: düğme o zaman hazır komut satırını panoya kopyalar. RPM (COPR), Arch paketi ve AppImage ajanı doğrudan başlatır."
 
-#: src/agentui.rs:380
+#: src/agentui.rs:459
 msgid "Gefunden: keiner."
 msgstr "Bulunan: yok."
 
-#: src/agentui.rs:386
+#: src/agentui.rs:465
 msgid "Name des eigenen Agenten"
 msgstr "Kendi ajanınızın adı"
 
-#: src/agentui.rs:389
+#: src/agentui.rs:468
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "“Çalıştır” gibi yer tutucular: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – her biri bir argüman olur, asla kabuk kodu değil."
 
-#: src/agentui.rs:391
+#: src/agentui.rs:470
 msgid "Vor der Übergabe immer speichern"
 msgstr "Devretmeden önce her zaman kaydet"
 
-#: src/agentui.rs:170
+#: src/agentui.rs:188
 #, rust-format
 msgid "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
 msgstr "{} için komutu kopyala (Flatpak içinde Kladde++ korumalı alanın dışında program başlatamaz)"
 
-#: src/agentui.rs:172
+#: src/agentui.rs:190
 #, rust-format
 msgid "An Agent übergeben: {}"
 msgstr "Ajana devret: {}"
 
-#: src/agentui.rs:243
+#: src/agentui.rs:261
 #, rust-format
 msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
 msgstr "Ajan “{}” dosyasını diskten okur – kaydedilmemiş değişiklikleri görmez."
 
-#: src/agentui.rs:314
+#: src/agentui.rs:348
 #, rust-format
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "{} için komut kopyalandı – bir terminale yapıştırın. Flatpak içinde Kladde++ korumalı alanın dışında program başlatamaz; RPM (COPR), Arch paketi ve AppImage ajanı doğrudan başlatır."
 
-#: src/agentui.rs:343
+#: src/agentui.rs:393
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} bir terminalde başlıyor – ilk mesaj panoda"
 
-#: src/agentui.rs:345
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} bir terminalde başlıyor"
 
-#: src/agentui.rs:383
+#: src/agentui.rs:421
+#, rust-format
+msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
+msgstr "{} için komutu bir terminale yapıştırıp çalıştırın, ardından ilk mesajı buradan kopyalayıp ajana yapıştırın. (Flatpak içinde Kladde++ korumalı alanın dışında program başlatamaz; RPM (COPR), Arch paketi ve AppImage ajanı doğrudan başlatır.)\n\n{}"
+
+#: src/agentui.rs:462
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "Bulunan: {}"
@@ -2591,7 +2616,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\" {ms} ms içinde yüklendi"
 
 #: src/fileio.rs:509
-#: src/main.rs:524
+#: src/main.rs:526
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} dosya açılsın mı?"
@@ -4302,69 +4327,69 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro içe aktarıldı – her şey alınmadı"
 
-#: src/main.rs:243
+#: src/main.rs:245
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               ayarların, oturumun, verilerin ve çevirilerin nerede olduğunu göster"
 
-#: src/main.rs:526
+#: src/main.rs:528
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Aç"
 
-#: src/main.rs:663
+#: src/main.rs:665
 msgid "Einstellungen teilweise ungültig"
 msgstr "Tercihler kısmen geçersiz"
 
-#: src/main.rs:666
+#: src/main.rs:668
 msgid "Einstellungen beschädigt"
 msgstr "Tercihler hasarlı"
 
-#: src/main.rs:667
+#: src/main.rs:669
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"Üzerine yazma\": bu oturumun değişiklikleri ayrı bir dosyaya gider (settings.json.ungespeichert) ve kaybolmaz."
 
-#: src/main.rs:668
+#: src/main.rs:670
 msgid "_Nicht überschreiben"
 msgstr "Üzerine _yazma"
 
-#: src/main.rs:668
+#: src/main.rs:670
 msgid "Einstellungen neu _speichern"
 msgstr "Tercihleri yeniden _kaydet"
 
-#: src/main.rs:1387
+#: src/main.rs:1389
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1801
+#: src/main.rs:1815
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ bu ayar klasörüyle zaten çalışıyor: bu ek bir pencere – oturum, son kullanılanlar listesi ve ayarlar değişmeden kalır"
 
-#: src/main.rs:1803
+#: src/main.rs:1817
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Ek Kladde++ penceresi: ana pencerenin oturumu, son kullanılanlar listesi ve ayarları değişmeden kalır"
 
-#: src/main.rs:453
+#: src/main.rs:455
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Kullanıcı tanımlı dil \"{n}\" içe aktarılmıyor"
 
-#: src/main.rs:525
+#: src/main.rs:527
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" {n} eşleşen dosya buldu{note}."
 
-#: src/main.rs:535
+#: src/main.rs:537
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": arama kısaltıldı{note}"
 
-#: src/main.rs:539
+#: src/main.rs:541
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": eşleşen dosya yok{note}"
 
-#: src/main.rs:681
+#: src/main.rs:683
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Bu oturumun değişiklikleri \"{}\" içinde tutulur – settings.json'a dokunulmaz."
@@ -7013,11 +7038,6 @@ msgid "„Ausführen“ startet Programme auf dem System. Es ist ab Werk aus und
 msgstr "\"Çalıştır\" sistemde program başlatır. Varsayılan olarak kapalıdır ve tercihlerde açılır."
 
 #: src/runui.rs:854
-#: src/tools_ui.rs:186
-msgid "_Schließen"
-msgstr "_Kapat"
-
-#: src/runui.rs:854
 msgid "_Einstellungen öffnen"
 msgstr "_Tercihleri aç"
 
@@ -7044,10 +7064,6 @@ msgstr "Not: kaydedilmiş sürüm açılıyor"
 #: src/runui.rs:939
 msgid "Befehl kopieren"
 msgstr "Komutu kopyala"
-
-#: src/runui.rs:944
-msgid "Befehl kopiert"
-msgstr "Komut kopyalandı"
 
 #: src/runui.rs:960
 msgid "Eingeschaltet kann Kladde++ Programme außerhalb seiner Sandbox auf diesem Rechner starten – mit Ihren Rechten. Nur Sie selbst lösen das aus (Menü, Tastenkürzel, Knopf); KI-Assistenten (MCP) und Makros können es nie."

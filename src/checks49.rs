@@ -37,6 +37,7 @@ pub fn round49_checks(ed: &Rc<Editor>) {
         "guard79" => guard79(),
         "login74" => login74(),
         "flatpak75" => flatpak75(),
+        "flatpak76" => flatpak76(),
         _ => VecDeque::new(),
     };
     go(
@@ -271,6 +272,43 @@ fn flatpak75() -> VecDeque<S> {
         let copied = crate::agentui::LAST_COPIED.with(|l| l.borrow().clone());
         let ok = copied.starts_with("cd /home/u/Projekte/demo && claude 'Kladde++: ") && copied.contains("notes.txt") && !copied.contains("/doc/");
         check("flatpak75-host-path-not-the-portal-path", ok, format!("copied {copied:?}"));
+        std::env::remove_var("KLADDE_TEST_FLATPAK_INFO");
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #76
+
+/// Issue #76: in the Flatpak an agent without a prompt argument (Aider) – the
+/// clipboard first gets the command, and the first message is one click away (a
+/// dialog with „Nachricht kopieren“). Nothing is started.
+fn flatpak76() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| {
+        std::fs::create_dir_all(base()).unwrap();
+        let info = sub("flatpak-info");
+        std::fs::write(&info, "[Application]\nname=app.kladde.Kladde\n").unwrap();
+        std::env::set_var("KLADDE_TEST_FLATPAK_INFO", &info);
+        W::Ms(100)
+    }));
+    open_doc(&mut s, "a", sub("repo76").join("notes.txt"));
+    s.push_back(Box::new(|ed| {
+        crate::agentui::LAST_COPIED.with(|l| l.borrow_mut().clear());
+        hand(ed, "aider");
+        W::Until(Box::new(|| crate::agentui::LAST_COPIED.with(|l| !l.borrow().is_empty())), 5_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let first = crate::agentui::LAST_COPIED.with(|l| l.borrow().clone());
+        let dlg = ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AlertDialog>().ok());
+        let body = dlg.as_ref().map(|d| d.body().to_string()).unwrap_or_default();
+        if let Some(d) = &dlg {
+            d.emit_by_name::<()>("response", &[&"message"]);
+            d.force_close();
+        }
+        let then = crate::agentui::LAST_COPIED.with(|l| l.borrow().clone());
+        let ok = first.starts_with("cd ") && first.ends_with("&& aider") && body.contains(&first) && then.starts_with("Kladde++: ") && then.contains("notes.txt");
+        check("flatpak76-command-then-the-first-message", ok, format!("first copied {first:?}; dialog {:?}; then copied {then:?}", body.chars().take(120).collect::<String>()));
         std::env::remove_var("KLADDE_TEST_FLATPAK_INFO");
         W::Ms(100)
     }));

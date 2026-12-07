@@ -377,7 +377,7 @@ msgid "Byte-Position"
 msgstr "Byte position"
 
 #: src/actions_extra.rs:242
-#: src/agentui.rs:245
+#: src/agentui.rs:263
 #: src/dialogs.rs:322
 #: src/editor.rs:1007
 msgid "_Abbrechen"
@@ -554,131 +554,156 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "{n} entry imported for “{lang}”"
 msgstr[1] "{n} entries imported for “{lang}”"
 
-#: src/agents.rs:230
+#: src/agents.rs:243
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "It is open in Kladde++: through the MCP server “kladde” you can edit the open document directly – every change is visible there and can be undone step by step."
 
-#: src/agents.rs:232
+#: src/agents.rs:245
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "It is open in Kladde++: through the MCP server “kladde” you can read the open document."
 
-#: src/agents.rs:225
+#: src/agents.rs:238
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "Read the file “{}” and then wait for my instructions."
 
-#: src/agents.rs:235
+#: src/agents.rs:248
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "It is open in Kladde++; Kladde++ offers an MCP server for it (stdio command: {}). It is not set up in this session – do not set it up permanently without my consent."
 
-#: src/agentui.rs:139
-#: src/agentui.rs:387
+#: src/agentui.rs:157
+#: src/agentui.rs:466
 msgid "Eigener Agent-Befehl"
 msgstr "Own agent command"
 
-#: src/agentui.rs:194
+#: src/agentui.rs:212
 msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
 msgstr "Copy the command for an agent (in the Flatpak, Kladde++ cannot start programs outside the sandbox)"
 
-#: src/agentui.rs:196
-#: src/agentui.rs:385
+#: src/agentui.rs:214
+#: src/agentui.rs:464
 msgid "An Agent übergeben"
 msgstr "Hand over to an agent"
 
-#: src/agentui.rs:207
+#: src/agentui.rs:225
 msgid "Dieser Agent ist nicht mehr da"
 msgstr "This agent is no longer there"
 
-#: src/agentui.rs:242
-#: src/agentui.rs:252
+#: src/agentui.rs:260
+#: src/agentui.rs:270
 msgid "Änderungen vor der Übergabe speichern?"
 msgstr "Save changes before handing over?"
 
-#: src/agentui.rs:246
+#: src/agentui.rs:264
 msgid "_Speichern und übergeben"
 msgstr "_Save and hand over"
 
-#: src/agentui.rs:250
+#: src/agentui.rs:268
 msgid "Nicht mehr fragen, immer speichern"
 msgstr "Don’t ask again, always save"
 
-#: src/agentui.rs:281
+#: src/agentui.rs:299
 msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
 msgstr "Only files with a path on this computer (mounted network drives too) can be handed over"
 
-#: src/agentui.rs:326
+#: src/agentui.rs:369
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "The agent has ended – Enter closes the window."
 
-#: src/agentui.rs:353
+#: src/agentui.rs:403
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "No terminal found"
 
-#: src/agentui.rs:354
+#: src/agentui.rs:404
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "Looked for: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 
-#: src/agentui.rs:360
+#: src/agentui.rs:410
 msgid "Agent nicht gestartet"
 msgstr "Agent not started"
 
-#: src/agentui.rs:374
+#: src/agentui.rs:420
+#: src/agentui.rs:433
+#: src/runui.rs:944
+msgid "Befehl kopiert"
+msgstr "Command copied"
+
+#: src/agentui.rs:428
+#: src/runui.rs:854
+#: src/tools_ui.rs:186
+msgid "_Schließen"
+msgstr "_Close"
+
+#: src/agentui.rs:429
+msgid "_Nachricht kopieren"
+msgstr "Copy _message"
+
+#: src/agentui.rs:438
+msgid "Erste Nachricht kopiert – im Agenten einfügen"
+msgstr "First message copied – paste it into the agent"
+
+#: src/agentui.rs:453
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "The button next to the search hands the current file to a coding agent on this computer: in a terminal, in the file’s project folder (the Git root, otherwise its folder), with a short first message. When Kladde++’s MCP server is on, the agent can edit the open document directly – Claude Code and Qwen Code get it for this session, for the others the first message names the command."
 
-#: src/agentui.rs:377
+#: src/agentui.rs:456
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "In the Flatpak, Kladde++ can neither see nor start programs outside the sandbox: the button then copies the ready command line to the clipboard. The RPM (COPR), the Arch package and the AppImage start the agent directly."
 
-#: src/agentui.rs:380
+#: src/agentui.rs:459
 msgid "Gefunden: keiner."
 msgstr "Found: none."
 
-#: src/agentui.rs:386
+#: src/agentui.rs:465
 msgid "Name des eigenen Agenten"
 msgstr "Name of your own agent"
 
-#: src/agentui.rs:389
+#: src/agentui.rs:468
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "Placeholders as in “Run”: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – each becomes one argument, never shell code."
 
-#: src/agentui.rs:391
+#: src/agentui.rs:470
 msgid "Vor der Übergabe immer speichern"
 msgstr "Always save before handing over"
 
-#: src/agentui.rs:170
+#: src/agentui.rs:188
 #, rust-format
 msgid "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
 msgstr "Copy the command for {} (in the Flatpak, Kladde++ cannot start programs outside the sandbox)"
 
-#: src/agentui.rs:172
+#: src/agentui.rs:190
 #, rust-format
 msgid "An Agent übergeben: {}"
 msgstr "Hand over to an agent: {}"
 
-#: src/agentui.rs:243
+#: src/agentui.rs:261
 #, rust-format
 msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
 msgstr "The agent reads “{}” from disk – it would not see unsaved changes."
 
-#: src/agentui.rs:314
+#: src/agentui.rs:348
 #, rust-format
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "Command for {} copied – paste it into a terminal. In the Flatpak, Kladde++ cannot start programs outside the sandbox; the RPM (COPR), the Arch package and the AppImage start the agent directly."
 
-#: src/agentui.rs:343
+#: src/agentui.rs:393
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} starts in a terminal – the first message is in the clipboard"
 
-#: src/agentui.rs:345
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} starts in a terminal"
 
-#: src/agentui.rs:383
+#: src/agentui.rs:421
+#, rust-format
+msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
+msgstr "Paste the command for {} into a terminal and run it, then copy the first message here and paste it into the agent. (In the Flatpak, Kladde++ cannot start programs outside the sandbox; the RPM (COPR), the Arch package and the AppImage start the agent directly.)\n\n{}"
+
+#: src/agentui.rs:462
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "Found: {}"
@@ -2600,7 +2625,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "“{}” loaded in {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:524
+#: src/main.rs:526
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Open {n} files?"
@@ -4321,69 +4346,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro imported – not everything taken over"
 msgstr[1] "{n} macros imported – not everything taken over"
 
-#: src/main.rs:243
+#: src/main.rs:245
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               show where settings, session, data and translations are"
 
-#: src/main.rs:526
+#: src/main.rs:528
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Open"
 
-#: src/main.rs:663
+#: src/main.rs:665
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferences partly invalid"
 
-#: src/main.rs:666
+#: src/main.rs:668
 msgid "Einstellungen beschädigt"
 msgstr "Preferences damaged"
 
-#: src/main.rs:667
+#: src/main.rs:669
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“Don't overwrite”: the changes of this session go to a file of their own (settings.json.ungespeichert) and are not lost."
 
-#: src/main.rs:668
+#: src/main.rs:670
 msgid "_Nicht überschreiben"
 msgstr "_Don't Overwrite"
 
-#: src/main.rs:668
+#: src/main.rs:670
 msgid "Einstellungen neu _speichern"
 msgstr "Save the Preferences _Again"
 
-#: src/main.rs:1387
+#: src/main.rs:1389
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1801
+#: src/main.rs:1815
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ is already running with this settings folder: this is a further window – session, recent list and settings stay unchanged"
 
-#: src/main.rs:1803
+#: src/main.rs:1817
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Further Kladde++ window: the session, the recent list and the settings of the main window stay unchanged"
 
-#: src/main.rs:453
+#: src/main.rs:455
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "User defined language “{n}” is not imported"
 
-#: src/main.rs:525
+#: src/main.rs:527
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "“-r” found {n} matching files{note}."
 
-#: src/main.rs:535
+#: src/main.rs:537
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: search cut short{note}"
 
-#: src/main.rs:539
+#: src/main.rs:541
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: no matching files{note}"
 
-#: src/main.rs:681
+#: src/main.rs:683
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Changes of this session are kept in “{}” – settings.json stays untouched."
@@ -7054,11 +7079,6 @@ msgid "„Ausführen“ startet Programme auf dem System. Es ist ab Werk aus und
 msgstr "“Run” starts programs on the system. It is off by default and is switched on in the preferences."
 
 #: src/runui.rs:854
-#: src/tools_ui.rs:186
-msgid "_Schließen"
-msgstr "_Close"
-
-#: src/runui.rs:854
 msgid "_Einstellungen öffnen"
 msgstr "_Open Preferences"
 
@@ -7085,10 +7105,6 @@ msgstr "Note: the saved version is opened"
 #: src/runui.rs:939
 msgid "Befehl kopieren"
 msgstr "Copy Command"
-
-#: src/runui.rs:944
-msgid "Befehl kopiert"
-msgstr "Command copied"
 
 #: src/runui.rs:960
 msgid "Eingeschaltet kann Kladde++ Programme außerhalb seiner Sandbox auf diesem Rechner starten – mit Ihren Rechten. Nur Sie selbst lösen das aus (Menü, Tastenkürzel, Knopf); KI-Assistenten (MCP) und Makros können es nie."

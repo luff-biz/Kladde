@@ -1044,7 +1044,10 @@ macro, never played and never reachable through MCP.
   Übergabe speichern?“ („Speichern und übergeben“ default, „Abbrechen“, „Nicht mehr fragen,
   immer speichern“). Greyed while a job holds the document.
 - **Flatpak:** every known agent in the menu (the host can't be looked at); the button
-  copies `cd <project> && <call>` (POSIX single quotes) into the clipboard and says why.
+  copies `cd <project> && <call>` into the clipboard and says why (quoted so that bash, zsh
+  and fish read it literally – issue #73; a file from the document portal by its host path –
+  #75). Agents without a message argument: a dialog shows the command and copies the first
+  message with „Nachricht kopieren“ (#76).
 - Checks: unit tests in `agents.rs` (finding with fake agents in a temp HOME and folders,
   login shell with a fake shell and its time limit, project folder, calls, quoting, own
   command, terminal order); ROUND47 `menu71`, `start71`, `unsaved71`, `flatpak71` with fake

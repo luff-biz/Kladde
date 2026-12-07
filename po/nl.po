@@ -378,7 +378,7 @@ msgid "Byte-Position"
 msgstr "Bytepositie"
 
 #: src/actions_extra.rs:242
-#: src/agentui.rs:245
+#: src/agentui.rs:263
 #: src/dialogs.rs:322
 #: src/editor.rs:1007
 msgid "_Abbrechen"
@@ -555,131 +555,156 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "{n} item geïmporteerd voor ‘{lang}’"
 msgstr[1] "{n} items geïmporteerd voor „{lang}”"
 
-#: src/agents.rs:230
+#: src/agents.rs:243
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "Het is geopend in Kladde++: via de MCP-server ‘kladde’ kun je het geopende document direct bewerken – elke wijziging is daar zichtbaar en stap voor stap ongedaan te maken."
 
-#: src/agents.rs:232
+#: src/agents.rs:245
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "Het is geopend in Kladde++: via de MCP-server ‘kladde’ kun je het geopende document lezen."
 
-#: src/agents.rs:225
+#: src/agents.rs:238
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "Lees het bestand ‘{}’ en wacht dan op mijn instructies."
 
-#: src/agents.rs:235
+#: src/agents.rs:248
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "Het is geopend in Kladde++; Kladde++ biedt daarvoor een MCP-server aan (stdio-opdracht: {}). Die is in deze sessie niet ingesteld – stel hem niet blijvend in zonder mijn toestemming."
 
-#: src/agentui.rs:139
-#: src/agentui.rs:387
+#: src/agentui.rs:157
+#: src/agentui.rs:466
 msgid "Eigener Agent-Befehl"
 msgstr "Eigen agentopdracht"
 
-#: src/agentui.rs:194
+#: src/agentui.rs:212
 msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
 msgstr "Opdracht voor een agent kopiëren (in de Flatpak kan Kladde++ geen programma’s buiten de sandbox starten)"
 
-#: src/agentui.rs:196
-#: src/agentui.rs:385
+#: src/agentui.rs:214
+#: src/agentui.rs:464
 msgid "An Agent übergeben"
 msgstr "Aan agent overdragen"
 
-#: src/agentui.rs:207
+#: src/agentui.rs:225
 msgid "Dieser Agent ist nicht mehr da"
 msgstr "Deze agent is er niet meer"
 
-#: src/agentui.rs:242
-#: src/agentui.rs:252
+#: src/agentui.rs:260
+#: src/agentui.rs:270
 msgid "Änderungen vor der Übergabe speichern?"
 msgstr "Wijzigingen opslaan vóór het overdragen?"
 
-#: src/agentui.rs:246
+#: src/agentui.rs:264
 msgid "_Speichern und übergeben"
 msgstr "_Opslaan en overdragen"
 
-#: src/agentui.rs:250
+#: src/agentui.rs:268
 msgid "Nicht mehr fragen, immer speichern"
 msgstr "Niet meer vragen, altijd opslaan"
 
-#: src/agentui.rs:281
+#: src/agentui.rs:299
 msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
 msgstr "Alleen bestanden met een pad op deze computer (ook gekoppelde netwerkschijven) kunnen worden overgedragen"
 
-#: src/agentui.rs:326
+#: src/agentui.rs:369
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "De agent is beëindigd – Enter sluit het venster."
 
-#: src/agentui.rs:353
+#: src/agentui.rs:403
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "Geen terminal gevonden"
 
-#: src/agentui.rs:354
+#: src/agentui.rs:404
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "Gezocht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 
-#: src/agentui.rs:360
+#: src/agentui.rs:410
 msgid "Agent nicht gestartet"
 msgstr "Agent niet gestart"
 
-#: src/agentui.rs:374
+#: src/agentui.rs:420
+#: src/agentui.rs:433
+#: src/runui.rs:944
+msgid "Befehl kopiert"
+msgstr "Opdracht gekopieerd"
+
+#: src/agentui.rs:428
+#: src/runui.rs:854
+#: src/tools_ui.rs:186
+msgid "_Schließen"
+msgstr "_Sluiten"
+
+#: src/agentui.rs:429
+msgid "_Nachricht kopieren"
+msgstr "_Bericht kopiëren"
+
+#: src/agentui.rs:438
+msgid "Erste Nachricht kopiert – im Agenten einfügen"
+msgstr "Eerste bericht gekopieerd – plak het in de agent"
+
+#: src/agentui.rs:453
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "De knop naast het zoeken draagt het huidige bestand over aan een coding-agent op deze computer: in een terminal, in de projectmap van het bestand (de Git-root, anders de eigen map), met een kort eerste bericht. Staat de MCP-server van Kladde++ aan, dan kan de agent het geopende document direct bewerken – Claude Code en Qwen Code krijgen hem voor deze sessie, de anderen krijgen de opdracht in het eerste bericht."
 
-#: src/agentui.rs:377
+#: src/agentui.rs:456
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "In de Flatpak kan Kladde++ geen programma’s buiten de sandbox zien of starten: de knop kopieert dan de kant-en-klare opdrachtregel naar het klembord. De RPM (COPR), het Arch-pakket en de AppImage starten de agent direct."
 
-#: src/agentui.rs:380
+#: src/agentui.rs:459
 msgid "Gefunden: keiner."
 msgstr "Gevonden: geen."
 
-#: src/agentui.rs:386
+#: src/agentui.rs:465
 msgid "Name des eigenen Agenten"
 msgstr "Naam van je eigen agent"
 
-#: src/agentui.rs:389
+#: src/agentui.rs:468
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "Plaatshouders zoals bij ‘Uitvoeren’: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – elk wordt één argument, nooit shellcode."
 
-#: src/agentui.rs:391
+#: src/agentui.rs:470
 msgid "Vor der Übergabe immer speichern"
 msgstr "Altijd opslaan vóór het overdragen"
 
-#: src/agentui.rs:170
+#: src/agentui.rs:188
 #, rust-format
 msgid "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
 msgstr "Opdracht voor {} kopiëren (in de Flatpak kan Kladde++ geen programma’s buiten de sandbox starten)"
 
-#: src/agentui.rs:172
+#: src/agentui.rs:190
 #, rust-format
 msgid "An Agent übergeben: {}"
 msgstr "Aan agent overdragen: {}"
 
-#: src/agentui.rs:243
+#: src/agentui.rs:261
 #, rust-format
 msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
 msgstr "De agent leest ‘{}’ van de schijf – niet-opgeslagen wijzigingen zou hij niet zien."
 
-#: src/agentui.rs:314
+#: src/agentui.rs:348
 #, rust-format
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "Opdracht voor {} gekopieerd – plak hem in een terminal. In de Flatpak kan Kladde++ geen programma’s buiten de sandbox starten; de RPM (COPR), het Arch-pakket en de AppImage starten de agent direct."
 
-#: src/agentui.rs:343
+#: src/agentui.rs:393
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} start in een terminal – het eerste bericht staat op het klembord"
 
-#: src/agentui.rs:345
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} start in een terminal"
 
-#: src/agentui.rs:383
+#: src/agentui.rs:421
+#, rust-format
+msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
+msgstr "Plak de opdracht voor {} in een terminal en voer hem uit, kopieer dan hier het eerste bericht en plak het in de agent. (In de Flatpak kan Kladde++ geen programma’s buiten de sandbox starten; de RPM (COPR), het Arch-pakket en de AppImage starten de agent direct.)\n\n{}"
+
+#: src/agentui.rs:462
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "Gevonden: {}"
@@ -2601,7 +2626,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}” geladen in {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:524
+#: src/main.rs:526
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} bestanden openen?"
@@ -4322,69 +4347,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro geïmporteerd – niet alles overgenomen"
 msgstr[1] "{n} macro's geïmporteerd – niet alles overgenomen"
 
-#: src/main.rs:243
+#: src/main.rs:245
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               tonen waar instellingen, sessie, gegevens en vertalingen staan"
 
-#: src/main.rs:526
+#: src/main.rs:528
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Openen"
 
-#: src/main.rs:663
+#: src/main.rs:665
 msgid "Einstellungen teilweise ungültig"
 msgstr "Voorkeuren deels ongeldig"
 
-#: src/main.rs:666
+#: src/main.rs:668
 msgid "Einstellungen beschädigt"
 msgstr "Voorkeuren beschadigd"
 
-#: src/main.rs:667
+#: src/main.rs:669
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "‘Niet overschrijven’: de wijzigingen van deze sessie gaan naar een eigen bestand (settings.json.ungespeichert) en gaan niet verloren."
 
-#: src/main.rs:668
+#: src/main.rs:670
 msgid "_Nicht überschreiben"
 msgstr "_Niet overschrijven"
 
-#: src/main.rs:668
+#: src/main.rs:670
 msgid "Einstellungen neu _speichern"
 msgstr "Voorkeuren _opnieuw opslaan"
 
-#: src/main.rs:1387
+#: src/main.rs:1389
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1801
+#: src/main.rs:1815
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ draait al met deze instellingenmap: dit is een extra venster – sessie, recente lijst en instellingen blijven ongewijzigd"
 
-#: src/main.rs:1803
+#: src/main.rs:1817
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Extra Kladde++-venster: de sessie, de recente lijst en de instellingen van het hoofdvenster blijven ongewijzigd"
 
-#: src/main.rs:453
+#: src/main.rs:455
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Gebruikergedefinieerde taal ‘{n}’ wordt niet geïmporteerd"
 
-#: src/main.rs:525
+#: src/main.rs:527
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "‘-r’ vond {n} passende bestanden{note}."
 
-#: src/main.rs:535
+#: src/main.rs:537
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "‘-r’: zoeken ingekort{note}"
 
-#: src/main.rs:539
+#: src/main.rs:541
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "‘-r’: geen passende bestanden{note}"
 
-#: src/main.rs:681
+#: src/main.rs:683
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Wijzigingen van deze sessie worden bewaard in ‘{}’ – settings.json blijft onaangeroerd."
@@ -7055,11 +7080,6 @@ msgid "„Ausführen“ startet Programme auf dem System. Es ist ab Werk aus und
 msgstr "‘Uitvoeren’ start programma's op het systeem. Het is standaard uit en wordt ingeschakeld in de voorkeuren."
 
 #: src/runui.rs:854
-#: src/tools_ui.rs:186
-msgid "_Schließen"
-msgstr "_Sluiten"
-
-#: src/runui.rs:854
 msgid "_Einstellungen öffnen"
 msgstr "_Voorkeuren openen"
 
@@ -7086,10 +7106,6 @@ msgstr "Let op: de opgeslagen versie wordt geopend"
 #: src/runui.rs:939
 msgid "Befehl kopieren"
 msgstr "Opdracht kopiëren"
-
-#: src/runui.rs:944
-msgid "Befehl kopiert"
-msgstr "Opdracht gekopieerd"
 
 #: src/runui.rs:960
 msgid "Eingeschaltet kann Kladde++ Programme außerhalb seiner Sandbox auf diesem Rechner starten – mit Ihren Rechten. Nur Sie selbst lösen das aus (Menü, Tastenkürzel, Knopf); KI-Assistenten (MCP) und Makros können es nie."

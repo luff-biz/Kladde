@@ -378,7 +378,7 @@ msgid "Byte-Position"
 msgstr "Tavun sijainti"
 
 #: src/actions_extra.rs:242
-#: src/agentui.rs:245
+#: src/agentui.rs:263
 #: src/dialogs.rs:322
 #: src/editor.rs:1007
 msgid "_Abbrechen"
@@ -555,131 +555,156 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "{n} merkintä tuotu kielelle ”{lang}”"
 msgstr[1] "{n} kohdetta tuotu kielelle ”{lang}”"
 
-#: src/agents.rs:230
+#: src/agents.rs:243
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "Se on auki Kladde++:ssa: MCP-palvelimen ”kladde” kautta voit muokata avointa asiakirjaa suoraan – jokainen muutos näkyy siellä ja on kumottavissa vaihe vaiheelta."
 
-#: src/agents.rs:232
+#: src/agents.rs:245
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "Se on auki Kladde++:ssa: MCP-palvelimen ”kladde” kautta voit lukea avointa asiakirjaa."
 
-#: src/agents.rs:225
+#: src/agents.rs:238
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "Lue tiedosto ”{}” ja odota sitten ohjeitani."
 
-#: src/agents.rs:235
+#: src/agents.rs:248
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "Se on auki Kladde++:ssa; Kladde++ tarjoaa sitä varten MCP-palvelimen (stdio-komento: {}). Sitä ei ole asetettu tähän istuntoon – älä asenna sitä pysyvästi ilman lupaani."
 
-#: src/agentui.rs:139
-#: src/agentui.rs:387
+#: src/agentui.rs:157
+#: src/agentui.rs:466
 msgid "Eigener Agent-Befehl"
 msgstr "Oma agenttikomento"
 
-#: src/agentui.rs:194
+#: src/agentui.rs:212
 msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
 msgstr "Kopioi komento agentille (Flatpakissa Kladde++ ei voi käynnistää ohjelmia hiekkalaatikon ulkopuolella)"
 
-#: src/agentui.rs:196
-#: src/agentui.rs:385
+#: src/agentui.rs:214
+#: src/agentui.rs:464
 msgid "An Agent übergeben"
 msgstr "Luovuta agentille"
 
-#: src/agentui.rs:207
+#: src/agentui.rs:225
 msgid "Dieser Agent ist nicht mehr da"
 msgstr "Tätä agenttia ei enää ole"
 
-#: src/agentui.rs:242
-#: src/agentui.rs:252
+#: src/agentui.rs:260
+#: src/agentui.rs:270
 msgid "Änderungen vor der Übergabe speichern?"
 msgstr "Tallennetaanko muutokset ennen luovutusta?"
 
-#: src/agentui.rs:246
+#: src/agentui.rs:264
 msgid "_Speichern und übergeben"
 msgstr "_Tallenna ja luovuta"
 
-#: src/agentui.rs:250
+#: src/agentui.rs:268
 msgid "Nicht mehr fragen, immer speichern"
 msgstr "Älä kysy enää, tallenna aina"
 
-#: src/agentui.rs:281
+#: src/agentui.rs:299
 msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
 msgstr "Vain tiedostot, joilla on polku tällä tietokoneella (myös liitetyt verkkoasemat), voidaan luovuttaa"
 
-#: src/agentui.rs:326
+#: src/agentui.rs:369
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "Agentti on päättynyt – Enter sulkee ikkunan."
 
-#: src/agentui.rs:353
+#: src/agentui.rs:403
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "Päätettä ei löytynyt"
 
-#: src/agentui.rs:354
+#: src/agentui.rs:404
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "Etsitty: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 
-#: src/agentui.rs:360
+#: src/agentui.rs:410
 msgid "Agent nicht gestartet"
 msgstr "Agenttia ei käynnistetty"
 
-#: src/agentui.rs:374
+#: src/agentui.rs:420
+#: src/agentui.rs:433
+#: src/runui.rs:944
+msgid "Befehl kopiert"
+msgstr "Komento kopioitu"
+
+#: src/agentui.rs:428
+#: src/runui.rs:854
+#: src/tools_ui.rs:186
+msgid "_Schließen"
+msgstr "_Sulje"
+
+#: src/agentui.rs:429
+msgid "_Nachricht kopieren"
+msgstr "Kopioi _viesti"
+
+#: src/agentui.rs:438
+msgid "Erste Nachricht kopiert – im Agenten einfügen"
+msgstr "Ensimmäinen viesti kopioitu – liitä se agenttiin"
+
+#: src/agentui.rs:453
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "Haun vieressä oleva painike luovuttaa nykyisen tiedoston tämän tietokoneen koodausagentille: päätteessä, tiedoston projektikansiossa (Git-juuressa, muuten sen kansiossa), lyhyen ensimmäisen viestin kera. Kun Kladde++:n MCP-palvelin on päällä, agentti voi muokata avointa asiakirjaa suoraan – Claude Code ja Qwen Code saavat sen tähän istuntoon, muille ensimmäinen viesti kertoo komennon."
 
-#: src/agentui.rs:377
+#: src/agentui.rs:456
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "Flatpakissa Kladde++ ei voi nähdä eikä käynnistää ohjelmia hiekkalaatikon ulkopuolella: painike kopioi silloin valmiin komentorivin leikepöydälle. RPM (COPR), Arch-paketti ja AppImage käynnistävät agentin suoraan."
 
-#: src/agentui.rs:380
+#: src/agentui.rs:459
 msgid "Gefunden: keiner."
 msgstr "Löytyi: ei yhtään."
 
-#: src/agentui.rs:386
+#: src/agentui.rs:465
 msgid "Name des eigenen Agenten"
 msgstr "Oman agentin nimi"
 
-#: src/agentui.rs:389
+#: src/agentui.rs:468
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "Paikkamerkit kuten kohdassa ”Suorita”: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jokaisesta tulee yksi argumentti, ei koskaan komentotulkin koodia."
 
-#: src/agentui.rs:391
+#: src/agentui.rs:470
 msgid "Vor der Übergabe immer speichern"
 msgstr "Tallenna aina ennen luovutusta"
 
-#: src/agentui.rs:170
+#: src/agentui.rs:188
 #, rust-format
 msgid "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
 msgstr "Kopioi komento: {} (Flatpakissa Kladde++ ei voi käynnistää ohjelmia hiekkalaatikon ulkopuolella)"
 
-#: src/agentui.rs:172
+#: src/agentui.rs:190
 #, rust-format
 msgid "An Agent übergeben: {}"
 msgstr "Luovuta agentille: {}"
 
-#: src/agentui.rs:243
+#: src/agentui.rs:261
 #, rust-format
 msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
 msgstr "Agentti lukee tiedoston ”{}” levyltä – tallentamattomia muutoksia se ei näkisi."
 
-#: src/agentui.rs:314
+#: src/agentui.rs:348
 #, rust-format
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "Komento {} kopioitu – liitä se päätteeseen. Flatpakissa Kladde++ ei voi käynnistää ohjelmia hiekkalaatikon ulkopuolella; RPM (COPR), Arch-paketti ja AppImage käynnistävät agentin suoraan."
 
-#: src/agentui.rs:343
+#: src/agentui.rs:393
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} käynnistyy päätteessä – ensimmäinen viesti on leikepöydällä"
 
-#: src/agentui.rs:345
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} käynnistyy päätteessä"
 
-#: src/agentui.rs:383
+#: src/agentui.rs:421
+#, rust-format
+msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
+msgstr "Liitä komento {} päätteeseen ja suorita se, kopioi sitten tästä ensimmäinen viesti ja liitä se agenttiin. (Flatpakissa Kladde++ ei voi käynnistää ohjelmia hiekkalaatikon ulkopuolella; RPM (COPR), Arch-paketti ja AppImage käynnistävät agentin suoraan.)\n\n{}"
+
+#: src/agentui.rs:462
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "Löytyi: {}"
@@ -2601,7 +2626,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "”{}” ladattu {ms} ms:ssa"
 
 #: src/fileio.rs:509
-#: src/main.rs:524
+#: src/main.rs:526
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Avataanko {n} tiedostoa?"
@@ -4322,69 +4347,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro tuotu – kaikkea ei otettu mukaan"
 msgstr[1] "{n} makroa tuotu – kaikkea ei otettu käyttöön"
 
-#: src/main.rs:243
+#: src/main.rs:245
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               näytä, missä asetukset, istunto, tiedot ja käännökset ovat"
 
-#: src/main.rs:526
+#: src/main.rs:528
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Avaa"
 
-#: src/main.rs:663
+#: src/main.rs:665
 msgid "Einstellungen teilweise ungültig"
 msgstr "Asetukset osittain virheelliset"
 
-#: src/main.rs:666
+#: src/main.rs:668
 msgid "Einstellungen beschädigt"
 msgstr "Asetukset vahingoittuneet"
 
-#: src/main.rs:667
+#: src/main.rs:669
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "”Älä korvaa”: tämän istunnon muutokset menevät omaan tiedostoonsa (settings.json.ungespeichert) eivätkä katoa."
 
-#: src/main.rs:668
+#: src/main.rs:670
 msgid "_Nicht überschreiben"
 msgstr "_Älä korvaa"
 
-#: src/main.rs:668
+#: src/main.rs:670
 msgid "Einstellungen neu _speichern"
 msgstr "Tallenna asetukset _uudelleen"
 
-#: src/main.rs:1387
+#: src/main.rs:1389
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1801
+#: src/main.rs:1815
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ on jo käynnissä tällä asetuskansiolla: tämä on lisäikkuna – istunto, viimeisimpien luettelo ja asetukset pysyvät ennallaan"
 
-#: src/main.rs:1803
+#: src/main.rs:1817
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Kladde++:n lisäikkuna: pääikkunan istunto, viimeisimpien luettelo ja asetukset pysyvät ennallaan"
 
-#: src/main.rs:453
+#: src/main.rs:455
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Käyttäjän määrittämää kieltä ”{n}” ei tuoda"
 
-#: src/main.rs:525
+#: src/main.rs:527
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "”-r” löysi {n} vastaavaa tiedostoa{note}."
 
-#: src/main.rs:535
+#: src/main.rs:537
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "”-r”: haku katkaistu{note}"
 
-#: src/main.rs:539
+#: src/main.rs:541
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "”-r”: ei vastaavia tiedostoja{note}"
 
-#: src/main.rs:681
+#: src/main.rs:683
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Tämän istunnon muutokset säilytetään tiedostossa ”{}” – settings.json pysyy koskemattomana."
@@ -7055,11 +7080,6 @@ msgid "„Ausführen“ startet Programme auf dem System. Es ist ab Werk aus und
 msgstr "”Suorita” käynnistää ohjelmia järjestelmässä. Se on oletuksena pois päältä ja otetaan käyttöön asetuksissa."
 
 #: src/runui.rs:854
-#: src/tools_ui.rs:186
-msgid "_Schließen"
-msgstr "_Sulje"
-
-#: src/runui.rs:854
 msgid "_Einstellungen öffnen"
 msgstr "_Avaa asetukset"
 
@@ -7086,10 +7106,6 @@ msgstr "Huomaa: tallennettu versio avataan"
 #: src/runui.rs:939
 msgid "Befehl kopieren"
 msgstr "Kopioi komento"
-
-#: src/runui.rs:944
-msgid "Befehl kopiert"
-msgstr "Komento kopioitu"
 
 #: src/runui.rs:960
 msgid "Eingeschaltet kann Kladde++ Programme außerhalb seiner Sandbox auf diesem Rechner starten – mit Ihren Rechten. Nur Sie selbst lösen das aus (Menü, Tastenkürzel, Knopf); KI-Assistenten (MCP) und Makros können es nie."

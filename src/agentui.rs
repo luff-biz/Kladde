@@ -339,6 +339,12 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
         if crate::runner::in_flatpak() {
             let line = agents::command_line(&dir, &argv);
             copy(&ed, &line);
+            if let Some(message) = prompt_for_clipboard {
+                // issue #76: an agent without a prompt argument – the command is in
+                // the clipboard, the first message one click later
+                message_dialog(&ed, &entry.label, &line, message);
+                return;
+            }
             ed.toast(&crate::tr!(
                 "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.",
                 entry.label
@@ -404,6 +410,35 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
             Err(e) => ed.show_error(crate::i18n::t("Agent nicht gestartet"), &e.to_string()),
         }
     });
+}
+
+/// Issue #76 (Flatpak, an agent that takes no first message as an argument): the
+/// command is in the clipboard already; this dialog shows it and copies the first
+/// message when the person is ready for it.
+fn message_dialog(ed: &Rc<Editor>, label: &str, line: &str, message: String) {
+    let dlg = adw::AlertDialog::new(
+        Some(crate::i18n::t("Befehl kopiert")),
+        Some(&crate::tr!(
+            "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}",
+            label,
+            line
+        )),
+    );
+    dlg.set_body_use_markup(false);
+    dlg.add_response("close", crate::i18n::t("_Schließen"));
+    dlg.add_response("message", crate::i18n::t("_Nachricht kopieren"));
+    dlg.set_response_appearance("message", adw::ResponseAppearance::Suggested);
+    dlg.set_default_response(Some("message"));
+    dlg.set_close_response("close");
+    crate::fileio::log_dialog(crate::i18n::t("Befehl kopiert"), line);
+    let w = Rc::downgrade(ed);
+    dlg.connect_response(None, move |_, r| {
+        if let (Some(ed), "message") = (w.upgrade(), r) {
+            copy(&ed, &message);
+            ed.toast(crate::i18n::t("Erste Nachricht kopiert – im Agenten einfügen"));
+        }
+    });
+    dlg.present(Some(&ed.window));
 }
 
 fn copy(ed: &Editor, text: &str) {
