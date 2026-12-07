@@ -38,6 +38,7 @@ pub fn round49_checks(ed: &Rc<Editor>) {
         "login74" => login74(),
         "flatpak75" => flatpak75(),
         "flatpak76" => flatpak76(),
+        "terminal78" => terminal78(),
         _ => VecDeque::new(),
     };
     go(
@@ -310,6 +311,59 @@ fn flatpak76() -> VecDeque<S> {
         let ok = first.starts_with("cd ") && first.ends_with("&& aider") && body.contains(&first) && then.starts_with("Kladde++: ") && then.contains("notes.txt");
         check("flatpak76-command-then-the-first-message", ok, format!("first copied {first:?}; dialog {:?}; then copied {then:?}", body.chars().take(120).collect::<String>()));
         std::env::remove_var("KLADDE_TEST_FLATPAK_INFO");
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #78
+
+/// Issue #78: a terminal that fails (status 1, like xdg-terminal-exec without a
+/// configured terminal) is followed by the next one; when every one found fails,
+/// a message names them.
+fn terminal78() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| {
+        fake_agent(&sub("agents78"), "claude");
+        script(&sub("fakes78").join("xdg-terminal-exec"), &format!("echo \"xdg failed\" >> '{}'\nexit 1\n", log().display()));
+        fake_terminal(&sub("fakes78"), "ptyxis", 2);
+        script(&sub("fakes78b").join("xdg-terminal-exec"), &format!("echo \"xdg failed\" >> '{}'\nexit 1\n", log().display()));
+        script(&sub("fakes78b").join("ptyxis"), &format!("echo \"ptyxis failed\" >> '{}'\nexit 4\n", log().display()));
+        std::env::set_var("KLADDE_TEST_AGENT_DIRS", sub("agents78"));
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("fakes78"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("fakes78"), tools(), sub("agents78")]));
+        W::Ms(100)
+    }));
+    open_doc(&mut s, "f", sub("repo78").join("a.txt"));
+    s.push_back(Box::new(|ed| {
+        clean();
+        hand(ed, "claude");
+        W::Until(Box::new(|| log_text().contains("\nend")), 5_000)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let l = log_text();
+        check("terminal78-next-terminal-after-a-failing-one", l.starts_with("xdg failed\nterminal ptyxis\nagent claude"), state());
+        W::Ms(100)
+    }));
+    s.push_back(Box::new(|ed| {
+        clean();
+        close_dialogs(ed);
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("fakes78b"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("fakes78b"), tools(), sub("agents78")]));
+        hand(ed, "claude");
+        let ed = ed.clone();
+        W::Until(Box::new(move || ed.window.visible_dialog().is_some()), 5_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let dlg = ed.window.visible_dialog().and_then(|d| d.downcast::<adw::AlertDialog>().ok());
+        let heading = dlg.as_ref().and_then(|d| d.heading()).map(|h| h.to_string()).unwrap_or_default();
+        let body = dlg.as_ref().map(|d| d.body().to_string()).unwrap_or_default();
+        close_dialogs(ed);
+        check(
+            "terminal78-all-failed-says-so",
+            heading == "Terminal konnte nicht starten" && body.contains("xdg-terminal-exec (1)") && body.contains("ptyxis (4)"),
+            format!("dialog {heading:?} / {body:?}; {}", state()),
+        );
         W::Ms(100)
     }));
     s

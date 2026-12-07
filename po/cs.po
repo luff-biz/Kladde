@@ -561,26 +561,26 @@ msgstr[0] "Importována {n} položka pro „{lang}“"
 msgstr[1] "Importovány {n} položky pro „{lang}“"
 msgstr[2] "Importováno {n} položek pro „{lang}“"
 
-#: src/agents.rs:243
+#: src/agents.rs:266
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "Je otevřený v Kladde++: přes MCP server „kladde“ můžeš otevřený dokument přímo upravovat – každá změna je tam vidět a dá se krok za krokem vrátit."
 
-#: src/agents.rs:245
+#: src/agents.rs:268
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "Je otevřený v Kladde++: přes MCP server „kladde“ můžeš otevřený dokument číst."
 
-#: src/agents.rs:238
+#: src/agents.rs:261
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "Přečti soubor „{}“ a pak počkej na mé pokyny."
 
-#: src/agents.rs:248
+#: src/agents.rs:271
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "Je otevřený v Kladde++; Kladde++ k tomu nabízí MCP server (příkaz stdio: {}). V této relaci není nastavený – nenastavuj ho trvale bez mého souhlasu."
 
 #: src/agentui.rs:157
-#: src/agentui.rs:466
+#: src/agentui.rs:484
 msgid "Eigener Agent-Befehl"
 msgstr "Vlastní příkaz agenta"
 
@@ -589,7 +589,7 @@ msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Progra
 msgstr "Zkopírovat příkaz pro agenta (ve Flatpaku nemůže Kladde++ spouštět programy mimo sandbox)"
 
 #: src/agentui.rs:214
-#: src/agentui.rs:464
+#: src/agentui.rs:482
 msgid "An Agent übergeben"
 msgstr "Předat agentovi"
 
@@ -618,60 +618,65 @@ msgstr "Předat lze jen soubory s cestou na tomto počítači (i připojené sí
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "Agent skončil – Enter zavře okno."
 
-#: src/agentui.rs:403
+#: src/agentui.rs:415
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "Nenalezen žádný terminál"
 
-#: src/agentui.rs:404
+#: src/agentui.rs:416
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "Hledáno: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 
-#: src/agentui.rs:410
+#: src/agentui.rs:421
+#: src/runui.rs:893
+msgid "Terminal konnte nicht starten"
+msgstr "Terminál se nepodařilo spustit"
+
+#: src/agentui.rs:428
 msgid "Agent nicht gestartet"
 msgstr "Agent nebyl spuštěn"
 
-#: src/agentui.rs:420
-#: src/agentui.rs:433
+#: src/agentui.rs:438
+#: src/agentui.rs:451
 #: src/runui.rs:944
 msgid "Befehl kopiert"
 msgstr "Příkaz zkopírován"
 
-#: src/agentui.rs:428
+#: src/agentui.rs:446
 #: src/runui.rs:854
 #: src/tools_ui.rs:186
 msgid "_Schließen"
 msgstr "_Zavřít"
 
-#: src/agentui.rs:429
+#: src/agentui.rs:447
 msgid "_Nachricht kopieren"
 msgstr "_Kopírovat zprávu"
 
-#: src/agentui.rs:438
+#: src/agentui.rs:456
 msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "První zpráva zkopírována – vložte ji do agenta"
 
-#: src/agentui.rs:453
+#: src/agentui.rs:471
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "Tlačítko vedle hledání předá aktuální soubor programovacímu agentovi na tomto počítači: v terminálu, ve složce projektu souboru (kořen Gitu, jinak jeho složka), s krátkou první zprávou. Je-li MCP server Kladde++ zapnutý, může agent otevřený dokument přímo upravovat – Claude Code a Qwen Code ho dostanou pro tuto relaci, ostatním první zpráva sdělí příkaz."
 
-#: src/agentui.rs:456
+#: src/agentui.rs:474
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "Ve Flatpaku Kladde++ nemůže programy mimo sandbox vidět ani spouštět: tlačítko pak zkopíruje hotový příkazový řádek do schránky. RPM (COPR), balíček pro Arch a AppImage spouštějí agenta přímo."
 
-#: src/agentui.rs:459
+#: src/agentui.rs:477
 msgid "Gefunden: keiner."
 msgstr "Nalezeno: žádný."
 
-#: src/agentui.rs:465
+#: src/agentui.rs:483
 msgid "Name des eigenen Agenten"
 msgstr "Název vlastního agenta"
 
-#: src/agentui.rs:468
+#: src/agentui.rs:486
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "Zástupné symboly jako u „Spustit“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – každý se stane jedním argumentem, nikdy kódem shellu."
 
-#: src/agentui.rs:470
+#: src/agentui.rs:488
 msgid "Vor der Übergabe immer speichern"
 msgstr "Před předáním vždy uložit"
 
@@ -695,22 +700,27 @@ msgstr "Agent čte „{}“ z disku – neuložené změny by neviděl."
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "Příkaz pro {} zkopírován – vložte ho do terminálu. Ve Flatpaku nemůže Kladde++ spouštět programy mimo sandbox; RPM (COPR), balíček pro Arch a AppImage spouštějí agenta přímo."
 
-#: src/agentui.rs:393
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} se spouští v terminálu – první zpráva je ve schránce"
 
-#: src/agentui.rs:395
+#: src/agentui.rs:397
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} se spouští v terminálu"
 
 #: src/agentui.rs:421
 #, rust-format
+msgid "Jedes gefundene Terminal ist gescheitert (Status): {}"
+msgstr "Každý nalezený terminál selhal (stav): {}"
+
+#: src/agentui.rs:439
+#, rust-format
 msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
 msgstr "Vložte příkaz pro {} do terminálu a spusťte ho, pak zde zkopírujte první zprávu a vložte ji do agenta. (Ve Flatpaku nemůže Kladde++ spouštět programy mimo sandbox; RPM (COPR), balíček pro Arch a AppImage spouštějí agenta přímo.)\n\n{}"
 
-#: src/agentui.rs:462
+#: src/agentui.rs:480
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "Nalezeno: {}"
@@ -7132,10 +7142,6 @@ msgstr "Terminál není možný"
 #: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "Není nainstalován xdg-terminal-exec ani Konzole (kgx), Ptyxis či GNOME Terminál."
-
-#: src/runui.rs:893
-msgid "Terminal konnte nicht starten"
-msgstr "Terminál se nepodařilo spustit"
 
 #: src/runui.rs:926
 msgid "Keine Adresse am Cursor und das Dokument ist nicht gespeichert"

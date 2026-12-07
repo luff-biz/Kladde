@@ -555,26 +555,26 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "{n} bejegyzés importálva ehhez: „{lang}”"
 msgstr[1] "{n} bejegyzés importálva ehhez: „{lang}”"
 
-#: src/agents.rs:243
+#: src/agents.rs:266
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "Meg van nyitva a Kladde++-ban: a „kladde” MCP-szerveren keresztül közvetlenül szerkesztheted a megnyitott dokumentumot – minden változás ott látható és lépésenként visszavonható."
 
-#: src/agents.rs:245
+#: src/agents.rs:268
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "Meg van nyitva a Kladde++-ban: a „kladde” MCP-szerveren keresztül olvashatod a megnyitott dokumentumot."
 
-#: src/agents.rs:238
+#: src/agents.rs:261
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "Olvasd el a(z) „{}” fájlt, aztán várd az utasításaimat."
 
-#: src/agents.rs:248
+#: src/agents.rs:271
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "Meg van nyitva a Kladde++-ban; a Kladde++ ehhez MCP-szervert kínál (stdio-parancs: {}). Ebben a munkamenetben nincs beállítva – ne állítsd be tartósan a beleegyezésem nélkül."
 
 #: src/agentui.rs:157
-#: src/agentui.rs:466
+#: src/agentui.rs:484
 msgid "Eigener Agent-Befehl"
 msgstr "Saját ügynökparancs"
 
@@ -583,7 +583,7 @@ msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Progra
 msgstr "Parancs másolása egy ügynökhöz (Flatpakban a Kladde++ nem indíthat programokat a homokozón kívül)"
 
 #: src/agentui.rs:214
-#: src/agentui.rs:464
+#: src/agentui.rs:482
 msgid "An Agent übergeben"
 msgstr "Átadás ügynöknek"
 
@@ -612,60 +612,65 @@ msgstr "Csak a számítógépen elérési úttal rendelkező fájlok adhatók á
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "Az ügynök befejeződött – az Enter bezárja az ablakot."
 
-#: src/agentui.rs:403
+#: src/agentui.rs:415
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "Nem található terminál"
 
-#: src/agentui.rs:404
+#: src/agentui.rs:416
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "Keresve: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 
-#: src/agentui.rs:410
+#: src/agentui.rs:421
+#: src/runui.rs:893
+msgid "Terminal konnte nicht starten"
+msgstr "A terminál nem indult el"
+
+#: src/agentui.rs:428
 msgid "Agent nicht gestartet"
 msgstr "Az ügynök nem indult el"
 
-#: src/agentui.rs:420
-#: src/agentui.rs:433
+#: src/agentui.rs:438
+#: src/agentui.rs:451
 #: src/runui.rs:944
 msgid "Befehl kopiert"
 msgstr "Parancs másolva"
 
-#: src/agentui.rs:428
+#: src/agentui.rs:446
 #: src/runui.rs:854
 #: src/tools_ui.rs:186
 msgid "_Schließen"
 msgstr "_Bezárás"
 
-#: src/agentui.rs:429
+#: src/agentui.rs:447
 msgid "_Nachricht kopieren"
 msgstr "Ü_zenet másolása"
 
-#: src/agentui.rs:438
+#: src/agentui.rs:456
 msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "Az első üzenet a vágólapon – illessze be az ügynökbe"
 
-#: src/agentui.rs:453
+#: src/agentui.rs:471
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "A keresés melletti gomb átadja az aktuális fájlt egy programozó ügynöknek ezen a számítógépen: terminálban, a fájl projektmappájában (a Git-gyökérben, különben a saját mappájában), egy rövid első üzenettel. Ha a Kladde++ MCP-szervere be van kapcsolva, az ügynök közvetlenül szerkesztheti a megnyitott dokumentumot – a Claude Code és a Qwen Code erre a munkamenetre megkapja, a többieknek az első üzenet adja meg a parancsot."
 
-#: src/agentui.rs:456
+#: src/agentui.rs:474
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "Flatpakban a Kladde++ nem lát és nem indít programokat a homokozón kívül: a gomb ilyenkor a kész parancssort a vágólapra másolja. Az RPM (COPR), az Arch-csomag és az AppImage közvetlenül indítja az ügynököt."
 
-#: src/agentui.rs:459
+#: src/agentui.rs:477
 msgid "Gefunden: keiner."
 msgstr "Találat: egy sem."
 
-#: src/agentui.rs:465
+#: src/agentui.rs:483
 msgid "Name des eigenen Agenten"
 msgstr "A saját ügynök neve"
 
-#: src/agentui.rs:468
+#: src/agentui.rs:486
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "Helyőrzők, mint a „Futtatás” esetén: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – mindegyik egy argumentum lesz, sosem shellkód."
 
-#: src/agentui.rs:470
+#: src/agentui.rs:488
 msgid "Vor der Übergabe immer speichern"
 msgstr "Átadás előtt mindig mentsen"
 
@@ -689,22 +694,27 @@ msgstr "Az ügynök a lemezről olvassa a(z) „{}” fájlt – a nem mentett v
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "A(z) {} parancsa a vágólapra másolva – illessze be egy terminálba. Flatpakban a Kladde++ nem indíthat programokat a homokozón kívül; az RPM (COPR), az Arch-csomag és az AppImage közvetlenül indítja az ügynököt."
 
-#: src/agentui.rs:393
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} elindul egy terminálban – az első üzenet a vágólapon van"
 
-#: src/agentui.rs:395
+#: src/agentui.rs:397
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} elindul egy terminálban"
 
 #: src/agentui.rs:421
 #, rust-format
+msgid "Jedes gefundene Terminal ist gescheitert (Status): {}"
+msgstr "Minden megtalált terminál hibát jelzett (állapot): {}"
+
+#: src/agentui.rs:439
+#, rust-format
 msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
 msgstr "Illessze be a(z) {} parancsát egy terminálba, és futtassa, majd itt másolja ki az első üzenetet, és illessze be az ügynökbe. (Flatpakban a Kladde++ nem indíthat programokat a homokozón kívül; az RPM (COPR), az Arch-csomag és az AppImage közvetlenül indítja az ügynököt.)\n\n{}"
 
-#: src/agentui.rs:462
+#: src/agentui.rs:480
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "Találat: {}"
@@ -7090,10 +7100,6 @@ msgstr "A terminál nem lehetséges"
 #: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "Sem az xdg-terminal-exec, sem a Console (kgx), a Ptyxis vagy a GNOME Terminal nincs telepítve."
-
-#: src/runui.rs:893
-msgid "Terminal konnte nicht starten"
-msgstr "A terminál nem indult el"
 
 #: src/runui.rs:926
 msgid "Keine Adresse am Cursor und das Dokument ist nicht gespeichert"

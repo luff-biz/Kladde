@@ -555,26 +555,26 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "“{lang}” के लिए {n} प्रविष्टि आयात हुई"
 msgstr[1] "“{lang}” के लिए {n} प्रविष्टियाँ आयात की गईं"
 
-#: src/agents.rs:243
+#: src/agents.rs:266
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "यह Kladde++ में खुली है: MCP सर्वर “kladde” के ज़रिए तुम खुले दस्तावेज़ को सीधे संपादित कर सकते हो – हर बदलाव वहाँ दिखता है और कदम-दर-कदम पूर्ववत किया जा सकता है।"
 
-#: src/agents.rs:245
+#: src/agents.rs:268
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "यह Kladde++ में खुली है: MCP सर्वर “kladde” के ज़रिए तुम खुले दस्तावेज़ को पढ़ सकते हो।"
 
-#: src/agents.rs:238
+#: src/agents.rs:261
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "फ़ाइल “{}” पढ़ो और फिर मेरे निर्देशों की प्रतीक्षा करो।"
 
-#: src/agents.rs:248
+#: src/agents.rs:271
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "यह Kladde++ में खुली है; Kladde++ इसके लिए एक MCP सर्वर देता है (stdio कमांड: {})। इस सत्र में यह सेट नहीं है – मेरी सहमति के बिना इसे स्थायी रूप से सेट मत करो।"
 
 #: src/agentui.rs:157
-#: src/agentui.rs:466
+#: src/agentui.rs:484
 msgid "Eigener Agent-Befehl"
 msgstr "अपना एजेंट कमांड"
 
@@ -583,7 +583,7 @@ msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Progra
 msgstr "किसी एजेंट के लिए कमांड कॉपी करें (Flatpak में Kladde++ सैंडबॉक्स के बाहर प्रोग्राम शुरू नहीं कर सकता)"
 
 #: src/agentui.rs:214
-#: src/agentui.rs:464
+#: src/agentui.rs:482
 msgid "An Agent übergeben"
 msgstr "एजेंट को सौंपें"
 
@@ -612,60 +612,65 @@ msgstr "केवल इस कंप्यूटर पर पथ वाली 
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "एजेंट समाप्त हो गया – Enter विंडो बंद करता है।"
 
-#: src/agentui.rs:403
+#: src/agentui.rs:415
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "कोई टर्मिनल नहीं मिला"
 
-#: src/agentui.rs:404
+#: src/agentui.rs:416
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "खोजे गए: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 
-#: src/agentui.rs:410
+#: src/agentui.rs:421
+#: src/runui.rs:893
+msgid "Terminal konnte nicht starten"
+msgstr "टर्मिनल शुरू नहीं हो सका"
+
+#: src/agentui.rs:428
 msgid "Agent nicht gestartet"
 msgstr "एजेंट शुरू नहीं हुआ"
 
-#: src/agentui.rs:420
-#: src/agentui.rs:433
+#: src/agentui.rs:438
+#: src/agentui.rs:451
 #: src/runui.rs:944
 msgid "Befehl kopiert"
 msgstr "कमांड कॉपी किया गया"
 
-#: src/agentui.rs:428
+#: src/agentui.rs:446
 #: src/runui.rs:854
 #: src/tools_ui.rs:186
 msgid "_Schließen"
 msgstr "बंद करें(_C)"
 
-#: src/agentui.rs:429
+#: src/agentui.rs:447
 msgid "_Nachricht kopieren"
 msgstr "संदेश कॉपी करें(_M)"
 
-#: src/agentui.rs:438
+#: src/agentui.rs:456
 msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "पहला संदेश कॉपी हुआ – इसे एजेंट में चिपकाएँ"
 
-#: src/agentui.rs:453
+#: src/agentui.rs:471
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "खोज के बगल वाला बटन मौजूदा फ़ाइल को इस कंप्यूटर के किसी कोडिंग एजेंट को सौंपता है: टर्मिनल में, फ़ाइल के प्रोजेक्ट फ़ोल्डर (Git रूट, नहीं तो उसका फ़ोल्डर) में, एक छोटे पहले संदेश के साथ। अगर Kladde++ का MCP सर्वर चालू है, तो एजेंट खुले दस्तावेज़ को सीधे संपादित कर सकता है – Claude Code और Qwen Code को यह इस सत्र के लिए मिलता है, बाकियों को पहला संदेश कमांड बताता है।"
 
-#: src/agentui.rs:456
+#: src/agentui.rs:474
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "Flatpak में Kladde++ सैंडबॉक्स के बाहर के प्रोग्राम न देख सकता है न शुरू कर सकता है: तब बटन तैयार कमांड लाइन क्लिपबोर्ड पर कॉपी करता है। RPM (COPR), Arch पैकेज और AppImage एजेंट को सीधे शुरू करते हैं।"
 
-#: src/agentui.rs:459
+#: src/agentui.rs:477
 msgid "Gefunden: keiner."
 msgstr "मिले: कोई नहीं।"
 
-#: src/agentui.rs:465
+#: src/agentui.rs:483
 msgid "Name des eigenen Agenten"
 msgstr "अपने एजेंट का नाम"
 
-#: src/agentui.rs:468
+#: src/agentui.rs:486
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "“चलाएँ” जैसे प्लेसहोल्डर: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – हर एक एक आर्ग्युमेंट बनता है, कभी शेल कोड नहीं।"
 
-#: src/agentui.rs:470
+#: src/agentui.rs:488
 msgid "Vor der Übergabe immer speichern"
 msgstr "सौंपने से पहले हमेशा सहेजें"
 
@@ -689,22 +694,27 @@ msgstr "एजेंट “{}” को डिस्क से पढ़ता �
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "{} के लिए कमांड कॉपी हो गया – इसे टर्मिनल में चिपकाएँ। Flatpak में Kladde++ सैंडबॉक्स के बाहर प्रोग्राम शुरू नहीं कर सकता; RPM (COPR), Arch पैकेज और AppImage एजेंट को सीधे शुरू करते हैं।"
 
-#: src/agentui.rs:393
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} टर्मिनल में शुरू हो रहा है – पहला संदेश क्लिपबोर्ड पर है"
 
-#: src/agentui.rs:395
+#: src/agentui.rs:397
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} टर्मिनल में शुरू हो रहा है"
 
 #: src/agentui.rs:421
 #, rust-format
+msgid "Jedes gefundene Terminal ist gescheitert (Status): {}"
+msgstr "मिला हर टर्मिनल विफल रहा (स्थिति): {}"
+
+#: src/agentui.rs:439
+#, rust-format
 msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
 msgstr "{} के लिए कमांड को टर्मिनल में चिपकाकर चलाएँ, फिर यहाँ पहला संदेश कॉपी करके एजेंट में चिपकाएँ। (Flatpak में Kladde++ सैंडबॉक्स के बाहर प्रोग्राम शुरू नहीं कर सकता; RPM (COPR), Arch पैकेज और AppImage एजेंट को सीधे शुरू करते हैं।)\n\n{}"
 
-#: src/agentui.rs:462
+#: src/agentui.rs:480
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "मिले: {}"
@@ -7090,10 +7100,6 @@ msgstr "टर्मिनल संभव नहीं"
 #: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "न xdg-terminal-exec, न कंसोल (kgx), Ptyxis या GNOME टर्मिनल इंस्टॉल है।"
-
-#: src/runui.rs:893
-msgid "Terminal konnte nicht starten"
-msgstr "टर्मिनल शुरू नहीं हो सका"
 
 #: src/runui.rs:926
 msgid "Keine Adresse am Cursor und das Dokument ist nicht gespeichert"

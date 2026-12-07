@@ -379,7 +379,13 @@ pub fn command_line(dir: &Path, argv: &[String]) -> String {
 /// Picks the first terminal there and runs `$inner` in it: argv `kladde-terminal
 /// INNER MESSAGE DIR PROGRAM ARGS…` – every value stays one argument. Ptyxis:
 /// "ptyxis [OPTION …] [-- BEFEHL ARGUMENTE]" (its --help); the others as their
-/// manuals give it. Exit 127: none found. Each program is looked up first and
+/// manuals give it. Issue #78: a terminal that fails (a status other than 0 –
+/// xdg-terminal-exec without a configured terminal, GNOME Terminal without its
+/// server) is followed by the next one; when all found ones fail, the script
+/// prints `kladde-terminal-failed: <name> (<status>) …` on stderr (the terminals'
+/// own stderr goes nowhere) and ends with 125. The inner script always ends with 0
+/// (an agent that ended is no failed terminal). Exit 127: none found. Each
+/// program is looked up first and
 /// checked by the guard of the tests (issue #72: in a test run only a fake in
 /// KLADDE_TEST_TERMINAL_DIR starts – a real terminal anywhere in PATH ends the
 /// script with 126), then started by its path.
@@ -387,18 +393,23 @@ pub const TERMINAL_SCRIPT: &str = concat!(
     r#"inner=$1; shift
 "#,
     crate::terminal_guard!(),
-    r#"for t in xdg-terminal-exec ptyxis kgx gnome-terminal konsole xterm; do
+    r#"failed=
+for t in xdg-terminal-exec ptyxis kgx gnome-terminal konsole xterm; do
     p=$(command -v "$t" 2>/dev/null) || continue
     kladde_guard "$p"
     case $t in
-        xdg-terminal-exec) exec "$p" sh -c "$inner" kladde-agent "$@" ;;
-        ptyxis) exec "$p" --new-window -- sh -c "$inner" kladde-agent "$@" ;;
-        kgx) exec "$p" -- sh -c "$inner" kladde-agent "$@" ;;
-        gnome-terminal) exec "$p" -- sh -c "$inner" kladde-agent "$@" ;;
-        konsole) exec "$p" -e sh -c "$inner" kladde-agent "$@" ;;
-        xterm) exec "$p" -e sh -c "$inner" kladde-agent "$@" ;;
+        xdg-terminal-exec) "$p" sh -c "$inner" kladde-agent "$@" 2>/dev/null ;;
+        ptyxis) "$p" --new-window -- sh -c "$inner" kladde-agent "$@" 2>/dev/null ;;
+        kgx) "$p" -- sh -c "$inner" kladde-agent "$@" 2>/dev/null ;;
+        gnome-terminal) "$p" -- sh -c "$inner" kladde-agent "$@" 2>/dev/null ;;
+        konsole) "$p" -e sh -c "$inner" kladde-agent "$@" 2>/dev/null ;;
+        xterm) "$p" -e sh -c "$inner" kladde-agent "$@" 2>/dev/null ;;
     esac
+    s=$?
+    [ "$s" -eq 0 ] && exit 0
+    failed="$failed $t ($s)"
 done
+if [ -n "$failed" ]; then printf 'kladde-terminal-failed:%s\n' "$failed" >&2; exit 125; fi
 exit 127"#
 );
 
@@ -409,7 +420,7 @@ shift 2
 "$@"
 s=$?
 if [ "$s" -ne 0 ]; then printf '\n%s (%s)\n' "$msg" "$s"; read -r _; fi
-exit "$s""#;
+exit 0"#;
 
 /// argv of the process Kladde++ starts (`sh -c TERMINAL_SCRIPT …`).
 pub fn terminal_argv(dir: &Path, agent: &[String], message: &str) -> Vec<String> {
@@ -817,6 +828,36 @@ mod tests {
     fn the_terminal_gets_the_login_path() {
         assert_eq!(merge_paths(Some("/home/u/.nvm/v22/bin:/usr/bin"), "/usr/bin:/bin::rel"), "/home/u/.nvm/v22/bin:/usr/bin:/bin");
         assert_eq!(merge_paths(None, "/usr/bin:/bin"), "/usr/bin:/bin");
+    }
+
+    /// Issue #78: a failing terminal is followed by the next one; when every one
+    /// found fails, 125 and their names on stderr.
+    #[test]
+    fn a_failing_terminal_is_followed_by_the_next() {
+        let d = tmp("term78");
+        let fakes = d.join("fakes");
+        let log = d.join("log");
+        std::fs::create_dir_all(&fakes).unwrap();
+        let script = |p: PathBuf, body: String| {
+            std::fs::write(&p, format!("#!/bin/sh\n{body}")).unwrap();
+            std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+        };
+        script(fakes.join("xdg-terminal-exec"), format!("echo xdg >> '{}'\necho noise >&2\nexit 1\n", log.display()));
+        script(fakes.join("ptyxis"), format!("echo ptyxis >> '{}'\nshift 2\nexec \"$@\"\n", log.display()));
+        let agent = fakes.join("agent");
+        script(agent.clone(), format!("echo agent >> '{}'\nexit 3\n", log.display()));
+        let tl = tools(&d);
+        let v = terminal_argv(&d, &[agent.display().to_string()], "Fehler");
+        let out = sealed(Command::new("/bin/sh").args(&v[1..]), &[&fakes, &tl], Some(&fakes), &d).stdin(Stdio::null()).output().unwrap();
+        // the agent's own failure (3) is no failed terminal
+        assert_eq!(out.status.code(), Some(0), "{}", String::from_utf8_lossy(&out.stderr));
+        assert_eq!(std::fs::read_to_string(&log).unwrap(), "xdg\nptyxis\nagent\n");
+        assert!(out.stderr.is_empty(), "the terminals' own stderr goes nowhere");
+        script(fakes.join("ptyxis"), "exit 4\n".into());
+        let out = sealed(Command::new("/bin/sh").args(&v[1..]), &[&fakes, &tl], Some(&fakes), &d).stdin(Stdio::null()).output().unwrap();
+        assert_eq!(out.status.code(), Some(125));
+        assert_eq!(String::from_utf8_lossy(&out.stderr), "kladde-terminal-failed: xdg-terminal-exec (1) ptyxis (4)\n");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     /// Issue #79: the guard is on with KLADDE_ISOLATED alone too; a link in the

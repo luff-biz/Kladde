@@ -315,7 +315,9 @@ Mit einem Eintrag übergibt er sofort, mit mehreren zeigt er ein Menü.
 - **Wo:** im Standard-Terminal (`xdg-terminal-exec`, Ptyxis, GNOME Console, GNOME Terminal,
   Konsole, xterm – das erste vorhandene), im Projektordner der Datei (ihre Git-Wurzel, sonst
   ihr Ordner). Die erste Nachricht nennt die Datei relativ zu diesem Ordner. Das Terminal
-  bleibt sichtbar; scheitert der Agent, bleibt es bis zur Eingabetaste offen.
+  bleibt sichtbar; scheitert der Agent, bleibt es bis zur Eingabetaste offen. Ein Terminal,
+  das nicht startet (z. B. `xdg-terminal-exec` ohne eingestelltes Terminal), wird durch das
+  nächste ersetzt; scheitern alle, nennt eine Meldung sie.
 - **Ungespeicherte Änderungen:** Kladde++ fragt „Änderungen vor der Übergabe speichern?“
   („Speichern und übergeben“, „Abbrechen“ und „Nicht mehr fragen, immer speichern“); ein
   neues Dokument wird zuerst mit „Speichern unter“ gespeichert. Ändert der Agent die Datei,

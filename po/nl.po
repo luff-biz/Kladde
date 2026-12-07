@@ -555,26 +555,26 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "{n} item geïmporteerd voor ‘{lang}’"
 msgstr[1] "{n} items geïmporteerd voor „{lang}”"
 
-#: src/agents.rs:243
+#: src/agents.rs:266
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "Het is geopend in Kladde++: via de MCP-server ‘kladde’ kun je het geopende document direct bewerken – elke wijziging is daar zichtbaar en stap voor stap ongedaan te maken."
 
-#: src/agents.rs:245
+#: src/agents.rs:268
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "Het is geopend in Kladde++: via de MCP-server ‘kladde’ kun je het geopende document lezen."
 
-#: src/agents.rs:238
+#: src/agents.rs:261
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "Lees het bestand ‘{}’ en wacht dan op mijn instructies."
 
-#: src/agents.rs:248
+#: src/agents.rs:271
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "Het is geopend in Kladde++; Kladde++ biedt daarvoor een MCP-server aan (stdio-opdracht: {}). Die is in deze sessie niet ingesteld – stel hem niet blijvend in zonder mijn toestemming."
 
 #: src/agentui.rs:157
-#: src/agentui.rs:466
+#: src/agentui.rs:484
 msgid "Eigener Agent-Befehl"
 msgstr "Eigen agentopdracht"
 
@@ -583,7 +583,7 @@ msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Progra
 msgstr "Opdracht voor een agent kopiëren (in de Flatpak kan Kladde++ geen programma’s buiten de sandbox starten)"
 
 #: src/agentui.rs:214
-#: src/agentui.rs:464
+#: src/agentui.rs:482
 msgid "An Agent übergeben"
 msgstr "Aan agent overdragen"
 
@@ -612,60 +612,65 @@ msgstr "Alleen bestanden met een pad op deze computer (ook gekoppelde netwerksch
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "De agent is beëindigd – Enter sluit het venster."
 
-#: src/agentui.rs:403
+#: src/agentui.rs:415
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "Geen terminal gevonden"
 
-#: src/agentui.rs:404
+#: src/agentui.rs:416
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "Gezocht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 
-#: src/agentui.rs:410
+#: src/agentui.rs:421
+#: src/runui.rs:893
+msgid "Terminal konnte nicht starten"
+msgstr "De terminal kon niet starten"
+
+#: src/agentui.rs:428
 msgid "Agent nicht gestartet"
 msgstr "Agent niet gestart"
 
-#: src/agentui.rs:420
-#: src/agentui.rs:433
+#: src/agentui.rs:438
+#: src/agentui.rs:451
 #: src/runui.rs:944
 msgid "Befehl kopiert"
 msgstr "Opdracht gekopieerd"
 
-#: src/agentui.rs:428
+#: src/agentui.rs:446
 #: src/runui.rs:854
 #: src/tools_ui.rs:186
 msgid "_Schließen"
 msgstr "_Sluiten"
 
-#: src/agentui.rs:429
+#: src/agentui.rs:447
 msgid "_Nachricht kopieren"
 msgstr "_Bericht kopiëren"
 
-#: src/agentui.rs:438
+#: src/agentui.rs:456
 msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "Eerste bericht gekopieerd – plak het in de agent"
 
-#: src/agentui.rs:453
+#: src/agentui.rs:471
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "De knop naast het zoeken draagt het huidige bestand over aan een coding-agent op deze computer: in een terminal, in de projectmap van het bestand (de Git-root, anders de eigen map), met een kort eerste bericht. Staat de MCP-server van Kladde++ aan, dan kan de agent het geopende document direct bewerken – Claude Code en Qwen Code krijgen hem voor deze sessie, de anderen krijgen de opdracht in het eerste bericht."
 
-#: src/agentui.rs:456
+#: src/agentui.rs:474
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "In de Flatpak kan Kladde++ geen programma’s buiten de sandbox zien of starten: de knop kopieert dan de kant-en-klare opdrachtregel naar het klembord. De RPM (COPR), het Arch-pakket en de AppImage starten de agent direct."
 
-#: src/agentui.rs:459
+#: src/agentui.rs:477
 msgid "Gefunden: keiner."
 msgstr "Gevonden: geen."
 
-#: src/agentui.rs:465
+#: src/agentui.rs:483
 msgid "Name des eigenen Agenten"
 msgstr "Naam van je eigen agent"
 
-#: src/agentui.rs:468
+#: src/agentui.rs:486
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "Plaatshouders zoals bij ‘Uitvoeren’: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – elk wordt één argument, nooit shellcode."
 
-#: src/agentui.rs:470
+#: src/agentui.rs:488
 msgid "Vor der Übergabe immer speichern"
 msgstr "Altijd opslaan vóór het overdragen"
 
@@ -689,22 +694,27 @@ msgstr "De agent leest ‘{}’ van de schijf – niet-opgeslagen wijzigingen zo
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "Opdracht voor {} gekopieerd – plak hem in een terminal. In de Flatpak kan Kladde++ geen programma’s buiten de sandbox starten; de RPM (COPR), het Arch-pakket en de AppImage starten de agent direct."
 
-#: src/agentui.rs:393
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} start in een terminal – het eerste bericht staat op het klembord"
 
-#: src/agentui.rs:395
+#: src/agentui.rs:397
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} start in een terminal"
 
 #: src/agentui.rs:421
 #, rust-format
+msgid "Jedes gefundene Terminal ist gescheitert (Status): {}"
+msgstr "Elke gevonden terminal is mislukt (status): {}"
+
+#: src/agentui.rs:439
+#, rust-format
 msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
 msgstr "Plak de opdracht voor {} in een terminal en voer hem uit, kopieer dan hier het eerste bericht en plak het in de agent. (In de Flatpak kan Kladde++ geen programma’s buiten de sandbox starten; de RPM (COPR), het Arch-pakket en de AppImage starten de agent direct.)\n\n{}"
 
-#: src/agentui.rs:462
+#: src/agentui.rs:480
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "Gevonden: {}"
@@ -7090,10 +7100,6 @@ msgstr "Terminal niet mogelijk"
 #: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "Noch xdg-terminal-exec noch Console (kgx), Ptyxis of GNOME Terminal is geïnstalleerd."
-
-#: src/runui.rs:893
-msgid "Terminal konnte nicht starten"
-msgstr "De terminal kon niet starten"
 
 #: src/runui.rs:926
 msgid "Keine Adresse am Cursor und das Dokument ist nicht gespeichert"

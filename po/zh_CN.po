@@ -549,26 +549,26 @@ msgid "{n} Eintrag für „{lang}“ importiert"
 msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "已为“{lang}”导入 {n} 个条目"
 
-#: src/agents.rs:243
+#: src/agents.rs:266
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "它已在 Kladde++ 中打开：通过 MCP 服务器“kladde”你可以直接编辑打开的文档——每处更改都会在那里显示，并可逐步撤销。"
 
-#: src/agents.rs:245
+#: src/agents.rs:268
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "它已在 Kladde++ 中打开：通过 MCP 服务器“kladde”你可以读取打开的文档。"
 
-#: src/agents.rs:238
+#: src/agents.rs:261
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "读取文件“{}”，然后等待我的指示。"
 
-#: src/agents.rs:248
+#: src/agents.rs:271
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "它已在 Kladde++ 中打开；Kladde++ 为此提供 MCP 服务器（stdio 命令：{}）。本次会话中尚未设置——未经我同意不要永久设置它。"
 
 #: src/agentui.rs:157
-#: src/agentui.rs:466
+#: src/agentui.rs:484
 msgid "Eigener Agent-Befehl"
 msgstr "自定义代理命令"
 
@@ -577,7 +577,7 @@ msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Progra
 msgstr "复制代理命令（在 Flatpak 中 Kladde++ 无法启动沙盒外的程序）"
 
 #: src/agentui.rs:214
-#: src/agentui.rs:464
+#: src/agentui.rs:482
 msgid "An Agent übergeben"
 msgstr "交给代理"
 
@@ -606,60 +606,65 @@ msgstr "只有在本机上有路径的文件（包括已挂载的网络驱动器
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "代理已结束——按回车关闭窗口。"
 
-#: src/agentui.rs:403
+#: src/agentui.rs:415
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "未找到终端"
 
-#: src/agentui.rs:404
+#: src/agentui.rs:416
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "已查找：xdg-terminal-exec、Ptyxis、GNOME Console (kgx)、GNOME Terminal、Konsole、xterm。"
 
-#: src/agentui.rs:410
+#: src/agentui.rs:421
+#: src/runui.rs:893
+msgid "Terminal konnte nicht starten"
+msgstr "无法启动终端"
+
+#: src/agentui.rs:428
 msgid "Agent nicht gestartet"
 msgstr "代理未启动"
 
-#: src/agentui.rs:420
-#: src/agentui.rs:433
+#: src/agentui.rs:438
+#: src/agentui.rs:451
 #: src/runui.rs:944
 msgid "Befehl kopiert"
 msgstr "已复制命令"
 
-#: src/agentui.rs:428
+#: src/agentui.rs:446
 #: src/runui.rs:854
 #: src/tools_ui.rs:186
 msgid "_Schließen"
 msgstr "关闭(_C)"
 
-#: src/agentui.rs:429
+#: src/agentui.rs:447
 msgid "_Nachricht kopieren"
 msgstr "复制消息(_M)"
 
-#: src/agentui.rs:438
+#: src/agentui.rs:456
 msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "已复制第一条消息——请粘贴到代理中"
 
-#: src/agentui.rs:453
+#: src/agentui.rs:471
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "搜索旁边的按钮会把当前文件交给本机上的编程代理：在终端中、在文件的项目文件夹（Git 根目录，否则为其所在文件夹）里，附带一条简短的第一条消息。若 Kladde++ 的 MCP 服务器已开启，代理可以直接编辑打开的文档——Claude Code 和 Qwen Code 会在本次会话中获得它，其他代理则由第一条消息告知命令。"
 
-#: src/agentui.rs:456
+#: src/agentui.rs:474
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "在 Flatpak 中 Kladde++ 既看不到也无法启动沙盒外的程序：此时按钮会把现成的命令行复制到剪贴板。RPM (COPR)、Arch 软件包和 AppImage 会直接启动代理。"
 
-#: src/agentui.rs:459
+#: src/agentui.rs:477
 msgid "Gefunden: keiner."
 msgstr "找到：无。"
 
-#: src/agentui.rs:465
+#: src/agentui.rs:483
 msgid "Name des eigenen Agenten"
 msgstr "自定义代理的名称"
 
-#: src/agentui.rs:468
+#: src/agentui.rs:486
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "与“运行”相同的占位符：$(FULL_CURRENT_PATH)、$(CURRENT_DIRECTORY)、$(PROJECT_DIRECTORY)、$(FILE_NAME)、$(NAME_PART)、$(CURRENT_LINE) …——每个都会成为一个参数，绝不会成为 shell 代码。"
 
-#: src/agentui.rs:470
+#: src/agentui.rs:488
 msgid "Vor der Übergabe immer speichern"
 msgstr "交出前始终保存"
 
@@ -683,22 +688,27 @@ msgstr "代理从磁盘读取“{}”——它看不到未保存的更改。"
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "{} 的命令已复制——请粘贴到终端中。在 Flatpak 中 Kladde++ 无法启动沙盒外的程序；RPM (COPR)、Arch 软件包和 AppImage 会直接启动代理。"
 
-#: src/agentui.rs:393
+#: src/agentui.rs:395
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} 正在终端中启动——第一条消息在剪贴板中"
 
-#: src/agentui.rs:395
+#: src/agentui.rs:397
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} 正在终端中启动"
 
 #: src/agentui.rs:421
 #, rust-format
+msgid "Jedes gefundene Terminal ist gescheitert (Status): {}"
+msgstr "找到的每个终端都失败了（状态）：{}"
+
+#: src/agentui.rs:439
+#, rust-format
 msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
 msgstr "将 {} 的命令粘贴到终端并运行，然后在此复制第一条消息并粘贴到代理中。（在 Flatpak 中 Kladde++ 无法启动沙盒外的程序；RPM (COPR)、Arch 软件包和 AppImage 会直接启动代理。）\n\n{}"
 
-#: src/agentui.rs:462
+#: src/agentui.rs:480
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "找到：{}"
@@ -7048,10 +7058,6 @@ msgstr "无法使用终端"
 #: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "未安装 xdg-terminal-exec，也未安装控制台（kgx）、Ptyxis 或 GNOME 终端。"
-
-#: src/runui.rs:893
-msgid "Terminal konnte nicht starten"
-msgstr "无法启动终端"
 
 #: src/runui.rs:926
 msgid "Keine Adresse am Cursor und das Dokument ist nicht gespeichert"

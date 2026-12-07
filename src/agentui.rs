@@ -368,7 +368,9 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
         }
         let v = agents::terminal_argv(&dir, &argv, crate::i18n::t("Der Agent wurde beendet – Eingabetaste schließt das Fenster."));
         let mut c = std::process::Command::new(&v[0]);
-        c.args(&v[1..]).current_dir(&dir).stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+        // (issue #78: stderr holds only the script's own report – the terminals'
+        // own stderr goes to /dev/null inside it)
+        c.args(&v[1..]).current_dir(&dir).stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::piped());
         // issue #74: the agent runs with the PATH it was found with (the login
         // shell's: an npm agent under nvm needs its `node`), then the session's
         let login = LOGIN_PATH.with(|l| l.borrow().clone().flatten());
@@ -395,15 +397,31 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
                     ed.toast(&crate::tr!("{} startet im Terminal", entry.label));
                 }
                 let w = Rc::downgrade(&ed);
+                let stderr = child.stderr.take();
                 glib::spawn_future_local(async move {
-                    let code = gio::spawn_blocking(move || child.wait().ok().and_then(|s| s.code())).await.ok().flatten();
-                    if code == Some(127) {
-                        if let Some(ed) = w.upgrade() {
-                            ed.show_error(
-                                crate::i18n::t("Kein Terminal gefunden"),
-                                crate::i18n::t("Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."),
-                            );
+                    let (code, report) = gio::spawn_blocking(move || {
+                        use std::io::Read;
+                        let mut s = String::new();
+                        if let Some(e) = stderr {
+                            let _ = e.take(64 * 1024).read_to_string(&mut s);
                         }
+                        (child.wait().ok().and_then(|s| s.code()), s)
+                    })
+                    .await
+                    .unwrap_or((None, String::new()));
+                    let Some(ed) = w.upgrade() else { return };
+                    match code {
+                        Some(127) => ed.show_error(
+                            crate::i18n::t("Kein Terminal gefunden"),
+                            crate::i18n::t("Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."),
+                        ),
+                        // issue #78: every terminal found failed
+                        Some(125) => {
+                            let names = report.lines().find_map(|l| l.strip_prefix("kladde-terminal-failed:")).unwrap_or("").trim().to_string();
+                            ed.show_error(crate::i18n::t("Terminal konnte nicht starten"), &crate::tr!("Jedes gefundene Terminal ist gescheitert (Status): {}", names));
+                        }
+                        Some(0) | None => {}
+                        Some(other) => eprintln!("kladde-agent: terminal script ended with {other}: {}", report.trim()),
                     }
                 });
             }

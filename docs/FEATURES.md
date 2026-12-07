@@ -1038,7 +1038,9 @@ macro, never played and never reachable through MCP.
   Ptyxis' syntax was checked against its `--help` on the development machine); inside, a
   fixed script changes into the project folder and runs the agent – every value an argument
   (`"$@"`). Its own process group; on a failure the window stays until Enter; no terminal:
-  a message. The own command: `sh -c` with the placeholders as variables set from the
+  a message. A terminal that ends with a status other than 0 is followed by the next one
+  (its own stderr goes to /dev/null); when all found fail, the script reports them
+  (status 125) and Kladde++ shows them (issue #78). The own command: `sh -c` with the placeholders as variables set from the
   arguments (`runner::expand_vars`).
 - **Saving first:** a new document → „Speichern unter“; changes → „Änderungen vor der
   Übergabe speichern?“ („Speichern und übergeben“ default, „Abbrechen“, „Nicht mehr fragen,
