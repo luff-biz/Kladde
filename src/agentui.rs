@@ -319,7 +319,12 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
         }
         // safety net of the checks: an isolated test run never starts a terminal
         // (nor a real agent) unless the check gave its own fake terminal folder
-        if cfg!(debug_assertions) && std::env::var_os("KLADDE_ISOLATED").is_some() && std::env::var_os("KLADDE_TEST_AGENT_PATH").is_none() {
+        // (issue #72: in every build; the script checks the terminal it found too)
+        if let Some(why) = crate::runner::test_launch_refused() {
+            eprintln!("kladde-agent: {why}");
+            return;
+        }
+        if std::env::var_os("KLADDE_ISOLATED").is_some() && std::env::var_os("KLADDE_TEST_AGENT_PATH").is_none() {
             eprintln!("kladde-agent: check run without KLADDE_TEST_AGENT_PATH – nothing started");
             return;
         }

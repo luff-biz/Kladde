@@ -111,6 +111,7 @@ mod checks44;
 mod checks45;
 mod checks46;
 mod checks47;
+mod checks48;
 mod primary;
 mod updates;
 mod rawbytes;
@@ -1566,6 +1567,12 @@ fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>
                             e3.apply_settings_to_all();
                         }
                     });
+                });
+            }
+            if dev_env("KLADDE_SCREENSHOT_ROUND48").is_ok() {
+                let ed2 = ed.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+                    checks48::round48_checks(&ed2);
                 });
             }
             if dev_env("KLADDE_SCREENSHOT_ROUND47").is_ok() {

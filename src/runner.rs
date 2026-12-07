@@ -622,20 +622,66 @@ pub fn resolve(path: &str, dir: Option<&Path>) -> PathBuf {
     }
 }
 
+/// Issue #72: tests never reach a real terminal. In a test run
+/// (KLADDE_TEST_NO_LAUNCH set – tools/isolated.sh and every run-r*.sh set it) a
+/// terminal starts only when its program lies directly in KLADDE_TEST_TERMINAL_DIR
+/// (the test's folder of fakes, compared physically); anything else – a real
+/// terminal anywhere in PATH – ends the script with 126 before it is started.
+/// Shared by both terminal scripts (this one and agents::TERMINAL_SCRIPT); only
+/// shell builtins, so it works with a PATH of fakes alone.
+#[macro_export]
+macro_rules! terminal_guard {
+    () => {
+        r#"kladde_guard() {
+    [ -n "${KLADDE_TEST_NO_LAUNCH+x}" ] || return 0
+    if [ -n "${KLADDE_TEST_TERMINAL_DIR:-}" ] && kd=$(cd -P -- "${1%/*}" 2>/dev/null && pwd -P) && ka=$(cd -P -- "$KLADDE_TEST_TERMINAL_DIR" 2>/dev/null && pwd -P) && [ "$kd" = "$ka" ]; then
+        return 0
+    fi
+    printf 'kladde: test run - %s is not started (not in KLADDE_TEST_TERMINAL_DIR)\n' "$1" >&2
+    exit 126
+}
+"#
+    };
+}
+#[cfg(test)]
+pub const TERMINAL_GUARD: &str = terminal_guard!();
+
+/// Issue #72: in a test run (KLADDE_TEST_NO_LAUNCH or KLADDE_ISOLATED) without a
+/// folder of fake terminals nothing is started at all; Some(why).
+pub fn test_launch_refused() -> Option<String> {
+    let test_run = std::env::var_os("KLADDE_TEST_NO_LAUNCH").is_some() || std::env::var_os("KLADDE_ISOLATED").is_some();
+    (test_run && std::env::var_os("KLADDE_TEST_TERMINAL_DIR").is_none_or(|d| d.is_empty()))
+        .then(|| "test run without KLADDE_TEST_TERMINAL_DIR: no terminal is started".to_string())
+}
+
 /// The terminal script: the desktop's default (xdg-terminal-exec), else
 /// Console (kgx), Ptyxis, GNOME Terminal, x-terminal-emulator – in the folder
-/// given as KLADDE_DIR.
-pub const TERMINAL_SCRIPT: &str = r#"cd "$KLADDE_DIR" 2>/dev/null || cd
-if command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec
-elif command -v kgx >/dev/null 2>&1; then exec kgx --working-directory="$KLADDE_DIR"
-elif command -v ptyxis >/dev/null 2>&1; then exec ptyxis --new-window --working-directory="$KLADDE_DIR"
-elif command -v gnome-terminal >/dev/null 2>&1; then exec gnome-terminal --working-directory="$KLADDE_DIR"
-elif command -v x-terminal-emulator >/dev/null 2>&1; then exec x-terminal-emulator
-else echo "Kein Terminalprogramm gefunden (xdg-terminal-exec, kgx, ptyxis, gnome-terminal)" >&2; exit 127
-fi"#;
+/// given as KLADDE_DIR. Each program is looked up first and checked by the
+/// guard of the tests (issue #72), then started by its path.
+pub const TERMINAL_SCRIPT: &str = concat!(
+    r#"cd "$KLADDE_DIR" 2>/dev/null || cd
+"#,
+    terminal_guard!(),
+    r#"for t in xdg-terminal-exec kgx ptyxis gnome-terminal x-terminal-emulator; do
+    p=$(command -v "$t" 2>/dev/null) || continue
+    kladde_guard "$p"
+    case $t in
+        xdg-terminal-exec) exec "$p" ;;
+        kgx) exec "$p" --working-directory="$KLADDE_DIR" ;;
+        ptyxis) exec "$p" --new-window --working-directory="$KLADDE_DIR" ;;
+        gnome-terminal) exec "$p" --working-directory="$KLADDE_DIR" ;;
+        x-terminal-emulator) exec "$p" ;;
+    esac
+done
+echo "Kein Terminalprogramm gefunden (xdg-terminal-exec, kgx, ptyxis, gnome-terminal)" >&2; exit 127"#
+);
 
 /// Starts a terminal in `dir` (not watched: it stays open after Kladde++ ends).
+/// Issue #72: never in a test run without a folder of fake terminals.
 pub fn open_terminal(dir: &Path, at: Where) -> std::io::Result<Child> {
+    if let Some(why) = test_launch_refused() {
+        return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, why));
+    }
     spawn_terminal(dir, at, TERMINAL_SCRIPT)
 }
 
@@ -660,6 +706,13 @@ fn terminal_command(dir: &Path, at: Where, script: &str) -> Command {
         Where::Host => {
             let mut c = Command::new("flatpak-spawn");
             c.arg("--host").arg(format!("--directory={}", dir.display())).arg(format!("--env=KLADDE_DIR={}", dir.display()));
+            // (issue #72: flatpak-spawn passes no environment – the guard of the
+            // tests must see its variables on the host too)
+            for k in ["KLADDE_TEST_NO_LAUNCH", "KLADDE_TEST_TERMINAL_DIR"] {
+                if let Some(v) = std::env::var_os(k) {
+                    c.arg(format!("--env={k}={}", v.to_string_lossy()));
+                }
+            }
             c.args(["sh", "-c", script]);
             c
         }
@@ -893,21 +946,25 @@ mod tests {
         let work = dir.join("mein ordner");
         let _ = std::fs::create_dir_all(&work);
         let real = std::fs::canonicalize(&work).unwrap();
+        // issue #72: the environment cleared (no session bus, no display), PATH only
+        // the folder of stubs, the guard on with that folder
         let run = || {
             let _ = std::fs::remove_file(&log);
             Command::new("/bin/sh")
                 .args(["-c", TERMINAL_SCRIPT])
-                .env("PATH", format!("{}:/usr/bin:/bin", bin.display()))
+                .env_clear()
+                .env("PATH", &bin)
+                .env("HOME", &dir)
+                .env("KLADDE_TEST_NO_LAUNCH", "1")
+                .env("KLADDE_TEST_TERMINAL_DIR", &bin)
                 .env("KLADDE_DIR", &work)
+                .stdin(Stdio::null())
                 .status()
                 .unwrap();
             std::fs::read_to_string(&log).unwrap_or_default()
         };
         stub("kgx");
-        let has = |name: &str| ["/usr/bin", "/bin"].iter().any(|d| Path::new(d).join(name).exists());
-        if !has("xdg-terminal-exec") {
-            assert_eq!(run().trim(), format!("kgx --working-directory={} {}", work.display(), real.display()));
-        }
+        assert_eq!(run().trim(), format!("kgx --working-directory={} {}", work.display(), real.display()));
         stub("xdg-terminal-exec");
         assert_eq!(run().trim(), format!("xdg-terminal-exec  {}", real.display()));
         let _ = std::fs::remove_dir_all(&dir);

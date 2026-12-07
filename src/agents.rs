@@ -307,20 +307,28 @@ pub fn command_line(dir: &Path, argv: &[String]) -> String {
 /// Picks the first terminal there and runs `$inner` in it: argv `kladde-terminal
 /// INNER MESSAGE DIR PROGRAM ARGS…` – every value stays one argument. Ptyxis:
 /// "ptyxis [OPTION …] [-- BEFEHL ARGUMENTE]" (its --help); the others as their
-/// manuals give it. Exit 127: none found.
-pub const TERMINAL_SCRIPT: &str = r#"inner=$1; shift
-for t in xdg-terminal-exec ptyxis kgx gnome-terminal konsole xterm; do
-    command -v "$t" >/dev/null 2>&1 || continue
+/// manuals give it. Exit 127: none found. Each program is looked up first and
+/// checked by the guard of the tests (issue #72: in a test run only a fake in
+/// KLADDE_TEST_TERMINAL_DIR starts – a real terminal anywhere in PATH ends the
+/// script with 126), then started by its path.
+pub const TERMINAL_SCRIPT: &str = concat!(
+    r#"inner=$1; shift
+"#,
+    crate::terminal_guard!(),
+    r#"for t in xdg-terminal-exec ptyxis kgx gnome-terminal konsole xterm; do
+    p=$(command -v "$t" 2>/dev/null) || continue
+    kladde_guard "$p"
     case $t in
-        xdg-terminal-exec) exec xdg-terminal-exec sh -c "$inner" kladde-agent "$@" ;;
-        ptyxis) exec ptyxis --new-window -- sh -c "$inner" kladde-agent "$@" ;;
-        kgx) exec kgx -- sh -c "$inner" kladde-agent "$@" ;;
-        gnome-terminal) exec gnome-terminal -- sh -c "$inner" kladde-agent "$@" ;;
-        konsole) exec konsole -e sh -c "$inner" kladde-agent "$@" ;;
-        xterm) exec xterm -e sh -c "$inner" kladde-agent "$@" ;;
+        xdg-terminal-exec) exec "$p" sh -c "$inner" kladde-agent "$@" ;;
+        ptyxis) exec "$p" --new-window -- sh -c "$inner" kladde-agent "$@" ;;
+        kgx) exec "$p" -- sh -c "$inner" kladde-agent "$@" ;;
+        gnome-terminal) exec "$p" -- sh -c "$inner" kladde-agent "$@" ;;
+        konsole) exec "$p" -e sh -c "$inner" kladde-agent "$@" ;;
+        xterm) exec "$p" -e sh -c "$inner" kladde-agent "$@" ;;
     esac
 done
-exit 127"#;
+exit 127"#
+);
 
 /// Inside the terminal: into the folder, the program; when it fails the window
 /// stays open with the message until Enter.
@@ -348,6 +356,31 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    /// Issue #72: a folder with links to exactly the tools the scripts need (only
+    /// `sh` – the rest are builtins); PATH never holds /usr/bin or /bin as a whole.
+    fn tools(d: &Path) -> PathBuf {
+        let t = d.join("tools");
+        std::fs::create_dir_all(&t).unwrap();
+        if !t.join("sh").exists() {
+            std::os::unix::fs::symlink("/bin/sh", t.join("sh")).unwrap();
+        }
+        t
+    }
+
+    /// Issue #72: every process a test starts gets this environment only – PATH of
+    /// the test's own folders, its own HOME, no session bus and no display (the
+    /// environment is cleared), and the guard of the terminal scripts switched on
+    /// with `fakes` as the only place a terminal may come from.
+    fn sealed<'a>(c: &'a mut Command, path: &[&Path], fakes: Option<&Path>, home: &Path) -> &'a mut Command {
+        let p = path.iter().map(|d| d.display().to_string()).collect::<Vec<_>>().join(":");
+        assert!(!path.iter().any(|d| *d == Path::new("/usr/bin") || *d == Path::new("/bin")));
+        c.env_clear().env("PATH", p).env("HOME", home).env("KLADDE_TEST_NO_LAUNCH", "1");
+        if let Some(f) = fakes {
+            c.env("KLADDE_TEST_TERMINAL_DIR", f);
+        }
+        c
     }
 
     fn fake(dir: &Path, name: &str) {
@@ -459,7 +492,9 @@ mod tests {
     fn quoting_cases() {
         for s in ["a b", "it's", "$(rm -rf ~)", "`x`", "zwei\nZeilen", "-n", "", "ä ö", "a\"b", "*?[x]", "x;y|z&"] {
             let q = quote(s);
-            let out = Command::new("sh").args(["-c", &format!("printf '%s' {q}")]).output().unwrap();
+            let d = tmp("quote");
+            let out = sealed(Command::new("/bin/sh").args(["-c", &format!("printf '%s' {q}")]), &[&tools(&d)], None, &d).output().unwrap();
+            let _ = std::fs::remove_dir_all(&d);
             assert_eq!(String::from_utf8_lossy(&out.stdout), s, "{s:?} -> {q}");
         }
         assert_eq!(quote("/usr/bin/claude"), "/usr/bin/claude");
@@ -482,7 +517,7 @@ mod tests {
         let tool = d.join("mytool");
         std::fs::write(&tool, "#!/bin/sh\nfor a in \"$@\"; do printf '[%s]' \"$a\"; done\n").unwrap();
         std::fs::set_permissions(&tool, std::fs::Permissions::from_mode(0o755)).unwrap();
-        let out = Command::new(&v[0]).args(&v[1..]).env("PATH", format!("{}:/usr/bin:/bin", d.display())).current_dir(&d).output().unwrap();
+        let out = sealed(Command::new("/bin/sh").args(&v[1..]), &[&d, &tools(&d)], None, &d).current_dir(&d).output().unwrap();
         assert_eq!(String::from_utf8_lossy(&out.stdout), "[--file][/p/a b;$(touch x).txt][--root][/p]");
         assert!(!d.join("x").exists());
         let _ = std::fs::remove_dir_all(&d);
@@ -509,11 +544,12 @@ mod tests {
         std::fs::set_permissions(&agent, std::fs::Permissions::from_mode(0o755)).unwrap();
         let work = d.join("my dir");
         std::fs::create_dir_all(&work).unwrap();
-        let run = |path: &str| {
+        let tl = tools(&d);
+        let run = |path: &[&Path]| {
             let _ = std::fs::remove_file(&log);
             let v = terminal_argv(&work, &[agent.display().to_string(), "a 'b' $c".into(), "-x".into()], "Fehler");
             assert_eq!(v[0], "sh");
-            let st = Command::new("/bin/sh").args(&v[1..]).env("PATH", path).stdin(Stdio::null()).status().unwrap();
+            let st = sealed(Command::new("/bin/sh").args(&v[1..]), path, Some(&d), &d).stdin(Stdio::null()).status().unwrap();
             (st.code(), std::fs::read_to_string(&log).unwrap_or_default())
         };
         let only = d.join("only");
@@ -522,12 +558,69 @@ mod tests {
             term(t);
         }
         // ptyxis before xterm
-        let (code, l) = run(&format!("{}:/usr/bin:/bin", d.display()));
+        let (code, l) = run(&[&d, &tl]);
         assert_eq!(code, Some(0));
         assert_eq!(l, format!("ptyxis\n{}\n[a 'b' $c]\n[-x]\n", work.display()));
         // none: 127
-        let (code, _) = run(&format!("{}:/usr/bin:/bin", only.display()).replace("/usr/bin:/bin", "/nonexistent"));
-        assert_ne!(code, Some(0));
+        let (code, _) = run(&[&only, &tl]);
+        assert_eq!(code, Some(127));
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Issue #72: a terminal outside the folder of fakes is never started – here a
+    /// "real" sentinel xdg-terminal-exec in a folder after the fakes (it comes
+    /// first in the order of terminals); the fake Ptyxis does not start either
+    /// (refused, not skipped). Without a folder of fakes nothing starts at all.
+    #[test]
+    fn the_guard_never_starts_a_terminal_outside_the_fakes() {
+        let d = tmp("guard");
+        let fakes = d.join("fakes");
+        let outside = d.join("outside");
+        let marker = d.join("sentinel-ran");
+        let log = d.join("log");
+        std::fs::create_dir_all(&fakes).unwrap();
+        std::fs::create_dir_all(&outside).unwrap();
+        let script = |p: PathBuf, body: String| {
+            std::fs::write(&p, format!("#!/bin/sh\n{body}")).unwrap();
+            std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+        };
+        script(outside.join("xdg-terminal-exec"), format!("echo ran > '{}'\n", marker.display()));
+        script(fakes.join("ptyxis"), format!("echo fake >> '{}'\n", log.display()));
+        let tl = tools(&d);
+        let agent = fakes.join("agent");
+        script(agent.clone(), format!("echo agent >> '{}'\n", log.display()));
+        let v = terminal_argv(&d, &[agent.display().to_string()], "Fehler");
+        for fk in [Some(fakes.as_path()), None] {
+            let out = sealed(Command::new("/bin/sh").args(&v[1..]), &[&fakes, &outside, &tl], fk, &d).stdin(Stdio::null()).output().unwrap();
+            assert_eq!(out.status.code(), Some(126), "{fk:?} {}", String::from_utf8_lossy(&out.stderr));
+            assert!(!marker.exists(), "the sentinel ran");
+            assert!(!log.exists(), "the fake terminal started although a real one was found first");
+            assert!(String::from_utf8_lossy(&out.stderr).contains("is not started"));
+        }
+        // the same with the terminal of "Ausführen"
+        let out = sealed(Command::new("/bin/sh").args(["-c", crate::runner::TERMINAL_SCRIPT]).env("KLADDE_DIR", &d), &[&fakes, &outside, &tl], Some(&fakes), &d).stdin(Stdio::null()).output().unwrap();
+        assert_eq!(out.status.code(), Some(126));
+        assert!(!marker.exists(), "the sentinel ran (Ausführen)");
+        // both scripts carry the same guard
+        assert!(TERMINAL_SCRIPT.contains(crate::runner::TERMINAL_GUARD) && crate::runner::TERMINAL_SCRIPT.contains(crate::runner::TERMINAL_GUARD));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Issue #72: no test of the program puts /usr/bin or /bin into a PATH.
+    #[test]
+    fn no_test_puts_the_system_folders_into_path() {
+        let mut bad = vec![];
+        for e in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/src")).unwrap().flatten() {
+            let p = e.path();
+            if p.extension().is_some_and(|x| x == "rs") {
+                let s = std::fs::read_to_string(&p).unwrap_or_default();
+                for (i, l) in s.lines().enumerate() {
+                    if l.contains(".env(\"PATH\"") && (l.contains("/usr/bin") || l.contains(":/bin")) {
+                        bad.push(format!("{}:{}", p.display(), i + 1));
+                    }
+                }
+            }
+        }
+        assert!(bad.is_empty(), "{bad:?}");
     }
 }

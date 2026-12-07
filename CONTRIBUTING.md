@@ -55,6 +55,25 @@ timeout --foreground -k5 240 tools/isolated.sh target/debug/kladde-gtk --screens
 A Gtk-CRITICAL in a log counts as a failure. New behaviour gets a test that fails before
 the change.
 
+**Tests never reach the real session** (issue #72 – a test of the same pattern once opened
+hundreds of real terminal windows on a desktop):
+
+- Run `cargo test` inside `tools/isolated.sh` too: its own session bus without activatable
+  services, its own display, its own HOME, and `KLADDE_TEST_NO_LAUNCH=1`.
+- A test that starts a process clears its environment (`env_clear()`: no
+  `DBUS_SESSION_BUS_ADDRESS`, `DISPLAY`, `WAYLAND_DISPLAY`) and gives it a `PATH` of its own
+  temporary folders only – the fakes plus a folder with links to exactly the tools needed
+  (e.g. `sh`), never `/usr/bin` or `/bin` as a whole. A unit test fails when a `.env("PATH", …)`
+  in `src/` contains them.
+- Terminals and agents are fakes – small scripts that write their arguments into a file.
+  Both terminal scripts (`runner::TERMINAL_SCRIPT`, `agents::TERMINAL_SCRIPT`) check the
+  terminal they found: while `KLADDE_TEST_NO_LAUNCH` is set, only a program directly in
+  `KLADDE_TEST_TERMINAL_DIR` (the test's folder of fakes) starts – anything else ends the
+  script with 126 before it starts. Without `KLADDE_TEST_TERMINAL_DIR` a test run starts no
+  terminal at all.
+- Never run a real terminal or a real agent from a test or a trial run, not even with
+  `--help` against your own configuration (read help texts with a throwaway HOME).
+
 ## AI-assisted development
 
 Most of this repository – the Rust code, the tests, the tools, the translations and this

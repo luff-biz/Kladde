@@ -114,6 +114,8 @@ fn setup(dirs: &[PathBuf]) {
     // SAFETY (edition 2021: safe): the checks run in the window thread only
     std::env::set_var("KLADDE_TEST_AGENT_DIRS", if joined.is_empty() { base().join("none").display().to_string() } else { joined });
     std::env::set_var("KLADDE_TEST_AGENT_PATH", format!("{}:{}", term_dir().display(), agents_dir().display()));
+    // issue #72: the only place a terminal may come from in this check
+    std::env::set_var("KLADDE_TEST_TERMINAL_DIR", term_dir());
 }
 
 fn log_text() -> String {
