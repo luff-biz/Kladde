@@ -163,28 +163,51 @@ pub fn login_shell_path(shell: &Path, limit: Duration) -> Option<String> {
         .process_group(0)
         .spawn()
         .ok()?;
-    let mut stdout = child.stdout.take()?;
-    let reader = std::thread::spawn(move || {
-        let mut s = Vec::new();
-        let _ = stdout.by_ref().take(1 << 20).read_to_end(&mut s);
-        s
+    let stdout = child.stdout.take()?;
+    // issue #77: the lines come through a channel and the whole probe has one time
+    // limit – a process an rc file started in the background (`foo &`, nohup) may
+    // keep stdout open for ever; the reading thread then ends on its own whenever
+    // that process does, nobody waits for it
+    let (tx, rx) = std::sync::mpsc::channel::<String>();
+    std::thread::spawn(move || {
+        use std::io::BufRead;
+        let mut r = std::io::BufReader::new(stdout.take(1 << 20));
+        let mut line = Vec::new();
+        while r.read_until(b'\n', &mut line).is_ok_and(|n| n > 0) {
+            if tx.send(String::from_utf8_lossy(&line).to_string()).is_err() {
+                break;
+            }
+            line.clear();
+        }
     });
+    let deadline = Instant::now() + limit;
+    let mut found = None;
+    while let Some(left) = deadline.checked_duration_since(Instant::now()) {
+        match rx.recv_timeout(left) {
+            Ok(l) => {
+                if let Some(p) = l.trim_end().strip_prefix(PATH_MARK) {
+                    found = Some(p.trim().to_string()).filter(|p| !p.is_empty());
+                    break;
+                }
+            }
+            Err(_) => break,
+        }
+    }
+    // the shell (and what it started in its group) goes, also when it is not done
     let start = Instant::now();
     loop {
         match child.try_wait() {
             Ok(Some(_)) => break,
-            Ok(None) if start.elapsed() < limit => std::thread::sleep(Duration::from_millis(20)),
+            Ok(None) if start.elapsed() < Duration::from_millis(300) => std::thread::sleep(Duration::from_millis(10)),
             _ => {
-                // the whole group: an rc file may have started more
                 // SAFETY: kill with a negative pid signals the child's own group
                 unsafe { libc::kill(-(child.id() as i32), libc::SIGKILL) };
                 let _ = child.wait();
-                return None;
+                break;
             }
         }
     }
-    let out = String::from_utf8_lossy(&reader.join().ok()?).to_string();
-    out.lines().rev().find_map(|l| l.strip_prefix(PATH_MARK)).map(|p| p.trim().to_string()).filter(|p| !p.is_empty())
+    found
 }
 
 // ---------------------------------------------------------------- the call
@@ -484,6 +507,27 @@ mod tests {
         let t = Instant::now();
         assert_eq!(login_shell_path(&slow, Duration::from_millis(300)), None);
         assert!(t.elapsed() < Duration::from_secs(5));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Issue #77: an rc file that leaves a background process holding stdout open
+    /// does not hold the probe: the PATH comes at once; a shell that never answers
+    /// ends at the time limit.
+    #[test]
+    fn login_shell_probe_is_bounded() {
+        let d = tmp("shell77");
+        let sh = d.join("bgsh");
+        std::fs::write(&sh, "#!/bin/sh\n/bin/sleep 3 &\nPATH=/opt/x/bin\nshift 3\nexec /bin/sh -c \"$1\"\n").unwrap();
+        std::fs::set_permissions(&sh, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let t = Instant::now();
+        assert_eq!(login_shell_path(&sh, Duration::from_secs(2)).as_deref(), Some("/opt/x/bin"));
+        assert!(t.elapsed() < Duration::from_millis(1500), "{:?}", t.elapsed());
+        let mute = d.join("mutesh");
+        std::fs::write(&mute, "#!/bin/sh\n/bin/sleep 3 &\n/bin/sleep 3\n").unwrap();
+        std::fs::set_permissions(&mute, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let t = Instant::now();
+        assert_eq!(login_shell_path(&mute, Duration::from_millis(400)), None);
+        assert!(t.elapsed() < Duration::from_millis(1500), "{:?}", t.elapsed());
         let _ = std::fs::remove_dir_all(&d);
     }
 
