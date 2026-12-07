@@ -15,7 +15,7 @@ use sourceview5::prelude::*;
 
 use crate::checks18::{get, go, put, run, try_get, Step as S, W};
 use crate::checks41::{bar, close_dialogs, gap_ms, reset, watch_pauses};
-use crate::checks45::{busy, dialog_heading, enabled, later, log, open_fresh, save_wait, take_log, what};
+use crate::checks45::{answer, busy, close_asks, dialog_heading, enabled, later, log, open_fresh, open_key, save_wait, set_encoding, small, sp, take_log, text_is_disk, type_undo, user_type, what, CONV, ORIG};
 use crate::document::Document;
 use crate::editor::Editor;
 use crate::textio::Eol;
@@ -47,6 +47,7 @@ pub fn round46_checks(ed: &Rc<Editor>) {
         "probe" => probe(),
         "held65" => held65(),
         "multi65" => multi65(),
+        "sp66" => sp66(),
         _ => VecDeque::new(),
     };
     go(
@@ -270,6 +271,120 @@ fn multi65() -> VecDeque<S> {
             format!("{} places selected in {ms} ms (limit {} ms); the same as expected {same} ({} expected)", got.len(), multi_limit(), want.len()),
         );
         W::Ms(500)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #66
+
+fn wait_settled() -> W {
+    W::Ms(1500)
+}
+
+/// Issue #66: an encoding (or BOM, or line ending of a text without breaks)
+/// changed and changed back without an undo is unchanged again; with a changed
+/// text it stays changed. Also "Als UTF-8 speichern" whose writing fails: the
+/// encoding belongs to the save point then too.
+fn sp66() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    open_key(&mut s, "a", small("r46-sp-a.txt", "eins\nzwei\n"));
+    s.push_back(Box::new(|ed| {
+        let d = get("a");
+        set_encoding(ed, "utf16le");
+        let a0 = sp(&d);
+        set_encoding(ed, "utf8");
+        let a1 = sp(&d);
+        let back = !d.buffer.is_modified() && !d.unsaved();
+        set_encoding(ed, "utf8bom");
+        set_encoding(ed, "utf8");
+        let bom = !d.buffer.is_modified();
+        user_type(&d, "F");
+        set_encoding(ed, "utf16le");
+        set_encoding(ed, "utf8");
+        let typed = d.buffer.is_modified();
+        run(ed, "undo");
+        let undone = !d.buffer.is_modified();
+        let (asks, open) = close_asks(ed, &d);
+        check(
+            "sp66-encoding-there-and-back",
+            back && bom && typed && undone && !asks && !open,
+            format!("UTF-16 LE [{a0}]; UTF-8 again [{a1}]; BOM on and off unchanged {bom}; F typed, there and back still changed {typed}; F undone unchanged {undone}; closing asks {asks}"),
+        );
+        W::Ms(200)
+    }));
+    open_key(&mut s, "c", small("r46-sp-c.txt", "abc"));
+    s.push_back(Box::new(|ed| {
+        let d = get("c");
+        ed.set_eol(&d, Eol::Cr);
+        let c0 = sp(&d);
+        ed.set_eol(&d, Eol::Lf);
+        check("sp66-eol-without-breaks-there-and-back", !d.buffer.is_modified() && !d.unsaved(), format!("CR [{c0}]; LF again [{}]", sp(&d)));
+        W::Ms(200)
+    }));
+    // a big document: the comparison in a worker thread
+    open_fresh(&mut s, "r46-sp-big.txt".into());
+    s.push_back(Box::new(|ed| {
+        set_encoding(ed, "utf16le");
+        set_encoding(ed, "utf8");
+        wait_settled()
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("big");
+        let st = sp(&d);
+        let (asks, _) = close_asks(ed, &d);
+        check("sp66-big-encoding-there-and-back", !d.buffer.is_modified() && !asks, format!("after 1.5 s [{st}]; closing asks {asks}"));
+        W::Ms(200)
+    }));
+    // "Als UTF-8 speichern" (the text does not fit into the file's encoding) and
+    // writing fails: Ctrl+Z back to the saved text keeps the document changed
+    s.push_back(Box::new(|ed| {
+        let dir = crate::checks18::dir().join("r46ro");
+        let _ = std::fs::create_dir_all(&dir);
+        let p = dir.join("latin.txt");
+        std::fs::write(&p, b"abc \xe4\xf6\xfc\n").unwrap();
+        ed.open_file(gio::File::for_path(&p), |r| {
+            if let Ok(d) = r {
+                put("l", &d)
+            }
+        });
+        W::Until(Box::new(|| try_get("l").is_some_and(|d| !d.loading.get())), 30_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let d = get("l");
+        ed.select_doc(&d);
+        log(format!("opened as {:?}", d.encoding.get()));
+        user_type(&d, "Ж");
+        // the folder and the file read only: writing fails
+        use std::os::unix::fs::PermissionsExt;
+        let dir = crate::checks18::dir().join("r46ro");
+        let _ = std::fs::set_permissions(dir.join("latin.txt"), std::fs::Permissions::from_mode(0o444));
+        let _ = std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o555));
+        crate::checks45::FLAG_SAVE.with(|f| f.set(-1));
+        ed.save_doc(&d, |ok| crate::checks45::FLAG_SAVE.with(|f| f.set(ok as i32)));
+        W::Ms(800)
+    }));
+    s.push_back(Box::new(|ed| {
+        log(format!("question {:?}: {}", dialog_heading(ed), answer(ed, "utf8")));
+        W::Ms(1500)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("l");
+        log(format!("after writing: saved {}, question {:?}", crate::checks45::FLAG_SAVE.with(|f| f.get()), dialog_heading(ed)));
+        close_dialogs(ed);
+        run(ed, "undo");
+        let st = sp(&d);
+        use std::os::unix::fs::PermissionsExt;
+        let dir = crate::checks18::dir().join("r46ro");
+        let _ = std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755));
+        let _ = std::fs::set_permissions(dir.join("latin.txt"), std::fs::Permissions::from_mode(0o644));
+        let lg = take_log();
+        check(
+            "sp66-utf8-answer-write-failed-undo-stays-changed",
+            d.buffer.is_modified() && d.unsaved() && d.encoding.get() == crate::textio::Enc::Utf8 && lg.contains("saved 0"),
+            format!("Ж undone [{st}]; log: {lg}"),
+        );
+        W::Ms(200)
     }));
     s
 }

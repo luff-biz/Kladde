@@ -1320,6 +1320,7 @@ fn commit_doc_in_background(ed: &Rc<Editor>, h: &Rc<Hex>, made_in: Enc, done: Bo
             crate::savepoint::before_property_change(&d);
             d.bom.set(new_bom);
             d.buffer.set_modified(true);
+            crate::savepoint::after_property_change(&d);
         }
         h.own_change.set(false);
         if let Err(b) = r {
@@ -1832,6 +1833,7 @@ fn commit_part(d: &Rc<crate::document::Document>, h: &Rc<Hex>) -> Result<Option<
         crate::savepoint::before_property_change(&d);
         d.bom.set(new_bom);
         d.buffer.set_modified(true);
+        crate::savepoint::after_property_change(&d);
     }
     h.own_change.set(false);
     Ok(Some(()))
@@ -1868,6 +1870,7 @@ fn commit_whole(d: &Rc<crate::document::Document>, h: &Rc<Hex>, made_in: Option<
         crate::savepoint::before_property_change(&d);
         d.bom.set(new_bom);
         d.buffer.set_modified(true);
+        crate::savepoint::after_property_change(&d);
     }
     h.own_change.set(false);
     Ok(())

@@ -1208,7 +1208,11 @@ impl Editor {
                     if r == "save" && !expired(&g) {
                         doc.lossy.set(false);
                         doc.lenient.set(false);
+                        // issue #66: part of the save point – if writing fails, an
+                        // undo back to the saved text keeps the document changed
+                        crate::savepoint::before_property_change(&doc);
                         doc.encoding.set(Enc::Utf8);
+                        doc.buffer.set_modified(true);
                         ed.update_tab(&doc);
                         ed.write_inner(doc, target, check_stamp, g, then);
                     } else {
@@ -1271,8 +1275,11 @@ impl Editor {
                             doc.active_view().grab_focus();
                             then(false);
                         } else if r == "utf8" && !expired(&g) {
+                            // issue #66 (as for "Überschreiben" above)
+                            crate::savepoint::before_property_change(&doc);
                             doc.encoding.set(Enc::Utf8);
                             doc.bom.set(false);
+                            doc.buffer.set_modified(true);
                             doc.enc_guessed.set(false);
                             ed.update_status();
                             ed.sync_doc_action_states();

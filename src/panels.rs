@@ -896,6 +896,9 @@ impl Editor {
             }
             doc.eol.set(eol);
             doc.buffer.set_modified(true);
+            if !changed {
+                crate::savepoint::after_property_change(doc);
+            }
             if doc.notice.get() == crate::document::Notice::MixedEol {
                 doc.show_notice(crate::document::Notice::None, "");
             }

@@ -511,6 +511,7 @@ pub fn install(ed: &Rc<Editor>) {
                 }
                 d.bom.set(bom);
                 d.buffer.set_modified(true);
+                crate::savepoint::after_property_change(&d);
             }
             ed.update_status();
         }

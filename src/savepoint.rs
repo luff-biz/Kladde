@@ -228,6 +228,18 @@ pub fn before_property_change(d: &Document) {
     });
 }
 
+/// Issue #66: after such a change – when the encoding, the BOM and the line ending
+/// are those of the save point again, the text decides (UTF-8 → UTF-16 → UTF-8
+/// without a change of the text is unchanged again).
+pub fn after_property_change(d: &Document) {
+    let back = STATE.with(|s| s.borrow().get(&d.id).and_then(|st| st.props).is_some_and(|p| p == Props::of(d)));
+    if back {
+        if let Some(d) = crate::fileio::the_editor().and_then(|ed| ed.doc_by_id(d.id)) {
+            after_undo(&d, None);
+        }
+    }
+}
+
 /// Compares when both checksums are there and the text did not change since.
 fn apply(d: &Document) {
     let now = Props::of(d);

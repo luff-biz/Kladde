@@ -33,6 +33,7 @@ thread_local! {
     pub(crate) static ORIG: RefCell<String> = const { RefCell::new(String::new()) };
     pub(crate) static CONV: RefCell<String> = const { RefCell::new(String::new()) };
     pub(crate) static REPL: RefCell<String> = const { RefCell::new(String::new()) };
+    pub(crate) static FLAG_SAVE: Cell<i32> = const { Cell::new(-1) };
     pub(crate) static LOG: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static FLAG: Cell<i32> = const { Cell::new(-1) };
     /// what the reload attempt answered: -1 nothing yet, 0 refused, 1 done
