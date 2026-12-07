@@ -495,7 +495,10 @@ impl Editor {
                 })
                 .await;
                 let (Some(ed), Some(d)) = (me.upgrade(), dw.upgrade()) else { return };
-                if FIND_TOKEN.with(|t| t.get()) != token || d.edits.get() != gen || !ed.current().is_some_and(|c| Rc::ptr_eq(&c, &d)) {
+                // (an answer that comes while "Alle ersetzen" changes the document is
+                // dropped – selecting a match in the middle of it held the window
+                // 0.3 s at 50 MB and moved the range of "In Auswahl")
+                if FIND_TOKEN.with(|t| t.get()) != token || d.edits.get() != gen || d.replacing.get() || !ed.current().is_some_and(|c| Rc::ptr_eq(&c, &d)) {
                     return;
                 }
                 let found = match r {
