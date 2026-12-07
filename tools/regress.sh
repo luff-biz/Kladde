@@ -255,6 +255,13 @@ for part in seq47 end48 cancel53 redo53; do
     RUN_R42_TIMEOUT=800 timeout --foreground -k5 900 sh tools/run-r42.sh $part > /dev/null 2>&1
 done
 echo "ROUND42 done"
+# round 43 (Korrekturrunde Y, GitHub issues #55–#60, the audit before 0.3.1): the line ending
+# after undo, the save point, cancelled replacements in the history, the shared column with
+# badges, the search of big documents (anchors, look-behinds, pauses)
+for part in eol redoempty modsmall modflag modflag2 undo find gutter persist; do
+    RUN_R43_TIMEOUT=1200 timeout --foreground -k5 1300 sh tools/run-r43.sh $part > /dev/null 2>&1
+done
+echo "ROUND43 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
