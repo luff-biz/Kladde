@@ -4,6 +4,26 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
+## Unreleased
+
+Runde AD – a new function, the GitHub issue #71 (one commit): ROUND47 (`tools/run-r47.sh`,
+parts menu71, start71, unsaved71, flatpak71) and unit tests in `src/agents.rs`.
+
+- #71 „An Agent übergeben“: a button next to the search hands the current file to a local
+  coding agent – every agent found (Claude Code, Codex, OpenCode, Qwen Code, Codewhale,
+  Gemini CLI, Aider, Goose, Crush) plus a command of your own, in a terminal, in the
+  project folder of the file, with a short first message. The call of each agent comes from
+  its own `--help` (Qwen Code needs `-i` to stay interactive); with MCP switched on, Claude
+  Code and Qwen Code get Kladde++'s server for that session only, the others are told the
+  command. Unsaved changes are saved first (with a question); in the Flatpak the button
+  copies the command line instead – explained in the README and in the preferences.
+- Limits: Gemini CLI, Aider, Goose and Crush were not installed here – they start without
+  arguments (the first message goes to the clipboard). Of the terminals only Ptyxis was
+  there; the calls of xdg-terminal-exec, GNOME Console, GNOME Terminal, Konsole and xterm
+  follow their documentation and were tried only with fakes. No real agent and no real
+  terminal window was started in the checks (fakes only); not tried in a real Wayland
+  session.
+
 ## 0.3.2 – 2026-12-07
 
 Release 0.3.2 – the findings of the third and fourth audit before and after 0.3.1 (the
