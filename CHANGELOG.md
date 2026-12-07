@@ -6,6 +6,22 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde Z – the GitHub issue #61 (found in round Y); its test fails on origin/main of
+7 December 2026 (bad7bc5): ROUND44 part eol61 (`tools/run-r44.sh`).
+
+- #61 „Zeilenende umwandeln“ in big files no longer freezes the window – neither the
+  conversion nor its undo and redo: it goes in blocks, in the background with a message and
+  „Abbrechen“ (like „Alle ersetzen“), and undo/redo let the window draw between their
+  steps. Measured in a real release build: 3 MB undo 0.18 s (longest pause 33 ms; before
+  5.8 s, a second one 64 s), 50 MB undo 3.49 s (longest pause 55 ms), at most 588 MB.
+- New: the build profile `releasechk` with the feature `release-checks` – the developer
+  checks in a release build (no debug assertions) for time limits; normal builds and the
+  packages do not have it.
+- Limits: the undo of a big bulk step (replacement or conversion) takes longer in total
+  than before because the window draws in between (debug build, 50 MB replacement: about
+  3 s instead of 1.1 s); the document is held meanwhile. Not tried with a real Wayland
+  session at 50 MB – only in the isolated test session.
+
 Korrekturrunde Y – the findings of the audit before 0.3.1, the GitHub issues #55–#60, one
 commit per issue; each has a test that fails on origin/main of 7 December 2026 (efbd527):
 the audit's module, adapted, as ROUND43 (`tools/run-r43.sh`, parts eol, redoempty, modsmall,
