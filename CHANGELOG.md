@@ -6,6 +6,20 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde AE – the GitHub issue #72 (high), one commit; its test fails on origin/main of
+7 December 2026 (e49256d): ROUND48 part guard72 (`tools/run-r48.sh`) and two unit tests.
+
+- #72 Tests can never reach a real terminal: the unit tests of the hand-over to an agent
+  (#71) and of „Im Terminal öffnen“ ran the terminal scripts with `/usr/bin` and `/bin` in
+  PATH and the developer's session bus and display – a real terminal found before the fake
+  would have opened a window on the desktop (a test of the same pattern outside this
+  project opened hundreds). Both terminal scripts now start, in a test run, only a terminal
+  from the test's folder of fakes (`KLADDE_TEST_TERMINAL_DIR`), anything else not at all;
+  without that folder a test run starts no terminal. Tests clear the environment and use a
+  PATH of their own folders only; CONTRIBUTING says it.
+- Checked in every run of this round: no Ptyxis window in the person's journal. Not
+  checked: the calls of the terminals other than Ptyxis (fakes only, as before).
+
 Runde AD – a new function, the GitHub issue #71 (one commit): ROUND47 (`tools/run-r47.sh`,
 parts menu71, start71, unsaved71, flatpak71) and unit tests in `src/agents.rs`.
 
