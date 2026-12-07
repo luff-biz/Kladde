@@ -302,8 +302,18 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
     let (w, dw) = (Rc::downgrade(ed), Rc::downgrade(d));
     glib::spawn_future_local(async move {
         // (a network folder may answer slowly: looked for in a worker thread)
+        // issue #75: in the Flatpak a file from the document portal has a path
+        // only the sandbox knows (/run/user/UID/doc/<id>/…) – the agent on the
+        // host needs where it really is
+        let flatpak = crate::runner::in_flatpak();
         let f2 = file.clone();
-        let dir = crate::fileio::blocking(Duration::from_secs(5), move || agents::project_dir(&f2)).await.unwrap_or_else(|| file.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("/")));
+        let found = crate::fileio::blocking(Duration::from_secs(5), move || {
+            let host = if flatpak { crate::path_policy::portal_host_file(&f2).unwrap_or(f2) } else { f2 };
+            let dir = agents::project_dir(&host);
+            (host, dir)
+        })
+        .await;
+        let (file, dir) = found.unwrap_or_else(|| (file.clone(), file.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("/"))));
         let (Some(ed), Some(d)) = (w.upgrade(), dw.upgrade()) else { return };
         let mcp = {
             let s = ed.settings.borrow();

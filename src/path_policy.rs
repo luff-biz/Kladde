@@ -85,6 +85,28 @@ pub fn host_pairs(shared: &[PathBuf]) -> Vec<(PathBuf, PathBuf)> {
     pairs
 }
 
+/// Issue #75: a file the document portal handed to the Flatpak
+/// (/run/user/UID/doc/<id>/<name>[/more]) – where it is on the host
+/// (GetHostPaths: the file itself, or the shared folder). None: no portal path,
+/// or the portal does not answer. Blocking (D-Bus): call it in a worker thread.
+/// Debug builds: KLADDE_TEST_PORTAL_ROOT replaces /run/user/UID/doc and
+/// KLADDE_TEST_PORTAL_MAP ("id=host path") the portal (checks).
+pub fn portal_host_file(p: &Path) -> Option<PathBuf> {
+    let test_root = if cfg!(debug_assertions) { std::env::var_os("KLADDE_TEST_PORTAL_ROOT").map(PathBuf::from) } else { None };
+    let root = test_root.clone().unwrap_or_else(|| PathBuf::from(format!("/run/user/{}/doc", crate::mcp_bridge::my_uid())));
+    let rest = p.strip_prefix(&root).ok()?;
+    let mut parts = rest.components();
+    let id = parts.next()?.as_os_str().to_string_lossy().to_string();
+    let _name = parts.next()?;
+    let below: PathBuf = parts.collect();
+    let host = if test_root.is_some() {
+        std::env::var("KLADDE_TEST_PORTAL_MAP").ok()?.split(';').find_map(|e| e.split_once('=').filter(|(k, _)| *k == id).map(|(_, v)| PathBuf::from(v)))?
+    } else {
+        portal_host_path(&id)?
+    };
+    Some(if below.as_os_str().is_empty() { host } else { host.join(below) })
+}
+
 /// org.freedesktop.portal.Documents.GetHostPaths for one document id.
 fn portal_host_path(id: &str) -> Option<PathBuf> {
     use gtk::gio;

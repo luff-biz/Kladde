@@ -36,6 +36,7 @@ pub fn round49_checks(ed: &Rc<Editor>) {
     let s: VecDeque<S> = match part.as_str() {
         "guard79" => guard79(),
         "login74" => login74(),
+        "flatpak75" => flatpak75(),
         _ => VecDeque::new(),
     };
     go(
@@ -238,6 +239,39 @@ fn login74() -> VecDeque<S> {
     s.push_back(Box::new(|_ed| {
         let shell = std::env::var("KLADDE_TEST_AGENT_SHELL").unwrap_or_default();
         check("login74-agent-gets-the-login-path", log_text().contains("node ran") && log_text().contains("agent ok"), format!("{}; fake login shell {shell:?}", state()));
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #75
+
+/// Issue #75: in the Flatpak, a file from the document portal is named by its host
+/// path in the copied line (folder and message), not by /run/user/UID/doc/<id>.
+/// The portal is a fake (KLADDE_TEST_PORTAL_ROOT, KLADDE_TEST_PORTAL_MAP); nothing
+/// is started – the Flatpak only copies.
+fn flatpak75() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| {
+        let info = sub("flatpak-info");
+        std::fs::create_dir_all(base()).unwrap();
+        std::fs::write(&info, "[Application]\nname=app.kladde.Kladde\n").unwrap();
+        std::env::set_var("KLADDE_TEST_FLATPAK_INFO", &info);
+        std::env::set_var("KLADDE_TEST_PORTAL_ROOT", sub("doc"));
+        std::env::set_var("KLADDE_TEST_PORTAL_MAP", "4f2a9c=/home/u/Projekte/demo/notes.txt");
+        W::Ms(100)
+    }));
+    open_doc(&mut s, "p", sub("doc").join("4f2a9c").join("notes.txt"));
+    s.push_back(Box::new(|ed| {
+        crate::agentui::LAST_COPIED.with(|l| l.borrow_mut().clear());
+        hand(ed, "claude");
+        W::Until(Box::new(|| crate::agentui::LAST_COPIED.with(|l| !l.borrow().is_empty())), 5_000)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let copied = crate::agentui::LAST_COPIED.with(|l| l.borrow().clone());
+        let ok = copied.starts_with("cd /home/u/Projekte/demo && claude 'Kladde++: ") && copied.contains("notes.txt") && !copied.contains("/doc/");
+        check("flatpak75-host-path-not-the-portal-path", ok, format!("copied {copied:?}"));
+        std::env::remove_var("KLADDE_TEST_FLATPAK_INFO");
         W::Ms(100)
     }));
     s
