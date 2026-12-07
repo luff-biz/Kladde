@@ -6,6 +6,29 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde AA – the findings of the second audit before 0.3.1, the GitHub issues
+#62–#64, one commit per issue; each has a test that fails on origin/main of 7 December 2026
+(9acee0d): ROUND45 (`tools/run-r45.sh`, parts reload62, savepoint63, busy64).
+
+- #62 „Neu laden“ is refused while a background job („Zeilenende umwandeln“, „Alle
+  ersetzen“) or the undo of a big conversion runs on the document – from the menu, the tab
+  menu, the banner „geändert“ and every other way that reads the file again; the menu
+  items are greyed meanwhile and „Überwachen“ waits. Before, the job went on with its rest
+  on the newly read text (mixed line endings, matches left unreplaced), and during the
+  undo the reload was taken back again.
+- #63 An undo back to the saved text no longer forgets a changed encoding, BOM or line
+  ending of a text without line breaks (since #60): the document stays changed and closing
+  asks; changed back, it is unchanged again.
+- #64 During the undo of a big conversion the same actions are greyed as during „Alle
+  ersetzen“ (undo, save, reload, line ending, encoding, line commands …) and also „In
+  andere Ansicht klonen“; tried anyway they are refused at once. Before they were enabled,
+  were refused only after a pause, and line ending and encoding were set without a
+  conversion.
+- Checked also in a release build (profile `releasechk`) with 20 MB: all ROUND45 checks
+  pass; the undo of the conversion 1.27–1.36 s, longest pause 39–45 ms.
+- Not checked: a real Wayland session (only the isolated test session); the auditor's own
+  module was not run again – its cases are in ROUND45, adapted.
+
 Korrekturrunde Z – the GitHub issue #61 (found in round Y); its test fails on origin/main of
 7 December 2026 (bad7bc5): ROUND44 part eol61 (`tools/run-r44.sh`).
 
