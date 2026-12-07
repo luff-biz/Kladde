@@ -4,7 +4,13 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
-## Unreleased
+## 0.3.2 – 2026-12-07
+
+Release 0.3.2 – the findings of the third and fourth audit before and after 0.3.1 (the
+GitHub issues #65, #66 and #68): the remaining actions are greyed while a job holds the
+document; an encoding or line ending changed and changed back is unchanged again; „Alle
+Vorkommen auswählen“ finds the same places at every document size. The rounds that led to
+it follow.
 
 Korrekturrunde AC – the findings of the third audit (low), the GitHub issues #65 and #66, one
 commit per issue; each has a test that fails on origin/main of 7 December 2026 (8583667):
