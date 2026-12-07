@@ -344,7 +344,7 @@ mod tests {
     use std::os::unix::fs::PermissionsExt;
 
     fn tmp(tag: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("kladde-agents-{tag}-{}", std::process::id()));
+        let d = crate::testdir::root().join(format!("kladde-agents-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
