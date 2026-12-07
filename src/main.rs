@@ -144,6 +144,7 @@ mod runner;
 mod runui;
 mod searchcore;
 mod selection;
+mod savepoint;
 mod settings;
 mod shortcuts;
 mod splitview;

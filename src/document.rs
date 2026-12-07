@@ -513,6 +513,8 @@ impl Document {
     /// deleted or moved outside Kladde++ (then the text is only here, like
     /// Notepad++'s "Keep non existing file in editor?").
     pub fn unsaved(&self) -> bool {
+        // issue #60: a comparison with the saved text after an undo is made now
+        crate::savepoint::settle_now(self);
         self.is_modified() || (self.missing.get() && !self.trashed.get() && !self.placeholder.get() && self.file.try_borrow().is_ok_and(|f| f.is_some()))
     }
 

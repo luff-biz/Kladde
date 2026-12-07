@@ -120,7 +120,7 @@ thread_local! {
 /// a line break typed or pasted before its answer looks at once
 /// (`settle_eol_now`). Before (#53 → #55) it was looked at 300 ms later and
 /// dropped when the person typed meanwhile: the document kept the old ending.
-pub fn after_undo(d: &Rc<Document>) {
+pub fn after_undo(d: &Rc<Document>, snap: Option<std::sync::Arc<String>>) {
     if d.buffer.char_count() < crate::docreplace::BIG_TEXT {
         EOL_PENDING.with(|p| p.borrow_mut().remove(&d.id));
         follow_eol(d, uniform_eol(&d.text()));
@@ -131,7 +131,7 @@ pub fn after_undo(d: &Rc<Document>) {
         t.get()
     });
     EOL_PENDING.with(|p| p.borrow_mut().insert(d.id, token));
-    let text = d.text();
+    let text = snap.unwrap_or_else(|| std::sync::Arc::new(d.text()));
     let w = Rc::downgrade(d);
     glib::spawn_future_local(async move {
         let e = gtk::gio::spawn_blocking(move || uniform_eol(&text)).await.ok().flatten();

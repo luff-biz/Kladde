@@ -600,7 +600,11 @@ pub fn attach_undo(d: &Rc<Document>) {
             // Ctrl+Y (not for the steps a cancel takes back: the text goes back
             // to where it was)
             if !d.replacing.get() {
-                crate::editorconfig_ui::after_undo(&d);
+                // (a big document is copied once for both, for worker threads)
+                let snap = (d.buffer.char_count() >= BIG_TEXT).then(|| std::sync::Arc::new(d.text()));
+                crate::editorconfig_ui::after_undo(&d, snap.clone());
+                // issue #60: changed exactly when the text is not the saved one
+                crate::savepoint::after_undo(&d, snap);
             }
             None
         });
@@ -826,7 +830,9 @@ pub fn replace_all_bg(
                 // all back: the redo steps go too (#47)
                 drop_redo(&d2, cursor);
                 d2.edit_origin.set(prev);
-                buf.set_modified(was_modified);
+                // (the text is the one of the start again – so is its state;
+                // not a new save point, #60)
+                crate::savepoint::set_quietly(&d2, was_modified);
             } else {
                 if !stop.get() && left > 0 && !open {
                     buf.begin_user_action();

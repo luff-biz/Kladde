@@ -27,6 +27,8 @@ impl Editor {
         });
         // issue #43: undo/redo of bulk steps quietly, whichever way they come
         crate::docreplace::attach_undo(&doc);
+        // issue #60: "geändert" follows the save point (GTK's history forgets it)
+        crate::savepoint::attach(&doc);
         crate::folding::attach_fold_margin(&doc);
         let (numbers, _) = crate::folding::attach_gutter(&doc, &doc.view, true);
         *doc.line_numbers.borrow_mut() = Some(numbers);

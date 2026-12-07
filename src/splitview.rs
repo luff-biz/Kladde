@@ -322,6 +322,9 @@ impl Editor {
                 self.hide_clone(&d);
             } else {
                 let gone = self.docs.borrow().iter().find(|d| d.root.upcast_ref::<gtk::Widget>() == &child).cloned();
+                for d in self.docs.borrow().iter().filter(|d| d.root.upcast_ref::<gtk::Widget>() == &child) {
+                    crate::savepoint::forget(d.id);
+                }
                 self.docs.borrow_mut().retain(|d| d.root.upcast_ref::<gtk::Widget>() != &child);
                 if let Some(d) = gone {
                     crate::compareui::document_closed(self, &d);
