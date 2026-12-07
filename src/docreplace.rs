@@ -146,42 +146,6 @@ pub fn next_match(text: &str, q: &Query, from: i32, forward: bool, wrap: bool) -
     Ok(found.map(|(s, e, _)| chars(*s, *e)))
 }
 
-/// Issue #48: `next_match` on the document itself – forward it takes only the
-/// text from the start of the cursor's line on (the whole text only to wrap
-/// around), so that a search from a cursor near the end of 50 MB copies and
-/// walks a few lines, not the whole text.
-pub fn next_match_doc(d: &Document, q: &Query, from: i32, forward: bool, wrap: bool) -> Result<Option<(i32, i32)>, String> {
-    let buf = &d.buffer;
-    if !forward {
-        return next_match(&d.text(), q, from, false, wrap);
-    }
-    if q.text.contains('\0') {
-        return Err(crate::i18n::t("Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden.").into());
-    }
-    let m = searchcore::build_regex(q)?.matcher();
-    let no = AtomicBool::new(false);
-    let mut line_start = buf.iter_at_offset(from);
-    line_start.set_line_offset(0);
-    let base = line_start.offset();
-    let tail = buf.slice(&line_start, &buf.end_iter(), true);
-    let rel = (from - base).max(0) as usize;
-    let b = tail.char_indices().nth(rel).map(|x| x.0).unwrap_or(tail.len());
-    let (near, _, _) = searchcore::replacements_from(&m, &tail, "", false, b, 2, &no)?;
-    if let Some((s, e)) = near.into_iter().map(|(s, e, _)| (s, e)).find(|&(s, e)| s > b || (s == b && e > s)) {
-        let cs = base + tail[..s].chars().count() as i32;
-        return Ok(Some((cs, cs + tail[s..e].chars().count() as i32)));
-    }
-    if !wrap {
-        return Ok(None);
-    }
-    let text = d.text();
-    let (first, _, _) = searchcore::replacements_from(&m, &text, "", false, 0, 1, &no)?;
-    Ok(first.into_iter().next().map(|(s, e, _)| {
-        let cs = text[..s].chars().count() as i32;
-        (cs, cs + text[s..e].chars().count() as i32)
-    }))
-}
-
 /// Issue #48: the place (1-based) of the match that covers exactly the
 /// character offsets `sel` among all matches, 0 when `sel` is none – "x von N"
 /// of the search bar in big documents, in a worker thread (GtkSourceView's

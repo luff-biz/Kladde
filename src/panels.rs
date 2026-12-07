@@ -446,7 +446,9 @@ impl Editor {
         } else if hidden_text || own_words || big {
             let from = if forward { if incremental { start.offset() } else { end.offset() } } else { start.offset() };
             let wrap = self.search_settings.wraps_around();
-            match crate::docreplace::next_match_doc(&d, &self.bar_query(), from, forward, wrap) {
+            // issue #58: the whole text – \A, ^ and look-behinds see what stands
+            // before the cursor (#48 had searched from the cursor's line only)
+            match crate::docreplace::next_match(&d.text(), &self.bar_query(), from, forward, wrap) {
                 Ok(Some((s, e))) => Some((d.buffer.iter_at_offset(s), d.buffer.iter_at_offset(e), false)),
                 _ => None,
             }
