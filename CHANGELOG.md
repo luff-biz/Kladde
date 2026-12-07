@@ -6,6 +6,36 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde AF – the audit of the hand-over to an agent (#71/#72), the GitHub issues #73–#82,
+one commit per issue (#79 first); each has a test that fails on origin/main of 7 December 2026
+(a6abf96): ROUND49 (`tools/run-r49.sh`, parts guard79, login74, flatpak75, flatpak76,
+terminal78, home80, bytes81, codex82) or a unit test in `src/agents.rs` (#73, #77).
+
+- #79 The guard of the tests: `KLADDE_ISOLATED` alone switches it on too; in a test run agents
+  come only from the test's folders (never /usr/bin/claude); a link in the folder of fake
+  terminals, or a program there that is no script, never starts.
+- #73 The command line the Flatpak copies is literal and safe in bash, zsh and fish (a name
+  like `a\'; touch …` ran `touch` in fish; zsh expanded a leading `=`) – checked with the
+  real shells in a throwaway container.
+- #74 The agent starts with the login shell's PATH it was found with (an npm agent under nvm
+  finds its `node`).
+- #75 In the Flatpak a file from the document portal is named by its host path, not by
+  /run/user/…/doc/….
+- #76 In the Flatpak the first message for Gemini CLI, Aider, Goose and Crush is no longer
+  lost: a dialog copies it after the command.
+- #77 The look at the login shell's PATH can't hang any more (a background process of an rc
+  file kept it waiting).
+- #78 A terminal that fails is followed by the next one; when all fail, a message names them.
+- #80 A Git repository in the home folder itself (dotfiles) no longer makes the whole home
+  the project folder.
+- #81 Folders whose name is no UTF-8 are passed exactly; a file name that can't be text is
+  refused with a message instead of naming a file that does not exist.
+- #82 Codex gets Kladde++'s MCP server for the session too (`-c mcp_servers.kladde.…`).
+- Limits: Codex's keys `command` and `args` come from its documentation and were not tried
+  with the real Codex (never started); the terminals other than Ptyxis and the agents are
+  fakes in every check; fish and zsh were checked in a container, not on a desktop. Every run
+  of this round: no Ptyxis window in the person's journal.
+
 Korrekturrunde AE – the GitHub issue #72 (high), one commit; its test fails on origin/main of
 7 December 2026 (e49256d): ROUND48 part guard72 (`tools/run-r48.sh`) and two unit tests.
 
