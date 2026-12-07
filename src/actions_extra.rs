@@ -111,9 +111,16 @@ fn select_and_find(ed: &Rc<Editor>, forward: bool) {
     } else {
         d.buffer.place_cursor(&e);
     }
-    if !ed.find(forward, false) {
-        ed.toast(crate::i18n::t("Nicht gefunden"));
-    }
+    let w = Rc::downgrade(ed);
+    ed.find_then(
+        forward,
+        false,
+        Some(Box::new(move |found| {
+            if let (false, Some(ed)) = (found, w.upgrade()) {
+                ed.toast(crate::i18n::t("Nicht gefunden"));
+            }
+        })),
+    );
 }
 
 fn insert_date(ed: &Rc<Editor>, kind: &str) {

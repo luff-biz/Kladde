@@ -14,7 +14,23 @@ use crate::editor::Editor;
 /// Selections up to this size are counted right away.
 const SMALL_SELECTION: i32 = 50_000;
 
+/// Issue #59: a copy of the text of a big document for the worker threads of
+/// the search bar – made once and kept while the text does not change
+/// (searching again, counting and the place of the match use the same one).
+fn snapshot(d: &Document) -> std::sync::Arc<String> {
+    let key = (d.id, d.edits.get());
+    if let Some(s) = SNAPSHOT.with(|s| s.borrow().as_ref().filter(|(k, _)| *k == key).map(|(_, t)| t.clone())) {
+        return s;
+    }
+    let t = std::sync::Arc::new(d.text());
+    SNAPSHOT.with(|s| *s.borrow_mut() = Some((key, t.clone())));
+    t
+}
+
 thread_local! {
+    static SNAPSHOT: std::cell::RefCell<Option<((u32, u64), std::sync::Arc<String>)>> = const { std::cell::RefCell::new(None) };
+    /// issue #59: the newest search of a worker thread (older answers are dropped)
+    static FIND_TOKEN: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
     /// Issue #48: the last place of a match counted in the background (key, place)
     static POSITION: std::cell::RefCell<Option<(String, i32)>> = const { std::cell::RefCell::new(None) };
     /// … and the key being counted now
@@ -414,7 +430,18 @@ impl Editor {
     }
 
     pub fn find(&self, forward: bool, incremental: bool) -> bool {
-        let Some(d) = self.current() else { return false };
+        self.find_then(forward, incremental, None)
+    }
+
+    /// `find`; `then(found)` when the answer is there – at once, or (a big
+    /// document, issue #59) when the worker thread has looked.
+    pub fn find_then(&self, forward: bool, incremental: bool, then: Option<Box<dyn FnOnce(bool)>>) -> bool {
+        let Some(d) = self.current() else {
+            if let Some(f) = then {
+                f(false);
+            }
+            return false;
+        };
         // searching works with one cursor (like Notepad++): the others go
         crate::multicursor::clear(&d.active_view());
         if self.search_settings.search_text().is_none() {
@@ -422,6 +449,9 @@ impl Editor {
                 self.apply_search_text();
             } else {
                 self.show_search(false);
+                if let Some(f) = then {
+                    f(false);
+                }
                 return false;
             }
         }
@@ -437,17 +467,57 @@ impl Editor {
         let in_sel = self.search_range(&d);
         // Paket F: extra word characters and "nur ganze Wörter": Kladde++'s own engine
         let own_words = self.bar_query().whole_word && !crate::wordchars::extra().is_empty();
+        let from = if forward { if incremental { start.offset() } else { end.offset() } } else { start.offset() };
+        let wrap = self.search_settings.wraps_around();
+        // issues #58, #59: a big document is searched by a worker thread in a copy
+        // of the WHOLE text (kept while the text does not change) – the window
+        // keeps answering in every direction, also when nothing is found, and
+        // \A, ^ and look-behinds see the real text before the cursor. (#48 had
+        // searched forward from the cursor's line only – \AZeile matched there –
+        // and backward, the wrap and "not found" read the whole text in the
+        // window thread: up to 270 ms at 50 MB.) While a macro plays it answers
+        // at once.
+        let playing = self.recorder.try_borrow().is_ok_and(|r| r.is_playing());
+        if big && !playing {
+            let token = FIND_TOKEN.with(|t| {
+                t.set(t.get() + 1);
+                t.get()
+            });
+            let (snap, gen, q) = (snapshot(&d), d.edits.get(), self.bar_query());
+            // (searching: the place of the last match is no longer meant)
+            self.search_info.set_label(crate::i18n::t("…"));
+            let me = self.me.borrow().clone();
+            let dw = Rc::downgrade(&d);
+            glib::spawn_future_local(async move {
+                let r = gio::spawn_blocking(move || match in_sel {
+                    Some(range) => crate::docreplace::next_match_in(&snap, &q, from, forward, range),
+                    None => crate::docreplace::next_match(&snap, &q, from, forward, wrap),
+                })
+                .await;
+                let (Some(ed), Some(d)) = (me.upgrade(), dw.upgrade()) else { return };
+                if FIND_TOKEN.with(|t| t.get()) != token || d.edits.get() != gen || !ed.current().is_some_and(|c| Rc::ptr_eq(&c, &d)) {
+                    return;
+                }
+                let found = match r {
+                    Ok(Ok(Some((s, e)))) => {
+                        ed.select_found(&d, s, e);
+                        true
+                    }
+                    _ => false,
+                };
+                ed.update_search_info();
+                if let Some(f) = then {
+                    f(found);
+                }
+            });
+            return true;
+        }
         let res = if let Some(range) = in_sel {
-            let from = if forward { if incremental { start.offset() } else { end.offset() } } else { start.offset() };
             match crate::docreplace::next_match_in(&d.text(), &self.bar_query(), from, forward, range) {
                 Ok(Some((s, e))) => Some((d.buffer.iter_at_offset(s), d.buffer.iter_at_offset(e), false)),
                 _ => None,
             }
         } else if hidden_text || own_words || big {
-            let from = if forward { if incremental { start.offset() } else { end.offset() } } else { start.offset() };
-            let wrap = self.search_settings.wraps_around();
-            // issue #58: the whole text – \A, ^ and look-behinds see what stands
-            // before the cursor (#48 had searched from the cursor's line only)
             match crate::docreplace::next_match(&d.text(), &self.bar_query(), from, forward, wrap) {
                 Ok(Some((s, e))) => Some((d.buffer.iter_at_offset(s), d.buffer.iter_at_offset(e), false)),
                 _ => None,
@@ -459,18 +529,26 @@ impl Editor {
         };
         let found = match res {
             Some((s, e, _wrapped)) => {
-                // a match inside folded text becomes visible first (offsets survive the unfolding)
-                let (so, eo, sl, el) = (s.offset(), e.offset(), s.line(), e.line());
-                d.unfold_containing(sl);
-                d.unfold_containing(el);
-                d.buffer.select_range(&d.buffer.iter_at_offset(so), &d.buffer.iter_at_offset(eo));
-                d.active_view().scroll_to_mark(&d.buffer.get_insert(), 0.15, false, 0.0, 0.35);
+                self.select_found(&d, s.offset(), e.offset());
                 true
             }
             None => false,
         };
         self.update_search_info();
+        if let Some(f) = then {
+            f(found);
+        }
         found
+    }
+
+    /// A match of the search bar: selected and in sight.
+    fn select_found(&self, d: &Rc<Document>, so: i32, eo: i32) {
+        // a match inside folded text becomes visible first (offsets survive the unfolding)
+        let (sl, el) = (d.buffer.iter_at_offset(so).line(), d.buffer.iter_at_offset(eo).line());
+        d.unfold_containing(sl);
+        d.unfold_containing(el);
+        d.buffer.select_range(&d.buffer.iter_at_offset(so), &d.buffer.iter_at_offset(eo));
+        d.active_view().scroll_to_mark(&d.buffer.get_insert(), 0.15, false, 0.0, 0.35);
     }
 
     /// Issue #34: the number of matches of the search bar in `d` – from the
@@ -499,7 +577,8 @@ impl Editor {
             if !matches!(ed.search_count.borrow().as_ref(), Some((k, None)) if *k == key) || d.replacing.get() {
                 return;
             }
-            let text = d.text();
+            // (issue #59: the copy the search uses too)
+            let text = snapshot(&d);
             let me = Rc::downgrade(&ed);
             glib::spawn_future_local(async move {
                 let r = gio::spawn_blocking(move || crate::docreplace::count(&text, &q)).await.unwrap_or_else(|_| Err(crate::i18n::t("Interner Fehler beim Zählen").into()));
@@ -530,7 +609,7 @@ impl Editor {
             return -1;
         }
         POSITION_PENDING.with(|p| *p.borrow_mut() = Some(key.clone()));
-        let text = d.text();
+        let text = snapshot(d);
         let me = self.me.borrow().clone();
         glib::spawn_future_local(async move {
             let r = gio::spawn_blocking(move || crate::docreplace::match_position(&text, &q, sel)).await;

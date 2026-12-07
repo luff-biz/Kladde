@@ -584,6 +584,13 @@ fn eol_part() -> VecDeque<S> {
     s
 }
 
+/// Issue #59: the longest pause allowed while searching – KLADDE_R43_MAXPAUSE
+/// (ms), 200 by default (the debug build of the regression); 100 in the
+/// optimised build.
+fn max_pause() -> u128 {
+    std::env::var("KLADDE_R43_MAXPAUSE").ok().and_then(|v| v.parse().ok()).unwrap_or(200)
+}
+
 fn find_wait(ed: &Rc<Editor>) -> W {
     let ed = ed.clone();
     W::Until(Box::new(move || ed.search_info.label().contains(" von ")), 60_000)
@@ -621,7 +628,7 @@ fn find_part() -> VecDeque<S> {
             let x: i64 = label.split(' ').next().and_then(|v| v.parse().ok()).unwrap_or(-1);
             let want = sel.map(|(_, _, l)| l as i64 + 1).unwrap_or(-2);
             let n = d.buffer.line_count() as i64 - 1;
-            check(&format!("{tag}-label-is-the-place-of-the-match"), x == want && label.ends_with(&format!("von {n}")), format!("label {label:?}, selection {sel:?} (line+1 = {want}), lines {n}, longest pause {g} ms, {:.2}s", el()));
+            check(&format!("{tag}-label-is-the-place-of-the-match"), x == want && label.ends_with(&format!("von {n}")) && g < max_pause(), format!("label {label:?}, selection {sel:?} (line+1 = {want}), lines {n}, longest pause {g} ms, {:.2}s", el()));
             W::Ms(100)
         })
     };
@@ -666,19 +673,19 @@ fn find_part() -> VecDeque<S> {
         W::Ms(3000)
     }));
     s.push_back(Box::new(|ed| {
-        note(format!("not found (forward while typing): longest pause {} ms, label {:?}", gap_ms(), ed.search_info.label()));
+        check("59-not-found-while-typing-keeps-the-window-answering", gap_ms() < max_pause(), format!("longest pause {} ms, label {:?}, limit {} ms", gap_ms(), ed.search_info.label(), max_pause()));
         reset();
         run(ed, "find-next");
         W::Ms(2000)
     }));
     s.push_back(Box::new(|ed| {
-        note(format!("not found find-next: longest pause {} ms", gap_ms()));
+        check("59-not-found-find-next-keeps-the-window-answering", gap_ms() < max_pause(), format!("longest pause {} ms, limit {} ms", gap_ms(), max_pause()));
         reset();
         run(ed, "find-previous");
         W::Ms(2000)
     }));
     s.push_back(Box::new(|ed| {
-        note(format!("not found find-previous: longest pause {} ms", gap_ms()));
+        check("59-not-found-find-previous-keeps-the-window-answering", gap_ms() < max_pause(), format!("longest pause {} ms, limit {} ms", gap_ms(), max_pause()));
         // \A and a lookbehind: from the start of a line in the middle
         let d = get("big");
         d.buffer.place_cursor(&d.buffer.iter_at_line(1000).unwrap());
