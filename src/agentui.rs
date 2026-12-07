@@ -86,23 +86,41 @@ pub fn install(ed: &Rc<Editor>) {
     ask_login_shell(ed);
 }
 
+/// Issue #79: in a test run (every build) agents come only from the test's folders
+/// (KLADDE_TEST_AGENT_DIRS; none when it is not set) – never /usr/bin/claude & co.
 fn test_dirs() -> Option<Vec<PathBuf>> {
-    if !cfg!(debug_assertions) {
+    if !crate::runner::is_test_run() {
         return None;
     }
-    std::env::var("KLADDE_TEST_AGENT_DIRS").ok().map(|s| s.split(':').filter(|p| !p.is_empty()).map(PathBuf::from).collect())
+    Some(std::env::var("KLADDE_TEST_AGENT_DIRS").map(|s| s.split(':').filter(|p| !p.is_empty()).map(PathBuf::from).collect()).unwrap_or_default())
+}
+
+/// Issue #79: in a test run the program must lie in one of the test's folders
+/// (compared after resolving links); Err(why).
+fn test_program_ok(program: Option<&std::path::Path>) -> Result<(), String> {
+    let Some(dirs) = test_dirs() else { return Ok(()) };
+    let Some(p) = program else { return Ok(()) };
+    let real = std::fs::canonicalize(p).map_err(|e| format!("{}: {e}", p.display()))?;
+    let inside = dirs.iter().filter_map(|d| std::fs::canonicalize(d).ok()).any(|d| real.parent() == Some(d.as_path()));
+    if inside {
+        Ok(())
+    } else {
+        Err(format!("test run: {} is not in KLADDE_TEST_AGENT_DIRS – not started", real.display()))
+    }
 }
 
 /// The login shell's PATH, once per run in a worker thread (not in the checks
 /// of other rounds: their runs never start the person's shell).
 fn ask_login_shell(ed: &Rc<Editor>) {
-    if crate::runner::in_flatpak() || test_dirs().is_some() || (ed.screenshot_mode && std::env::var_os("KLADDE_TEST_AGENT_SHELL").is_none()) {
+    // (issue #79: a test run never asks the person's shell – only a fake one)
+    let test_shell = std::env::var_os("KLADDE_TEST_AGENT_SHELL");
+    if crate::runner::in_flatpak() || (crate::runner::is_test_run() && test_shell.is_none()) || (ed.screenshot_mode && test_shell.is_none()) {
         return;
     }
     if LOGIN_PATH.with(|l| l.borrow().is_some()) || ASKING.with(|a| a.replace(true)) {
         return;
     }
-    let shell = if cfg!(debug_assertions) { std::env::var_os("KLADDE_TEST_AGENT_SHELL") } else { None }.or_else(|| std::env::var_os("SHELL")).map(PathBuf::from);
+    let shell = if crate::runner::is_test_run() { test_shell } else { std::env::var_os("SHELL") }.map(PathBuf::from);
     let w = Rc::downgrade(ed);
     glib::spawn_future_local(async move {
         let path = match shell {
@@ -324,14 +342,20 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
             eprintln!("kladde-agent: {why}");
             return;
         }
-        if std::env::var_os("KLADDE_ISOLATED").is_some() && std::env::var_os("KLADDE_TEST_AGENT_PATH").is_none() {
+        if crate::runner::is_test_run() && std::env::var_os("KLADDE_TEST_AGENT_PATH").is_none() {
             eprintln!("kladde-agent: check run without KLADDE_TEST_AGENT_PATH – nothing started");
+            return;
+        }
+        if let Err(why) = test_program_ok(entry.program.as_deref()) {
+            eprintln!("kladde-agent: {why}");
             return;
         }
         let v = agents::terminal_argv(&dir, &argv, crate::i18n::t("Der Agent wurde beendet – Eingabetaste schließt das Fenster."));
         let mut c = std::process::Command::new(&v[0]);
         c.args(&v[1..]).current_dir(&dir).stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
-        if cfg!(debug_assertions) {
+        if crate::runner::is_test_run() {
+            // (issue #79: the guard of the script sees every test run)
+            c.env("KLADDE_TEST_NO_LAUNCH", "1");
             if let Some(p) = std::env::var_os("KLADDE_TEST_AGENT_PATH") {
                 c.env("PATH", p);
             }

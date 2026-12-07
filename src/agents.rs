@@ -606,6 +606,52 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
     }
 
+    /// Issue #79: the guard is on with KLADDE_ISOLATED alone too; a link in the
+    /// folder of fakes (here to a sentinel outside) and a program that is not a
+    /// script never start.
+    #[test]
+    fn the_guard_79_isolated_links_and_binaries() {
+        let d = tmp("guard79");
+        let fakes = d.join("fakes");
+        let outside = d.join("outside");
+        let marker = d.join("sentinel-ran");
+        std::fs::create_dir_all(&fakes).unwrap();
+        std::fs::create_dir_all(&outside).unwrap();
+        let script = |p: PathBuf, body: String| {
+            std::fs::write(&p, format!("#!/bin/sh\n{body}")).unwrap();
+            std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+        };
+        let tl = tools(&d);
+        let agent = fakes.join("agent");
+        script(agent.clone(), "exit 0\n".into());
+        let v = terminal_argv(&d, &[agent.display().to_string()], "Fehler");
+        let run = |path: &[&Path], fk: &Path| {
+            let _ = std::fs::remove_file(&marker);
+            let mut c = Command::new("/bin/sh");
+            c.args(&v[1..]).env_clear().env("PATH", path.iter().map(|p| p.display().to_string()).collect::<Vec<_>>().join(":")).env("HOME", &d);
+            // only KLADDE_ISOLATED – not KLADDE_TEST_NO_LAUNCH
+            c.env("KLADDE_ISOLATED", &d).env("KLADDE_TEST_TERMINAL_DIR", fk).stdin(Stdio::null());
+            let out = c.output().unwrap();
+            (out.status.code(), marker.exists())
+        };
+        // a) KLADDE_ISOLATED alone: the sentinel outside is not started
+        script(outside.join("xdg-terminal-exec"), format!("echo ran > '{}'\n", marker.display()));
+        assert_eq!(run(&[&fakes, &outside, &tl], &fakes), (Some(126), false));
+        // c) a link in the folder of fakes to a program outside
+        let linked = d.join("linked");
+        std::fs::create_dir_all(&linked).unwrap();
+        script(outside.join("sentinel"), format!("echo ran > '{}'\n", marker.display()));
+        std::os::unix::fs::symlink(outside.join("sentinel"), linked.join("ptyxis")).unwrap();
+        assert_eq!(run(&[&linked, &tl], &linked), (Some(126), false));
+        // a program in the folder that is not a script (like a copied binary)
+        let bin = d.join("bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        std::fs::write(bin.join("ptyxis"), b"\x7fELF\x02\x01\x01\0").unwrap();
+        std::fs::set_permissions(bin.join("ptyxis"), std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert_eq!(run(&[&bin, &tl], &bin).0, Some(126));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     /// Issue #72: no test of the program puts /usr/bin or /bin into a PATH.
     #[test]
     fn no_test_puts_the_system_folders_into_path() {

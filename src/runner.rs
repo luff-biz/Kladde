@@ -623,19 +623,23 @@ pub fn resolve(path: &str, dir: Option<&Path>) -> PathBuf {
 }
 
 /// Issue #72: tests never reach a real terminal. In a test run
-/// (KLADDE_TEST_NO_LAUNCH set – tools/isolated.sh and every run-r*.sh set it) a
-/// terminal starts only when its program lies directly in KLADDE_TEST_TERMINAL_DIR
-/// (the test's folder of fakes, compared physically); anything else – a real
-/// terminal anywhere in PATH – ends the script with 126 before it is started.
-/// Shared by both terminal scripts (this one and agents::TERMINAL_SCRIPT); only
-/// shell builtins, so it works with a PATH of fakes alone.
+/// (KLADDE_TEST_NO_LAUNCH or KLADDE_ISOLATED set – tools/isolated.sh sets both,
+/// every run-r*.sh the first; issue #79: the same condition as
+/// `is_test_run`) a terminal starts only when its program is a script (first
+/// line "#!") lying directly in KLADDE_TEST_TERMINAL_DIR (the test's folder of
+/// fakes, compared physically) and not a symbolic link (issue #79: a link there
+/// to the real terminal passed); anything else – a real terminal anywhere in
+/// PATH – ends the script with 126 before it is started. Shared by both terminal
+/// scripts (this one and agents::TERMINAL_SCRIPT); only shell builtins, so it
+/// works with a PATH of fakes alone.
 #[macro_export]
 macro_rules! terminal_guard {
     () => {
         r#"kladde_guard() {
-    [ -n "${KLADDE_TEST_NO_LAUNCH+x}" ] || return 0
-    if [ -n "${KLADDE_TEST_TERMINAL_DIR:-}" ] && kd=$(cd -P -- "${1%/*}" 2>/dev/null && pwd -P) && ka=$(cd -P -- "$KLADDE_TEST_TERMINAL_DIR" 2>/dev/null && pwd -P) && [ "$kd" = "$ka" ]; then
-        return 0
+    [ -n "${KLADDE_TEST_NO_LAUNCH+x}${KLADDE_ISOLATED+x}" ] || return 0
+    kf=
+    if [ -n "${KLADDE_TEST_TERMINAL_DIR:-}" ] && [ ! -L "$1" ] && [ -f "$1" ] && IFS= read -r kf < "$1" && kd=$(cd -P -- "${1%/*}" 2>/dev/null && pwd -P) && ka=$(cd -P -- "$KLADDE_TEST_TERMINAL_DIR" 2>/dev/null && pwd -P) && [ "$kd" = "$ka" ]; then
+        case $kf in '#!'*) return 0 ;; esac
     fi
     printf 'kladde: test run - %s is not started (not in KLADDE_TEST_TERMINAL_DIR)\n' "$1" >&2
     exit 126
@@ -646,11 +650,16 @@ macro_rules! terminal_guard {
 #[cfg(test)]
 pub const TERMINAL_GUARD: &str = terminal_guard!();
 
-/// Issue #72: in a test run (KLADDE_TEST_NO_LAUNCH or KLADDE_ISOLATED) without a
-/// folder of fake terminals nothing is started at all; Some(why).
+/// Issue #79: a test run – KLADDE_TEST_NO_LAUNCH or KLADDE_ISOLATED set (in every
+/// build); the guard of the terminal scripts uses the same condition.
+pub fn is_test_run() -> bool {
+    std::env::var_os("KLADDE_TEST_NO_LAUNCH").is_some() || std::env::var_os("KLADDE_ISOLATED").is_some()
+}
+
+/// Issue #72: in a test run without a folder of fake terminals nothing is
+/// started at all; Some(why).
 pub fn test_launch_refused() -> Option<String> {
-    let test_run = std::env::var_os("KLADDE_TEST_NO_LAUNCH").is_some() || std::env::var_os("KLADDE_ISOLATED").is_some();
-    (test_run && std::env::var_os("KLADDE_TEST_TERMINAL_DIR").is_none_or(|d| d.is_empty()))
+    (is_test_run() && std::env::var_os("KLADDE_TEST_TERMINAL_DIR").is_none_or(|d| d.is_empty()))
         .then(|| "test run without KLADDE_TEST_TERMINAL_DIR: no terminal is started".to_string())
 }
 
@@ -719,6 +728,10 @@ fn terminal_command(dir: &Path, at: Where, script: &str) -> Command {
     };
     // its own group: "Stoppen" of a command never reaches it
     c.process_group(0);
+    // (issue #79: the guard of the script sees every test run)
+    if is_test_run() {
+        c.env("KLADDE_TEST_NO_LAUNCH", "1");
+    }
     c
 }
 

@@ -1,0 +1,212 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Developer checks of round 49 (Korrekturrunde AF: the audit of the hand-over to an
+//! agent, GitHub issues #73–#82). KLADDE_SCREENSHOT_ROUND49=<part>, tools/run-r49.sh
+//! inside tools/isolated.sh. Every terminal and agent is a fake (a small script that
+//! writes a file); PATH holds only the check's own folders and a link to `sh`. A
+//! fake terminal that could meet a real agent only notes its arguments and never
+//! runs them.
+#![allow(dead_code, unused_imports)]
+
+use std::cell::{Cell, RefCell};
+use std::collections::VecDeque;
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
+use std::rc::Rc;
+use std::time::Duration;
+
+use adw::prelude::*;
+use gtk::{gio, glib};
+
+use crate::checks18::{get, go, put, try_get, Step as S, W};
+use crate::checks41::close_dialogs;
+use crate::editor::Editor;
+
+pub fn check(name: &str, ok: bool, detail: impl AsRef<str>) {
+    eprintln!("kladde-r49: {name} {} {}", if ok { "PASS" } else { "FAIL" }, detail.as_ref());
+}
+
+thread_local! {
+    static DONE: Cell<bool> = const { Cell::new(false) };
+}
+
+pub fn round49_checks(ed: &Rc<Editor>) {
+    crate::hold_screenshot(true);
+    let part = std::env::var("KLADDE_SCREENSHOT_ROUND49").unwrap_or_default();
+    eprintln!("kladde-r49: part {part}");
+    let s: VecDeque<S> = match part.as_str() {
+        "guard79" => guard79(),
+        _ => VecDeque::new(),
+    };
+    go(
+        ed.clone(),
+        s,
+        Box::new(|ed| {
+            close_dialogs(ed);
+            eprintln!("kladde-r49: done");
+            DONE.with(|d| d.set(true));
+            crate::hold_screenshot(false);
+        }),
+    );
+}
+
+// ------------------------------------------------------------------ helpers
+
+pub(crate) fn base() -> PathBuf {
+    crate::checks18::dir().join("r49")
+}
+pub(crate) fn sub(name: &str) -> PathBuf {
+    base().join(name)
+}
+pub(crate) fn marker() -> PathBuf {
+    sub("sentinel-ran")
+}
+pub(crate) fn log() -> PathBuf {
+    sub("log.txt")
+}
+
+pub(crate) fn script(p: &Path, body: &str) {
+    std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+    std::fs::write(p, format!("#!/bin/sh\n{body}")).unwrap();
+    std::fs::set_permissions(p, std::fs::Permissions::from_mode(0o755)).unwrap();
+}
+
+/// The folder with a link to `sh` (the only tool the scripts need).
+pub(crate) fn tools() -> PathBuf {
+    let t = sub("tools");
+    std::fs::create_dir_all(&t).unwrap();
+    if !t.join("sh").exists() {
+        std::os::unix::fs::symlink("/bin/sh", t.join("sh")).unwrap();
+    }
+    t
+}
+
+pub(crate) fn path_of(dirs: &[PathBuf]) -> String {
+    dirs.iter().map(|d| d.display().to_string()).collect::<Vec<_>>().join(":")
+}
+
+/// A fake agent: its name, its folder and every argument, one per line.
+pub(crate) fn fake_agent(dir: &Path, name: &str) {
+    script(
+        &dir.join(name),
+        &format!("{{ echo \"agent ${{0##*/}}\"; echo \"pwd $PWD\"; for a in \"$@\"; do printf 'arg %s\\n' \"$a\"; done; echo end; }} >> '{}'\n", log().display()),
+    );
+}
+
+/// A fake terminal that runs its command (`skip` options first).
+pub(crate) fn fake_terminal(dir: &Path, name: &str, skip: usize) {
+    script(&dir.join(name), &format!("echo \"terminal {name}\" >> '{}'\nshift {skip}\nexec \"$@\"\n", log().display()));
+}
+
+/// A fake terminal that only notes its arguments – never runs them.
+pub(crate) fn noting_terminal(dir: &Path, name: &str) {
+    script(&dir.join(name), &format!("echo \"terminal {name} $*\" >> '{}'\n", log().display()));
+}
+
+pub(crate) fn sentinel(p: &Path) {
+    script(p, &format!("echo ran > '{}'\n", marker().display()));
+}
+
+pub(crate) fn clean() {
+    let _ = std::fs::remove_file(marker());
+    let _ = std::fs::remove_file(log());
+}
+
+pub(crate) fn log_text() -> String {
+    std::fs::read_to_string(log()).unwrap_or_default()
+}
+
+pub(crate) fn state() -> String {
+    format!("sentinel ran {}, log {:?}", marker().exists(), log_text())
+}
+
+pub(crate) fn open_doc(s: &mut VecDeque<S>, key: &'static str, file: PathBuf) {
+    s.push_back(Box::new(move |ed| {
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(&file, "eins\n").unwrap();
+        ed.open_file(gio::File::for_path(&file), move |r| {
+            if let Ok(d) = r {
+                put(key, &d)
+            }
+        });
+        W::Until(Box::new(move || try_get(key).is_some_and(|d| !d.loading.get())), 30_000)
+    }));
+    s.push_back(Box::new(move |ed| {
+        close_dialogs(ed);
+        ed.select_doc(&get(key));
+        W::Ms(200)
+    }));
+}
+
+pub(crate) fn hand(ed: &Rc<Editor>, id: &str) {
+    crate::agentui::refresh(ed);
+    ed.actions.activate_action("run-agent", Some(&id.to_variant()));
+}
+
+// ------------------------------------------------------------------ #79
+
+/// Issue #79: (a) KLADDE_ISOLATED alone switches the guard of the terminal script
+/// on; (b) in a check run without KLADDE_TEST_AGENT_DIRS no agent of the system
+/// (e.g. /usr/bin/claude) is handed to the terminal; (c) a link in the folder of
+/// fake terminals to a program outside never starts.
+fn guard79() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| {
+        fake_agent(&sub("agents"), "claude");
+        fake_terminal(&sub("fakes"), "ptyxis", 2);
+        sentinel(&sub("outside").join("xdg-terminal-exec"));
+        noting_terminal(&sub("noting"), "ptyxis");
+        sentinel(&sub("outside").join("sentinel"));
+        std::fs::create_dir_all(sub("linked")).unwrap();
+        if !sub("linked").join("ptyxis").exists() {
+            std::os::unix::fs::symlink(sub("outside").join("sentinel"), sub("linked").join("ptyxis")).unwrap();
+        }
+        W::Ms(100)
+    }));
+    open_doc(&mut s, "f", sub("repo").join("a.txt"));
+    // a) only KLADDE_ISOLATED
+    s.push_back(Box::new(|ed| {
+        clean();
+        std::env::remove_var("KLADDE_TEST_NO_LAUNCH");
+        std::env::set_var("KLADDE_TEST_AGENT_DIRS", sub("agents"));
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("fakes"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("fakes"), sub("outside"), tools(), sub("agents")]));
+        hand(ed, "claude");
+        W::Ms(2500)
+    }));
+    s.push_back(Box::new(|_ed| {
+        std::env::set_var("KLADDE_TEST_NO_LAUNCH", "1");
+        check("guard79-isolated-alone-switches-the-guard-on", !marker().exists() && !log_text().contains("agent"), state());
+        W::Ms(100)
+    }));
+    // b) no KLADDE_TEST_AGENT_DIRS: the system's agents are not taken
+    s.push_back(Box::new(|ed| {
+        clean();
+        std::env::remove_var("KLADDE_TEST_AGENT_DIRS");
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("noting"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("noting"), tools()]));
+        hand(ed, "claude");
+        W::Ms(2500)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let l = log_text();
+        let base = base().display().to_string();
+        // every path the terminal got must be inside the check's folder
+        let outside: Vec<&str> = l.split_whitespace().filter(|w| w.starts_with('/') && !w.starts_with(&base)).collect();
+        check("guard79-no-system-agent-in-a-check-run", outside.is_empty() && !l.contains("claude"), format!("log {l:?}; paths outside {outside:?}"));
+        W::Ms(100)
+    }));
+    // c) a link in the folder of fakes
+    s.push_back(Box::new(|ed| {
+        clean();
+        std::env::set_var("KLADDE_TEST_AGENT_DIRS", sub("agents"));
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("linked"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("linked"), tools(), sub("agents")]));
+        hand(ed, "claude");
+        W::Ms(2500)
+    }));
+    s.push_back(Box::new(|_ed| {
+        check("guard79-link-to-outside-never-starts", !marker().exists(), state());
+        W::Ms(100)
+    }));
+    s
+}
