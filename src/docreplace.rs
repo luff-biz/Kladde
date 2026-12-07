@@ -490,7 +490,6 @@ pub fn attach_undo(d: &Rc<Document>) {
     d.buffer.connect_insert_text(move |_, _, text| {
         if m2.stepping.get() {
             match text {
-                EMPTY_MARK => m2.empty.set(true),
                 BULK_START => m2.start.set(true),
                 BULK_END => m2.end.set(true),
                 _ => m2.real.set(true),
@@ -502,9 +501,9 @@ pub fn attach_undo(d: &Rc<Document>) {
         // (a step with any other change is a real one: never passed over)
         if m2.stepping.get() && !m2.real.get() {
             let n = e.offset() - s.offset();
-            let marker = [EMPTY_MARK, BULK_START, BULK_END].iter().any(|k| k.chars().count() as i32 == n) && {
+            let marker = [BULK_START, BULK_END].iter().any(|k| k.chars().count() as i32 == n) && {
                 let t = b.text(s, e, true);
-                t == EMPTY_MARK || t == BULK_START || t == BULK_END
+                t == BULK_START || t == BULK_END
             };
             if !marker {
                 m2.real.set(true);
@@ -585,15 +584,6 @@ pub fn attach_undo(d: &Rc<Document>) {
                 }
                 m2.chaining.set(false);
                 quiet_end(&d);
-            } else if m2.empty.get() && !m2.real.get() && !m2.start.get() && !m2.end.get() {
-                // issues #45, #47: the empty step of a cancelled replacement is
-                // passed over – one more undo (redo) in the same Ctrl+Z
-                // (Ctrl+Y); several in a row each pass on to the next
-                if undo && buf.can_undo() {
-                    buf.undo();
-                } else if !undo && buf.can_redo() {
-                    buf.redo();
-                }
             }
             m2.after_redo.set(!undo);
             // issue #55: the line ending follows the text – once per Ctrl+Z /
@@ -615,7 +605,6 @@ pub fn attach_undo(d: &Rc<Document>) {
 #[derive(Default)]
 struct Marks {
     stepping: Cell<bool>,
-    empty: Cell<bool>,
     start: Cell<bool>,
     end: Cell<bool>,
     real: Cell<bool>,
@@ -628,7 +617,7 @@ struct Marks {
 
 impl Marks {
     fn reset(&self) {
-        for c in [&self.empty, &self.start, &self.end, &self.real] {
+        for c in [&self.start, &self.end, &self.real] {
             c.set(false);
         }
     }
@@ -648,22 +637,18 @@ fn put_mark(buf: &sourceview5::Buffer, at: i32, mark: &str) {
     buf.delete(&mut s, &mut e);
 }
 
-/// Issue #47: the text of the marked step a cancelled replacement leaves in
-/// GTK's history (inserted and deleted again at once – never in the document).
-const EMPTY_MARK: &str = "\u{F8FF}\u{F8FE}kladde-cancelled\u{F8FE}\u{F8FF}";
-
-/// Issue #47: drops the redo step of a cancelled replacement. GTK has no way to
-/// remove one; a step of its own does it – a marker inserted and deleted at
-/// `at` (the cursor stays where it was), which undo and redo pass over
-/// (attach_undo). Before (#45) the replacement was taken back inside its own
-/// step: an empty step as big as the replacement, known only by the edit
-/// count.
+/// Issues #47, #56: drops the redo steps of a cancelled replacement – an EMPTY
+/// user action: GTK's history clears its redo steps at the end of every user
+/// action and removes an empty one again (gtk_text_history_end_user_action),
+/// so nothing is left behind. Before (#47) a marked step of its own did it:
+/// undo and redo passed over it, but a redo of the step before it left it on
+/// the redo side (redo stayed possible and changed nothing), and at the bottom
+/// of the history one Ctrl+Z did nothing.
 fn drop_redo(d: &Document, at: i32) {
     let buf = &d.buffer;
     buf.begin_user_action();
-    put_mark(buf, at, EMPTY_MARK);
     buf.end_user_action();
-    buf.place_cursor(&buf.iter_at_offset(at));
+    buf.place_cursor(&buf.iter_at_offset(at.min(buf.char_count())));
 }
 
 /// Documents with more characters plan in the background and replace with
