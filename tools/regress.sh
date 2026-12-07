@@ -280,6 +280,12 @@ for part in held65 multi65 sp66; do
     RUN_R46_TIMEOUT=1500 timeout --foreground -k5 1600 sh tools/run-r46.sh $part > /dev/null 2>&1
 done
 echo "ROUND46 done"
+# round 47 (Runde AD, GitHub issue #71): "An Agent übergeben" with fake agents and a fake
+# terminal only (menu, calls, saving first, Flatpak clipboard)
+for part in menu71 start71 unsaved71 flatpak71; do
+    RUN_R47_TIMEOUT=600 timeout --foreground -k5 700 sh tools/run-r47.sh $part > /dev/null 2>&1
+done
+echo "ROUND47 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
