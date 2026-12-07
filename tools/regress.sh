@@ -262,6 +262,11 @@ for part in eol redoempty modsmall modflag modflag2 undo find gutter persist; do
     RUN_R43_TIMEOUT=1200 timeout --foreground -k5 1300 sh tools/run-r43.sh $part > /dev/null 2>&1
 done
 echo "ROUND43 done"
+# round 44 (Korrekturrunde Z, GitHub issue #61): "Zeilenende umwandeln" of 3 MB, its undo and
+# redo keep the window drawing (the 50 MB measurement belongs to the release build:
+# KLADDE_R44_MB=50 KLADDE_R44_MAXPAUSE=100 with the profile releasechk, CONTRIBUTING.md)
+RUN_R44_TIMEOUT=900 timeout --foreground -k5 1000 sh tools/run-r44.sh eol61 > /dev/null 2>&1
+echo "ROUND44 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language

@@ -92,6 +92,11 @@ What that does and does not cover:
 ## Release checklist (maintainers)
 
 1. `tools/regress.sh` passes (all checks, also the static ones and the leftover check).
+   The time limits of big files in a real release build (issue #61): `sh tools/cargo.sh
+   build --profile releasechk --features release-checks`, then e.g. `KLADDE_R44_MB=50
+   KLADDE_R44_MAXPAUSE=100 sh tools/run-r44.sh eol61
+   ~/.cache/kladde-target/releasechk/kladde-gtk` (also `KLADDE_R43_MAXPAUSE=100 sh
+   tools/run-r43.sh find …`).
 2. In the GitHub repository: Settings → Code security → **Private vulnerability reporting**
    is switched on (SECURITY.md and CODE_OF_CONDUCT.md point there – without it the private
    reporting way does not exist).
