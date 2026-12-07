@@ -290,6 +290,13 @@ echo "ROUND47 done"
 # sentinel terminal outside the folder of fakes is never started
 RUN_R48_TIMEOUT=300 timeout --foreground -k5 400 sh tools/run-r48.sh guard72 > /dev/null 2>&1
 echo "ROUND48 done"
+# round 49 (Korrekturrunde AF, GitHub issues #73–#82): the hand-over to an agent after its audit
+# – fakes only; login74 with the fake login shell of tools/testdata
+for part in guard79 flatpak75 flatpak76 terminal78 home80 bytes81 codex82; do
+    RUN_R49_TIMEOUT=300 timeout --foreground -k5 400 sh tools/run-r49.sh $part > /dev/null 2>&1
+done
+KLADDE_TEST_AGENT_SHELL="$PWD/tools/testdata/agent-login-shell" RUN_R49_TIMEOUT=300 timeout --foreground -k5 400 sh tools/run-r49.sh login74 > /dev/null 2>&1
+echo "ROUND49 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
