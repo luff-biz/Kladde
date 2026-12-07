@@ -50,68 +50,68 @@ msgstr "Einklappen braucht eine Sprache (Ansicht → Sprache); sehr große Datei
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Hier beginnt kein einklappbarer Block"
 
-#: src/actions.rs:518
-#: src/fileio.rs:915
+#: src/actions.rs:528
+#: src/fileio.rs:922
 msgid "Neu laden nicht möglich"
 msgstr "Neu laden nicht möglich"
 
-#: src/actions.rs:518
+#: src/actions.rs:528
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 
-#: src/actions.rs:561
+#: src/actions.rs:571
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 
-#: src/actions.rs:666
+#: src/actions.rs:676
 msgid "Kein weiteres Vorkommen"
 msgstr "Kein weiteres Vorkommen"
 
-#: src/actions.rs:753
+#: src/actions.rs:764
 #: src/document.rs:534
-#: src/editor.rs:552
+#: src/editor.rs:554
 #: src/panels.rs:244
 msgid "Normaler Text"
 msgstr "Normaler Text"
 
-#: src/actions.rs:754
-#: src/editor.rs:538
+#: src/actions.rs:765
+#: src/editor.rs:540
 msgid "Sprache suchen"
 msgstr "Sprache suchen"
 
-#: src/actions.rs:780
+#: src/actions.rs:791
 #: src/acui.rs:87
 #: src/menus.rs:624
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "Sprache"
 
-#: src/actions.rs:812
+#: src/actions.rs:823
 msgid "Dateipfad kopiert"
 msgstr "Dateipfad kopiert"
 
-#: src/actions.rs:814
+#: src/actions.rs:825
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "Dieses Dokument ist noch nicht gespeichert"
 
-#: src/actions.rs:819
+#: src/actions.rs:830
 msgid "Dateien öffnen"
 msgstr "Dateien öffnen"
 
-#: src/actions.rs:838
-#: src/editor.rs:401
+#: src/actions.rs:849
+#: src/editor.rs:403
 msgid "Ordner öffnen"
 msgstr "Ordner öffnen"
 
-#: src/actions.rs:856
-#: src/actions.rs:872
+#: src/actions.rs:867
+#: src/actions.rs:883
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 
-#: src/actions.rs:862
+#: src/actions.rs:873
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
@@ -123,7 +123,7 @@ msgstr "Kein Makro aufgenommen"
 msgid "{n} {what} entfernt"
 msgstr "{n} {what} entfernt"
 
-#: src/actions.rs:498
+#: src/actions.rs:507
 #, rust-format
 msgid "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
 msgstr "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
@@ -135,21 +135,21 @@ msgid_plural "{n} Blöcke wieder eingeblendet"
 msgstr[0] "{n} Block wieder eingeblendet"
 msgstr[1] "{n} Blöcke wieder eingeblendet"
 
-#: src/actions.rs:558
+#: src/actions.rs:568
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
 msgstr[0] "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgstr[1] "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
 
-#: src/actions.rs:639
+#: src/actions.rs:649
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
 msgstr[0] "{n} Stelle mit Stil {style} markiert"
 msgstr[1] "{n} Stellen mit Stil {style} markiert"
 
-#: src/actions.rs:675
+#: src/actions.rs:685
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -377,9 +377,9 @@ msgid "Byte-Position"
 msgstr "Byte-Position"
 
 #: src/actions_extra.rs:242
+#: src/agentui.rs:245
 #: src/dialogs.rs:322
-#: src/editor.rs:1005
-#: src/export.rs:523
+#: src/editor.rs:1007
 msgid "_Abbrechen"
 msgstr "_Abbrechen"
 
@@ -554,6 +554,135 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "{n} Eintrag für „{lang}“ importiert"
 msgstr[1] "{n} Einträge für „{lang}“ importiert"
 
+#: src/agents.rs:230
+msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
+msgstr "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
+
+#: src/agents.rs:232
+msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
+msgstr "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
+
+#: src/agents.rs:225
+#, rust-format
+msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
+msgstr "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
+
+#: src/agents.rs:235
+#, rust-format
+msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
+msgstr "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
+
+#: src/agentui.rs:139
+#: src/agentui.rs:387
+msgid "Eigener Agent-Befehl"
+msgstr "Eigener Agent-Befehl"
+
+#: src/agentui.rs:194
+msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+msgstr "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+
+#: src/agentui.rs:196
+#: src/agentui.rs:385
+msgid "An Agent übergeben"
+msgstr "An Agent übergeben"
+
+#: src/agentui.rs:207
+msgid "Dieser Agent ist nicht mehr da"
+msgstr "Dieser Agent ist nicht mehr da"
+
+#: src/agentui.rs:242
+#: src/agentui.rs:252
+msgid "Änderungen vor der Übergabe speichern?"
+msgstr "Änderungen vor der Übergabe speichern?"
+
+#: src/agentui.rs:246
+msgid "_Speichern und übergeben"
+msgstr "_Speichern und übergeben"
+
+#: src/agentui.rs:250
+msgid "Nicht mehr fragen, immer speichern"
+msgstr "Nicht mehr fragen, immer speichern"
+
+#: src/agentui.rs:281
+msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
+msgstr "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
+
+#: src/agentui.rs:326
+msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
+msgstr "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
+
+#: src/agentui.rs:353
+#: src/runui.rs:889
+msgid "Kein Terminal gefunden"
+msgstr "Kein Terminal gefunden"
+
+#: src/agentui.rs:354
+msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
+msgstr "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
+
+#: src/agentui.rs:360
+msgid "Agent nicht gestartet"
+msgstr "Agent nicht gestartet"
+
+#: src/agentui.rs:374
+msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
+msgstr "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
+
+#: src/agentui.rs:377
+msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
+msgstr "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
+
+#: src/agentui.rs:380
+msgid "Gefunden: keiner."
+msgstr "Gefunden: keiner."
+
+#: src/agentui.rs:386
+msgid "Name des eigenen Agenten"
+msgstr "Name des eigenen Agenten"
+
+#: src/agentui.rs:389
+msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
+msgstr "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
+
+#: src/agentui.rs:391
+msgid "Vor der Übergabe immer speichern"
+msgstr "Vor der Übergabe immer speichern"
+
+#: src/agentui.rs:170
+#, rust-format
+msgid "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+msgstr "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+
+#: src/agentui.rs:172
+#, rust-format
+msgid "An Agent übergeben: {}"
+msgstr "An Agent übergeben: {}"
+
+#: src/agentui.rs:243
+#, rust-format
+msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
+msgstr "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
+
+#: src/agentui.rs:314
+#, rust-format
+msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
+msgstr "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
+
+#: src/agentui.rs:343
+#, rust-format
+msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
+msgstr "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
+
+#: src/agentui.rs:345
+#, rust-format
+msgid "{} startet im Terminal"
+msgstr "{} startet im Terminal"
+
+#: src/agentui.rs:383
+#, rust-format
+msgid "Gefunden: {}"
+msgstr "Gefunden: {}"
+
 #: src/autocomplete.rs:64
 msgid "Keine Autovervollständigungs-Liste von Notepad++ (es fehlt <AutoComplete>)."
 msgstr "Keine Autovervollständigungs-Liste von Notepad++ (es fehlt <AutoComplete>)."
@@ -691,7 +820,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei öffnen und zur Zeile (und Spalte) springen\n  -n<zeile>             zur Zeile springen (z. B. -n120)\n  -c<spalte>            zur Spalte springen (z. B. -c5)\n  -l<sprache>           Sprache der Syntaxhervorhebung (z. B. -lpython)\n  -p<position>          zur Byte-Position springen (z. B. -p1500)\n  -ro                   Dateien schreibgeschützt öffnen\n  -fullReadOnly         alle Dateien dieses Laufs schreibgeschützt (auch später geöffnete)\n  -fullReadOnlySavingForbidden\n                        wie -fullReadOnly, dazu ist Speichern ganz gesperrt\n  -udl=NAME             importierte (benutzerdefinierte) Sprache nach Namen\n  -titleAdd=TEXT        Text an den Fenstertitel anhängen\n  -settingsDir=ORDNER   die ganze Konfiguration in ORDNER (portabel; eigenes\n                        Fenster, die Sitzung des Hauptfensters bleibt unberührt)\n  -r                    Muster in den Dateinamen auch in Unterordnern suchen\n                        (z. B. -r \"src/*.rs\"; ab 50 Dateien mit Rückfrage; höchstens\n                        1000 Dateien, 20 000 Ordner, 5 s; ohne verlinkte Ordner)\n  -monitor              Dateien überwachen (wie „tail -f“)\n  -quickPrint           drucken – ohne Dialog, wenn schon ein Drucker gewählt wurde\n  -notabbar             ohne Tab-Leiste\n  -loadingTime          anzeigen, wie lange das Öffnen gedauert hat\n  --new                 einen neuen leeren Tab öffnen\n  -nosession            letzte Sitzung weder laden noch überschreiben\n  -multiInst            eigenes Kladde++-Fenster statt des laufenden\n  -openSession DATEI    benannte Sitzung laden (Kladde++ oder Notepad++ session.xml);\n                        die automatische Sitzung bleibt unberührt\n  --                    alles Weitere sind Dateinamen\n  --mcp                 MCP-Server über stdin/stdout (verbindet sich mit dem laufenden Editor)\n  --screenshot DATEI    Fenster zeichnen, als PNG speichern und beenden\n  --help                diese Hilfe\n  --version             Version anzeigen\n\nLäuft Kladde++ schon, öffnet es die Dateien dort. Diese Optionen starten dagegen\nein eigenes Fenster und lassen das laufende unverändert: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Außer -settingsDir (ein eigener Ordner) lesen und schreiben\ndiese Fenster weder die Sitzung noch die Notfallkopien, die Zuletzt-Liste oder\ndie Einstellungen des Hauptfensters.\nNutzt schon eine andere Kladde++ denselben Einstellungsordner (auch über eine\nVerknüpfung oder ohne Sitzungsbus), ist dieses Fenster ebenfalls ein weiteres:\nes schreibt dort nichts."
 
 #: src/compare.rs:364
-#: src/editor.rs:433
+#: src/editor.rs:435
 msgid "Kein Ordner"
 msgstr "Kein Ordner"
 
@@ -1262,8 +1391,8 @@ msgid "Randlinie bei Spalte"
 msgstr "Randlinie bei Spalte"
 
 #: src/dialogs.rs:126
-#: src/editor.rs:558
-#: src/editor.rs:571
+#: src/editor.rs:560
+#: src/editor.rs:573
 msgid "Einrückung"
 msgstr "Einrückung"
 
@@ -1299,7 +1428,7 @@ msgid "Allgemein"
 msgstr "Allgemein"
 
 #: src/dialogs.rs:150
-#: src/fileio.rs:1747
+#: src/fileio.rs:1766
 msgid "Sitzung"
 msgstr "Sitzung"
 
@@ -1696,11 +1825,11 @@ msgstr "Das Nullzeichen (\\0) kann nicht gesucht oder eingefügt werden."
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 
-#: src/docreplace.rs:735
+#: src/docreplace.rs:740
 msgid "Abgebrochen – nichts wurde geändert."
 msgstr "Abgebrochen – nichts wurde geändert."
 
-#: src/docreplace.rs:878
+#: src/docreplace.rs:887
 msgid "Interner Fehler beim Ersetzen"
 msgstr "Interner Fehler beim Ersetzen"
 
@@ -1857,181 +1986,181 @@ msgstr "Speichern (Strg+S)"
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "Suchen und Ersetzen (Strg+F)"
 
-#: src/editor.rs:324
+#: src/editor.rs:326
 msgid "Alle Tabs anzeigen"
 msgstr "Alle Tabs anzeigen"
 
-#: src/editor.rs:330
+#: src/editor.rs:332
 #: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "Suchen"
 
-#: src/editor.rs:335
+#: src/editor.rs:337
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "Vorheriger Treffer (Umschalt+F3)"
 
-#: src/editor.rs:340
+#: src/editor.rs:342
 msgid "Nächster Treffer (F3)"
 msgstr "Nächster Treffer (F3)"
 
-#: src/editor.rs:348
+#: src/editor.rs:350
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "Ersetzen anzeigen (Strg+H)"
 
-#: src/editor.rs:353
+#: src/editor.rs:355
 msgid "Suchoptionen"
 msgstr "Suchoptionen"
 
-#: src/editor.rs:358
+#: src/editor.rs:360
 msgid "Suche schließen (Esc)"
 msgstr "Suche schließen (Esc)"
 
-#: src/editor.rs:369
+#: src/editor.rs:371
 msgid "Ersetzen durch"
 msgstr "Ersetzen durch"
 
-#: src/editor.rs:370
+#: src/editor.rs:372
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "Ersetzen"
 
-#: src/editor.rs:371
+#: src/editor.rs:373
 msgid "Alle ersetzen"
 msgstr "Alle ersetzen"
 
-#: src/editor.rs:392
-#: src/editor.rs:460
+#: src/editor.rs:394
+#: src/editor.rs:462
 #: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Ordner"
 
-#: src/editor.rs:413
+#: src/editor.rs:415
 msgid "Versteckte Dateien zeigen"
 msgstr "Versteckte Dateien zeigen"
 
-#: src/editor.rs:417
+#: src/editor.rs:419
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "Ordner zum Arbeitsbereich hinzufügen"
 
-#: src/editor.rs:420
+#: src/editor.rs:422
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "Dateien filtern (z. B. *.rs)"
 
-#: src/editor.rs:434
+#: src/editor.rs:436
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 
-#: src/editor.rs:439
+#: src/editor.rs:441
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:823
 msgid "Ordner öffnen …"
 msgstr "Ordner öffnen …"
 
-#: src/editor.rs:461
+#: src/editor.rs:463
 msgid "Funktionen"
 msgstr "Funktionen"
 
-#: src/editor.rs:519
+#: src/editor.rs:521
 msgid "● Aufnahme"
 msgstr "● Aufnahme"
 
-#: src/editor.rs:522
+#: src/editor.rs:524
 msgid "Umwandeln"
 msgstr "Umwandeln"
 
-#: src/editor.rs:522
+#: src/editor.rs:524
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 
-#: src/editor.rs:528
+#: src/editor.rs:530
 #: src/panels.rs:227
 msgid "EINF"
 msgstr "EINF"
 
-#: src/editor.rs:530
+#: src/editor.rs:532
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "Einfügen/Überschreiben (Einfg)"
 
-#: src/editor.rs:535
+#: src/editor.rs:537
 msgid "Zoom (Strg+Mausrad)"
 msgstr "Zoom (Strg+Mausrad)"
 
-#: src/editor.rs:552
+#: src/editor.rs:554
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "Sprache für die Syntaxhervorhebung"
 
-#: src/editor.rs:554
+#: src/editor.rs:556
 #: src/panels.rs:217
 msgid "Zeichenkodierung"
 msgstr "Zeichenkodierung"
 
-#: src/editor.rs:556
-#: src/editor.rs:570
+#: src/editor.rs:558
+#: src/editor.rs:572
 #: src/menus.rs:761
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "Zeilenende"
 
-#: src/editor.rs:558
+#: src/editor.rs:560
 msgid "Leerzeichen: 4"
 msgstr "Leerzeichen: 4"
 
-#: src/editor.rs:565
+#: src/editor.rs:567
 msgid "Sprache …"
 msgstr "Sprache …"
 
-#: src/editor.rs:566
+#: src/editor.rs:568
 #: src/menus.rs:520
 #: src/menus.rs:630
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "Benutzerdefinierte Sprachen …"
 
-#: src/editor.rs:569
+#: src/editor.rs:571
 #: src/menus.rs:623
 #: src/menus.rs:749
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "Kodierung"
 
-#: src/editor.rs:577
+#: src/editor.rs:579
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "Sprache, Kodierung, Zeilenende, Einrückung"
 
-#: src/editor.rs:607
+#: src/editor.rs:609
 msgid "Menüleiste"
 msgstr "Menüleiste"
 
-#: src/editor.rs:611
+#: src/editor.rs:613
 msgid "KI-Assistent verbunden"
 msgstr "KI-Assistent verbunden"
 
-#: src/editor.rs:612
+#: src/editor.rs:614
 msgid "Trennen"
 msgstr "Trennen"
 
-#: src/editor.rs:643
+#: src/editor.rs:645
 msgid "Alle"
 msgstr "Alle"
 
-#: src/editor.rs:772
+#: src/editor.rs:774
 msgid "Zwischenablage"
 msgstr "Zwischenablage"
 
-#: src/editor.rs:1002
-#: src/fileio.rs:1702
+#: src/editor.rs:1004
+#: src/fileio.rs:1721
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Sitzung konnte nicht gesichert werden"
 
-#: src/editor.rs:1006
+#: src/editor.rs:1008
 msgid "Dokumente _speichern …"
 msgstr "Dokumente _speichern …"
 
-#: src/editor.rs:1003
+#: src/editor.rs:1005
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
@@ -2162,7 +2291,7 @@ msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde 
 msgstr "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde nichts geschrieben."
 
 #: src/fileio.rs:159
-#: src/hexview.rs:1533
+#: src/hexview.rs:1536
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 
@@ -2209,7 +2338,7 @@ msgid "Keine Textdatei?"
 msgstr "Keine Textdatei?"
 
 #: src/fileio.rs:663
-#: src/fileio.rs:839
+#: src/fileio.rs:846
 msgid "Als _Hex öffnen"
 msgstr "Als _Hex öffnen"
 
@@ -2228,215 +2357,215 @@ msgstr "Datei konnte nicht geöffnet werden"
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "Das Dokument wird gerade geladen; bitte einen Moment warten."
 
-#: src/fileio.rs:803
+#: src/fileio.rs:810
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "Die Datei existiert nicht (mehr)."
 
-#: src/fileio.rs:830
+#: src/fileio.rs:837
 #: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "Sehr lange Zeile"
 
-#: src/fileio.rs:840
+#: src/fileio.rs:847
 msgid "_Trotzdem normal öffnen"
 msgstr "_Trotzdem normal öffnen"
 
-#: src/fileio.rs:841
+#: src/fileio.rs:848
 msgid "_Eingeschränkt öffnen"
 msgstr "_Eingeschränkt öffnen"
 
-#: src/fileio.rs:884
+#: src/fileio.rs:891
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 
-#: src/fileio.rs:915
+#: src/fileio.rs:922
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Dieses Dokument wurde noch nie gespeichert."
 
-#: src/fileio.rs:1339
-#: src/fileio.rs:934
+#: src/fileio.rs:1358
+#: src/fileio.rs:946
 msgid "Neu laden fehlgeschlagen"
 msgstr "Neu laden fehlgeschlagen"
 
-#: src/fileio.rs:941
+#: src/fileio.rs:953
 #: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Ungespeicherte Änderungen verwerfen?"
 
-#: src/fileio.rs:1329
-#: src/fileio.rs:946
+#: src/fileio.rs:1348
+#: src/fileio.rs:958
 msgid "_Neu laden"
 msgstr "_Neu laden"
 
-#: src/fileio.rs:989
+#: src/fileio.rs:1001
 msgid "gelöscht oder verschoben"
 msgstr "gelöscht oder verschoben"
 
-#: src/fileio.rs:989
+#: src/fileio.rs:1001
 msgid "geändert"
 msgstr "geändert"
 
-#: src/fileio.rs:1050
+#: src/fileio.rs:1062
 msgid "Speichern nicht möglich"
 msgstr "Speichern nicht möglich"
 
-#: src/fileio.rs:1050
+#: src/fileio.rs:1062
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 
-#: src/fileio.rs:1055
+#: src/fileio.rs:1067
 msgid "Speichern unter"
 msgstr "Speichern unter"
 
-#: src/fileio.rs:1115
+#: src/fileio.rs:1127
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "Datei ist in einem anderen Tab geöffnet"
 
-#: src/fileio.rs:1119
+#: src/fileio.rs:1131
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – mit ungespeicherten Änderungen"
 
-#: src/fileio.rs:1121
-#: src/fileio.rs:1193
-#: src/fileio.rs:1330
-#: src/hexview.rs:1418
+#: src/fileio.rs:1133
+#: src/fileio.rs:1205
+#: src/fileio.rs:1349
+#: src/hexview.rs:1421
 msgid "_Überschreiben"
 msgstr "_Überschreiben"
 
-#: src/fileio.rs:1167
-#: src/fileio.rs:1174
-#: src/fileio.rs:1365
+#: src/fileio.rs:1179
+#: src/fileio.rs:1186
+#: src/fileio.rs:1384
 #: src/tabs.rs:740
 msgid "Nicht gespeichert"
 msgstr "Nicht gespeichert"
 
-#: src/fileio.rs:1188
+#: src/fileio.rs:1200
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Ursprünglichen Inhalt überschreiben?"
 
-#: src/fileio.rs:1218
+#: src/fileio.rs:1234
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Zeichen passen nicht in die Kodierung"
 
-#: src/fileio.rs:1231
-#: src/fileio.rs:1238
+#: src/fileio.rs:1247
+#: src/fileio.rs:1254
 #: src/tools_ui.rs:186
 msgid "_Zur Stelle springen"
 msgstr "_Zur Stelle springen"
 
-#: src/fileio.rs:1232
-#: src/fileio.rs:1239
+#: src/fileio.rs:1248
+#: src/fileio.rs:1255
 msgid "Als _UTF-8 speichern"
 msgstr "Als _UTF-8 speichern"
 
-#: src/fileio.rs:1233
+#: src/fileio.rs:1249
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Mit anderer _Kodierung neu laden"
 
-#: src/fileio.rs:1250
+#: src/fileio.rs:1266
 #: src/tabs.rs:303
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 
-#: src/fileio.rs:1285
+#: src/fileio.rs:1304
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "Datei wurde nicht verlustfrei gelesen"
 
-#: src/fileio.rs:1287
+#: src/fileio.rs:1306
 msgid "_Trotzdem speichern"
 msgstr "_Trotzdem speichern"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1326
 msgid "Speicherort nicht erreichbar"
 msgstr "Speicherort nicht erreichbar"
 
-#: src/fileio.rs:1322
-#: src/hexview.rs:1414
-#: src/hexview.rs:1427
+#: src/fileio.rs:1341
+#: src/hexview.rs:1417
+#: src/hexview.rs:1430
 msgid "Datei wurde außerhalb geändert"
 msgstr "Datei wurde außerhalb geändert"
 
-#: src/fileio.rs:1383
-#: src/fileio.rs:1467
+#: src/fileio.rs:1402
+#: src/fileio.rs:1486
 msgid "Speichern fehlgeschlagen"
 msgstr "Speichern fehlgeschlagen"
 
-#: src/fileio.rs:1400
-#: src/hexview.rs:1547
+#: src/fileio.rs:1419
+#: src/hexview.rs:1550
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Zeitüberschreitung beim Sichern"
 
-#: src/fileio.rs:1405
-#: src/hexview.rs:1435
+#: src/fileio.rs:1424
+#: src/hexview.rs:1438
 msgid "Sicherung nicht möglich"
 msgstr "Sicherung nicht möglich"
 
-#: src/fileio.rs:1407
-#: src/hexview.rs:1436
+#: src/fileio.rs:1426
+#: src/hexview.rs:1439
 msgid "_Ohne Sicherung speichern"
 msgstr "_Ohne Sicherung speichern"
 
-#: src/fileio.rs:1469
+#: src/fileio.rs:1488
 #: src/projects.rs:544
 msgid "_OK"
 msgstr "_OK"
 
-#: src/fileio.rs:1469
+#: src/fileio.rs:1488
 msgid "Speichern _unter …"
 msgstr "Speichern _unter …"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1504
 msgid "Änderungen speichern?"
 msgstr "Änderungen speichern?"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1504
 msgid "Alle Änderungen speichern?"
 msgstr "Alle Änderungen speichern?"
 
-#: src/fileio.rs:1494
+#: src/fileio.rs:1513
 #: src/hexview.rs:1054
-#: src/hexview.rs:1643
+#: src/hexview.rs:1646
 #: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "_Verwerfen"
 
-#: src/fileio.rs:1495
-#: src/hexview.rs:1644
+#: src/fileio.rs:1514
+#: src/hexview.rs:1647
 #: src/macros.rs:400
 #: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "_Speichern"
 
-#: src/fileio.rs:1645
+#: src/fileio.rs:1664
 #: src/updates.rs:311
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "Die Tab-Liste wird gerade verändert"
 
-#: src/fileio.rs:1660
+#: src/fileio.rs:1679
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "Die Tab-Liste war gerade gesperrt"
 
-#: src/fileio.rs:1691
+#: src/fileio.rs:1710
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 
-#: src/fileio.rs:1789
+#: src/fileio.rs:1808
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Ungespeicherte Tabs gerettet"
 
-#: src/fileio.rs:1790
+#: src/fileio.rs:1809
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 
-#: src/fileio.rs:1843
+#: src/fileio.rs:1862
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 
-#: src/fileio.rs:1851
+#: src/fileio.rs:1870
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 
-#: src/fileio.rs:1995
+#: src/fileio.rs:2014
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Kein geschlossener Tab zum Wiederherstellen"
 
@@ -2471,7 +2600,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}“ geladen in {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:519
+#: src/main.rs:524
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} Dateien öffnen?"
@@ -2506,107 +2635,107 @@ msgstr "„{}“ ist schon offen (dieselbe Datei)"
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 
-#: src/fileio.rs:807
+#: src/fileio.rs:814
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "Der Speicherort ist nicht erreichbar: {e}"
 
-#: src/fileio.rs:831
+#: src/fileio.rs:838
 #, rust-format
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 
-#: src/fileio.rs:896
+#: src/fileio.rs:903
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
 msgstr "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
 
-#: src/fileio.rs:942
+#: src/fileio.rs:954
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 
-#: src/fileio.rs:972
+#: src/fileio.rs:984
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 
-#: src/fileio.rs:990
+#: src/fileio.rs:1002
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "Die Datei wurde außerhalb von Kladde++ {what}."
 
-#: src/fileio.rs:1116
+#: src/fileio.rs:1128
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 
-#: src/fileio.rs:1168
+#: src/fileio.rs:1180
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 
-#: src/fileio.rs:1189
+#: src/fileio.rs:1201
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 
-#: src/fileio.rs:1221
+#: src/fileio.rs:1237
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 
-#: src/fileio.rs:1226
+#: src/fileio.rs:1242
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 
-#: src/fileio.rs:1280
+#: src/fileio.rs:1299
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1327
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 
-#: src/fileio.rs:1323
+#: src/fileio.rs:1342
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 
-#: src/fileio.rs:1384
+#: src/fileio.rs:1403
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 
-#: src/fileio.rs:1406
+#: src/fileio.rs:1425
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 
-#: src/fileio.rs:1483
+#: src/fileio.rs:1502
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (Datei gelöscht oder verschoben)"
 
-#: src/fileio.rs:1486
+#: src/fileio.rs:1505
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 
-#: src/fileio.rs:1703
+#: src/fileio.rs:1722
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 
-#: src/fileio.rs:1829
+#: src/fileio.rs:1848
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 
-#: src/fileio.rs:1836
+#: src/fileio.rs:1855
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
@@ -3181,7 +3310,7 @@ msgid " · geändert"
 msgstr " · geändert"
 
 #: src/hexview.rs:1104
-#: src/hexview.rs:1394
+#: src/hexview.rs:1397
 #: src/hexview.rs:699
 #: src/hexview.rs:718
 msgid "Hex-Ansicht"
@@ -3203,10 +3332,10 @@ msgstr "Das Dokument wurde inzwischen geändert – diese Bytes sind veraltet."
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 
-#: src/hexview.rs:1409
-#: src/hexview.rs:1417
-#: src/hexview.rs:1430
-#: src/hexview.rs:1438
+#: src/hexview.rs:1412
+#: src/hexview.rs:1420
+#: src/hexview.rs:1433
+#: src/hexview.rs:1441
 msgid "_Neu einlesen"
 msgstr "_Neu einlesen"
 
@@ -3276,7 +3405,7 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 
 #: src/hexview.rs:1251
-#: src/hexview.rs:1681
+#: src/hexview.rs:1684
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "Das Dokument ist nicht mehr offen"
 
@@ -3288,45 +3417,45 @@ msgstr "Übernehmen wird vorbereitet …"
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 
-#: src/hexview.rs:1330
-#: src/hexview.rs:1714
+#: src/hexview.rs:1333
+#: src/hexview.rs:1717
 msgid "Bytes übernommen"
 msgstr "Bytes übernommen"
 
-#: src/hexview.rs:1406
+#: src/hexview.rs:1409
 msgid "Dokument inzwischen geändert"
 msgstr "Dokument inzwischen geändert"
 
-#: src/hexview.rs:1410
+#: src/hexview.rs:1413
 msgid "_Trotzdem übernehmen"
 msgstr "_Trotzdem übernehmen"
 
-#: src/hexview.rs:1422
+#: src/hexview.rs:1425
 msgid "Datei gibt es nicht mehr"
 msgstr "Datei gibt es nicht mehr"
 
-#: src/hexview.rs:1423
+#: src/hexview.rs:1426
 msgid "Neu _anlegen"
 msgstr "Neu _anlegen"
 
-#: src/hexview.rs:1438
+#: src/hexview.rs:1441
 msgid "Datei wurde ersetzt"
 msgstr "Datei wurde ersetzt"
 
-#: src/hexview.rs:1441
+#: src/hexview.rs:1444
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 
-#: src/hexview.rs:1483
-#: src/hexview.rs:1694
+#: src/hexview.rs:1486
+#: src/hexview.rs:1697
 msgid "Keine Änderungen"
 msgstr "Keine Änderungen"
 
-#: src/hexview.rs:1639
+#: src/hexview.rs:1642
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Änderungen der Hex-Ansicht speichern?"
 
-#: src/hexview.rs:1736
+#: src/hexview.rs:1739
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 
@@ -3356,28 +3485,28 @@ msgstr "Der Text lässt sich in {} nicht als Bytes darstellen: {e:?}"
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1515
+#: src/hexview.rs:1518
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "Gespeichert: {}"
 
-#: src/hexview.rs:1520
+#: src/hexview.rs:1523
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 
-#: src/hexview.rs:1571
+#: src/hexview.rs:1574
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 
-#: src/hexview.rs:1636
+#: src/hexview.rs:1639
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "Geänderte Bytes gehen sonst verloren.\n\n{}"
 
-#: src/hexview.rs:1734
-#: src/hexview.rs:1759
+#: src/hexview.rs:1737
+#: src/hexview.rs:1762
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
@@ -4192,69 +4321,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} Makro importiert – nicht alles übernommen"
 msgstr[1] "{n} Makros importiert – nicht alles übernommen"
 
-#: src/main.rs:238
+#: src/main.rs:243
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 
-#: src/main.rs:521
+#: src/main.rs:526
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Öffnen"
 
-#: src/main.rs:658
+#: src/main.rs:663
 msgid "Einstellungen teilweise ungültig"
 msgstr "Einstellungen teilweise ungültig"
 
-#: src/main.rs:661
+#: src/main.rs:666
 msgid "Einstellungen beschädigt"
 msgstr "Einstellungen beschädigt"
 
-#: src/main.rs:662
+#: src/main.rs:667
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 
-#: src/main.rs:663
+#: src/main.rs:668
 msgid "_Nicht überschreiben"
 msgstr "_Nicht überschreiben"
 
-#: src/main.rs:663
+#: src/main.rs:668
 msgid "Einstellungen neu _speichern"
 msgstr "Einstellungen neu _speichern"
 
-#: src/main.rs:1382
+#: src/main.rs:1387
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1778
+#: src/main.rs:1801
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 
-#: src/main.rs:1780
+#: src/main.rs:1803
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 
-#: src/main.rs:448
+#: src/main.rs:453
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 
-#: src/main.rs:520
+#: src/main.rs:525
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "„-r“ hat {n} passende Dateien gefunden{note}."
 
-#: src/main.rs:530
+#: src/main.rs:535
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "„-r“: Suche gekürzt{note}"
 
-#: src/main.rs:534
+#: src/main.rs:539
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "„-r“: keine passenden Dateien{note}"
 
-#: src/main.rs:676
+#: src/main.rs:681
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
@@ -5670,24 +5799,24 @@ msgstr "Überwachung beendet"
 msgid "Überwachen geht nur mit einer gespeicherten lokalen Datei"
 msgstr "Überwachen geht nur mit einer gespeicherten lokalen Datei"
 
-#: src/monitor.rs:78
+#: src/monitor.rs:84
 msgid "Erst speichern"
 msgstr "Erst speichern"
 
-#: src/monitor.rs:78
+#: src/monitor.rs:84
 msgid "Das Dokument hat ungespeicherte Änderungen. Beim Überwachen wird die Datei neu geladen – bitte erst speichern oder die Änderungen verwerfen."
 msgstr "Das Dokument hat ungespeicherte Änderungen. Beim Überwachen wird die Datei neu geladen – bitte erst speichern oder die Änderungen verwerfen."
 
-#: src/monitor.rs:103
+#: src/monitor.rs:109
 msgid "Überwachen: der Tab ist schreibgeschützt und folgt der Datei"
 msgstr "Überwachen: der Tab ist schreibgeschützt und folgt der Datei"
 
-#: src/monitor.rs:304
-#: src/monitor.rs:376
+#: src/monitor.rs:310
+#: src/monitor.rs:383
 msgid "Überwachen beendet"
 msgstr "Überwachen beendet"
 
-#: src/monitor.rs:345
+#: src/monitor.rs:351
 msgid "Die überwachte Datei enthält Nullbytes oder nicht lesbare Zeichen (angezeigt als �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Die überwachte Datei enthält Nullbytes oder nicht lesbare Zeichen (angezeigt als �). Speichern würde die Datei verändern – erst nach Rückfrage."
 
@@ -5696,12 +5825,12 @@ msgstr "Die überwachte Datei enthält Nullbytes oder nicht lesbare Zeichen (ang
 msgid "Die Datei ist größer als {} MB geworden ({} MB) – Überwachen beendet."
 msgstr "Die Datei ist größer als {} MB geworden ({} MB) – Überwachen beendet."
 
-#: src/monitor.rs:167
+#: src/monitor.rs:173
 #, rust-format
 msgid "{e} – Überwachen beendet."
 msgstr "{e} – Überwachen beendet."
 
-#: src/monitor.rs:308
+#: src/monitor.rs:314
 #, rust-format
 msgid "Überwachen: Datei nicht lesbar ({e})"
 msgstr "Überwachen: Datei nicht lesbar ({e})"
@@ -5938,11 +6067,11 @@ msgstr "Keine zuletzt geöffneten Dateien"
 msgid "Liste leeren"
 msgstr "Liste leeren"
 
-#: src/panels.rs:924
+#: src/panels.rs:941
 msgid "Umwandeln fehlgeschlagen"
 msgstr "Umwandeln fehlgeschlagen"
 
-#: src/panels.rs:977
+#: src/panels.rs:994
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Für „In Auswahl“ zuerst Text markieren"
 
@@ -6021,7 +6150,7 @@ msgstr "Mehr als {} Treffer"
 msgid "{pos} von {count}"
 msgstr "{pos} von {count}"
 
-#: src/panels.rs:898
+#: src/panels.rs:914
 #, rust-format
 msgid "Zeilenenden in „{}“ werden umgewandelt …"
 msgstr "Zeilenenden in „{}“ werden umgewandelt …"
@@ -6776,11 +6905,11 @@ msgid_plural "{} Dateien zurückgesetzt"
 msgstr[0] "{} Datei zurückgesetzt"
 msgstr[1] "{} Dateien zurückgesetzt"
 
-#: src/runner.rs:255
+#: src/runner.rs:261
 msgid "Aus Sicherheitsgründen – Kladde++ ist über MCP auch für KI-Assistenten erreichbar – darf Kladde++ ab Werk keine Programme außerhalb der Sandbox starten. Wer „Ausführen“ nutzen will, gibt das Recht einmal selbst frei, auf eigenes Risiko:"
 msgstr "Aus Sicherheitsgründen – Kladde++ ist über MCP auch für KI-Assistenten erreichbar – darf Kladde++ ab Werk keine Programme außerhalb der Sandbox starten. Wer „Ausführen“ nutzen will, gibt das Recht einmal selbst frei, auf eigenes Risiko:"
 
-#: src/runner.rs:258
+#: src/runner.rs:264
 msgid "Nach dem Freigeben oder Zurücknehmen muss Kladde++ neu gestartet werden."
 msgstr "Nach dem Freigeben oder Zurücknehmen muss Kladde++ neu gestartet werden."
 
@@ -6938,10 +7067,6 @@ msgid "Terminal nicht möglich"
 msgstr "Terminal nicht möglich"
 
 #: src/runui.rs:889
-msgid "Kein Terminal gefunden"
-msgstr "Kein Terminal gefunden"
-
-#: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 
@@ -6981,39 +7106,39 @@ msgstr "Menü Ausführen, F5, gespeicherte Befehle, Im Terminal öffnen"
 msgid "Erst das Recht unten freigeben und Kladde++ neu starten"
 msgstr "Erst das Recht unten freigeben und Kladde++ neu starten"
 
-#: src/runui.rs:985
+#: src/runui.rs:986
 msgid "Recht für Programme außerhalb der Sandbox"
 msgstr "Recht für Programme außerhalb der Sandbox"
 
-#: src/runui.rs:987
+#: src/runui.rs:988
 msgid "Das Recht ist freigegeben"
 msgstr "Das Recht ist freigegeben"
 
-#: src/runui.rs:987
+#: src/runui.rs:988
 msgid "Das Recht ist nicht freigegeben"
 msgstr "Das Recht ist nicht freigegeben"
 
-#: src/runui.rs:992
+#: src/runui.rs:993
 msgid "Freigeben (im Terminal ausführen)"
 msgstr "Freigeben (im Terminal ausführen)"
 
-#: src/runui.rs:993
+#: src/runui.rs:994
 msgid "Zurücknehmen"
 msgstr "Zurücknehmen"
 
-#: src/runui.rs:1009
+#: src/runui.rs:1010
 msgid "Ein Befehl läuft noch"
 msgstr "Ein Befehl läuft noch"
 
-#: src/runui.rs:1010
+#: src/runui.rs:1011
 msgid "Beim Beenden wird er gestoppt (mit allen Programmen, die er gestartet hat)."
 msgstr "Beim Beenden wird er gestoppt (mit allen Programmen, die er gestartet hat)."
 
-#: src/runui.rs:1011
+#: src/runui.rs:1012
 msgid "_Stoppen und beenden"
 msgstr "_Stoppen und beenden"
 
-#: src/runui.rs:1048
+#: src/runui.rs:1049
 msgid "wird gestoppt …"
 msgstr "wird gestoppt …"
 
@@ -7182,65 +7307,65 @@ msgstr "Ersetzung ungültig: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (ab Zeile {line})"
 
-#: src/settings.rs:312
+#: src/settings.rs:321
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 
-#: src/settings.rs:759
+#: src/settings.rs:768
 msgid "Einstellungen nicht gespeichert"
 msgstr "Einstellungen nicht gespeichert"
 
-#: src/settings.rs:546
+#: src/settings.rs:555
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 
-#: src/settings.rs:637
+#: src/settings.rs:646
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " Die ursprüngliche Datei liegt in „{}“."
 
-#: src/settings.rs:640
+#: src/settings.rs:649
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 
-#: src/settings.rs:650
+#: src/settings.rs:659
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " Eine Kopie liegt in „{}“."
 
-#: src/settings.rs:654
+#: src/settings.rs:663
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 
-#: src/settings.rs:658
+#: src/settings.rs:667
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 
-#: src/settings.rs:842
+#: src/settings.rs:851
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 
-#: src/settings.rs:848
+#: src/settings.rs:857
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " Sie wurde als „{}“ aufgehoben."
 
-#: src/settings.rs:853
+#: src/settings.rs:862
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 
-#: src/settings.rs:857
+#: src/settings.rs:866
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 
-#: src/settings.rs:601
+#: src/settings.rs:610
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7771,7 +7896,7 @@ msgstr "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel 
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 
-#: src/splitview.rs:385
+#: src/splitview.rs:393
 msgid "Die andere Ansicht ist leer"
 msgstr "Die andere Ansicht ist leer"
 
@@ -9280,7 +9405,7 @@ msgstr "Kladde++ wird aktualisiert … {} %"
 msgid "Aktualisierung fehlgeschlagen: {}"
 msgstr "Aktualisierung fehlgeschlagen: {}"
 
-#: src/views.rs:231
+#: src/views.rs:252
 #, rust-format
 msgid "Zweite Ansicht – {}"
 msgstr "Zweite Ansicht – {}"

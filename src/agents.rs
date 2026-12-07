@@ -1,0 +1,533 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Issue #71: hand the current file to a local coding agent (no GTK here – the
+//! window part is agentui.rs).
+//!
+//! * Which agents are known and how each one is started: one call per agent,
+//!   taken from its own `--help` (claude 2.1, codex-cli 0.166, opencode 1.19,
+//!   qwen 0.18, codewhale 0.10). Agents whose help could not be read here
+//!   (Gemini CLI, Aider, Goose, Crush) start without arguments; the prompt goes to
+//!   the clipboard. Never an option that skips the agent's own confirmations.
+//! * Where they are: the PATH of the session, the PATH of the login shell (asked
+//!   once, with a time limit) and the usual install folders – a program started
+//!   from the GNOME menu does not see PATH entries made in ~/.bashrc.
+//! * How they run: in a terminal (xdg-terminal-exec, Ptyxis, GNOME Console, GNOME
+//!   Terminal, Konsole, xterm – the first one there), in the project folder of the
+//!   file. Every path and argument is one argv entry – never part of shell code.
+
+use std::io::Read;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::time::{Duration, Instant};
+
+/// How an agent takes the first prompt.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Style {
+    /// `claude <prompt>` – an interactive session; `--mcp-config <json>` adds
+    /// MCP servers for this session only ("Load MCP servers from JSON files or
+    /// strings")
+    Claude,
+    /// `codex <prompt>` – "Optional user prompt to start the session"
+    Codex,
+    /// `opencode <project> --prompt <prompt>` – "start opencode tui", "path to
+    /// start opencode in"
+    OpenCode,
+    /// `qwen -i <prompt>` – the positional prompt is one-shot; "-i: Execute the
+    /// provided prompt and continue in interactive mode"; `--mcp-config` takes
+    /// "inline JSON with {"mcpServers": {...}}"
+    Qwen,
+    /// `codewhale <prompt>` – the interactive default (`exec` is the
+    /// non-interactive one)
+    Codewhale,
+    /// started without arguments (its help was not read on the development
+    /// machine: no guessed options)
+    Plain,
+}
+
+pub struct Agent {
+    pub id: &'static str,
+    pub name: &'static str,
+    /// program names, first match wins
+    pub programs: &'static [&'static str],
+    pub style: Style,
+}
+
+pub const AGENTS: &[Agent] = &[
+    Agent { id: "claude", name: "Claude Code", programs: &["claude"], style: Style::Claude },
+    Agent { id: "codex", name: "Codex", programs: &["codex"], style: Style::Codex },
+    Agent { id: "opencode", name: "OpenCode", programs: &["opencode"], style: Style::OpenCode },
+    Agent { id: "qwen", name: "Qwen Code", programs: &["qwen"], style: Style::Qwen },
+    Agent { id: "codewhale", name: "Codewhale", programs: &["codewhale"], style: Style::Codewhale },
+    Agent { id: "gemini", name: "Gemini CLI", programs: &["gemini"], style: Style::Plain },
+    Agent { id: "aider", name: "Aider", programs: &["aider"], style: Style::Plain },
+    Agent { id: "goose", name: "Goose", programs: &["goose"], style: Style::Plain },
+    Agent { id: "crush", name: "Crush", programs: &["crush"], style: Style::Plain },
+];
+
+/// Options that skip an agent's own confirmations – never in a call Kladde++
+/// makes (checked by a unit test).
+#[cfg(test)]
+pub const NEVER: &[&str] = &[
+    "--dangerously-skip-permissions",
+    "--allow-dangerously-skip-permissions",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "--yolo",
+    "-y",
+    "--full-auto",
+    "--auto",
+    "--approve-for-me",
+    "--trust",
+];
+
+// ---------------------------------------------------------------- finding them
+
+/// The usual install folders (relative ones are in the home folder).
+pub const EXTRA_DIRS: &[&str] = &[
+    ".local/bin",
+    "bin",
+    ".npm-global/bin",
+    ".opencode/bin",
+    ".bun/bin",
+    ".cargo/bin",
+    ".deno/bin",
+    ".claude/local",
+    ".volta/bin",
+    ".local/share/pnpm",
+    ".yarn/bin",
+    "/usr/local/bin",
+    "/usr/bin",
+];
+
+/// Where to look, in order and without doubles: the session's PATH, the login
+/// shell's PATH, the usual folders.
+pub fn search_dirs(home: &Path, session_path: &str, login_path: Option<&str>) -> Vec<PathBuf> {
+    let mut out: Vec<PathBuf> = Vec::new();
+    let mut add = |p: PathBuf| {
+        if p.is_absolute() && !out.contains(&p) {
+            out.push(p);
+        }
+    };
+    for part in session_path.split(':').chain(login_path.unwrap_or("").split(':')) {
+        if !part.is_empty() {
+            add(PathBuf::from(part));
+        }
+    }
+    for d in EXTRA_DIRS {
+        add(if d.starts_with('/') { PathBuf::from(d) } else { home.join(d) });
+    }
+    out
+}
+
+fn is_program(p: &Path) -> bool {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::metadata(p).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+}
+
+/// The known agents found in `dirs`, in the order of AGENTS, with their program.
+pub fn find(dirs: &[PathBuf]) -> Vec<(&'static Agent, PathBuf)> {
+    let mut out = Vec::new();
+    for a in AGENTS {
+        let hit = a.programs.iter().find_map(|prog| dirs.iter().map(|d| d.join(prog)).find(|p| is_program(p)));
+        if let Some(p) = hit {
+            out.push((a, p));
+        }
+    }
+    out
+}
+
+const PATH_MARK: &str = "__KLADDE_PATH__";
+
+/// The PATH of the person's login shell (`$SHELL -lic`, stdin empty, its own
+/// process group, ended after `limit`). None: no answer in time.
+pub fn login_shell_path(shell: &Path, limit: Duration) -> Option<String> {
+    use std::os::unix::process::CommandExt;
+    let fish = shell.file_name().is_some_and(|n| n == "fish");
+    let print = if fish { format!("printf '\\n{PATH_MARK}%s\\n' (string join : $PATH)") } else { format!("printf '\\n{PATH_MARK}%s\\n' \"$PATH\"") };
+    let mut child = Command::new(shell)
+        .args(["-l", "-i", "-c", &print])
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .process_group(0)
+        .spawn()
+        .ok()?;
+    let mut stdout = child.stdout.take()?;
+    let reader = std::thread::spawn(move || {
+        let mut s = Vec::new();
+        let _ = stdout.by_ref().take(1 << 20).read_to_end(&mut s);
+        s
+    });
+    let start = Instant::now();
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) if start.elapsed() < limit => std::thread::sleep(Duration::from_millis(20)),
+            _ => {
+                // the whole group: an rc file may have started more
+                // SAFETY: kill with a negative pid signals the child's own group
+                unsafe { libc::kill(-(child.id() as i32), libc::SIGKILL) };
+                let _ = child.wait();
+                return None;
+            }
+        }
+    }
+    let out = String::from_utf8_lossy(&reader.join().ok()?).to_string();
+    out.lines().rev().find_map(|l| l.strip_prefix(PATH_MARK)).map(|p| p.trim().to_string()).filter(|p| !p.is_empty())
+}
+
+// ---------------------------------------------------------------- the call
+
+/// The project folder of a file: the nearest folder above it with `.git`, else
+/// the file's own folder.
+pub fn project_dir(file: &Path) -> PathBuf {
+    let start = file.parent().unwrap_or(Path::new("/"));
+    let mut d = Some(start);
+    while let Some(x) = d {
+        if x.join(".git").exists() {
+            return x.to_path_buf();
+        }
+        d = x.parent();
+    }
+    start.to_path_buf()
+}
+
+/// `file` relative to `dir` (itself when it is not inside).
+pub fn relative(file: &Path, dir: &Path) -> String {
+    file.strip_prefix(dir).map(|p| p.display().to_string()).unwrap_or_else(|_| file.display().to_string())
+}
+
+/// What the agent learns about Kladde++'s MCP server.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Mcp {
+    /// `{"mcpServers":{"kladde":{"command":…,"args":[…]}}}`
+    pub config_json: String,
+    /// the same as one command line (for the prompt)
+    pub command_line: String,
+    /// the person allows editing (not only reading)
+    pub can_edit: bool,
+}
+
+impl Mcp {
+    pub fn new(command: &str, args: &[String], can_edit: bool) -> Mcp {
+        let config_json = serde_json::json!({ "mcpServers": { "kladde": { "command": command, "args": args } } }).to_string();
+        let command_line = std::iter::once(command.to_string()).chain(args.iter().cloned()).map(|a| quote(&a)).collect::<Vec<_>>().join(" ");
+        Mcp { config_json, command_line, can_edit }
+    }
+}
+
+/// Whether the agent takes MCP servers for one session from the command line.
+pub fn session_mcp(style: Style) -> bool {
+    matches!(style, Style::Claude | Style::Qwen)
+}
+
+/// The first prompt: one line, starting with "Kladde++:" (never an option or a
+/// subcommand name of the agent).
+pub fn prompt(rel: &str, style: Style, mcp: Option<&Mcp>) -> String {
+    let mut p = format!("Kladde++: {}", crate::tr!("Lies die Datei „{}“ und warte dann auf meine Anweisungen.", rel));
+    if let Some(m) = mcp {
+        p.push(' ');
+        if session_mcp(style) {
+            p.push_str(if m.can_edit {
+                crate::i18n::t("Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen.")
+            } else {
+                crate::i18n::t("Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen.")
+            });
+        } else {
+            p.push_str(&crate::tr!(
+                "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein.",
+                m.command_line
+            ));
+        }
+    }
+    p.replace(['\n', '\r'], " ")
+}
+
+/// The agent's argv (program first) for `file` in project folder `dir`.
+pub fn argv(style: Style, program: &str, dir: &Path, prompt: &str, mcp: Option<&Mcp>) -> Vec<String> {
+    let p = prompt.to_string();
+    let mut v = vec![program.to_string()];
+    match style {
+        // the prompt first: --mcp-config takes several values
+        Style::Claude => {
+            v.push(p);
+            if let Some(m) = mcp {
+                v.extend(["--mcp-config".to_string(), m.config_json.clone()]);
+            }
+        }
+        Style::Codex | Style::Codewhale => v.push(p),
+        // the folder is absolute: never read as an option
+        Style::OpenCode => v.extend([dir.display().to_string(), "--prompt".to_string(), p]),
+        Style::Qwen => {
+            v.extend(["-i".to_string(), p]);
+            if let Some(m) = mcp {
+                v.extend(["--mcp-config".to_string(), m.config_json.clone()]);
+            }
+        }
+        Style::Plain => {}
+    }
+    v
+}
+
+/// The variables of the own agent command: those of "Ausführen" and
+/// $(PROJECT_DIRECTORY).
+pub const CUSTOM_VARS: [&str; 9] =
+    ["FULL_CURRENT_PATH", "CURRENT_DIRECTORY", "FILE_NAME", "NAME_PART", "EXT_PART", "CURRENT_WORD", "CURRENT_LINE", "CURRENT_COLUMN", "PROJECT_DIRECTORY"];
+
+/// The own agent command as argv: `sh -c <script> kladde-agent <values…>` – the
+/// placeholders become shell variables set from the arguments (never shell code
+/// made of a file name).
+pub fn custom_argv(command: &str, value: impl Fn(&str) -> String) -> Vec<String> {
+    let (script, env) = crate::runner::expand_vars(command, &CUSTOM_VARS, value);
+    let mut head = String::new();
+    for (i, (k, _)) in env.iter().enumerate() {
+        head.push_str(&format!("{k}=${}\n", i + 1));
+    }
+    let mut v = vec!["sh".to_string(), "-c".to_string(), format!("{head}{script}"), "kladde-agent".to_string()];
+    v.extend(env.into_iter().map(|(_, val)| val));
+    v
+}
+
+/// One argument for a POSIX shell (also fish): in single quotes. (Quotes do not
+/// stop a program from reading "-x" as an option – the calls never put a file
+/// name first: folders are absolute, the file is inside the prompt.)
+pub fn quote(s: &str) -> String {
+    if !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric() || b"/._-+=:,@%".contains(&b)) {
+        return s.to_string();
+    }
+    format!("'{}'", s.replace('\'', "'\\''"))
+}
+
+/// The command line to paste into a terminal (Flatpak): `cd <dir> && <argv>`.
+pub fn command_line(dir: &Path, argv: &[String]) -> String {
+    let cmd = argv.iter().map(|a| quote(a)).collect::<Vec<_>>().join(" ");
+    format!("cd {} && {cmd}", quote(&dir.display().to_string()))
+}
+
+// ---------------------------------------------------------------- the terminal
+
+/// Picks the first terminal there and runs `$inner` in it: argv `kladde-terminal
+/// INNER MESSAGE DIR PROGRAM ARGS…` – every value stays one argument. Ptyxis:
+/// "ptyxis [OPTION …] [-- BEFEHL ARGUMENTE]" (its --help); the others as their
+/// manuals give it. Exit 127: none found.
+pub const TERMINAL_SCRIPT: &str = r#"inner=$1; shift
+for t in xdg-terminal-exec ptyxis kgx gnome-terminal konsole xterm; do
+    command -v "$t" >/dev/null 2>&1 || continue
+    case $t in
+        xdg-terminal-exec) exec xdg-terminal-exec sh -c "$inner" kladde-agent "$@" ;;
+        ptyxis) exec ptyxis --new-window -- sh -c "$inner" kladde-agent "$@" ;;
+        kgx) exec kgx -- sh -c "$inner" kladde-agent "$@" ;;
+        gnome-terminal) exec gnome-terminal -- sh -c "$inner" kladde-agent "$@" ;;
+        konsole) exec konsole -e sh -c "$inner" kladde-agent "$@" ;;
+        xterm) exec xterm -e sh -c "$inner" kladde-agent "$@" ;;
+    esac
+done
+exit 127"#;
+
+/// Inside the terminal: into the folder, the program; when it fails the window
+/// stays open with the message until Enter.
+pub const INNER_SCRIPT: &str = r#"msg=$1; cd -- "$2" || { printf '%s\n' "$msg"; read -r _; exit 1; }
+shift 2
+"$@"
+s=$?
+if [ "$s" -ne 0 ]; then printf '\n%s (%s)\n' "$msg" "$s"; read -r _; fi
+exit "$s""#;
+
+/// argv of the process Kladde++ starts (`sh -c TERMINAL_SCRIPT …`).
+pub fn terminal_argv(dir: &Path, agent: &[String], message: &str) -> Vec<String> {
+    let mut v = vec!["sh".into(), "-c".into(), TERMINAL_SCRIPT.into(), "kladde-terminal".into(), INNER_SCRIPT.into(), message.into(), dir.display().to_string()];
+    v.extend(agent.iter().cloned());
+    v
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    fn tmp(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("kladde-agents-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    fn fake(dir: &Path, name: &str) {
+        std::fs::create_dir_all(dir).unwrap();
+        let p = dir.join(name);
+        std::fs::write(&p, "#!/bin/sh\nexit 0\n").unwrap();
+        std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+    }
+
+    #[test]
+    fn finds_agents_in_path_extra_folders_and_login_path() {
+        let home = tmp("find");
+        fake(&home.join("p1"), "codex");
+        fake(&home.join(".npm-global/bin"), "qwen");
+        fake(&home.join(".opencode/bin"), "opencode");
+        fake(&home.join("login"), "claude");
+        // not executable: not an agent
+        std::fs::write(home.join("p1/aider"), "x").unwrap();
+        let path = home.join("p1").display().to_string();
+        let without_login = find(&search_dirs(&home, &path, None)).iter().map(|(a, _)| a.id).filter(|id| *id != "claude" && *id != "codewhale").collect::<Vec<_>>();
+        assert_eq!(without_login, vec!["codex", "opencode", "qwen"]);
+        let login = home.join("login").display().to_string();
+        let dirs = search_dirs(&home, &path, Some(&login));
+        let found = find(&dirs);
+        let claude = found.iter().find(|(a, _)| a.id == "claude").unwrap();
+        // the login shell's PATH comes before /usr/bin
+        assert_eq!(claude.1, home.join("login/claude"));
+        assert!(!found.iter().any(|(a, _)| a.id == "aider"));
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn search_dirs_in_order_without_doubles() {
+        let home = PathBuf::from("/home/x");
+        let d = search_dirs(&home, "/a:/b::relative:/a", Some("/c:/b"));
+        assert_eq!(&d[..3], &[PathBuf::from("/a"), PathBuf::from("/b"), PathBuf::from("/c")]);
+        assert!(d.contains(&home.join(".npm-global/bin")) && d.contains(&home.join(".opencode/bin")) && d.contains(&PathBuf::from("/usr/local/bin")));
+        assert_eq!(d.iter().filter(|p| **p == PathBuf::from("/usr/bin")).count(), 1);
+    }
+
+    #[test]
+    fn login_shell_path_from_a_fake_shell_and_its_time_limit() {
+        let d = tmp("shell");
+        let sh = d.join("fakesh");
+        // prints noise like an rc file, then runs the command like `sh -c`
+        std::fs::write(&sh, "#!/bin/sh\necho 'Willkommen'\nPATH=/opt/agents/bin:/usr/bin\nshift 3\nexec /bin/sh -c \"$1\"\n").unwrap();
+        std::fs::set_permissions(&sh, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert_eq!(login_shell_path(&sh, Duration::from_secs(5)).as_deref(), Some("/opt/agents/bin:/usr/bin"));
+        let slow = d.join("slowsh");
+        std::fs::write(&slow, "#!/bin/sh\nsleep 30\n").unwrap();
+        std::fs::set_permissions(&slow, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let t = Instant::now();
+        assert_eq!(login_shell_path(&slow, Duration::from_millis(300)), None);
+        assert!(t.elapsed() < Duration::from_secs(5));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn project_dir_is_the_git_root_or_the_folder() {
+        let d = tmp("proj");
+        std::fs::create_dir_all(d.join("repo/.git")).unwrap();
+        std::fs::create_dir_all(d.join("repo/src/deep")).unwrap();
+        std::fs::create_dir_all(d.join("plain")).unwrap();
+        assert_eq!(project_dir(&d.join("repo/src/deep/a.rs")), d.join("repo"));
+        assert_eq!(relative(&d.join("repo/src/deep/a.rs"), &d.join("repo")), "src/deep/a.rs");
+        // a worktree or submodule: .git is a file
+        std::fs::create_dir_all(d.join("wt/x")).unwrap();
+        std::fs::write(d.join("wt/.git"), "gitdir: ../repo/.git").unwrap();
+        assert_eq!(project_dir(&d.join("wt/x/b.txt")), d.join("wt"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn calls_per_agent() {
+        let dir = Path::new("/home/u/My Project");
+        let m = Mcp::new("/usr/bin/kladde", &["--mcp".to_string()], true);
+        let p = "Kladde++: x";
+        assert_eq!(argv(Style::Claude, "/bin/claude", dir, p, None), ["/bin/claude", p]);
+        assert_eq!(argv(Style::Claude, "/bin/claude", dir, p, Some(&m)), ["/bin/claude", p, "--mcp-config", m.config_json.as_str()]);
+        assert_eq!(argv(Style::Codex, "codex", dir, p, Some(&m)), ["codex", p]);
+        assert_eq!(argv(Style::OpenCode, "opencode", dir, p, None), ["opencode", "/home/u/My Project", "--prompt", p]);
+        assert_eq!(argv(Style::Qwen, "qwen", dir, p, Some(&m)), ["qwen", "-i", p, "--mcp-config", m.config_json.as_str()]);
+        assert_eq!(argv(Style::Codewhale, "codewhale", dir, p, None), ["codewhale", p]);
+        assert_eq!(argv(Style::Plain, "aider", dir, p, Some(&m)), ["aider"]);
+        assert_eq!(m.config_json, r#"{"mcpServers":{"kladde":{"args":["--mcp"],"command":"/usr/bin/kladde"}}}"#);
+        // never an option that skips the agent's confirmations
+        for a in AGENTS {
+            for mcp in [None, Some(&m)] {
+                let v = argv(a.style, a.programs[0], dir, &prompt("a.txt", a.style, mcp), mcp);
+                assert!(!v.iter().any(|x| NEVER.contains(&x.as_str())), "{} {v:?}", a.id);
+            }
+        }
+    }
+
+    #[test]
+    fn the_prompt_is_one_line_and_starts_safely() {
+        let m = Mcp::new("kladde", &["--mcp".to_string()], true);
+        for style in [Style::Claude, Style::Codex, Style::Qwen] {
+            let p = prompt("src/neu\nzeile.rs", style, Some(&m));
+            assert!(p.starts_with("Kladde++: ") && !p.contains('\n'), "{p}");
+            assert!(p.contains("src/neu zeile.rs"));
+        }
+        assert!(prompt("a", Style::Codex, Some(&m)).contains("kladde --mcp"));
+        assert!(!prompt("a", Style::Claude, Some(&m)).contains("kladde --mcp"));
+        assert!(!prompt("a", Style::Claude, None).contains("MCP"));
+    }
+
+    #[test]
+    fn quoting_cases() {
+        for s in ["a b", "it's", "$(rm -rf ~)", "`x`", "zwei\nZeilen", "-n", "", "ä ö", "a\"b", "*?[x]", "x;y|z&"] {
+            let q = quote(s);
+            let out = Command::new("sh").args(["-c", &format!("printf '%s' {q}")]).output().unwrap();
+            assert_eq!(String::from_utf8_lossy(&out.stdout), s, "{s:?} -> {q}");
+        }
+        assert_eq!(quote("/usr/bin/claude"), "/usr/bin/claude");
+        assert_eq!(quote("--mcp"), "--mcp");
+        assert_eq!(command_line(Path::new("/a b/c'd"), &["claude".into(), "Kladde++: x".into()]), r#"cd '/a b/c'\''d' && claude 'Kladde++: x'"#);
+    }
+
+    #[test]
+    fn custom_command_values_are_arguments_not_code() {
+        let v = custom_argv("mytool --file $(FULL_CURRENT_PATH) --root $(PROJECT_DIRECTORY)", |n| match n {
+            "FULL_CURRENT_PATH" => "/p/a b;$(touch x).txt".into(),
+            "PROJECT_DIRECTORY" => "/p".into(),
+            _ => String::new(),
+        });
+        assert_eq!(&v[..2], ["sh", "-c"]);
+        assert!(!v[2].contains("touch"), "{}", v[2]);
+        assert_eq!(&v[4..], ["/p/a b;$(touch x).txt", "/p"]);
+        // run with a fake tool: the values arrive as they are
+        let d = tmp("custom");
+        let tool = d.join("mytool");
+        std::fs::write(&tool, "#!/bin/sh\nfor a in \"$@\"; do printf '[%s]' \"$a\"; done\n").unwrap();
+        std::fs::set_permissions(&tool, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let out = Command::new(&v[0]).args(&v[1..]).env("PATH", format!("{}:/usr/bin:/bin", d.display())).current_dir(&d).output().unwrap();
+        assert_eq!(String::from_utf8_lossy(&out.stdout), "[--file][/p/a b;$(touch x).txt][--root][/p]");
+        assert!(!d.join("x").exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn the_terminal_script_picks_in_order_and_keeps_arguments() {
+        let d = tmp("term");
+        let log = d.join("log");
+        // a fake terminal that runs its command (like a real one would, without a window)
+        let term = |name: &str| {
+            let p = d.join(name);
+            let skip = match name {
+                "ptyxis" => 2,
+                "konsole" | "xterm" => 1,
+                "kgx" | "gnome-terminal" => 1,
+                _ => 0,
+            };
+            std::fs::write(&p, format!("#!/bin/sh\necho {name} >> '{}'\nshift {skip}\nexec \"$@\"\n", log.display())).unwrap();
+            std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+        };
+        let agent = d.join("agent");
+        std::fs::write(&agent, format!("#!/bin/sh\npwd >> '{}'\nfor a in \"$@\"; do printf '[%s]\\n' \"$a\" >> '{}'; done\n", log.display(), log.display())).unwrap();
+        std::fs::set_permissions(&agent, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let work = d.join("my dir");
+        std::fs::create_dir_all(&work).unwrap();
+        let run = |path: &str| {
+            let _ = std::fs::remove_file(&log);
+            let v = terminal_argv(&work, &[agent.display().to_string(), "a 'b' $c".into(), "-x".into()], "Fehler");
+            assert_eq!(v[0], "sh");
+            let st = Command::new("/bin/sh").args(&v[1..]).env("PATH", path).stdin(Stdio::null()).status().unwrap();
+            (st.code(), std::fs::read_to_string(&log).unwrap_or_default())
+        };
+        let only = d.join("only");
+        std::fs::create_dir_all(&only).unwrap();
+        for t in ["ptyxis", "xterm"] {
+            term(t);
+        }
+        // ptyxis before xterm
+        let (code, l) = run(&format!("{}:/usr/bin:/bin", d.display()));
+        assert_eq!(code, Some(0));
+        assert_eq!(l, format!("ptyxis\n{}\n[a 'b' $c]\n[-x]\n", work.display()));
+        // none: 127
+        let (code, _) = run(&format!("{}:/usr/bin:/bin", only.display()).replace("/usr/bin:/bin", "/nonexistent"));
+        assert_ne!(code, Some(0));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

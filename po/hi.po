@@ -51,68 +51,68 @@ msgstr "संक्षिप्त करने के लिए भाषा �
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "यहाँ कोई संक्षिप्त करने योग्य ब्लॉक शुरू नहीं होता"
 
-#: src/actions.rs:518
-#: src/fileio.rs:915
+#: src/actions.rs:528
+#: src/fileio.rs:922
 msgid "Neu laden nicht möglich"
 msgstr "फिर से लोड करना संभव नहीं"
 
-#: src/actions.rs:518
+#: src/actions.rs:528
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "केवल सहेजी गई फ़ाइलें ही दूसरी एन्कोडिंग के साथ फिर से लोड की जा सकती हैं।"
 
-#: src/actions.rs:561
+#: src/actions.rs:571
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "मैक्रो रिकॉर्ड हो रहा है – Ctrl+Shift+R से रोकें"
 
-#: src/actions.rs:666
+#: src/actions.rs:676
 msgid "Kein weiteres Vorkommen"
 msgstr "कोई और मिलान नहीं"
 
-#: src/actions.rs:753
+#: src/actions.rs:764
 #: src/document.rs:534
-#: src/editor.rs:552
+#: src/editor.rs:554
 #: src/panels.rs:244
 msgid "Normaler Text"
 msgstr "सादा पाठ"
 
-#: src/actions.rs:754
-#: src/editor.rs:538
+#: src/actions.rs:765
+#: src/editor.rs:540
 msgid "Sprache suchen"
 msgstr "भाषा खोजें"
 
-#: src/actions.rs:780
+#: src/actions.rs:791
 #: src/acui.rs:87
 #: src/menus.rs:624
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "भाषा"
 
-#: src/actions.rs:812
+#: src/actions.rs:823
 msgid "Dateipfad kopiert"
 msgstr "फ़ाइल पथ कॉपी किया गया"
 
-#: src/actions.rs:814
+#: src/actions.rs:825
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "यह दस्तावेज़ अभी सहेजा नहीं गया है"
 
-#: src/actions.rs:819
+#: src/actions.rs:830
 msgid "Dateien öffnen"
 msgstr "फ़ाइलें खोलें"
 
-#: src/actions.rs:838
-#: src/editor.rs:401
+#: src/actions.rs:849
+#: src/editor.rs:403
 msgid "Ordner öffnen"
 msgstr "फ़ोल्डर खोलें"
 
-#: src/actions.rs:856
-#: src/actions.rs:872
+#: src/actions.rs:867
+#: src/actions.rs:883
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "पहले रिकॉर्डिंग रोकें (Ctrl+Shift+R)"
 
-#: src/actions.rs:862
+#: src/actions.rs:873
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
@@ -124,7 +124,7 @@ msgstr "कोई मैक्रो रिकॉर्ड नहीं हु�
 msgid "{n} {what} entfernt"
 msgstr "{n} {what} हटाई गईं"
 
-#: src/actions.rs:498
+#: src/actions.rs:507
 #, rust-format
 msgid "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
 msgstr "सावधान: इस फ़ाइल के अमान्य बाइट (U+EF80–U+EFFF) {} में सहेजे नहीं जा सकते – सहेजते समय पूछा जाएगा।"
@@ -136,21 +136,21 @@ msgid_plural "{n} Blöcke wieder eingeblendet"
 msgstr[0] "{n} ब्लॉक फिर से दिखाया गया"
 msgstr[1] "{n} ब्लॉक फिर से दिखाए गए"
 
-#: src/actions.rs:558
+#: src/actions.rs:568
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
 msgstr[0] "मैक्रो रिकॉर्ड हुआ ({n} चरण) – {key} से चलाएँ"
 msgstr[1] "मैक्रो रिकॉर्ड हुआ ({n} चरण) – {key} से चलाएँ"
 
-#: src/actions.rs:639
+#: src/actions.rs:649
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
 msgstr[0] "शैली {style} से {n} स्थान चिह्नित"
 msgstr[1] "{n} स्थान शैली {style} से चिह्नित"
 
-#: src/actions.rs:675
+#: src/actions.rs:685
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -378,9 +378,9 @@ msgid "Byte-Position"
 msgstr "बाइट स्थिति"
 
 #: src/actions_extra.rs:242
+#: src/agentui.rs:245
 #: src/dialogs.rs:322
-#: src/editor.rs:1005
-#: src/export.rs:523
+#: src/editor.rs:1007
 msgid "_Abbrechen"
 msgstr "रद्द करें(_C)"
 
@@ -555,6 +555,135 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "“{lang}” के लिए {n} प्रविष्टि आयात हुई"
 msgstr[1] "“{lang}” के लिए {n} प्रविष्टियाँ आयात की गईं"
 
+#: src/agents.rs:230
+msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
+msgstr "यह Kladde++ में खुली है: MCP सर्वर “kladde” के ज़रिए तुम खुले दस्तावेज़ को सीधे संपादित कर सकते हो – हर बदलाव वहाँ दिखता है और कदम-दर-कदम पूर्ववत किया जा सकता है।"
+
+#: src/agents.rs:232
+msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
+msgstr "यह Kladde++ में खुली है: MCP सर्वर “kladde” के ज़रिए तुम खुले दस्तावेज़ को पढ़ सकते हो।"
+
+#: src/agents.rs:225
+#, rust-format
+msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
+msgstr "फ़ाइल “{}” पढ़ो और फिर मेरे निर्देशों की प्रतीक्षा करो।"
+
+#: src/agents.rs:235
+#, rust-format
+msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
+msgstr "यह Kladde++ में खुली है; Kladde++ इसके लिए एक MCP सर्वर देता है (stdio कमांड: {})। इस सत्र में यह सेट नहीं है – मेरी सहमति के बिना इसे स्थायी रूप से सेट मत करो।"
+
+#: src/agentui.rs:139
+#: src/agentui.rs:387
+msgid "Eigener Agent-Befehl"
+msgstr "अपना एजेंट कमांड"
+
+#: src/agentui.rs:194
+msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+msgstr "किसी एजेंट के लिए कमांड कॉपी करें (Flatpak में Kladde++ सैंडबॉक्स के बाहर प्रोग्राम शुरू नहीं कर सकता)"
+
+#: src/agentui.rs:196
+#: src/agentui.rs:385
+msgid "An Agent übergeben"
+msgstr "एजेंट को सौंपें"
+
+#: src/agentui.rs:207
+msgid "Dieser Agent ist nicht mehr da"
+msgstr "यह एजेंट अब नहीं है"
+
+#: src/agentui.rs:242
+#: src/agentui.rs:252
+msgid "Änderungen vor der Übergabe speichern?"
+msgstr "सौंपने से पहले बदलाव सहेजें?"
+
+#: src/agentui.rs:246
+msgid "_Speichern und übergeben"
+msgstr "सहेजें और सौंपें(_S)"
+
+#: src/agentui.rs:250
+msgid "Nicht mehr fragen, immer speichern"
+msgstr "फिर न पूछें, हमेशा सहेजें"
+
+#: src/agentui.rs:281
+msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
+msgstr "केवल इस कंप्यूटर पर पथ वाली फ़ाइलें (माउंट की गई नेटवर्क ड्राइव भी) सौंपी जा सकती हैं"
+
+#: src/agentui.rs:326
+msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
+msgstr "एजेंट समाप्त हो गया – Enter विंडो बंद करता है।"
+
+#: src/agentui.rs:353
+#: src/runui.rs:889
+msgid "Kein Terminal gefunden"
+msgstr "कोई टर्मिनल नहीं मिला"
+
+#: src/agentui.rs:354
+msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
+msgstr "खोजे गए: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
+
+#: src/agentui.rs:360
+msgid "Agent nicht gestartet"
+msgstr "एजेंट शुरू नहीं हुआ"
+
+#: src/agentui.rs:374
+msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
+msgstr "खोज के बगल वाला बटन मौजूदा फ़ाइल को इस कंप्यूटर के किसी कोडिंग एजेंट को सौंपता है: टर्मिनल में, फ़ाइल के प्रोजेक्ट फ़ोल्डर (Git रूट, नहीं तो उसका फ़ोल्डर) में, एक छोटे पहले संदेश के साथ। अगर Kladde++ का MCP सर्वर चालू है, तो एजेंट खुले दस्तावेज़ को सीधे संपादित कर सकता है – Claude Code और Qwen Code को यह इस सत्र के लिए मिलता है, बाकियों को पहला संदेश कमांड बताता है।"
+
+#: src/agentui.rs:377
+msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
+msgstr "Flatpak में Kladde++ सैंडबॉक्स के बाहर के प्रोग्राम न देख सकता है न शुरू कर सकता है: तब बटन तैयार कमांड लाइन क्लिपबोर्ड पर कॉपी करता है। RPM (COPR), Arch पैकेज और AppImage एजेंट को सीधे शुरू करते हैं।"
+
+#: src/agentui.rs:380
+msgid "Gefunden: keiner."
+msgstr "मिले: कोई नहीं।"
+
+#: src/agentui.rs:386
+msgid "Name des eigenen Agenten"
+msgstr "अपने एजेंट का नाम"
+
+#: src/agentui.rs:389
+msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
+msgstr "“चलाएँ” जैसे प्लेसहोल्डर: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – हर एक एक आर्ग्युमेंट बनता है, कभी शेल कोड नहीं।"
+
+#: src/agentui.rs:391
+msgid "Vor der Übergabe immer speichern"
+msgstr "सौंपने से पहले हमेशा सहेजें"
+
+#: src/agentui.rs:170
+#, rust-format
+msgid "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+msgstr "{} के लिए कमांड कॉपी करें (Flatpak में Kladde++ सैंडबॉक्स के बाहर प्रोग्राम शुरू नहीं कर सकता)"
+
+#: src/agentui.rs:172
+#, rust-format
+msgid "An Agent übergeben: {}"
+msgstr "एजेंट को सौंपें: {}"
+
+#: src/agentui.rs:243
+#, rust-format
+msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
+msgstr "एजेंट “{}” को डिस्क से पढ़ता है – बिना सहेजे बदलाव उसे नहीं दिखेंगे।"
+
+#: src/agentui.rs:314
+#, rust-format
+msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
+msgstr "{} के लिए कमांड कॉपी हो गया – इसे टर्मिनल में चिपकाएँ। Flatpak में Kladde++ सैंडबॉक्स के बाहर प्रोग्राम शुरू नहीं कर सकता; RPM (COPR), Arch पैकेज और AppImage एजेंट को सीधे शुरू करते हैं।"
+
+#: src/agentui.rs:343
+#, rust-format
+msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
+msgstr "{} टर्मिनल में शुरू हो रहा है – पहला संदेश क्लिपबोर्ड पर है"
+
+#: src/agentui.rs:345
+#, rust-format
+msgid "{} startet im Terminal"
+msgstr "{} टर्मिनल में शुरू हो रहा है"
+
+#: src/agentui.rs:383
+#, rust-format
+msgid "Gefunden: {}"
+msgstr "मिले: {}"
+
 #: src/autocomplete.rs:64
 msgid "Keine Autovervollständigungs-Liste von Notepad++ (es fehlt <AutoComplete>)."
 msgstr "Notepad++ स्वतः पूर्ण सूची नहीं (<AutoComplete> गायब है)।"
@@ -692,7 +821,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "उपयोग: kladde [विकल्प] [फ़ाइलें …]\n\n  फ़ाइल:पंक्ति[:कॉलम]   फ़ाइल खोलें और पंक्ति (और कॉलम) पर जाएँ\n  -n<पंक्ति>            पंक्ति पर जाएँ (जैसे -n120)\n  -c<कॉलम>              कॉलम पर जाएँ (जैसे -c5)\n  -l<भाषा>              सिंटैक्स हाइलाइटिंग की भाषा (जैसे -lpython)\n  -p<स्थिति>            बाइट स्थिति पर जाएँ (जैसे -p1500)\n  -ro                   फ़ाइलें केवल पढ़ने के लिए खोलें\n  -fullReadOnly         इस रन की सभी फ़ाइलें केवल पढ़ने योग्य (बाद में खोली गई भी)\n  -fullReadOnlySavingForbidden\n                        -fullReadOnly जैसा, और सहेजना पूरी तरह बंद\n  -udl=नाम              आयात की गई (उपयोगकर्ता परिभाषित) भाषा उसके नाम से\n  -titleAdd=पाठ         विंडो शीर्षक में पाठ जोड़ें\n  -settingsDir=फ़ोल्डर   पूरा विन्यास फ़ोल्डर में (पोर्टेबल; अलग\n                        विंडो, मुख्य विंडो का सत्र अछूता रहता है)\n  -r                    फ़ाइल नाम पैटर्न उप-फ़ोल्डरों में भी खोजें\n                        (जैसे -r \"src/*.rs\"; 50 फ़ाइलों से पूछता है; अधिकतम\n                        1000 फ़ाइलें, 20 000 फ़ोल्डर, 5 सेकंड; लिंक किए फ़ोल्डर नहीं)\n  -monitor              फ़ाइलों पर नज़र रखें (“tail -f” की तरह)\n  -quickPrint           छापें – यदि प्रिंटर पहले से चुना है तो बिना संवाद के\n  -notabbar             टैब बार के बिना\n  -loadingTime          दिखाएँ कि खोलने में कितना समय लगा\n  --new                 नया खाली टैब खोलें\n  -nosession            पिछला सत्र न लोड करें, न अधिलेखित करें\n  -multiInst            चल रही विंडो के बजाय अलग Kladde++ विंडो\n  -openSession फ़ाइल    नामित सत्र लोड करें (Kladde++ या Notepad++ session.xml);\n                        स्वचालित सत्र अछूता रहता है\n  --                    इसके बाद सब फ़ाइल नाम हैं\n  --mcp                 stdin/stdout पर MCP सर्वर (चल रहे संपादक से जुड़ता है)\n  --screenshot फ़ाइल    विंडो बनाएँ, PNG के रूप में सहेजें और बंद करें\n  --help                यह सहायता\n  --version             संस्करण दिखाएँ\n\nयदि Kladde++ पहले से चल रहा है, तो वह वहीं फ़ाइलें खोलता है। ये विकल्प इसके बजाय\nएक अलग विंडो शुरू करते हैं और चल रही विंडो को नहीं बदलते: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd। -settingsDir (अपना फ़ोल्डर) को छोड़कर ये विंडो\nमुख्य विंडो का सत्र, आपातकालीन प्रतियाँ, हाल की फ़ाइलों की सूची और\nप्राथमिकताएँ न पढ़ती हैं, न लिखती हैं।\nयदि कोई दूसरा Kladde++ पहले से वही प्राथमिकता फ़ोल्डर उपयोग कर रहा है (लिंक के ज़रिए या\nसत्र बस के बिना भी), तो यह विंडो भी अतिरिक्त है: यह वहाँ कुछ नहीं लिखती।"
 
 #: src/compare.rs:364
-#: src/editor.rs:433
+#: src/editor.rs:435
 msgid "Kein Ordner"
 msgstr "कोई फ़ोल्डर नहीं"
 
@@ -1263,8 +1392,8 @@ msgid "Randlinie bei Spalte"
 msgstr "दायाँ हाशिया इस कॉलम पर"
 
 #: src/dialogs.rs:126
-#: src/editor.rs:558
-#: src/editor.rs:571
+#: src/editor.rs:560
+#: src/editor.rs:573
 msgid "Einrückung"
 msgstr "इंडेंटेशन"
 
@@ -1300,7 +1429,7 @@ msgid "Allgemein"
 msgstr "सामान्य"
 
 #: src/dialogs.rs:150
-#: src/fileio.rs:1747
+#: src/fileio.rs:1766
 msgid "Sitzung"
 msgstr "सत्र"
 
@@ -1697,11 +1826,11 @@ msgstr "शून्य वर्ण (\\0) न खोजा जा सकता 
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "शून्य वर्ण (\\0) डाला नहीं जा सकता।"
 
-#: src/docreplace.rs:735
+#: src/docreplace.rs:740
 msgid "Abgebrochen – nichts wurde geändert."
 msgstr "रद्द किया गया – कुछ नहीं बदला।"
 
-#: src/docreplace.rs:878
+#: src/docreplace.rs:887
 msgid "Interner Fehler beim Ersetzen"
 msgstr "बदलते समय आंतरिक त्रुटि"
 
@@ -1858,181 +1987,181 @@ msgstr "सहेजें (Ctrl+S)"
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "खोजें और बदलें (Ctrl+F)"
 
-#: src/editor.rs:324
+#: src/editor.rs:326
 msgid "Alle Tabs anzeigen"
 msgstr "सभी टैब दिखाएँ"
 
-#: src/editor.rs:330
+#: src/editor.rs:332
 #: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "खोजें"
 
-#: src/editor.rs:335
+#: src/editor.rs:337
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "पिछला मिलान (Shift+F3)"
 
-#: src/editor.rs:340
+#: src/editor.rs:342
 msgid "Nächster Treffer (F3)"
 msgstr "अगला मिलान (F3)"
 
-#: src/editor.rs:348
+#: src/editor.rs:350
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "बदलें दिखाएँ (Ctrl+H)"
 
-#: src/editor.rs:353
+#: src/editor.rs:355
 msgid "Suchoptionen"
 msgstr "खोज विकल्प"
 
-#: src/editor.rs:358
+#: src/editor.rs:360
 msgid "Suche schließen (Esc)"
 msgstr "खोज बंद करें (Esc)"
 
-#: src/editor.rs:369
+#: src/editor.rs:371
 msgid "Ersetzen durch"
 msgstr "इससे बदलें"
 
-#: src/editor.rs:370
+#: src/editor.rs:372
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "बदलें"
 
-#: src/editor.rs:371
+#: src/editor.rs:373
 msgid "Alle ersetzen"
 msgstr "सभी बदलें"
 
-#: src/editor.rs:392
-#: src/editor.rs:460
+#: src/editor.rs:394
+#: src/editor.rs:462
 #: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "फ़ोल्डर"
 
-#: src/editor.rs:413
+#: src/editor.rs:415
 msgid "Versteckte Dateien zeigen"
 msgstr "छिपी फ़ाइलें दिखाएँ"
 
-#: src/editor.rs:417
+#: src/editor.rs:419
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "कार्यक्षेत्र में फ़ोल्डर जोड़ें"
 
-#: src/editor.rs:420
+#: src/editor.rs:422
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "फ़ाइलें छाँटें (जैसे *.rs)"
 
-#: src/editor.rs:434
+#: src/editor.rs:436
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "यहाँ फ़ाइलें देखने के लिए कोई फ़ोल्डर खोलें।"
 
-#: src/editor.rs:439
+#: src/editor.rs:441
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:823
 msgid "Ordner öffnen …"
 msgstr "फ़ोल्डर खोलें…"
 
-#: src/editor.rs:461
+#: src/editor.rs:463
 msgid "Funktionen"
 msgstr "फ़ंक्शन"
 
-#: src/editor.rs:519
+#: src/editor.rs:521
 msgid "● Aufnahme"
 msgstr "● रिकॉर्ड हो रहा है"
 
-#: src/editor.rs:522
+#: src/editor.rs:524
 msgid "Umwandeln"
 msgstr "रूपांतरित करें"
 
-#: src/editor.rs:522
+#: src/editor.rs:524
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "सभी पंक्ति अंत जैसे .editorconfig माँगता है (एक ही पूर्ववत चरण)"
 
-#: src/editor.rs:528
+#: src/editor.rs:530
 #: src/panels.rs:227
 msgid "EINF"
 msgstr "INS"
 
-#: src/editor.rs:530
+#: src/editor.rs:532
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "डालें/अधिलेखित करें (Insert)"
 
-#: src/editor.rs:535
+#: src/editor.rs:537
 msgid "Zoom (Strg+Mausrad)"
 msgstr "ज़ूम (Ctrl+माउस व्हील)"
 
-#: src/editor.rs:552
+#: src/editor.rs:554
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "सिंटैक्स हाइलाइटिंग की भाषा"
 
-#: src/editor.rs:554
+#: src/editor.rs:556
 #: src/panels.rs:217
 msgid "Zeichenkodierung"
 msgstr "वर्ण एन्कोडिंग"
 
-#: src/editor.rs:556
-#: src/editor.rs:570
+#: src/editor.rs:558
+#: src/editor.rs:572
 #: src/menus.rs:761
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "पंक्ति अंत"
 
-#: src/editor.rs:558
+#: src/editor.rs:560
 msgid "Leerzeichen: 4"
 msgstr "रिक्त स्थान: 4"
 
-#: src/editor.rs:565
+#: src/editor.rs:567
 msgid "Sprache …"
 msgstr "भाषा…"
 
-#: src/editor.rs:566
+#: src/editor.rs:568
 #: src/menus.rs:520
 #: src/menus.rs:630
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "उपयोगकर्ता परिभाषित भाषाएँ…"
 
-#: src/editor.rs:569
+#: src/editor.rs:571
 #: src/menus.rs:623
 #: src/menus.rs:749
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "एन्कोडिंग"
 
-#: src/editor.rs:577
+#: src/editor.rs:579
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "भाषा, एन्कोडिंग, पंक्ति अंत, इंडेंट"
 
-#: src/editor.rs:607
+#: src/editor.rs:609
 msgid "Menüleiste"
 msgstr "मेनू बार"
 
-#: src/editor.rs:611
+#: src/editor.rs:613
 msgid "KI-Assistent verbunden"
 msgstr "एआई सहायक जुड़ा है"
 
-#: src/editor.rs:612
+#: src/editor.rs:614
 msgid "Trennen"
 msgstr "डिस्कनेक्ट करें"
 
-#: src/editor.rs:643
+#: src/editor.rs:645
 msgid "Alle"
 msgstr "सभी"
 
-#: src/editor.rs:772
+#: src/editor.rs:774
 msgid "Zwischenablage"
 msgstr "क्लिपबोर्ड"
 
-#: src/editor.rs:1002
-#: src/fileio.rs:1702
+#: src/editor.rs:1004
+#: src/fileio.rs:1721
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "सत्र सहेजा नहीं जा सका"
 
-#: src/editor.rs:1006
+#: src/editor.rs:1008
 msgid "Dokumente _speichern …"
 msgstr "दस्तावेज़ सहेजें(_S)…"
 
-#: src/editor.rs:1003
+#: src/editor.rs:1005
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nबिना सहेजे टैब बाहर निकलने पर खो जाएँगे। अभी दस्तावेज़ एक-एक करके सहेजें या रद्द करें।"
@@ -2163,7 +2292,7 @@ msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde 
 msgstr "स्थान ने 5 सेकंड में उत्तर नहीं दिया; कुछ नहीं लिखा गया।"
 
 #: src/fileio.rs:159
-#: src/hexview.rs:1533
+#: src/hexview.rs:1536
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "लिखते समय समय समाप्त – स्थान उत्तर नहीं दे रहा"
 
@@ -2210,7 +2339,7 @@ msgid "Keine Textdatei?"
 msgstr "टेक्स्ट फ़ाइल नहीं?"
 
 #: src/fileio.rs:663
-#: src/fileio.rs:839
+#: src/fileio.rs:846
 msgid "Als _Hex öffnen"
 msgstr "हेक्स के रूप में खोलें(_H)"
 
@@ -2229,215 +2358,215 @@ msgstr "फ़ाइल खोली नहीं जा सकी"
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "दस्तावेज़ लोड हो रहा है; कृपया थोड़ा रुकें।"
 
-#: src/fileio.rs:803
+#: src/fileio.rs:810
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "फ़ाइल (अब) मौजूद नहीं है।"
 
-#: src/fileio.rs:830
+#: src/fileio.rs:837
 #: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "बहुत लंबी पंक्ति"
 
-#: src/fileio.rs:840
+#: src/fileio.rs:847
 msgid "_Trotzdem normal öffnen"
 msgstr "फिर भी सामान्य रूप से खोलें(_N)"
 
-#: src/fileio.rs:841
+#: src/fileio.rs:848
 msgid "_Eingeschränkt öffnen"
 msgstr "सीमित रूप में खोलें(_R)"
 
-#: src/fileio.rs:884
+#: src/fileio.rs:891
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "सीमित रूप में खोला गया: केवल पढ़ने के लिए, बिना पंक्ति-लपेट"
 
-#: src/fileio.rs:915
+#: src/fileio.rs:922
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "यह दस्तावेज़ कभी सहेजा नहीं गया।"
 
-#: src/fileio.rs:1339
-#: src/fileio.rs:934
+#: src/fileio.rs:1358
+#: src/fileio.rs:946
 msgid "Neu laden fehlgeschlagen"
 msgstr "फिर से लोड करना विफल हुआ"
 
-#: src/fileio.rs:941
+#: src/fileio.rs:953
 #: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "बिना सहेजे बदलाव त्यागें?"
 
-#: src/fileio.rs:1329
-#: src/fileio.rs:946
+#: src/fileio.rs:1348
+#: src/fileio.rs:958
 msgid "_Neu laden"
 msgstr "फिर से लोड करें(_R)"
 
-#: src/fileio.rs:989
+#: src/fileio.rs:1001
 msgid "gelöscht oder verschoben"
 msgstr "हटाई या स्थानांतरित की गई"
 
-#: src/fileio.rs:989
+#: src/fileio.rs:1001
 msgid "geändert"
 msgstr "बदली गई"
 
-#: src/fileio.rs:1050
+#: src/fileio.rs:1062
 msgid "Speichern nicht möglich"
 msgstr "सहेजना संभव नहीं"
 
-#: src/fileio.rs:1050
+#: src/fileio.rs:1062
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "यह फ़ाइल उपलब्ध नहीं थी; इसकी सामग्री कभी लोड नहीं हुई।"
 
-#: src/fileio.rs:1055
+#: src/fileio.rs:1067
 msgid "Speichern unter"
 msgstr "इस रूप में सहेजें"
 
-#: src/fileio.rs:1115
+#: src/fileio.rs:1127
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "फ़ाइल किसी दूसरे टैब में खुली है"
 
-#: src/fileio.rs:1119
+#: src/fileio.rs:1131
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – बिना सहेजे बदलावों के साथ"
 
-#: src/fileio.rs:1121
-#: src/fileio.rs:1193
-#: src/fileio.rs:1330
-#: src/hexview.rs:1418
+#: src/fileio.rs:1133
+#: src/fileio.rs:1205
+#: src/fileio.rs:1349
+#: src/hexview.rs:1421
 msgid "_Überschreiben"
 msgstr "अधिलेखित करें(_O)"
 
-#: src/fileio.rs:1167
-#: src/fileio.rs:1174
-#: src/fileio.rs:1365
+#: src/fileio.rs:1179
+#: src/fileio.rs:1186
+#: src/fileio.rs:1384
 #: src/tabs.rs:740
 msgid "Nicht gespeichert"
 msgstr "सहेजा नहीं गया"
 
-#: src/fileio.rs:1188
+#: src/fileio.rs:1200
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "मूल सामग्री अधिलेखित करें?"
 
-#: src/fileio.rs:1218
+#: src/fileio.rs:1234
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "कुछ वर्ण एन्कोडिंग में नहीं आते"
 
-#: src/fileio.rs:1231
-#: src/fileio.rs:1238
+#: src/fileio.rs:1247
+#: src/fileio.rs:1254
 #: src/tools_ui.rs:186
 msgid "_Zur Stelle springen"
 msgstr "उस जगह जाएँ(_J)"
 
-#: src/fileio.rs:1232
-#: src/fileio.rs:1239
+#: src/fileio.rs:1248
+#: src/fileio.rs:1255
 msgid "Als _UTF-8 speichern"
 msgstr "UTF-8 के रूप में सहेजें(_U)"
 
-#: src/fileio.rs:1233
+#: src/fileio.rs:1249
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "दूसरी एन्कोडिंग से फिर से लोड करें(_E)"
 
-#: src/fileio.rs:1250
+#: src/fileio.rs:1266
 #: src/tabs.rs:303
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "स्थिति बार → एन्कोडिंग → समूह → \"एन्कोडिंग के साथ फिर से लोड करें\""
 
-#: src/fileio.rs:1285
+#: src/fileio.rs:1304
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "फ़ाइल बिना हानि के नहीं पढ़ी गई"
 
-#: src/fileio.rs:1287
+#: src/fileio.rs:1306
 msgid "_Trotzdem speichern"
 msgstr "फिर भी सहेजें(_S)"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1326
 msgid "Speicherort nicht erreichbar"
 msgstr "स्थान उपलब्ध नहीं है"
 
-#: src/fileio.rs:1322
-#: src/hexview.rs:1414
-#: src/hexview.rs:1427
+#: src/fileio.rs:1341
+#: src/hexview.rs:1417
+#: src/hexview.rs:1430
 msgid "Datei wurde außerhalb geändert"
 msgstr "फ़ाइल बाहर से बदली गई है"
 
-#: src/fileio.rs:1383
-#: src/fileio.rs:1467
+#: src/fileio.rs:1402
+#: src/fileio.rs:1486
 msgid "Speichern fehlgeschlagen"
 msgstr "सहेजना विफल हुआ"
 
-#: src/fileio.rs:1400
-#: src/hexview.rs:1547
+#: src/fileio.rs:1419
+#: src/hexview.rs:1550
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "बैकअप बनाते समय समय समाप्त"
 
-#: src/fileio.rs:1405
-#: src/hexview.rs:1435
+#: src/fileio.rs:1424
+#: src/hexview.rs:1438
 msgid "Sicherung nicht möglich"
 msgstr "बैकअप संभव नहीं"
 
-#: src/fileio.rs:1407
-#: src/hexview.rs:1436
+#: src/fileio.rs:1426
+#: src/hexview.rs:1439
 msgid "_Ohne Sicherung speichern"
 msgstr "बिना बैकअप के सहेजें(_S)"
 
-#: src/fileio.rs:1469
+#: src/fileio.rs:1488
 #: src/projects.rs:544
 msgid "_OK"
 msgstr "ठीक(_O)"
 
-#: src/fileio.rs:1469
+#: src/fileio.rs:1488
 msgid "Speichern _unter …"
 msgstr "इस रूप में सहेजें(_A)…"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1504
 msgid "Änderungen speichern?"
 msgstr "बदलाव सहेजें?"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1504
 msgid "Alle Änderungen speichern?"
 msgstr "सभी बदलाव सहेजें?"
 
-#: src/fileio.rs:1494
+#: src/fileio.rs:1513
 #: src/hexview.rs:1054
-#: src/hexview.rs:1643
+#: src/hexview.rs:1646
 #: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "त्यागें(_D)"
 
-#: src/fileio.rs:1495
-#: src/hexview.rs:1644
+#: src/fileio.rs:1514
+#: src/hexview.rs:1647
 #: src/macros.rs:400
 #: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "सहेजें(_S)"
 
-#: src/fileio.rs:1645
+#: src/fileio.rs:1664
 #: src/updates.rs:311
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "टैब सूची अभी बदली जा रही है"
 
-#: src/fileio.rs:1660
+#: src/fileio.rs:1679
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "टैब सूची लॉक थी"
 
-#: src/fileio.rs:1691
+#: src/fileio.rs:1710
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "सत्र सहेजते समय समय समाप्त (20 से.)"
 
-#: src/fileio.rs:1789
+#: src/fileio.rs:1808
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "बिना सहेजे टैब बचाए गए"
 
-#: src/fileio.rs:1790
+#: src/fileio.rs:1809
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "पिछली बार Kladde++ बिना पूछे बंद हो गया था। बिना सहेजे टैब पुनर्स्थापित कर दिए गए हैं।"
 
-#: src/fileio.rs:1843
+#: src/fileio.rs:1862
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "पिछले सत्र के बाद से फ़ाइल Kladde++ के बाहर बदली गई है। आपका बिना सहेजा टेक्स्ट बना रहता है; Kladde++ सहेजने से पहले पूछता है।"
 
-#: src/fileio.rs:1851
+#: src/fileio.rs:1870
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "यह फ़ाइल बिना हानि के नहीं पढ़ी गई; सहेजना केवल पूछने के बाद।"
 
-#: src/fileio.rs:1995
+#: src/fileio.rs:2014
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "पुनर्स्थापित करने के लिए कोई बंद टैब नहीं"
 
@@ -2472,7 +2601,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\" {ms} मि.से. में लोड हुई"
 
 #: src/fileio.rs:509
-#: src/main.rs:519
+#: src/main.rs:524
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} फ़ाइलें खोलें?"
@@ -2507,107 +2636,107 @@ msgstr "\"{}\" पहले से खुली है (वही फ़ाइ�
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\n\"हेक्स के रूप में खोलें\" बाइट को ही दिखाता और संपादित करता है – सहेजने पर ठीक वही वापस लिखे जाते हैं। \"टेक्स्ट के रूप में खोलें\" उन्हें टेक्स्ट के रूप में दिखाता है (NUL बाइट � के रूप में), केवल पढ़ने योग्य – संपादन तभी जब \"संपादन → केवल पढ़ने योग्य\" बंद हो।"
 
-#: src/fileio.rs:807
+#: src/fileio.rs:814
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "स्थान उपलब्ध नहीं है: {e}"
 
-#: src/fileio.rs:831
+#: src/fileio.rs:838
 #, rust-format
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "“{}” में {} KB की एक पंक्ति है (सीमा: {} KB, प्राथमिकताएँ → फ़ाइलें में बदलें)। बहुत लंबी पंक्तियाँ संपादक में बहुत मेमोरी लेती हैं और उसे धीमा करती हैं।\n\n“सीमित” उसे केवल पढ़ने के लिए और बिना पंक्ति-लपेट खोलता है, “हेक्स के रूप में” केवल बाइट दिखाता है।"
 
-#: src/fileio.rs:896
+#: src/fileio.rs:903
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
 msgstr "“{}” केवल-पढ़ने योग्य है (लिखने की अनुमति नहीं) और केवल-पढ़ने के लिए खोली गई। फिर भी संपादन संभव है; तब इसे “इस रूप में सहेजें…” से सहेजा जा सकता है।"
 
-#: src/fileio.rs:942
+#: src/fileio.rs:954
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "\"{}\" डिस्क से फिर से लोड हो रही है। अपने बदलाव बाद में Ctrl+Z से वापस पा सकते हैं।"
 
-#: src/fileio.rs:972
+#: src/fileio.rs:984
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "“{}” को Kladde++ के बाहर हटाया या खिसकाया गया। पाठ अब केवल संपादक में है; सहेजने से फ़ाइल फिर से बनती है।"
 
-#: src/fileio.rs:990
+#: src/fileio.rs:1002
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "फ़ाइल Kladde++ के बाहर {what}।"
 
-#: src/fileio.rs:1116
+#: src/fileio.rs:1128
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "\"{}\" पहले से किसी दूसरे टैब में खुली है{}। अगर आप यहाँ सहेजते हैं, तो यह फ़ाइल अधिलेखित हो जाएगी और दूसरा टैब फिर पुरानी स्थिति दिखाएगा।"
 
-#: src/fileio.rs:1168
+#: src/fileio.rs:1180
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "\"{}\" उपलब्ध नहीं थी; इसकी सामग्री कभी लोड नहीं हुई, इसलिए इसे अधिलेखित नहीं किया जाता।"
 
-#: src/fileio.rs:1189
+#: src/fileio.rs:1201
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "\"{}\" टेक्स्ट फ़ाइल न होते हुए भी \"फिर भी खोलें\" से टेक्स्ट के रूप में दिखाई गई। सहेजने पर दिखाया गया टेक्स्ट UTF-8 के रूप में (न पढ़े जा सकने वाले बाइट की जगह �) फ़ाइल पर लिखा जाता है – उसकी मूल सामग्री खो जाती है और वापस नहीं लाई जा सकती।"
 
-#: src/fileio.rs:1221
+#: src/fileio.rs:1237
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nएन्कोडिंग केवल अनुमानित थी – कृपया जाँचें। अगर {} गलत है, तो फ़ाइल को सही एन्कोडिंग से फिर से लोड करें। कुछ नहीं सहेजा गया।"
 
-#: src/fileio.rs:1226
+#: src/fileio.rs:1242
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nकुछ नहीं सहेजा गया। UTF-8 में सभी वर्ण बने रहते हैं।"
 
-#: src/fileio.rs:1280
+#: src/fileio.rs:1299
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "\"{}\" खोलते समय कुछ वर्ण बदले नहीं जा सके (वे � के रूप में दिखते हैं)। सहेजने पर इन जगहों के मूल बाइट हमेशा के लिए बदल जाते हैं – वे खो जाते हैं।\n\nसुझाव: स्थिति बार में \"एन्कोडिंग के साथ फिर से लोड करें\" कोई दूसरी एन्कोडिंग आज़माता है।"
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1327
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nकुछ नहीं सहेजा गया; आपका टेक्स्ट अब भी एडिटर में है।"
 
-#: src/fileio.rs:1323
+#: src/fileio.rs:1342
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "Kladde++ द्वारा खोलने या सहेजने के बाद \"{}\" बदली गई है – शायद किसी दूसरे प्रोग्राम ने।\n\nअधिलेखित करें इन दूसरे बदलावों को बदल देता है। फिर से लोड करें उन्हें एडिटर में लाता है (आपका संस्करण Ctrl+Z से उपलब्ध रहता है)।"
 
-#: src/fileio.rs:1384
+#: src/fileio.rs:1403
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nडिस्क पर फ़ाइल नहीं बदली; आपका टेक्स्ट अब भी एडिटर में है।"
 
-#: src/fileio.rs:1406
+#: src/fileio.rs:1425
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "सहेजने से पहले \"{}\" का बैकअप बनना था, जो विफल हुआ:\n\n{e}\n\nबिना बैकअप के सहेजें?"
 
-#: src/fileio.rs:1483
+#: src/fileio.rs:1502
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (फ़ाइल हटाई या खिसकाई गई)"
 
-#: src/fileio.rs:1486
+#: src/fileio.rs:1505
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "वरना बिना सहेजे बदलाव खो जाएँगे।\n\n{}"
 
-#: src/fileio.rs:1703
+#: src/fileio.rs:1722
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nबिना सहेजे टैब अभी केवल एडिटर में हैं। कृपया ज़रूरी दस्तावेज़ सहेजें।"
 
-#: src/fileio.rs:1829
+#: src/fileio.rs:1848
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "\"{}\" अभी मौजूद नहीं है। बिना सहेजा टेक्स्ट सत्र से पुनर्स्थापित किया गया; सहेजने पर फ़ाइल वहाँ फिर से बनती है।"
 
-#: src/fileio.rs:1836
+#: src/fileio.rs:1855
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "\"{}\" अभी उपलब्ध नहीं है ({e})। बिना सहेजा टेक्स्ट सत्र से पुनर्स्थापित किया गया।"
@@ -3182,7 +3311,7 @@ msgid " · geändert"
 msgstr " · बदली गई"
 
 #: src/hexview.rs:1104
-#: src/hexview.rs:1394
+#: src/hexview.rs:1397
 #: src/hexview.rs:699
 #: src/hexview.rs:718
 msgid "Hex-Ansicht"
@@ -3204,10 +3333,10 @@ msgstr "इस बीच दस्तावेज़ बदल गया – य
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "इस बीच फ़ाइल बदल गई – ये बाइट पुराने हैं।"
 
-#: src/hexview.rs:1409
-#: src/hexview.rs:1417
-#: src/hexview.rs:1430
-#: src/hexview.rs:1438
+#: src/hexview.rs:1412
+#: src/hexview.rs:1420
+#: src/hexview.rs:1433
+#: src/hexview.rs:1441
 msgid "_Neu einlesen"
 msgstr "फिर से पढ़ें(_R)"
 
@@ -3277,7 +3406,7 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "बदले गए बाइट अभी लागू या सहेजे नहीं गए हैं।"
 
 #: src/hexview.rs:1251
-#: src/hexview.rs:1681
+#: src/hexview.rs:1684
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "दस्तावेज़ अब खुला नहीं है"
 
@@ -3289,45 +3418,45 @@ msgstr "लागू करने की तैयारी हो रही ह
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "इस बीच दस्तावेज़ या बाइट्स बदल गए – लागू नहीं किया गया। कृपया फिर से प्रयास करें।"
 
-#: src/hexview.rs:1330
-#: src/hexview.rs:1714
+#: src/hexview.rs:1333
+#: src/hexview.rs:1717
 msgid "Bytes übernommen"
 msgstr "बाइट लागू किए गए"
 
-#: src/hexview.rs:1406
+#: src/hexview.rs:1409
 msgid "Dokument inzwischen geändert"
 msgstr "इस बीच दस्तावेज़ बदल गया"
 
-#: src/hexview.rs:1410
+#: src/hexview.rs:1413
 msgid "_Trotzdem übernehmen"
 msgstr "फिर भी लागू करें(_A)"
 
-#: src/hexview.rs:1422
+#: src/hexview.rs:1425
 msgid "Datei gibt es nicht mehr"
 msgstr "फ़ाइल अब मौजूद नहीं है"
 
-#: src/hexview.rs:1423
+#: src/hexview.rs:1426
 msgid "Neu _anlegen"
 msgstr "फिर से बनाएँ(_C)"
 
-#: src/hexview.rs:1438
+#: src/hexview.rs:1441
 msgid "Datei wurde ersetzt"
 msgstr "फ़ाइल बदल दी गई"
 
-#: src/hexview.rs:1441
+#: src/hexview.rs:1444
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "हेक्स दृश्य के बाइट पढ़ने के बाद दस्तावेज़ बदला गया। \"फिर से पढ़ें\" नई स्थिति लाता है (यहाँ के बदलाव खो जाते हैं); \"फिर भी लागू करें\" पूरे टेक्स्ट को इन बाइट से बदल देता है (दस्तावेज़ के बदलाव खो जाते हैं – दस्तावेज़ में Ctrl+Z उन्हें वापस लाता है)।"
 
-#: src/hexview.rs:1483
-#: src/hexview.rs:1694
+#: src/hexview.rs:1486
+#: src/hexview.rs:1697
 msgid "Keine Änderungen"
 msgstr "कोई बदलाव नहीं"
 
-#: src/hexview.rs:1639
+#: src/hexview.rs:1642
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "हेक्स दृश्य के बदलाव सहेजें?"
 
-#: src/hexview.rs:1736
+#: src/hexview.rs:1739
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "बाइट में शून्य बाइट हैं – टेक्स्ट के रूप में लागू नहीं किए गए।"
 
@@ -3357,28 +3486,28 @@ msgstr "टेक्स्ट को {} में बाइट के रूप 
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1515
+#: src/hexview.rs:1518
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "सहेजा गया: {}"
 
-#: src/hexview.rs:1520
+#: src/hexview.rs:1523
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "सहेजा गया: {} – सहेजते समय किए गए बदलाव अभी सहेजे नहीं गए हैं"
 
-#: src/hexview.rs:1571
+#: src/hexview.rs:1574
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "\"{}\" लेखन-सुरक्षित है (लिखने की अनुमति नहीं) – सहेजा नहीं गया।"
 
-#: src/hexview.rs:1636
+#: src/hexview.rs:1639
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "नहीं तो बदले गए बाइट्स खो जाएँगे।\n\n{}"
 
-#: src/hexview.rs:1734
-#: src/hexview.rs:1759
+#: src/hexview.rs:1737
+#: src/hexview.rs:1762
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "बाइट {} में मान्य टेक्स्ट नहीं हैं – लागू नहीं किए गए।"
@@ -4193,69 +4322,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} मैक्रो आयात हुआ – सब कुछ नहीं लिया गया"
 msgstr[1] "{n} मैक्रो आयात किए गए – सब कुछ नहीं लिया गया"
 
-#: src/main.rs:238
+#: src/main.rs:243
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               दिखाएँ कि सेटिंग्स, सत्र, डेटा और अनुवाद कहाँ हैं"
 
-#: src/main.rs:521
+#: src/main.rs:526
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "खोलें(_O)"
 
-#: src/main.rs:658
+#: src/main.rs:663
 msgid "Einstellungen teilweise ungültig"
 msgstr "प्राथमिकताएँ आंशिक रूप से अमान्य"
 
-#: src/main.rs:661
+#: src/main.rs:666
 msgid "Einstellungen beschädigt"
 msgstr "प्राथमिकताएँ क्षतिग्रस्त"
 
-#: src/main.rs:662
+#: src/main.rs:667
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"अधिलेखित न करें\": इस सत्र के बदलाव एक अलग फ़ाइल (settings.json.ungespeichert) में जाते हैं और खोते नहीं।"
 
-#: src/main.rs:663
+#: src/main.rs:668
 msgid "_Nicht überschreiben"
 msgstr "अधिलेखित न करें(_D)"
 
-#: src/main.rs:663
+#: src/main.rs:668
 msgid "Einstellungen neu _speichern"
 msgstr "प्राथमिकताएँ फिर से सहेजें(_A)"
 
-#: src/main.rs:1382
+#: src/main.rs:1387
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1778
+#: src/main.rs:1801
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ इस सेटिंग फ़ोल्डर के साथ पहले से चल रहा है: यह एक अतिरिक्त विंडो है – सत्र, हाल की सूची और सेटिंग नहीं बदलतीं"
 
-#: src/main.rs:1780
+#: src/main.rs:1803
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "अतिरिक्त Kladde++ विंडो: मुख्य विंडो का सत्र, हाल की सूची और सेटिंग नहीं बदलतीं"
 
-#: src/main.rs:448
+#: src/main.rs:453
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "उपयोगकर्ता परिभाषित भाषा \"{n}\" आयात नहीं की जाती"
 
-#: src/main.rs:520
+#: src/main.rs:525
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" को {n} मेल खाती फ़ाइलें मिलीं{note}।"
 
-#: src/main.rs:530
+#: src/main.rs:535
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": खोज छोटी की गई{note}"
 
-#: src/main.rs:534
+#: src/main.rs:539
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": कोई मेल खाती फ़ाइल नहीं{note}"
 
-#: src/main.rs:676
+#: src/main.rs:681
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "इस सत्र के बदलाव \"{}\" में रखे जाते हैं – settings.json अछूता रहता है।"
@@ -5671,24 +5800,24 @@ msgstr "निगरानी समाप्त"
 msgid "Überwachen geht nur mit einer gespeicherten lokalen Datei"
 msgstr "निगरानी केवल सहेजी गई स्थानीय फ़ाइल के साथ काम करती है"
 
-#: src/monitor.rs:78
+#: src/monitor.rs:84
 msgid "Erst speichern"
 msgstr "पहले सहेजें"
 
-#: src/monitor.rs:78
+#: src/monitor.rs:84
 msgid "Das Dokument hat ungespeicherte Änderungen. Beim Überwachen wird die Datei neu geladen – bitte erst speichern oder die Änderungen verwerfen."
 msgstr "दस्तावेज़ में बिना सहेजे बदलाव हैं। निगरानी के दौरान फ़ाइल फिर से लोड होती है – पहले सहेजें या बदलाव त्यागें।"
 
-#: src/monitor.rs:103
+#: src/monitor.rs:109
 msgid "Überwachen: der Tab ist schreibgeschützt und folgt der Datei"
 msgstr "निगरानी: टैब केवल पढ़ने योग्य है और फ़ाइल का अनुसरण करता है"
 
-#: src/monitor.rs:304
-#: src/monitor.rs:376
+#: src/monitor.rs:310
+#: src/monitor.rs:383
 msgid "Überwachen beendet"
 msgstr "निगरानी समाप्त"
 
-#: src/monitor.rs:345
+#: src/monitor.rs:351
 msgid "Die überwachte Datei enthält Nullbytes oder nicht lesbare Zeichen (angezeigt als �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "निगरानी वाली फ़ाइल में शून्य बाइट या न पढ़े जा सकने वाले वर्ण हैं (� के रूप में दिखाए गए)। सहेजने से फ़ाइल बदल जाएगी – केवल पूछने के बाद।"
 
@@ -5697,12 +5826,12 @@ msgstr "निगरानी वाली फ़ाइल में शून�
 msgid "Die Datei ist größer als {} MB geworden ({} MB) – Überwachen beendet."
 msgstr "फ़ाइल {} MB से बड़ी हो गई ({} MB) – निगरानी समाप्त।"
 
-#: src/monitor.rs:167
+#: src/monitor.rs:173
 #, rust-format
 msgid "{e} – Überwachen beendet."
 msgstr "{e} – निगरानी समाप्त।"
 
-#: src/monitor.rs:308
+#: src/monitor.rs:314
 #, rust-format
 msgid "Überwachen: Datei nicht lesbar ({e})"
 msgstr "निगरानी: फ़ाइल पढ़ी नहीं जा सकती ({e})"
@@ -5939,11 +6068,11 @@ msgstr "हाल ही में खोली गई कोई फ़ाइल
 msgid "Liste leeren"
 msgstr "सूची खाली करें"
 
-#: src/panels.rs:924
+#: src/panels.rs:941
 msgid "Umwandeln fehlgeschlagen"
 msgstr "रूपांतरण विफल रहा"
 
-#: src/panels.rs:977
+#: src/panels.rs:994
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "\"चयन में\" के लिए पहले कुछ टेक्स्ट चुनें"
 
@@ -6022,7 +6151,7 @@ msgstr "{} से अधिक मिलान"
 msgid "{pos} von {count}"
 msgstr "{count} में से {pos}"
 
-#: src/panels.rs:898
+#: src/panels.rs:914
 #, rust-format
 msgid "Zeilenenden in „{}“ werden umgewandelt …"
 msgstr "“{}” के पंक्ति-अंत बदले जा रहे हैं …"
@@ -6777,11 +6906,11 @@ msgid_plural "{} Dateien zurückgesetzt"
 msgstr[0] "{} फ़ाइल पुनर्स्थापित"
 msgstr[1] "{} फ़ाइलें पुनर्स्थापित"
 
-#: src/runner.rs:255
+#: src/runner.rs:261
 msgid "Aus Sicherheitsgründen – Kladde++ ist über MCP auch für KI-Assistenten erreichbar – darf Kladde++ ab Werk keine Programme außerhalb der Sandbox starten. Wer „Ausführen“ nutzen will, gibt das Recht einmal selbst frei, auf eigenes Risiko:"
 msgstr "सुरक्षा कारणों से – एआई सहायक भी MCP के ज़रिए Kladde++ तक पहुँच सकते हैं – Kladde++ डिफ़ॉल्ट रूप से सैंडबॉक्स के बाहर प्रोग्राम शुरू नहीं कर सकता। यदि आप \"चलाएँ\" का उपयोग करना चाहते हैं, तो अपने जोखिम पर एक बार स्वयं अनुमति दें:"
 
-#: src/runner.rs:258
+#: src/runner.rs:264
 msgid "Nach dem Freigeben oder Zurücknehmen muss Kladde++ neu gestartet werden."
 msgstr "अनुमति देने या वापस लेने के बाद Kladde++ को फिर से शुरू करना होगा।"
 
@@ -6939,10 +7068,6 @@ msgid "Terminal nicht möglich"
 msgstr "टर्मिनल संभव नहीं"
 
 #: src/runui.rs:889
-msgid "Kein Terminal gefunden"
-msgstr "कोई टर्मिनल नहीं मिला"
-
-#: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "न xdg-terminal-exec, न कंसोल (kgx), Ptyxis या GNOME टर्मिनल इंस्टॉल है।"
 
@@ -6982,39 +7107,39 @@ msgstr "चलाएँ मेनू, F5, सहेजे गए कमांड
 msgid "Erst das Recht unten freigeben und Kladde++ neu starten"
 msgstr "पहले नीचे अनुमति दें और Kladde++ फिर से शुरू करें"
 
-#: src/runui.rs:985
+#: src/runui.rs:986
 msgid "Recht für Programme außerhalb der Sandbox"
 msgstr "सैंडबॉक्स के बाहर के प्रोग्रामों के लिए अनुमति"
 
-#: src/runui.rs:987
+#: src/runui.rs:988
 msgid "Das Recht ist freigegeben"
 msgstr "अनुमति दी गई है"
 
-#: src/runui.rs:987
+#: src/runui.rs:988
 msgid "Das Recht ist nicht freigegeben"
 msgstr "अनुमति नहीं दी गई है"
 
-#: src/runui.rs:992
+#: src/runui.rs:993
 msgid "Freigeben (im Terminal ausführen)"
 msgstr "दें (टर्मिनल में चलाएँ)"
 
-#: src/runui.rs:993
+#: src/runui.rs:994
 msgid "Zurücknehmen"
 msgstr "वापस लें"
 
-#: src/runui.rs:1009
+#: src/runui.rs:1010
 msgid "Ein Befehl läuft noch"
 msgstr "एक कमांड अभी चल रहा है"
 
-#: src/runui.rs:1010
+#: src/runui.rs:1011
 msgid "Beim Beenden wird er gestoppt (mit allen Programmen, die er gestartet hat)."
 msgstr "बाहर निकलने पर यह रोक दिया जाता है (इसके शुरू किए सभी प्रोग्रामों सहित)।"
 
-#: src/runui.rs:1011
+#: src/runui.rs:1012
 msgid "_Stoppen und beenden"
 msgstr "रोकें और बाहर निकलें(_S)"
 
-#: src/runui.rs:1048
+#: src/runui.rs:1049
 msgid "wird gestoppt …"
 msgstr "रोका जा रहा है…"
 
@@ -7183,65 +7308,65 @@ msgstr "अमान्य बदलाव: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (पंक्ति {line} से)"
 
-#: src/settings.rs:312
+#: src/settings.rs:321
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "पृष्ठ $(CURRENT_PRINTING_PAGE) / $(TOTAL_PAGES)"
 
-#: src/settings.rs:759
+#: src/settings.rs:768
 msgid "Einstellungen nicht gespeichert"
 msgstr "सेटिंग सहेजी नहीं गईं"
 
-#: src/settings.rs:546
+#: src/settings.rs:555
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "अनुमत सीमा से बाहर के मान समायोजित किए गए: {}।"
 
-#: src/settings.rs:637
+#: src/settings.rs:646
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " मूल फ़ाइल \"{}\" में है।"
 
-#: src/settings.rs:640
+#: src/settings.rs:649
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "प्राथमिकताओं के अमान्य मान ({}) डिफ़ॉल्ट पर लौटाए गए; बाकी सभी प्राथमिकताएँ बनी रहती हैं।{kept} ({e})"
 
-#: src/settings.rs:650
+#: src/settings.rs:659
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " एक प्रति \"{}\" में है।"
 
-#: src/settings.rs:654
+#: src/settings.rs:663
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "प्राथमिकताएँ (settings.json) क्षतिग्रस्त हैं ({e})।{kept} बैकअप \"{g}\" का उपयोग होता है। क्षतिग्रस्त फ़ाइल केवल आपकी सहमति से अधिलेखित होती है।"
 
-#: src/settings.rs:658
+#: src/settings.rs:667
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "प्राथमिकताएँ (settings.json) क्षतिग्रस्त हैं ({e})।{kept} फ़िलहाल डिफ़ॉल्ट लागू हैं; क्षतिग्रस्त फ़ाइल केवल आपकी सहमति से अधिलेखित होती है।"
 
-#: src/settings.rs:842
+#: src/settings.rs:851
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "सत्र फ़ाइल नहीं थी; बैकअप \"{g}\" पुनर्स्थापित किया गया।"
 
-#: src/settings.rs:848
+#: src/settings.rs:857
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " इसे \"{}\" के रूप में रखा गया।"
 
-#: src/settings.rs:853
+#: src/settings.rs:862
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "सत्र फ़ाइल क्षतिग्रस्त थी ({e})।{kept} बैकअप \"{g}\" लोड किया गया।"
 
-#: src/settings.rs:857
+#: src/settings.rs:866
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "सत्र फ़ाइल क्षतिग्रस्त थी ({e})।{kept}"
 
-#: src/settings.rs:601
+#: src/settings.rs:610
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7772,7 +7897,7 @@ msgstr "व्यक्तिगत शब्दकोश \"{}\" एक लि�
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "दस्तावेज़ और उसकी प्रति हमेशा अलग-अलग दृश्यों में होते हैं"
 
-#: src/splitview.rs:385
+#: src/splitview.rs:393
 msgid "Die andere Ansicht ist leer"
 msgstr "दूसरा दृश्य खाली है"
 
@@ -9281,7 +9406,7 @@ msgstr "Kladde++ अपडेट हो रहा है … {} %"
 msgid "Aktualisierung fehlgeschlagen: {}"
 msgstr "अपडेट विफल: {}"
 
-#: src/views.rs:231
+#: src/views.rs:252
 #, rust-format
 msgid "Zweite Ansicht – {}"
 msgstr "दूसरा दृश्य – {}"

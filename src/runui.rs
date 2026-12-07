@@ -981,6 +981,7 @@ pub fn preferences_page(ed: &Rc<Editor>) -> adw::PreferencesPage {
     });
     group.add(&row);
     page.add(&group);
+    page.add(&crate::agentui::preferences_group(ed));
     if runner::in_flatpak() {
         let perm = adw::PreferencesGroup::builder().title(crate::i18n::t("Recht für Programme außerhalb der Sandbox")).description(crate::i18n::t(runner::PERMISSION_WHY)).build();
         let status = adw::ActionRow::builder()

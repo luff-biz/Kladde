@@ -51,68 +51,68 @@ msgstr "A recolha precisa de uma linguagem (Ver → Linguagem); ficheiros muito 
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "Aqui não começa nenhum bloco recolhível"
 
-#: src/actions.rs:518
-#: src/fileio.rs:915
+#: src/actions.rs:528
+#: src/fileio.rs:922
 msgid "Neu laden nicht möglich"
 msgstr "Não é possível recarregar"
 
-#: src/actions.rs:518
+#: src/actions.rs:528
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "Só os ficheiros guardados podem ser recarregados com outra codificação."
 
-#: src/actions.rs:561
+#: src/actions.rs:571
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "A gravação de uma macro está em curso – termine-a com Ctrl+Shift+R"
 
-#: src/actions.rs:666
+#: src/actions.rs:676
 msgid "Kein weiteres Vorkommen"
 msgstr "Nenhuma outra ocorrência"
 
-#: src/actions.rs:753
+#: src/actions.rs:764
 #: src/document.rs:534
-#: src/editor.rs:552
+#: src/editor.rs:554
 #: src/panels.rs:244
 msgid "Normaler Text"
 msgstr "Texto simples"
 
-#: src/actions.rs:754
-#: src/editor.rs:538
+#: src/actions.rs:765
+#: src/editor.rs:540
 msgid "Sprache suchen"
 msgstr "Procurar linguagem"
 
-#: src/actions.rs:780
+#: src/actions.rs:791
 #: src/acui.rs:87
 #: src/menus.rs:624
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "Linguagem"
 
-#: src/actions.rs:812
+#: src/actions.rs:823
 msgid "Dateipfad kopiert"
 msgstr "Caminho do ficheiro copiado"
 
-#: src/actions.rs:814
+#: src/actions.rs:825
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "Este documento ainda não foi guardado"
 
-#: src/actions.rs:819
+#: src/actions.rs:830
 msgid "Dateien öffnen"
 msgstr "Abrir ficheiros"
 
-#: src/actions.rs:838
-#: src/editor.rs:401
+#: src/actions.rs:849
+#: src/editor.rs:403
 msgid "Ordner öffnen"
 msgstr "Abrir pasta"
 
-#: src/actions.rs:856
-#: src/actions.rs:872
+#: src/actions.rs:867
+#: src/actions.rs:883
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "Termine primeiro a gravação (Ctrl+Shift+R)"
 
-#: src/actions.rs:862
+#: src/actions.rs:873
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
@@ -124,7 +124,7 @@ msgstr "Nenhuma macro gravada"
 msgid "{n} {what} entfernt"
 msgstr "{n} {what} removidos"
 
-#: src/actions.rs:498
+#: src/actions.rs:507
 #, rust-format
 msgid "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
 msgstr "Atenção: os bytes inválidos deste ficheiro (U+EF80–U+EFFF) não podem ser guardados em {} – ao guardar será perguntado."
@@ -136,21 +136,21 @@ msgid_plural "{n} Blöcke wieder eingeblendet"
 msgstr[0] "{n} bloco mostrado de novo"
 msgstr[1] "{n} blocos mostrados de novo"
 
-#: src/actions.rs:558
+#: src/actions.rs:568
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
 msgstr[0] "Macro gravada ({n} passo) – reproduzir com {key}"
 msgstr[1] "Macro gravada ({n} passos) – reproduza-a com {key}"
 
-#: src/actions.rs:639
+#: src/actions.rs:649
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
 msgstr[0] "{n} local marcado com o estilo {style}"
 msgstr[1] "{n} locais marcados com o estilo {style}"
 
-#: src/actions.rs:675
+#: src/actions.rs:685
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -378,9 +378,9 @@ msgid "Byte-Position"
 msgstr "Posição do byte"
 
 #: src/actions_extra.rs:242
+#: src/agentui.rs:245
 #: src/dialogs.rs:322
-#: src/editor.rs:1005
-#: src/export.rs:523
+#: src/editor.rs:1007
 msgid "_Abbrechen"
 msgstr "_Cancelar"
 
@@ -555,6 +555,135 @@ msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "{n} entrada importada para «{lang}»"
 msgstr[1] "{n} entradas importadas para «{lang}»"
 
+#: src/agents.rs:230
+msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
+msgstr "Está aberto no Kladde++: através do servidor MCP «kladde» podes editar diretamente o documento aberto – cada alteração fica visível lá e pode ser anulada passo a passo."
+
+#: src/agents.rs:232
+msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
+msgstr "Está aberto no Kladde++: através do servidor MCP «kladde» podes ler o documento aberto."
+
+#: src/agents.rs:225
+#, rust-format
+msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
+msgstr "Lê o ficheiro «{}» e depois espera pelas minhas instruções."
+
+#: src/agents.rs:235
+#, rust-format
+msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
+msgstr "Está aberto no Kladde++; o Kladde++ oferece para isso um servidor MCP (comando stdio: {}). Não está configurado nesta sessão – não o configures de forma permanente sem o meu consentimento."
+
+#: src/agentui.rs:139
+#: src/agentui.rs:387
+msgid "Eigener Agent-Befehl"
+msgstr "Comando de agente próprio"
+
+#: src/agentui.rs:194
+msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+msgstr "Copiar o comando para um agente (no Flatpak, o Kladde++ não pode iniciar programas fora da sandbox)"
+
+#: src/agentui.rs:196
+#: src/agentui.rs:385
+msgid "An Agent übergeben"
+msgstr "Passar a um agente"
+
+#: src/agentui.rs:207
+msgid "Dieser Agent ist nicht mehr da"
+msgstr "Este agente já não existe"
+
+#: src/agentui.rs:242
+#: src/agentui.rs:252
+msgid "Änderungen vor der Übergabe speichern?"
+msgstr "Guardar as alterações antes de passar?"
+
+#: src/agentui.rs:246
+msgid "_Speichern und übergeben"
+msgstr "_Guardar e passar"
+
+#: src/agentui.rs:250
+msgid "Nicht mehr fragen, immer speichern"
+msgstr "Não perguntar mais, guardar sempre"
+
+#: src/agentui.rs:281
+msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
+msgstr "Só podem ser passados ficheiros com um caminho neste computador (também unidades de rede montadas)"
+
+#: src/agentui.rs:326
+msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
+msgstr "O agente terminou – Enter fecha a janela."
+
+#: src/agentui.rs:353
+#: src/runui.rs:889
+msgid "Kein Terminal gefunden"
+msgstr "Nenhum terminal encontrado"
+
+#: src/agentui.rs:354
+msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
+msgstr "Procurados: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
+
+#: src/agentui.rs:360
+msgid "Agent nicht gestartet"
+msgstr "Agente não iniciado"
+
+#: src/agentui.rs:374
+msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
+msgstr "O botão ao lado da pesquisa passa o ficheiro atual a um agente de programação deste computador: num terminal, na pasta do projeto do ficheiro (a raiz Git, senão a sua pasta), com uma curta primeira mensagem. Se o servidor MCP do Kladde++ estiver ligado, o agente pode editar diretamente o documento aberto – o Claude Code e o Qwen Code recebem-no para esta sessão, aos outros a primeira mensagem indica o comando."
+
+#: src/agentui.rs:377
+msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
+msgstr "No Flatpak, o Kladde++ não pode ver nem iniciar programas fora da sandbox: o botão copia então a linha de comandos pronta para a área de transferência. O RPM (COPR), o pacote Arch e a AppImage iniciam o agente diretamente."
+
+#: src/agentui.rs:380
+msgid "Gefunden: keiner."
+msgstr "Encontrados: nenhum."
+
+#: src/agentui.rs:386
+msgid "Name des eigenen Agenten"
+msgstr "Nome do seu agente"
+
+#: src/agentui.rs:389
+msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
+msgstr "Marcadores como em «Executar»: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – cada um torna-se um argumento, nunca código de shell."
+
+#: src/agentui.rs:391
+msgid "Vor der Übergabe immer speichern"
+msgstr "Guardar sempre antes de passar"
+
+#: src/agentui.rs:170
+#, rust-format
+msgid "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+msgstr "Copiar o comando para {} (no Flatpak, o Kladde++ não pode iniciar programas fora da sandbox)"
+
+#: src/agentui.rs:172
+#, rust-format
+msgid "An Agent übergeben: {}"
+msgstr "Passar a um agente: {}"
+
+#: src/agentui.rs:243
+#, rust-format
+msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
+msgstr "O agente lê «{}» do disco – não veria as alterações não guardadas."
+
+#: src/agentui.rs:314
+#, rust-format
+msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
+msgstr "Comando para {} copiado – cole-o num terminal. No Flatpak, o Kladde++ não pode iniciar programas fora da sandbox; o RPM (COPR), o pacote Arch e a AppImage iniciam o agente diretamente."
+
+#: src/agentui.rs:343
+#, rust-format
+msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
+msgstr "{} inicia num terminal – a primeira mensagem está na área de transferência"
+
+#: src/agentui.rs:345
+#, rust-format
+msgid "{} startet im Terminal"
+msgstr "{} inicia num terminal"
+
+#: src/agentui.rs:383
+#, rust-format
+msgid "Gefunden: {}"
+msgstr "Encontrados: {}"
+
 #: src/autocomplete.rs:64
 msgid "Keine Autovervollständigungs-Liste von Notepad++ (es fehlt <AutoComplete>)."
 msgstr "Não é uma lista de preenchimento automático do Notepad++ (falta <AutoComplete>)."
@@ -692,7 +821,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "Utilização: kladde [OPÇÕES] [FICHEIROS …]\n\n  ficheiro:linha[:coluna]  abrir o ficheiro e ir para a linha (e coluna)\n  -n<linha>             ir para a linha (p. ex. -n120)\n  -c<coluna>            ir para a coluna (p. ex. -c5)\n  -l<linguagem>         linguagem do realce de sintaxe (p. ex. -lpython)\n  -p<posição>           ir para a posição de byte (p. ex. -p1500)\n  -ro                   abrir os ficheiros só de leitura\n  -fullReadOnly         todos os ficheiros desta execução só de leitura (também os abertos depois)\n  -fullReadOnlySavingForbidden\n                        como -fullReadOnly, e guardar fica totalmente bloqueado\n  -udl=NOME             linguagem importada (definida pelo utilizador) pelo nome\n  -titleAdd=TEXTO       acrescentar texto ao título da janela\n  -settingsDir=PASTA    toda a configuração em PASTA (portátil; uma janela\n                        própria, a sessão da janela principal fica intacta)\n  -r                    procurar os padrões de nomes também em subpastas\n                        (p. ex. -r \"src/*.rs\"; pergunta a partir de 50 ficheiros; no máximo\n                        1000 ficheiros, 20 000 pastas, 5 s; sem pastas ligadas)\n  -monitor              monitorizar os ficheiros (como «tail -f»)\n  -quickPrint           imprimir – sem diálogo se já foi escolhida uma impressora\n  -notabbar             sem barra de separadores\n  -loadingTime          mostrar quanto tempo demorou a abertura\n  --new                 abrir um novo separador vazio\n  -nosession            não carregar nem substituir a última sessão\n  -multiInst            uma janela do Kladde++ própria em vez da que está aberta\n  -openSession FICHEIRO carregar uma sessão com nome (Kladde++ ou session.xml do Notepad++);\n                        a sessão automática fica intacta\n  --                    tudo o que se segue são nomes de ficheiro\n  --mcp                 servidor MCP por stdin/stdout (liga-se ao editor em execução)\n  --screenshot FICHEIRO desenhar a janela, guardá-la como PNG e sair\n  --help                esta ajuda\n  --version             mostrar a versão\n\nSe o Kladde++ já estiver em execução, abre lá os ficheiros. Estas opções iniciam\nem vez disso uma janela própria e deixam a aberta inalterada: -nosession, -multiInst,\n-openSession, -settingsDir, -fullReadOnly, -fullReadOnlySavingForbidden,\n-notabbar, -titleAdd. Exceto -settingsDir (uma pasta própria), estas janelas\nnão leem nem escrevem a sessão, as cópias de emergência, a lista de recentes nem\nas preferências da janela principal.\nSe outro Kladde++ já usar a mesma pasta de preferências (também através de uma ligação ou\nsem bus de sessão), esta janela também é secundária: não escreve nada lá."
 
 #: src/compare.rs:364
-#: src/editor.rs:433
+#: src/editor.rs:435
 msgid "Kein Ordner"
 msgstr "Nenhuma pasta"
 
@@ -1263,8 +1392,8 @@ msgid "Randlinie bei Spalte"
 msgstr "Margem direita na coluna"
 
 #: src/dialogs.rs:126
-#: src/editor.rs:558
-#: src/editor.rs:571
+#: src/editor.rs:560
+#: src/editor.rs:573
 msgid "Einrückung"
 msgstr "Indentação"
 
@@ -1300,7 +1429,7 @@ msgid "Allgemein"
 msgstr "Geral"
 
 #: src/dialogs.rs:150
-#: src/fileio.rs:1747
+#: src/fileio.rs:1766
 msgid "Sitzung"
 msgstr "Sessão"
 
@@ -1697,11 +1826,11 @@ msgstr "O caráter nulo (\\0) não pode ser procurado nem inserido."
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "O caráter nulo (\\0) não pode ser inserido."
 
-#: src/docreplace.rs:735
+#: src/docreplace.rs:740
 msgid "Abgebrochen – nichts wurde geändert."
 msgstr "Cancelado – nada foi alterado."
 
-#: src/docreplace.rs:878
+#: src/docreplace.rs:887
 msgid "Interner Fehler beim Ersetzen"
 msgstr "Erro interno ao substituir"
 
@@ -1858,181 +1987,181 @@ msgstr "Guardar (Ctrl+S)"
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "Localizar e substituir (Ctrl+F)"
 
-#: src/editor.rs:324
+#: src/editor.rs:326
 msgid "Alle Tabs anzeigen"
 msgstr "Mostrar todos os separadores"
 
-#: src/editor.rs:330
+#: src/editor.rs:332
 #: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "Localizar"
 
-#: src/editor.rs:335
+#: src/editor.rs:337
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "Correspondência anterior (Shift+F3)"
 
-#: src/editor.rs:340
+#: src/editor.rs:342
 msgid "Nächster Treffer (F3)"
 msgstr "Correspondência seguinte (F3)"
 
-#: src/editor.rs:348
+#: src/editor.rs:350
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "Mostrar substituir (Ctrl+H)"
 
-#: src/editor.rs:353
+#: src/editor.rs:355
 msgid "Suchoptionen"
 msgstr "Opções de pesquisa"
 
-#: src/editor.rs:358
+#: src/editor.rs:360
 msgid "Suche schließen (Esc)"
 msgstr "Fechar pesquisa (Esc)"
 
-#: src/editor.rs:369
+#: src/editor.rs:371
 msgid "Ersetzen durch"
 msgstr "Substituir por"
 
-#: src/editor.rs:370
+#: src/editor.rs:372
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "Substituir"
 
-#: src/editor.rs:371
+#: src/editor.rs:373
 msgid "Alle ersetzen"
 msgstr "Substituir tudo"
 
-#: src/editor.rs:392
-#: src/editor.rs:460
+#: src/editor.rs:394
+#: src/editor.rs:462
 #: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "Pasta"
 
-#: src/editor.rs:413
+#: src/editor.rs:415
 msgid "Versteckte Dateien zeigen"
 msgstr "Mostrar ficheiros ocultos"
 
-#: src/editor.rs:417
+#: src/editor.rs:419
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "Adicionar uma pasta à área de trabalho"
 
-#: src/editor.rs:420
+#: src/editor.rs:422
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "Filtrar ficheiros (p. ex. *.rs)"
 
-#: src/editor.rs:434
+#: src/editor.rs:436
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "Abra uma pasta para ver aqui os seus ficheiros."
 
-#: src/editor.rs:439
+#: src/editor.rs:441
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:823
 msgid "Ordner öffnen …"
 msgstr "Abrir pasta…"
 
-#: src/editor.rs:461
+#: src/editor.rs:463
 msgid "Funktionen"
 msgstr "Funções"
 
-#: src/editor.rs:519
+#: src/editor.rs:521
 msgid "● Aufnahme"
 msgstr "● A gravar"
 
-#: src/editor.rs:522
+#: src/editor.rs:524
 msgid "Umwandeln"
 msgstr "Converter"
 
-#: src/editor.rs:522
+#: src/editor.rs:524
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "Todos os fins de linha como o .editorconfig pede (um só passo de anulação)"
 
-#: src/editor.rs:528
+#: src/editor.rs:530
 #: src/panels.rs:227
 msgid "EINF"
 msgstr "INS"
 
-#: src/editor.rs:530
+#: src/editor.rs:532
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "Inserir/Substituir (Insert)"
 
-#: src/editor.rs:535
+#: src/editor.rs:537
 msgid "Zoom (Strg+Mausrad)"
 msgstr "Zoom (Ctrl+roda do rato)"
 
-#: src/editor.rs:552
+#: src/editor.rs:554
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "Linguagem do realce de sintaxe"
 
-#: src/editor.rs:554
+#: src/editor.rs:556
 #: src/panels.rs:217
 msgid "Zeichenkodierung"
 msgstr "Codificação de caracteres"
 
-#: src/editor.rs:556
-#: src/editor.rs:570
+#: src/editor.rs:558
+#: src/editor.rs:572
 #: src/menus.rs:761
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "Fim de linha"
 
-#: src/editor.rs:558
+#: src/editor.rs:560
 msgid "Leerzeichen: 4"
 msgstr "Espaços: 4"
 
-#: src/editor.rs:565
+#: src/editor.rs:567
 msgid "Sprache …"
 msgstr "Linguagem…"
 
-#: src/editor.rs:566
+#: src/editor.rs:568
 #: src/menus.rs:520
 #: src/menus.rs:630
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "Linguagens definidas pelo utilizador…"
 
-#: src/editor.rs:569
+#: src/editor.rs:571
 #: src/menus.rs:623
 #: src/menus.rs:749
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "Codificação"
 
-#: src/editor.rs:577
+#: src/editor.rs:579
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "Linguagem, codificação, fim de linha, indentação"
 
-#: src/editor.rs:607
+#: src/editor.rs:609
 msgid "Menüleiste"
 msgstr "Barra de menus"
 
-#: src/editor.rs:611
+#: src/editor.rs:613
 msgid "KI-Assistent verbunden"
 msgstr "Assistente de IA ligado"
 
-#: src/editor.rs:612
+#: src/editor.rs:614
 msgid "Trennen"
 msgstr "Desligar"
 
-#: src/editor.rs:643
+#: src/editor.rs:645
 msgid "Alle"
 msgstr "Tudo"
 
-#: src/editor.rs:772
+#: src/editor.rs:774
 msgid "Zwischenablage"
 msgstr "Área de transferência"
 
-#: src/editor.rs:1002
-#: src/fileio.rs:1702
+#: src/editor.rs:1004
+#: src/fileio.rs:1721
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "Não foi possível guardar a sessão"
 
-#: src/editor.rs:1006
+#: src/editor.rs:1008
 msgid "Dokumente _speichern …"
 msgstr "_Guardar documentos…"
 
-#: src/editor.rs:1003
+#: src/editor.rs:1005
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nOs separadores não guardados perder-se-iam ao sair. Guarde agora os documentos um a um ou cancele."
@@ -2163,7 +2292,7 @@ msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde 
 msgstr "A localização não respondeu em 5 segundos; nada foi escrito."
 
 #: src/fileio.rs:159
-#: src/hexview.rs:1533
+#: src/hexview.rs:1536
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "Tempo esgotado ao escrever – a localização não responde"
 
@@ -2210,7 +2339,7 @@ msgid "Keine Textdatei?"
 msgstr "Não é um ficheiro de texto?"
 
 #: src/fileio.rs:663
-#: src/fileio.rs:839
+#: src/fileio.rs:846
 msgid "Als _Hex öffnen"
 msgstr "Abrir como _hexadecimal"
 
@@ -2229,215 +2358,215 @@ msgstr "Não foi possível abrir o ficheiro"
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "O documento está a ser carregado; aguarde um momento."
 
-#: src/fileio.rs:803
+#: src/fileio.rs:810
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "O ficheiro não existe (ou já não existe)."
 
-#: src/fileio.rs:830
+#: src/fileio.rs:837
 #: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "Linha muito longa"
 
-#: src/fileio.rs:840
+#: src/fileio.rs:847
 msgid "_Trotzdem normal öffnen"
 msgstr "Abrir _normalmente mesmo assim"
 
-#: src/fileio.rs:841
+#: src/fileio.rs:848
 msgid "_Eingeschränkt öffnen"
 msgstr "Abrir _restrito"
 
-#: src/fileio.rs:884
+#: src/fileio.rs:891
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "Aberto restrito: só de leitura, sem quebra de linha"
 
-#: src/fileio.rs:915
+#: src/fileio.rs:922
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "Este documento nunca foi guardado."
 
-#: src/fileio.rs:1339
-#: src/fileio.rs:934
+#: src/fileio.rs:1358
+#: src/fileio.rs:946
 msgid "Neu laden fehlgeschlagen"
 msgstr "O recarregamento falhou"
 
-#: src/fileio.rs:941
+#: src/fileio.rs:953
 #: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Descartar as alterações não guardadas?"
 
-#: src/fileio.rs:1329
-#: src/fileio.rs:946
+#: src/fileio.rs:1348
+#: src/fileio.rs:958
 msgid "_Neu laden"
 msgstr "_Recarregar"
 
-#: src/fileio.rs:989
+#: src/fileio.rs:1001
 msgid "gelöscht oder verschoben"
 msgstr "eliminado ou movido"
 
-#: src/fileio.rs:989
+#: src/fileio.rs:1001
 msgid "geändert"
 msgstr "alterado"
 
-#: src/fileio.rs:1050
+#: src/fileio.rs:1062
 msgid "Speichern nicht möglich"
 msgstr "Não é possível guardar"
 
-#: src/fileio.rs:1050
+#: src/fileio.rs:1062
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "Este ficheiro não estava acessível; o seu conteúdo nunca foi carregado."
 
-#: src/fileio.rs:1055
+#: src/fileio.rs:1067
 msgid "Speichern unter"
 msgstr "Guardar como"
 
-#: src/fileio.rs:1115
+#: src/fileio.rs:1127
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "O ficheiro está aberto noutro separador"
 
-#: src/fileio.rs:1119
+#: src/fileio.rs:1131
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – com alterações não guardadas"
 
-#: src/fileio.rs:1121
-#: src/fileio.rs:1193
-#: src/fileio.rs:1330
-#: src/hexview.rs:1418
+#: src/fileio.rs:1133
+#: src/fileio.rs:1205
+#: src/fileio.rs:1349
+#: src/hexview.rs:1421
 msgid "_Überschreiben"
 msgstr "_Substituir"
 
-#: src/fileio.rs:1167
-#: src/fileio.rs:1174
-#: src/fileio.rs:1365
+#: src/fileio.rs:1179
+#: src/fileio.rs:1186
+#: src/fileio.rs:1384
 #: src/tabs.rs:740
 msgid "Nicht gespeichert"
 msgstr "Não guardado"
 
-#: src/fileio.rs:1188
+#: src/fileio.rs:1200
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "Substituir o conteúdo original?"
 
-#: src/fileio.rs:1218
+#: src/fileio.rs:1234
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "Há caracteres que não cabem na codificação"
 
-#: src/fileio.rs:1231
-#: src/fileio.rs:1238
+#: src/fileio.rs:1247
+#: src/fileio.rs:1254
 #: src/tools_ui.rs:186
 msgid "_Zur Stelle springen"
 msgstr "Ir para o _local"
 
-#: src/fileio.rs:1232
-#: src/fileio.rs:1239
+#: src/fileio.rs:1248
+#: src/fileio.rs:1255
 msgid "Als _UTF-8 speichern"
 msgstr "Guardar como _UTF-8"
 
-#: src/fileio.rs:1233
+#: src/fileio.rs:1249
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "Recarregar com outra _codificação"
 
-#: src/fileio.rs:1250
+#: src/fileio.rs:1266
 #: src/tabs.rs:303
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Barra de estado → Codificação → grupo → «Recarregar com codificação»"
 
-#: src/fileio.rs:1285
+#: src/fileio.rs:1304
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "O ficheiro não foi lido sem perdas"
 
-#: src/fileio.rs:1287
+#: src/fileio.rs:1306
 msgid "_Trotzdem speichern"
 msgstr "_Guardar mesmo assim"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1326
 msgid "Speicherort nicht erreichbar"
 msgstr "A localização não está acessível"
 
-#: src/fileio.rs:1322
-#: src/hexview.rs:1414
-#: src/hexview.rs:1427
+#: src/fileio.rs:1341
+#: src/hexview.rs:1417
+#: src/hexview.rs:1430
 msgid "Datei wurde außerhalb geändert"
 msgstr "O ficheiro foi alterado externamente"
 
-#: src/fileio.rs:1383
-#: src/fileio.rs:1467
+#: src/fileio.rs:1402
+#: src/fileio.rs:1486
 msgid "Speichern fehlgeschlagen"
 msgstr "A gravação falhou"
 
-#: src/fileio.rs:1400
-#: src/hexview.rs:1547
+#: src/fileio.rs:1419
+#: src/hexview.rs:1550
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "Tempo esgotado ao fazer a cópia de segurança"
 
-#: src/fileio.rs:1405
-#: src/hexview.rs:1435
+#: src/fileio.rs:1424
+#: src/hexview.rs:1438
 msgid "Sicherung nicht möglich"
 msgstr "Cópia de segurança impossível"
 
-#: src/fileio.rs:1407
-#: src/hexview.rs:1436
+#: src/fileio.rs:1426
+#: src/hexview.rs:1439
 msgid "_Ohne Sicherung speichern"
 msgstr "_Guardar sem cópia de segurança"
 
-#: src/fileio.rs:1469
+#: src/fileio.rs:1488
 #: src/projects.rs:544
 msgid "_OK"
 msgstr "_OK"
 
-#: src/fileio.rs:1469
+#: src/fileio.rs:1488
 msgid "Speichern _unter …"
 msgstr "Guardar _como…"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1504
 msgid "Änderungen speichern?"
 msgstr "Guardar as alterações?"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1504
 msgid "Alle Änderungen speichern?"
 msgstr "Guardar todas as alterações?"
 
-#: src/fileio.rs:1494
+#: src/fileio.rs:1513
 #: src/hexview.rs:1054
-#: src/hexview.rs:1643
+#: src/hexview.rs:1646
 #: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "_Descartar"
 
-#: src/fileio.rs:1495
-#: src/hexview.rs:1644
+#: src/fileio.rs:1514
+#: src/hexview.rs:1647
 #: src/macros.rs:400
 #: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "_Guardar"
 
-#: src/fileio.rs:1645
+#: src/fileio.rs:1664
 #: src/updates.rs:311
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "A lista de separadores está a ser alterada"
 
-#: src/fileio.rs:1660
+#: src/fileio.rs:1679
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "A lista de separadores estava bloqueada"
 
-#: src/fileio.rs:1691
+#: src/fileio.rs:1710
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "Tempo esgotado ao guardar a sessão (20 s)"
 
-#: src/fileio.rs:1789
+#: src/fileio.rs:1808
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "Separadores não guardados recuperados"
 
-#: src/fileio.rs:1790
+#: src/fileio.rs:1809
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "Da última vez, o Kladde++ foi fechado sem perguntar. Os separadores não guardados foram restaurados."
 
-#: src/fileio.rs:1843
+#: src/fileio.rs:1862
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "O ficheiro foi alterado fora do Kladde++ desde a última sessão. O seu texto não guardado é mantido; o Kladde++ pergunta antes de guardar."
 
-#: src/fileio.rs:1851
+#: src/fileio.rs:1870
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "Este ficheiro não foi lido sem perdas; guardar só depois de perguntar."
 
-#: src/fileio.rs:1995
+#: src/fileio.rs:2014
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "Nenhum separador fechado para restaurar"
 
@@ -2472,7 +2601,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "«{}» carregado em {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:519
+#: src/main.rs:524
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Abrir {n} ficheiros?"
@@ -2507,107 +2636,107 @@ msgstr "«{}» já está aberto (o mesmo ficheiro)"
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\n«Abrir como hexadecimal» mostra e edita os próprios bytes – guardar escreve exatamente esses. «Abrir como texto» mostra-os como texto (bytes NUL como �), só de leitura – editar só depois de desligar «Editar → Só de leitura»."
 
-#: src/fileio.rs:807
+#: src/fileio.rs:814
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "A localização não está acessível: {e}"
 
-#: src/fileio.rs:831
+#: src/fileio.rs:838
 #, rust-format
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "«{}» tem uma linha de {} KB (limite: {} KB, ajustável em Preferências → Ficheiros). Linhas muito longas precisam de muita memória no editor e tornam-no lento.\n\n«Restrito» abre-o só de leitura e sem quebra de linha, «Como hexadecimal» mostra só os bytes."
 
-#: src/fileio.rs:896
+#: src/fileio.rs:903
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
 msgstr "«{}» é só de leitura (sem permissão de escrita) e foi aberto só de leitura. Pode editá-lo mesmo assim; depois pode guardá-lo com «Guardar como…»."
 
-#: src/fileio.rs:942
+#: src/fileio.rs:954
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "«{}» é recarregado do disco. Pode recuperar as suas alterações depois com Ctrl+Z."
 
-#: src/fileio.rs:972
+#: src/fileio.rs:984
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "«{}» foi eliminado ou movido fora do Kladde++. O texto está agora apenas no editor; guardar cria o ficheiro de novo."
 
-#: src/fileio.rs:990
+#: src/fileio.rs:1002
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "O ficheiro foi {what} fora do Kladde++."
 
-#: src/fileio.rs:1116
+#: src/fileio.rs:1128
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "«{}» já está aberto noutro separador{}. Se guardar aqui, este ficheiro é substituído e o outro separador mostra depois um estado desatualizado."
 
-#: src/fileio.rs:1168
+#: src/fileio.rs:1180
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "«{}» não estava acessível; o seu conteúdo nunca foi carregado e por isso não é substituído."
 
-#: src/fileio.rs:1189
+#: src/fileio.rs:1201
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "«{}» foi mostrado como texto com «Abrir mesmo assim», embora não seja um ficheiro de texto. Guardar escreve o texto mostrado como UTF-8 (com � em vez dos bytes ilegíveis) sobre o ficheiro – o seu conteúdo original perde-se e não pode ser restaurado."
 
-#: src/fileio.rs:1221
+#: src/fileio.rs:1237
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nA codificação foi apenas adivinhada – verifique-a. Se {} estiver errada, recarregue o ficheiro com a codificação certa. Nada foi guardado."
 
-#: src/fileio.rs:1226
+#: src/fileio.rs:1242
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nNada foi guardado. Em UTF-8 todos os caracteres são mantidos."
 
-#: src/fileio.rs:1280
+#: src/fileio.rs:1299
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "Ao abrir «{}» alguns caracteres não puderam ser convertidos (aparecem como �). Guardar substitui definitivamente os bytes originais nesses locais – perdem-se.\n\nDica: «Recarregar com codificação» na barra de estado experimenta outra codificação."
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1327
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nNada foi guardado; o seu texto continua no editor."
 
-#: src/fileio.rs:1323
+#: src/fileio.rs:1342
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "«{}» foi alterado desde que o Kladde++ o abriu ou guardou – talvez por outro programa.\n\nSubstituir sobrepõe-se a essas outras alterações. Recarregar trá-las para o editor (a sua versão continua acessível com Ctrl+Z)."
 
-#: src/fileio.rs:1384
+#: src/fileio.rs:1403
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nO ficheiro no disco não foi alterado; o seu texto continua no editor."
 
-#: src/fileio.rs:1406
+#: src/fileio.rs:1425
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "Antes de guardar devia ser feita uma cópia de segurança de «{}», o que falhou:\n\n{e}\n\nGuardar sem cópia de segurança?"
 
-#: src/fileio.rs:1483
+#: src/fileio.rs:1502
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (ficheiro eliminado ou movido)"
 
-#: src/fileio.rs:1486
+#: src/fileio.rs:1505
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "Caso contrário, as alterações não guardadas perdem-se.\n\n{}"
 
-#: src/fileio.rs:1703
+#: src/fileio.rs:1722
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nDe momento, os separadores não guardados só existem no editor. Guarde os documentos importantes."
 
-#: src/fileio.rs:1829
+#: src/fileio.rs:1848
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "«{}» não existe de momento. O texto não guardado foi restaurado a partir da sessão; guardar volta a criar o ficheiro nesse local."
 
-#: src/fileio.rs:1836
+#: src/fileio.rs:1855
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "«{}» não está acessível de momento ({e}). O texto não guardado foi restaurado a partir da sessão."
@@ -3182,7 +3311,7 @@ msgid " · geändert"
 msgstr " · alterado"
 
 #: src/hexview.rs:1104
-#: src/hexview.rs:1394
+#: src/hexview.rs:1397
 #: src/hexview.rs:699
 #: src/hexview.rs:718
 msgid "Hex-Ansicht"
@@ -3204,10 +3333,10 @@ msgstr "O documento mudou entretanto – estes bytes estão desatualizados."
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "O ficheiro mudou entretanto – estes bytes estão desatualizados."
 
-#: src/hexview.rs:1409
-#: src/hexview.rs:1417
-#: src/hexview.rs:1430
-#: src/hexview.rs:1438
+#: src/hexview.rs:1412
+#: src/hexview.rs:1420
+#: src/hexview.rs:1433
+#: src/hexview.rs:1441
 msgid "_Neu einlesen"
 msgstr "_Ler novamente"
 
@@ -3277,7 +3406,7 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "Os bytes alterados ainda não foram aplicados nem guardados."
 
 #: src/hexview.rs:1251
-#: src/hexview.rs:1681
+#: src/hexview.rs:1684
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "O documento já não está aberto"
 
@@ -3289,45 +3418,45 @@ msgstr "A preparar a aplicação …"
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "O documento ou os bytes foram alterados entretanto – não aplicado. Tente novamente."
 
-#: src/hexview.rs:1330
-#: src/hexview.rs:1714
+#: src/hexview.rs:1333
+#: src/hexview.rs:1717
 msgid "Bytes übernommen"
 msgstr "Bytes aplicados"
 
-#: src/hexview.rs:1406
+#: src/hexview.rs:1409
 msgid "Dokument inzwischen geändert"
 msgstr "Documento alterado entretanto"
 
-#: src/hexview.rs:1410
+#: src/hexview.rs:1413
 msgid "_Trotzdem übernehmen"
 msgstr "_Aplicar mesmo assim"
 
-#: src/hexview.rs:1422
+#: src/hexview.rs:1425
 msgid "Datei gibt es nicht mehr"
 msgstr "O ficheiro já não existe"
 
-#: src/hexview.rs:1423
+#: src/hexview.rs:1426
 msgid "Neu _anlegen"
 msgstr "_Criar novamente"
 
-#: src/hexview.rs:1438
+#: src/hexview.rs:1441
 msgid "Datei wurde ersetzt"
 msgstr "O ficheiro foi substituído"
 
-#: src/hexview.rs:1441
+#: src/hexview.rs:1444
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "O documento foi alterado depois de a vista hexadecimal ler os seus bytes. «Ler novamente» obtém o novo estado (as alterações aqui perdem-se); «Aplicar mesmo assim» substitui todo o texto por estes bytes (as alterações no documento perdem-se – Ctrl+Z no documento recupera-as)."
 
-#: src/hexview.rs:1483
-#: src/hexview.rs:1694
+#: src/hexview.rs:1486
+#: src/hexview.rs:1697
 msgid "Keine Änderungen"
 msgstr "Sem alterações"
 
-#: src/hexview.rs:1639
+#: src/hexview.rs:1642
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "Guardar as alterações da vista hexadecimal?"
 
-#: src/hexview.rs:1736
+#: src/hexview.rs:1739
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "Os bytes contêm bytes nulos – não aplicados como texto."
 
@@ -3357,28 +3486,28 @@ msgstr "O texto não pode ser escrito como bytes em {}: {e:?}"
 msgid "Hex – {title}"
 msgstr "Hex – {title}"
 
-#: src/hexview.rs:1515
+#: src/hexview.rs:1518
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "Guardado: {}"
 
-#: src/hexview.rs:1520
+#: src/hexview.rs:1523
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "Guardado: {} – as alterações feitas durante a gravação ainda não foram guardadas"
 
-#: src/hexview.rs:1571
+#: src/hexview.rs:1574
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "«{}» está protegido contra escrita (sem permissão de escrita) – não guardado."
 
-#: src/hexview.rs:1636
+#: src/hexview.rs:1639
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "Caso contrário, os bytes alterados perdem-se.\n\n{}"
 
-#: src/hexview.rs:1734
-#: src/hexview.rs:1759
+#: src/hexview.rs:1737
+#: src/hexview.rs:1762
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "Os bytes não são um texto válido em {} – não aplicados."
@@ -4193,69 +4322,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro importada – nem tudo foi adotado"
 msgstr[1] "{n} macros importadas – nem tudo foi adotado"
 
-#: src/main.rs:238
+#: src/main.rs:243
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               mostrar onde estão as definições, a sessão, os dados e as traduções"
 
-#: src/main.rs:521
+#: src/main.rs:526
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Abrir"
 
-#: src/main.rs:658
+#: src/main.rs:663
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferências parcialmente inválidas"
 
-#: src/main.rs:661
+#: src/main.rs:666
 msgid "Einstellungen beschädigt"
 msgstr "Preferências danificadas"
 
-#: src/main.rs:662
+#: src/main.rs:667
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "«Não substituir»: as alterações desta sessão vão para um ficheiro próprio (settings.json.ungespeichert) e não se perdem."
 
-#: src/main.rs:663
+#: src/main.rs:668
 msgid "_Nicht überschreiben"
 msgstr "_Não substituir"
 
-#: src/main.rs:663
+#: src/main.rs:668
 msgid "Einstellungen neu _speichern"
 msgstr "_Guardar as preferências novamente"
 
-#: src/main.rs:1382
+#: src/main.rs:1387
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1778
+#: src/main.rs:1801
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "O Kladde++ já está em execução com esta pasta de definições: esta é uma janela adicional – sessão, lista de recentes e definições ficam inalteradas"
 
-#: src/main.rs:1780
+#: src/main.rs:1803
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Janela adicional do Kladde++: a sessão, a lista de recentes e as definições da janela principal ficam inalteradas"
 
-#: src/main.rs:448
+#: src/main.rs:453
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "A linguagem definida pelo utilizador «{n}» não é importada"
 
-#: src/main.rs:520
+#: src/main.rs:525
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "«-r» encontrou {n} ficheiros correspondentes{note}."
 
-#: src/main.rs:530
+#: src/main.rs:535
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "«-r»: pesquisa encurtada{note}"
 
-#: src/main.rs:534
+#: src/main.rs:539
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "«-r»: nenhum ficheiro correspondente{note}"
 
-#: src/main.rs:676
+#: src/main.rs:681
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "As alterações desta sessão ficam em «{}» – o settings.json não é tocado."
@@ -5671,24 +5800,24 @@ msgstr "Monitorização terminada"
 msgid "Überwachen geht nur mit einer gespeicherten lokalen Datei"
 msgstr "A monitorização só funciona com um ficheiro local guardado"
 
-#: src/monitor.rs:78
+#: src/monitor.rs:84
 msgid "Erst speichern"
 msgstr "Guardar primeiro"
 
-#: src/monitor.rs:78
+#: src/monitor.rs:84
 msgid "Das Dokument hat ungespeicherte Änderungen. Beim Überwachen wird die Datei neu geladen – bitte erst speichern oder die Änderungen verwerfen."
 msgstr "O documento tem alterações não guardadas. Durante a monitorização o ficheiro é recarregado – guarde primeiro ou descarte as alterações."
 
-#: src/monitor.rs:103
+#: src/monitor.rs:109
 msgid "Überwachen: der Tab ist schreibgeschützt und folgt der Datei"
 msgstr "Monitorização: o separador é só de leitura e acompanha o ficheiro"
 
-#: src/monitor.rs:304
-#: src/monitor.rs:376
+#: src/monitor.rs:310
+#: src/monitor.rs:383
 msgid "Überwachen beendet"
 msgstr "Monitorização terminada"
 
-#: src/monitor.rs:345
+#: src/monitor.rs:351
 msgid "Die überwachte Datei enthält Nullbytes oder nicht lesbare Zeichen (angezeigt als �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "O ficheiro monitorizado contém bytes nulos ou caracteres ilegíveis (mostrados como �). Guardar alteraria o ficheiro – só depois de perguntar."
 
@@ -5697,12 +5826,12 @@ msgstr "O ficheiro monitorizado contém bytes nulos ou caracteres ilegíveis (mo
 msgid "Die Datei ist größer als {} MB geworden ({} MB) – Überwachen beendet."
 msgstr "O ficheiro ficou maior que {} MB ({} MB) – monitorização terminada."
 
-#: src/monitor.rs:167
+#: src/monitor.rs:173
 #, rust-format
 msgid "{e} – Überwachen beendet."
 msgstr "{e} – monitorização terminada."
 
-#: src/monitor.rs:308
+#: src/monitor.rs:314
 #, rust-format
 msgid "Überwachen: Datei nicht lesbar ({e})"
 msgstr "Monitorização: ficheiro ilegível ({e})"
@@ -5939,11 +6068,11 @@ msgstr "Nenhum ficheiro aberto recentemente"
 msgid "Liste leeren"
 msgstr "Limpar a lista"
 
-#: src/panels.rs:924
+#: src/panels.rs:941
 msgid "Umwandeln fehlgeschlagen"
 msgstr "A conversão falhou"
 
-#: src/panels.rs:977
+#: src/panels.rs:994
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Para «Na seleção» selecione primeiro algum texto"
 
@@ -6022,7 +6151,7 @@ msgstr "Mais de {} ocorrências"
 msgid "{pos} von {count}"
 msgstr "{pos} de {count}"
 
-#: src/panels.rs:898
+#: src/panels.rs:914
 #, rust-format
 msgid "Zeilenenden in „{}“ werden umgewandelt …"
 msgstr "A converter os fins de linha de «{}» …"
@@ -6777,11 +6906,11 @@ msgid_plural "{} Dateien zurückgesetzt"
 msgstr[0] "{} ficheiro reposto"
 msgstr[1] "{} ficheiros restaurados"
 
-#: src/runner.rs:255
+#: src/runner.rs:261
 msgid "Aus Sicherheitsgründen – Kladde++ ist über MCP auch für KI-Assistenten erreichbar – darf Kladde++ ab Werk keine Programme außerhalb der Sandbox starten. Wer „Ausführen“ nutzen will, gibt das Recht einmal selbst frei, auf eigenes Risiko:"
 msgstr "Por motivos de segurança – o Kladde++ também pode ser acedido por assistentes de IA através do MCP – por predefinição o Kladde++ não pode iniciar programas fora da sandbox. Se quiser usar «Executar», conceda a permissão uma vez, por sua conta e risco:"
 
-#: src/runner.rs:258
+#: src/runner.rs:264
 msgid "Nach dem Freigeben oder Zurücknehmen muss Kladde++ neu gestartet werden."
 msgstr "Depois de conceder ou retirar, o Kladde++ tem de ser reiniciado."
 
@@ -6939,10 +7068,6 @@ msgid "Terminal nicht möglich"
 msgstr "Terminal não disponível"
 
 #: src/runui.rs:889
-msgid "Kein Terminal gefunden"
-msgstr "Nenhum terminal encontrado"
-
-#: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "Não está instalado nem xdg-terminal-exec nem Consola (kgx), Ptyxis ou GNOME Terminal."
 
@@ -6982,39 +7107,39 @@ msgstr "Menu Executar, F5, comandos guardados, Abrir no terminal"
 msgid "Erst das Recht unten freigeben und Kladde++ neu starten"
 msgstr "Conceda primeiro a permissão abaixo e reinicie o Kladde++"
 
-#: src/runui.rs:985
+#: src/runui.rs:986
 msgid "Recht für Programme außerhalb der Sandbox"
 msgstr "Permissão para programas fora da sandbox"
 
-#: src/runui.rs:987
+#: src/runui.rs:988
 msgid "Das Recht ist freigegeben"
 msgstr "A permissão está concedida"
 
-#: src/runui.rs:987
+#: src/runui.rs:988
 msgid "Das Recht ist nicht freigegeben"
 msgstr "A permissão não está concedida"
 
-#: src/runui.rs:992
+#: src/runui.rs:993
 msgid "Freigeben (im Terminal ausführen)"
 msgstr "Conceder (executar num terminal)"
 
-#: src/runui.rs:993
+#: src/runui.rs:994
 msgid "Zurücknehmen"
 msgstr "Retirar"
 
-#: src/runui.rs:1009
+#: src/runui.rs:1010
 msgid "Ein Befehl läuft noch"
 msgstr "Ainda há um comando em execução"
 
-#: src/runui.rs:1010
+#: src/runui.rs:1011
 msgid "Beim Beenden wird er gestoppt (mit allen Programmen, die er gestartet hat)."
 msgstr "Ao sair, é parado (com todos os programas que iniciou)."
 
-#: src/runui.rs:1011
+#: src/runui.rs:1012
 msgid "_Stoppen und beenden"
 msgstr "_Parar e sair"
 
-#: src/runui.rs:1048
+#: src/runui.rs:1049
 msgid "wird gestoppt …"
 msgstr "a parar…"
 
@@ -7183,65 +7308,65 @@ msgstr "Substituição inválida: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (a partir da linha {line})"
 
-#: src/settings.rs:312
+#: src/settings.rs:321
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "Página $(CURRENT_PRINTING_PAGE) de $(TOTAL_PAGES)"
 
-#: src/settings.rs:759
+#: src/settings.rs:768
 msgid "Einstellungen nicht gespeichert"
 msgstr "Definições não guardadas"
 
-#: src/settings.rs:546
+#: src/settings.rs:555
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "Foram ajustados valores fora do intervalo permitido: {}."
 
-#: src/settings.rs:637
+#: src/settings.rs:646
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " O ficheiro original está em «{}»."
 
-#: src/settings.rs:640
+#: src/settings.rs:649
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "Os valores inválidos nas preferências ({}) foram repostos; todas as outras preferências mantêm-se.{kept} ({e})"
 
-#: src/settings.rs:650
+#: src/settings.rs:659
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " Há uma cópia em «{}»."
 
-#: src/settings.rs:654
+#: src/settings.rs:663
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "As preferências (settings.json) estão danificadas ({e}).{kept} É usada a cópia de segurança «{g}». O ficheiro danificado só é substituído com o seu acordo."
 
-#: src/settings.rs:658
+#: src/settings.rs:667
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "As preferências (settings.json) estão danificadas ({e}).{kept} Por agora aplicam-se as predefinições; o ficheiro danificado só é substituído com o seu acordo."
 
-#: src/settings.rs:842
+#: src/settings.rs:851
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "O ficheiro de sessão faltava; foi restaurada a cópia de segurança «{g}»."
 
-#: src/settings.rs:848
+#: src/settings.rs:857
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " Foi mantido como «{}»."
 
-#: src/settings.rs:853
+#: src/settings.rs:862
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "O ficheiro de sessão estava danificado ({e}).{kept} Foi carregada a cópia de segurança «{g}»."
 
-#: src/settings.rs:857
+#: src/settings.rs:866
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "O ficheiro de sessão estava danificado ({e}).{kept}"
 
-#: src/settings.rs:601
+#: src/settings.rs:610
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7772,7 +7897,7 @@ msgstr "O dicionário pessoal «{}» é uma ligação cujo destino não é segur
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "Um documento e o seu clone estão sempre em vistas diferentes"
 
-#: src/splitview.rs:385
+#: src/splitview.rs:393
 msgid "Die andere Ansicht ist leer"
 msgstr "A outra vista está vazia"
 
@@ -9281,7 +9406,7 @@ msgstr "A atualizar o Kladde++ … {} %"
 msgid "Aktualisierung fehlgeschlagen: {}"
 msgstr "A atualização falhou: {}"
 
-#: src/views.rs:231
+#: src/views.rs:252
 #, rust-format
 msgid "Zweite Ansicht – {}"
 msgstr "Segunda vista – {}"

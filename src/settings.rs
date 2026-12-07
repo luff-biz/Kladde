@@ -112,6 +112,12 @@ pub struct Settings {
     pub run_history: Vec<String>,
     /// saved commands (Ausführen menu)
     pub run_commands: Vec<SavedCommand>,
+    /// issue #71 "An Agent übergeben": the person's own agent (name and command
+    /// line with the placeholders of "Ausführen" and $(PROJECT_DIRECTORY))
+    pub agent_command_name: String,
+    pub agent_command: String,
+    /// "Nicht mehr fragen, immer speichern" before handing over
+    pub agent_always_save: bool,
     /// the last recorded macro (versioned, see macro_rec.rs)
     pub last_macro: Option<serde_json::Value>,
     /// saved macros with name and key (round 18; each in the versioned format)
@@ -260,6 +266,9 @@ impl Default for Settings {
             run_enabled: false,
             run_history: Vec::new(),
             run_commands: Vec::new(),
+            agent_command_name: String::new(),
+            agent_command: String::new(),
+            agent_always_save: false,
             search_history: Vec::new(),
             fif_filter: String::new(),
             fif_folder: None,

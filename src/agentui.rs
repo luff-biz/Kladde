@@ -1,0 +1,421 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Issue #71 "An Agent übergeben": the header button next to the search, its menu,
+//! the question about unsaved changes, the start in a terminal – or, in the
+//! Flatpak, the command line in the clipboard – and the preferences group.
+//! The logic without GTK is agents.rs.
+//!
+//! The action is "run-agent": like every "run-" action it is never recorded in a
+//! macro, never played and never reachable through MCP (runner::is_run_action).
+
+use std::cell::{Cell, RefCell};
+use std::path::PathBuf;
+use std::rc::Rc;
+use std::time::Duration;
+
+use adw::prelude::*;
+use gtk::{gio, glib};
+
+use crate::agents::{self, Agent};
+use crate::document::Document;
+use crate::editor::Editor;
+
+/// One entry of the button's menu.
+#[derive(Clone)]
+pub struct Entry {
+    /// the agent's id, or "custom"
+    pub id: String,
+    pub label: String,
+    pub agent: Option<&'static Agent>,
+    /// the program found (None in the Flatpak: only its name is known)
+    pub program: Option<PathBuf>,
+}
+
+struct Ui {
+    slot: gtk::Box,
+    single: gtk::Button,
+    menu: gtk::MenuButton,
+}
+
+thread_local! {
+    static UI: RefCell<Option<Ui>> = const { RefCell::new(None) };
+    /// the login shell's PATH: None = not asked yet, Some(None) = no answer
+    static LOGIN_PATH: RefCell<Option<Option<String>>> = const { RefCell::new(None) };
+    static ASKING: Cell<bool> = const { Cell::new(false) };
+    /// the entries shown now (for the checks too)
+    static ENTRIES: RefCell<Vec<Entry>> = const { RefCell::new(Vec::new()) };
+    /// the last command line / prompt put into the clipboard (checks)
+    pub static LAST_COPIED: RefCell<String> = const { RefCell::new(String::new()) };
+}
+
+/// The widgets in the header bar (next to the search button); empty until
+/// `install` fills them.
+pub fn header_slot() -> gtk::Box {
+    let slot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    let single = gtk::Button::builder().icon_name("document-send-symbolic").build();
+    let menu = gtk::MenuButton::builder().icon_name("document-send-symbolic").build();
+    slot.append(&single);
+    slot.append(&menu);
+    slot.set_visible(false);
+    UI.with(|u| *u.borrow_mut() = Some(Ui { slot: slot.clone(), single, menu }));
+    slot
+}
+
+/// The action and the first look for agents.
+pub fn install(ed: &Rc<Editor>) {
+    let a = gio::SimpleAction::new("run-agent", Some(glib::VariantTy::STRING));
+    let w = Rc::downgrade(ed);
+    a.connect_activate(move |_, v| {
+        let (Some(ed), Some(id)) = (w.upgrade(), v.and_then(|v| v.get::<String>())) else { return };
+        hand_over(&ed, &id);
+    });
+    ed.actions.add_action(&a);
+    let w = Rc::downgrade(ed);
+    UI.with(|u| {
+        if let Some(ui) = u.borrow().as_ref() {
+            // the menu is made again each time it opens (agents installed meanwhile)
+            ui.menu.set_create_popup_func(move |mb| {
+                if let Some(ed) = w.upgrade() {
+                    refresh(&ed);
+                    ask_login_shell(&ed);
+                }
+                let _ = mb;
+            });
+        }
+    });
+    refresh(ed);
+    ask_login_shell(ed);
+}
+
+fn test_dirs() -> Option<Vec<PathBuf>> {
+    if !cfg!(debug_assertions) {
+        return None;
+    }
+    std::env::var("KLADDE_TEST_AGENT_DIRS").ok().map(|s| s.split(':').filter(|p| !p.is_empty()).map(PathBuf::from).collect())
+}
+
+/// The login shell's PATH, once per run in a worker thread (not in the checks
+/// of other rounds: their runs never start the person's shell).
+fn ask_login_shell(ed: &Rc<Editor>) {
+    if crate::runner::in_flatpak() || test_dirs().is_some() || (ed.screenshot_mode && std::env::var_os("KLADDE_TEST_AGENT_SHELL").is_none()) {
+        return;
+    }
+    if LOGIN_PATH.with(|l| l.borrow().is_some()) || ASKING.with(|a| a.replace(true)) {
+        return;
+    }
+    let shell = if cfg!(debug_assertions) { std::env::var_os("KLADDE_TEST_AGENT_SHELL") } else { None }.or_else(|| std::env::var_os("SHELL")).map(PathBuf::from);
+    let w = Rc::downgrade(ed);
+    glib::spawn_future_local(async move {
+        let path = match shell {
+            Some(sh) => gio::spawn_blocking(move || agents::login_shell_path(&sh, Duration::from_secs(3))).await.ok().flatten(),
+            None => None,
+        };
+        LOGIN_PATH.with(|l| *l.borrow_mut() = Some(path));
+        ASKING.with(|a| a.set(false));
+        if let Some(ed) = w.upgrade() {
+            refresh(&ed);
+        }
+    });
+}
+
+/// The entries now: every agent found (in the Flatpak every known one – the
+/// host can't be looked at), then the own command when one is set.
+pub fn entries(ed: &Editor) -> Vec<Entry> {
+    let mut out = Vec::new();
+    if crate::runner::in_flatpak() {
+        for a in agents::AGENTS {
+            out.push(Entry { id: a.id.into(), label: a.name.into(), agent: Some(a), program: None });
+        }
+    } else {
+        let dirs = test_dirs().unwrap_or_else(|| {
+            let login = LOGIN_PATH.with(|l| l.borrow().clone().flatten());
+            agents::search_dirs(&glib::home_dir(), &std::env::var("PATH").unwrap_or_default(), login.as_deref())
+        });
+        for (a, p) in agents::find(&dirs) {
+            out.push(Entry { id: a.id.into(), label: a.name.into(), agent: Some(a), program: Some(p) });
+        }
+    }
+    let s = ed.settings.borrow();
+    if !s.agent_command.trim().is_empty() {
+        let label = if s.agent_command_name.trim().is_empty() { crate::i18n::t("Eigener Agent-Befehl").to_string() } else { s.agent_command_name.trim().to_string() };
+        out.push(Entry { id: "custom".into(), label, agent: None, program: None });
+    }
+    out
+}
+
+#[allow(dead_code)] // (the checks of round 47)
+pub fn current_entries() -> Vec<Entry> {
+    ENTRIES.with(|e| e.borrow().clone())
+}
+
+/// (the checks of round 47) whether the button is there, a direct one or a
+/// menu, and its tooltip
+#[allow(dead_code)]
+pub fn widget_state() -> (bool, bool, bool, String) {
+    UI.with(|u| {
+        u.borrow().as_ref().map(|ui| {
+            let tip = if ui.single.is_visible() { ui.single.tooltip_text() } else { ui.menu.tooltip_text() };
+            (ui.slot.is_visible(), ui.single.is_visible(), ui.menu.is_visible(), tip.map(|t| t.to_string()).unwrap_or_default())
+        })
+    })
+    .unwrap_or_default()
+}
+
+/// Shows the button for the entries: none – no button; one – the button hands
+/// over at once; several – a menu.
+pub fn refresh(ed: &Editor) {
+    let list = entries(ed);
+    let flatpak = crate::runner::in_flatpak();
+    let tip = |label: &str| {
+        if flatpak {
+            crate::tr!("Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)", label)
+        } else {
+            crate::tr!("An Agent übergeben: {}", label)
+        }
+    };
+    UI.with(|u| {
+        let u = u.borrow();
+        let Some(ui) = u.as_ref() else { return };
+        ui.slot.set_visible(!list.is_empty());
+        ui.single.set_visible(list.len() == 1);
+        ui.menu.set_visible(list.len() > 1);
+        if let [one] = list.as_slice() {
+            ui.single.set_action_target_value(Some(&one.id.to_variant()));
+            ui.single.set_action_name(Some("win.run-agent"));
+            ui.single.set_tooltip_text(Some(&tip(&one.label)));
+        } else if list.len() > 1 {
+            let model = gio::Menu::new();
+            for e in &list {
+                let item = gio::MenuItem::new(Some(&e.label), None);
+                item.set_action_and_target_value(Some("win.run-agent"), Some(&e.id.to_variant()));
+                model.append_item(&item);
+            }
+            ui.menu.set_menu_model(Some(&model));
+            ui.menu.set_tooltip_text(Some(&if flatpak {
+                crate::i18n::t("Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)").to_string()
+            } else {
+                crate::i18n::t("An Agent übergeben").to_string()
+            }));
+        }
+    });
+    ENTRIES.with(|e| *e.borrow_mut() = list);
+}
+
+/// Hands the current document to the entry `id`: saved first, then started.
+pub fn hand_over(ed: &Rc<Editor>, id: &str) {
+    let Some(d) = ed.current() else { return };
+    let Some(entry) = entries(ed).into_iter().find(|e| e.id == id) else {
+        ed.toast(crate::i18n::t("Dieser Agent ist nicht mehr da"));
+        refresh(ed);
+        return;
+    };
+    if let Some(b) = d.edit_block() {
+        if b == crate::document::EditBlock::Replacing || b == crate::document::EditBlock::Loading {
+            ed.toast(b.de());
+            return;
+        }
+    }
+    let ed2 = ed.clone();
+    let d2 = d.clone();
+    let go = move |ok: bool| {
+        if ok {
+            start(&ed2, &d2, entry);
+        }
+    };
+    if d.file.borrow().is_none() {
+        // a new document: "Speichern unter" first
+        ed.save_doc_as(&d, go);
+    } else if d.is_modified() {
+        if ed.settings.borrow().agent_always_save {
+            ed.save_doc(&d, go);
+        } else {
+            ask_save(ed, &d, go);
+        }
+    } else {
+        go(true);
+    }
+}
+
+/// "Änderungen vor der Übergabe speichern?" – „Speichern und übergeben“ (the
+/// default), „Abbrechen“, and „Nicht mehr fragen, immer speichern“.
+fn ask_save(ed: &Rc<Editor>, d: &Rc<Document>, then: impl FnOnce(bool) + 'static) {
+    let dlg = adw::AlertDialog::new(
+        Some(crate::i18n::t("Änderungen vor der Übergabe speichern?")),
+        Some(&crate::tr!("Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht.", d.title())),
+    );
+    dlg.add_response("cancel", crate::i18n::t("_Abbrechen"));
+    dlg.add_response("save", crate::i18n::t("_Speichern und übergeben"));
+    dlg.set_response_appearance("save", adw::ResponseAppearance::Suggested);
+    dlg.set_default_response(Some("save"));
+    dlg.set_close_response("cancel");
+    let always = gtk::CheckButton::with_label(crate::i18n::t("Nicht mehr fragen, immer speichern"));
+    dlg.set_extra_child(Some(&always));
+    crate::fileio::log_dialog(crate::i18n::t("Änderungen vor der Übergabe speichern?"), "");
+    let then = RefCell::new(Some(then));
+    let (w, dw) = (Rc::downgrade(ed), Rc::downgrade(d));
+    dlg.connect_response(None, move |_, r| {
+        let Some(f) = then.borrow_mut().take() else { return };
+        let (Some(ed), Some(d)) = (w.upgrade(), dw.upgrade()) else { return };
+        if r != "save" {
+            f(false);
+            return;
+        }
+        if always.is_active() {
+            ed.settings.borrow_mut().agent_always_save = true;
+            if !ed.screenshot_mode {
+                ed.settings.borrow().save();
+            }
+        }
+        ed.save_doc(&d, f);
+    });
+    dlg.present(Some(&ed.window));
+}
+
+/// The values of the placeholders for the own command.
+fn values(d: &Document, project: PathBuf) -> impl Fn(&str) -> String {
+    let base = crate::runui::variable_values(Some(d));
+    move |name: &str| if name == "PROJECT_DIRECTORY" { project.display().to_string() } else { base(name) }
+}
+
+fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
+    let Some(file) = d.path() else {
+        ed.toast(crate::i18n::t("Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"));
+        return;
+    };
+    let (w, dw) = (Rc::downgrade(ed), Rc::downgrade(d));
+    glib::spawn_future_local(async move {
+        // (a network folder may answer slowly: looked for in a worker thread)
+        let f2 = file.clone();
+        let dir = crate::fileio::blocking(Duration::from_secs(5), move || agents::project_dir(&f2)).await.unwrap_or_else(|| file.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("/")));
+        let (Some(ed), Some(d)) = (w.upgrade(), dw.upgrade()) else { return };
+        let mcp = {
+            let s = ed.settings.borrow();
+            s.mcp_enabled.then(|| {
+                let (cmd, args) = crate::mcp::mcp_command();
+                agents::Mcp::new(&cmd, &args, crate::mcp::Access::from_mode(s.mcp_mode) != crate::mcp::Access::Read)
+            })
+        };
+        let rel = agents::relative(&file, &dir);
+        let (argv, prompt_for_clipboard) = match entry.agent {
+            Some(a) => {
+                let program = entry.program.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| a.programs[0].to_string());
+                let prompt = agents::prompt(&rel, a.style, mcp.as_ref());
+                let session = mcp.as_ref().filter(|_| agents::session_mcp(a.style));
+                let v = agents::argv(a.style, &program, &dir, &prompt, session);
+                (v, (a.style == agents::Style::Plain).then_some(prompt))
+            }
+            None => {
+                let cmd = ed.settings.borrow().agent_command.clone();
+                (agents::custom_argv(&cmd, values(&d, dir.clone())), None)
+            }
+        };
+        if crate::runner::in_flatpak() {
+            let line = agents::command_line(&dir, &argv);
+            copy(&ed, &line);
+            ed.toast(&crate::tr!(
+                "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.",
+                entry.label
+            ));
+            return;
+        }
+        // safety net of the checks: an isolated test run never starts a terminal
+        // (nor a real agent) unless the check gave its own fake terminal folder
+        if cfg!(debug_assertions) && std::env::var_os("KLADDE_ISOLATED").is_some() && std::env::var_os("KLADDE_TEST_AGENT_PATH").is_none() {
+            eprintln!("kladde-agent: check run without KLADDE_TEST_AGENT_PATH – nothing started");
+            return;
+        }
+        let v = agents::terminal_argv(&dir, &argv, crate::i18n::t("Der Agent wurde beendet – Eingabetaste schließt das Fenster."));
+        let mut c = std::process::Command::new(&v[0]);
+        c.args(&v[1..]).current_dir(&dir).stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+        if cfg!(debug_assertions) {
+            if let Some(p) = std::env::var_os("KLADDE_TEST_AGENT_PATH") {
+                c.env("PATH", p);
+            }
+        }
+        {
+            use std::os::unix::process::CommandExt;
+            // its own group: "Stoppen" of a command never reaches it
+            c.process_group(0);
+        }
+        match c.spawn() {
+            Ok(mut child) => {
+                if let Some(p) = prompt_for_clipboard {
+                    copy(&ed, &p);
+                    ed.toast(&crate::tr!("{} startet im Terminal – die erste Nachricht ist in der Zwischenablage", entry.label));
+                } else {
+                    ed.toast(&crate::tr!("{} startet im Terminal", entry.label));
+                }
+                let w = Rc::downgrade(&ed);
+                glib::spawn_future_local(async move {
+                    let code = gio::spawn_blocking(move || child.wait().ok().and_then(|s| s.code())).await.ok().flatten();
+                    if code == Some(127) {
+                        if let Some(ed) = w.upgrade() {
+                            ed.show_error(
+                                crate::i18n::t("Kein Terminal gefunden"),
+                                crate::i18n::t("Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."),
+                            );
+                        }
+                    }
+                });
+            }
+            Err(e) => ed.show_error(crate::i18n::t("Agent nicht gestartet"), &e.to_string()),
+        }
+    });
+}
+
+fn copy(ed: &Editor, text: &str) {
+    crate::cliphist::copy_text(&ed.window, text);
+    LAST_COPIED.with(|l| *l.borrow_mut() = text.to_string());
+}
+
+/// The group on the preferences page "Ausführen".
+pub fn preferences_group(ed: &Rc<Editor>) -> adw::PreferencesGroup {
+    let found: Vec<String> = entries(ed).into_iter().filter(|e| e.agent.is_some()).map(|e| e.label).collect();
+    let flatpak = crate::runner::in_flatpak();
+    let mut desc = crate::i18n::t("Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl.").to_string();
+    if flatpak {
+        desc.push_str("\n\n");
+        desc.push_str(crate::i18n::t("Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."));
+    } else if found.is_empty() {
+        desc.push_str("\n\n");
+        desc.push_str(crate::i18n::t("Gefunden: keiner."));
+    } else {
+        desc.push_str("\n\n");
+        desc.push_str(&crate::tr!("Gefunden: {}", found.join(", ")));
+    }
+    let group = adw::PreferencesGroup::builder().title(crate::i18n::t("An Agent übergeben")).description(desc).build();
+    let name = adw::EntryRow::builder().title(crate::i18n::t("Name des eigenen Agenten")).text(ed.settings.borrow().agent_command_name.as_str()).build();
+    let cmd = adw::EntryRow::builder().title(crate::i18n::t("Eigener Agent-Befehl")).text(ed.settings.borrow().agent_command.as_str()).build();
+    let hint = adw::ActionRow::builder()
+        .subtitle(crate::i18n::t("Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."))
+        .build();
+    let always = adw::SwitchRow::builder().title(crate::i18n::t("Vor der Übergabe immer speichern")).active(ed.settings.borrow().agent_always_save).build();
+    let w = Rc::downgrade(ed);
+    let store = move |f: &dyn Fn(&mut crate::settings::Settings)| {
+        if let Some(ed) = w.upgrade() {
+            f(&mut ed.settings.borrow_mut());
+            if !ed.screenshot_mode {
+                ed.settings.borrow().save();
+            }
+            refresh(&ed);
+        }
+    };
+    let s1 = store.clone();
+    name.connect_changed(move |e| {
+        let t = e.text().to_string();
+        s1(&move |s| s.agent_command_name = t.clone());
+    });
+    let s2 = store.clone();
+    cmd.connect_changed(move |e| {
+        let t = e.text().to_string();
+        s2(&move |s| s.agent_command = t.clone());
+    });
+    always.connect_active_notify(move |r| {
+        let on = r.is_active();
+        store(&move |s| s.agent_always_save = on);
+    });
+    group.add(&name);
+    group.add(&cmd);
+    group.add(&hint);
+    group.add(&always);
+    group
+}

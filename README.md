@@ -51,6 +51,11 @@ updates arrive the same way. The package only writes that file when there is non
 removes it again only if it wrote it and nobody changed it: a file of `dnf copr enable`
 stays when the package goes.
 
+The RPM (like the Arch package and the AppImage) runs as a normal program: it finds the
+coding agents installed on your computer and hands the current file to them directly
+([Hand over to a coding agent](#hand-over-to-a-coding-agent)). The Flatpak can't do that –
+see below.
+
 ### Arch Linux
 
 There is no package in the AUR yet. Build and install the package from
@@ -127,6 +132,12 @@ flatpak run --file-forwarding app.kladde.Kladde @@ notes.txt @@
 The build downloads the Rust crates (network access while *building* only). The finished
 app has no network access and no access to your files except through the file chooser.
 
+**Limit of the Flatpak:** the sandbox can neither see nor start programs on your computer
+(that would need the permission `org.freedesktop.Flatpak`, which practically removes the
+sandbox – Kladde++ does not ask for it). „An Agent übergeben“ therefore copies the ready
+command line to the clipboard instead of starting the agent; paste it into a terminal. The
+RPM (COPR), the Arch package and the AppImage start the agent directly.
+
 ## Features
 
 **Documents and tabs** – tabs with pinning and colours, reopen closed tabs, two views side
@@ -165,6 +176,12 @@ help, the interface in 26 languages (Arabic right to left).
 **AI interface (MCP)** – an optional Model Context Protocol server for AI assistants, off by
 default, with explicit permission per connection and per access mode (see
 [Security](#security-and-mcp)).
+
+**Hand over to a coding agent** – a button next to the search hands the current file to a
+coding agent installed on your computer (Claude Code, Codex, OpenCode, Qwen Code, Codewhale,
+Gemini CLI, Aider, Goose, Crush, or a command of your own): in a terminal, in the project
+folder of the file, with a short first message. In the Flatpak it copies the command line
+instead ([details](#hand-over-to-a-coding-agent)).
 
 The complete, detailed reference is [docs/FEATURES.md](docs/FEATURES.md); what changed in
 each development round, including its known limits, is in [CHANGELOG.md](CHANGELOG.md).
@@ -236,6 +253,45 @@ other projects changes.
 - The Flatpak has no network access, no filesystem permission and no access to the host (`org.freedesktop.Flatpak`) unless you grant it for "Run".
 
 Please report security problems privately – see [SECURITY.md](SECURITY.md).
+
+### Hand over to a coding agent
+
+The button with the arrow next to the search icon appears when Kladde++ finds a coding agent
+or when you set a command of your own (Preferences → Ausführen → „An Agent übergeben“). With
+one entry it hands over at once, with several it shows a menu.
+
+- **Where Kladde++ looks:** the `PATH` of the session, the `PATH` of your login shell (asked
+  once, with a time limit – programs started from the GNOME menu don't see entries made in
+  `~/.bashrc`) and the usual install folders (`~/.local/bin`, `~/.npm-global/bin`,
+  `~/.opencode/bin`, `~/.bun/bin`, `~/.cargo/bin`, `~/.deno/bin`, `~/.claude/local`,
+  `/usr/local/bin` …). The menu looks again each time it opens.
+- **How each agent starts** (taken from each agent's own `--help`, not guessed):
+  `claude "<message>"`, `codex "<message>"`, `opencode <project> --prompt "<message>"`,
+  `qwen -i "<message>"` (without `-i` Qwen Code answers once and ends), `codewhale
+  "<message>"`. Gemini CLI, Aider, Goose and Crush start without arguments; the first message
+  is then in the clipboard. Never an option that skips the agent's own confirmations.
+- **Where:** in the default terminal (`xdg-terminal-exec`, Ptyxis, GNOME Console, GNOME
+  Terminal, Konsole, xterm – the first one found), in the project folder of the file (its Git
+  root, otherwise its folder). The first message names the file relative to that folder.
+  The terminal stays visible; when the agent fails, it stays open until Enter.
+- **Unsaved changes:** Kladde++ asks „Änderungen vor der Übergabe speichern?“ („Speichern
+  und übergeben“, „Abbrechen“, and „Nicht mehr fragen, immer speichern“); a new document is
+  saved with „Speichern unter“ first. When the agent changes the file, the usual banner
+  „changed by another program – reload“ appears.
+- **With MCP switched on:** Claude Code and Qwen Code get Kladde++'s MCP server for this
+  session only (`--mcp-config` with `kladde --mcp`; your own configuration of the agent is
+  not changed) and can then work on the open document live – every change visible and
+  undoable step by step, with the usual confirmation of the connection. Codex, OpenCode and
+  Codewhale have no such option in their `--help`: the first message names the command
+  (`kladde --mcp`) and asks the agent not to set it up permanently without your consent.
+- **Your own command:** a name and a command line with the placeholders of „Ausführen“ plus
+  `$(PROJECT_DIRECTORY)`, e.g. `aider --file $(FULL_CURRENT_PATH)`. Every placeholder becomes
+  one argument – a file name never becomes shell code.
+- **Safety:** paths and arguments are passed as separate arguments (spaces, quotes, `$`,
+  line breaks stay as they are); macros and MCP can never hand over. Files on mounted network
+  drives work like local ones – only the path is passed.
+- **Flatpak:** see [the limit of the Flatpak](#flatpak) – the button copies the command
+  line (`cd <project> && claude '<message>'`), every known agent is in the menu.
 
 ## Privacy
 

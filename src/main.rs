@@ -2,6 +2,8 @@
 //! Kladde++ – a modern GNOME text editor (GTK4, libadwaita, GtkSourceView 5) with an MCP interface.
 
 mod actions;
+mod agents;
+mod agentui;
 mod safeopen;
 mod keymap;
 mod editorconfig;
@@ -108,6 +110,7 @@ mod checks43;
 mod checks44;
 mod checks45;
 mod checks46;
+mod checks47;
 mod primary;
 mod updates;
 mod rawbytes;
@@ -1563,6 +1566,12 @@ fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>
                             e3.apply_settings_to_all();
                         }
                     });
+                });
+            }
+            if dev_env("KLADDE_SCREENSHOT_ROUND47").is_ok() {
+                let ed2 = ed.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+                    checks47::round47_checks(&ed2);
                 });
             }
             if dev_env("KLADDE_SCREENSHOT_ROUND46").is_ok() {

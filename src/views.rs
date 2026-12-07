@@ -40,7 +40,7 @@ pub const MUTATING: &[&str] = &[
 /// read it as it is then, save it, or change its views) – not for read-only ones.
 pub const HELD: &[&str] = &[
     "clone-view", "reopen-encoding", "save-copy-as", "replace-all-docs", "hex-view", "move-to-other-view",
-    "undo-last-multi", "multi-all",
+    "undo-last-multi", "multi-all", "run-agent",
 ];
 
 impl Editor {

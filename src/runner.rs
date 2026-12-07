@@ -62,6 +62,12 @@ const PGID_MARK: &str = "\u{1b}KLADDE-PGID ";
 /// so `sort $(FILE_NAME)` can't become `sort -ovictim.txt`. Unknown $(…) stay
 /// as they are (that is shell syntax the person typed).
 pub fn expand(command: &str, value: impl Fn(&str) -> String) -> (String, Vec<(String, String)>) {
+    expand_vars(command, &VARS, value)
+}
+
+/// `expand` with another list of known variables (issue #71: the agent command
+/// also knows $(PROJECT_DIRECTORY)).
+pub fn expand_vars(command: &str, vars: &[&str], value: impl Fn(&str) -> String) -> (String, Vec<(String, String)>) {
     #[derive(PartialEq, Clone, Copy)]
     enum Q {
         None,
@@ -112,7 +118,7 @@ pub fn expand(command: &str, value: impl Fn(&str) -> String) -> (String, Vec<(St
             let rest: String = chars[i + 2..].iter().collect();
             if let Some(j) = rest.find(')') {
                 let name = &rest[..j];
-                if VARS.contains(&name) {
+                if vars.contains(&name) {
                     let var = format!("KLADDE_{name}");
                     if !env.iter().any(|(k, _)| *k == var) {
                         env.push((var.clone(), defuse(name, value(name))));

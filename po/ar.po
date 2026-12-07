@@ -51,68 +51,68 @@ msgstr "الطي يحتاج إلى لغة (عرض ← اللغة)؛ الملفا
 msgid "Hier beginnt kein einklappbarer Block"
 msgstr "لا تبدأ هنا كتلة قابلة للطي"
 
-#: src/actions.rs:518
-#: src/fileio.rs:915
+#: src/actions.rs:528
+#: src/fileio.rs:922
 msgid "Neu laden nicht möglich"
 msgstr "إعادة التحميل غير ممكنة"
 
-#: src/actions.rs:518
+#: src/actions.rs:528
 msgid "Nur gespeicherte Dateien können mit einer anderen Kodierung neu geladen werden."
 msgstr "يمكن إعادة تحميل الملفات المحفوظة فقط بترميز آخر."
 
-#: src/actions.rs:561
+#: src/actions.rs:571
 msgid "Makro-Aufnahme läuft – beenden mit Strg+Umschalt+R"
 msgstr "تسجيل الماكرو جارٍ – أوقفه بـ Ctrl+Shift+R"
 
-#: src/actions.rs:666
+#: src/actions.rs:676
 msgid "Kein weiteres Vorkommen"
 msgstr "لا يوجد تطابق آخر"
 
-#: src/actions.rs:753
+#: src/actions.rs:764
 #: src/document.rs:534
-#: src/editor.rs:552
+#: src/editor.rs:554
 #: src/panels.rs:244
 msgid "Normaler Text"
 msgstr "نص عادي"
 
-#: src/actions.rs:754
-#: src/editor.rs:538
+#: src/actions.rs:765
+#: src/editor.rs:540
 msgid "Sprache suchen"
 msgstr "ابحث عن لغة"
 
-#: src/actions.rs:780
+#: src/actions.rs:791
 #: src/acui.rs:87
 #: src/menus.rs:624
 #: src/prefs24.rs:224
 msgid "Sprache"
 msgstr "اللغة"
 
-#: src/actions.rs:812
+#: src/actions.rs:823
 msgid "Dateipfad kopiert"
 msgstr "نُسخ مسار الملف"
 
-#: src/actions.rs:814
+#: src/actions.rs:825
 #: src/actions_extra.rs:32
 #: src/links.rs:321
 msgid "Dieses Dokument ist noch nicht gespeichert"
 msgstr "لم يُحفظ هذا المستند بعد"
 
-#: src/actions.rs:819
+#: src/actions.rs:830
 msgid "Dateien öffnen"
 msgstr "فتح ملفات"
 
-#: src/actions.rs:838
-#: src/editor.rs:401
+#: src/actions.rs:849
+#: src/editor.rs:403
 msgid "Ordner öffnen"
 msgstr "فتح مجلد"
 
-#: src/actions.rs:856
-#: src/actions.rs:872
+#: src/actions.rs:867
+#: src/actions.rs:883
 #: src/macros.rs:258
 msgid "Erst die Aufnahme beenden (Strg+Umschalt+R)"
 msgstr "أوقف التسجيل أولًا (Ctrl+Shift+R)"
 
-#: src/actions.rs:862
+#: src/actions.rs:873
 #: src/macros.rs:261
 #: src/macros.rs:392
 #: src/macros.rs:461
@@ -124,7 +124,7 @@ msgstr "لم يُسجَّل أي ماكرو"
 msgid "{n} {what} entfernt"
 msgstr "أُزيل {n} من {what}"
 
-#: src/actions.rs:498
+#: src/actions.rs:507
 #, rust-format
 msgid "Achtung: Die ungültigen Bytes dieser Datei (U+EF80–U+EFFF) lassen sich in {} nicht speichern – Speichern fragt nach."
 msgstr "تنبيه: لا يمكن حفظ البايتات غير الصالحة في هذا الملف (U+EF80–U+EFFF) بترميز {} – سيسأل الحفظ أولًا."
@@ -140,7 +140,7 @@ msgstr[3] "أُظهرت {n} كتل مجددًا"
 msgstr[4] "أُظهرت {n} كتلة مجددًا"
 msgstr[5] "أُظهرت {n} كتلة مجددًا"
 
-#: src/actions.rs:558
+#: src/actions.rs:568
 #, rust-format
 msgid "Makro aufgenommen ({n} Schritt) – abspielen mit {key}"
 msgid_plural "Makro aufgenommen ({n} Schritte) – abspielen mit {key}"
@@ -151,7 +151,7 @@ msgstr[3] "سُجّل الماكرو ({n} خطوات) – شغّله بـ {key}"
 msgstr[4] "سُجّل الماكرو ({n} خطوة) – شغّله بـ {key}"
 msgstr[5] "سُجّل الماكرو ({n} خطوة) – شغّله بـ {key}"
 
-#: src/actions.rs:639
+#: src/actions.rs:649
 #, rust-format
 msgid "{n} Stelle mit Stil {style} markiert"
 msgid_plural "{n} Stellen mit Stil {style} markiert"
@@ -162,7 +162,7 @@ msgstr[3] "عُلّمت {n} مواضع بالنمط {style}"
 msgstr[4] "عُلّم {n} موضعًا بالنمط {style}"
 msgstr[5] "عُلّم {n} موضع بالنمط {style}"
 
-#: src/actions.rs:675
+#: src/actions.rs:685
 #, rust-format
 msgid "{n} Vorkommen ausgewählt"
 msgid_plural "{n} Vorkommen ausgewählt"
@@ -394,9 +394,9 @@ msgid "Byte-Position"
 msgstr "موضع البايت"
 
 #: src/actions_extra.rs:242
+#: src/agentui.rs:245
 #: src/dialogs.rs:322
-#: src/editor.rs:1005
-#: src/export.rs:523
+#: src/editor.rs:1007
 msgid "_Abbrechen"
 msgstr "إلغاء(_C)"
 
@@ -579,6 +579,135 @@ msgstr[3] "استُوردت {n} إدخالات لـ “{lang}”"
 msgstr[4] "استُورد {n} إدخالًا لـ “{lang}”"
 msgstr[5] "استُورد {n} إدخال لـ “{lang}”"
 
+#: src/agents.rs:230
+msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
+msgstr "إنه مفتوح في Kladde++: عبر خادم MCP «kladde» يمكنك تحرير المستند المفتوح مباشرة – كل تغيير يظهر هناك ويمكن التراجع عنه خطوة بخطوة."
+
+#: src/agents.rs:232
+msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
+msgstr "إنه مفتوح في Kladde++: عبر خادم MCP «kladde» يمكنك قراءة المستند المفتوح."
+
+#: src/agents.rs:225
+#, rust-format
+msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
+msgstr "اقرأ الملف «{}» ثم انتظر تعليماتي."
+
+#: src/agents.rs:235
+#, rust-format
+msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
+msgstr "إنه مفتوح في Kladde++؛ يوفر Kladde++ لذلك خادم MCP (أمر stdio: {}). لم يُعدّ في هذه الجلسة – لا تُعدّه بشكل دائم دون موافقتي."
+
+#: src/agentui.rs:139
+#: src/agentui.rs:387
+msgid "Eigener Agent-Befehl"
+msgstr "أمر وكيل خاص"
+
+#: src/agentui.rs:194
+msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+msgstr "نسخ الأمر لوكيل (في Flatpak لا يستطيع Kladde++ تشغيل برامج خارج البيئة المعزولة)"
+
+#: src/agentui.rs:196
+#: src/agentui.rs:385
+msgid "An Agent übergeben"
+msgstr "تسليم إلى وكيل"
+
+#: src/agentui.rs:207
+msgid "Dieser Agent ist nicht mehr da"
+msgstr "هذا الوكيل لم يعد موجودًا"
+
+#: src/agentui.rs:242
+#: src/agentui.rs:252
+msgid "Änderungen vor der Übergabe speichern?"
+msgstr "حفظ التغييرات قبل التسليم؟"
+
+#: src/agentui.rs:246
+msgid "_Speichern und übergeben"
+msgstr "حفظ وتسليم(_S)"
+
+#: src/agentui.rs:250
+msgid "Nicht mehr fragen, immer speichern"
+msgstr "لا تسأل مجددًا، احفظ دائمًا"
+
+#: src/agentui.rs:281
+msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
+msgstr "لا يمكن تسليم سوى الملفات التي لها مسار على هذا الحاسوب (بما فيها محركات الشبكة المركّبة)"
+
+#: src/agentui.rs:326
+msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
+msgstr "انتهى الوكيل – مفتاح الإدخال يغلق النافذة."
+
+#: src/agentui.rs:353
+#: src/runui.rs:889
+msgid "Kein Terminal gefunden"
+msgstr "لم يُعثر على طرفية"
+
+#: src/agentui.rs:354
+msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
+msgstr "تم البحث عن: xdg-terminal-exec وPtyxis وGNOME Console (kgx) وGNOME Terminal وKonsole وxterm."
+
+#: src/agentui.rs:360
+msgid "Agent nicht gestartet"
+msgstr "لم يبدأ الوكيل"
+
+#: src/agentui.rs:374
+msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
+msgstr "الزر المجاور للبحث يسلّم الملف الحالي إلى وكيل برمجة على هذا الحاسوب: في طرفية، في مجلد مشروع الملف (جذر Git، وإلا مجلده)، مع رسالة أولى قصيرة. إذا كان خادم MCP الخاص بـ Kladde++ مفعّلًا، يستطيع الوكيل تحرير المستند المفتوح مباشرة – يحصل عليه Claude Code وQwen Code لهذه الجلسة، وللبقية تذكر الرسالة الأولى الأمر."
+
+#: src/agentui.rs:377
+msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
+msgstr "في Flatpak لا يستطيع Kladde++ رؤية البرامج خارج البيئة المعزولة ولا تشغيلها: عندها ينسخ الزر سطر الأوامر الجاهز إلى الحافظة. حزمة RPM (COPR) وحزمة Arch وAppImage تشغّل الوكيل مباشرة."
+
+#: src/agentui.rs:380
+msgid "Gefunden: keiner."
+msgstr "تم العثور على: لا شيء."
+
+#: src/agentui.rs:386
+msgid "Name des eigenen Agenten"
+msgstr "اسم وكيلك الخاص"
+
+#: src/agentui.rs:389
+msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
+msgstr "عناصر نائبة كما في «تشغيل»: $(FULL_CURRENT_PATH) و$(CURRENT_DIRECTORY) و$(PROJECT_DIRECTORY) و$(FILE_NAME) و$(NAME_PART) و$(CURRENT_LINE) … – كل منها يصبح وسيطًا واحدًا، ولا يصبح أبدًا شيفرة صدفة."
+
+#: src/agentui.rs:391
+msgid "Vor der Übergabe immer speichern"
+msgstr "احفظ دائمًا قبل التسليم"
+
+#: src/agentui.rs:170
+#, rust-format
+msgid "Befehl für {} kopieren (im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten)"
+msgstr "نسخ الأمر لـ {} (في Flatpak لا يستطيع Kladde++ تشغيل برامج خارج البيئة المعزولة)"
+
+#: src/agentui.rs:172
+#, rust-format
+msgid "An Agent übergeben: {}"
+msgstr "تسليم إلى وكيل: {}"
+
+#: src/agentui.rs:243
+#, rust-format
+msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
+msgstr "يقرأ الوكيل «{}» من القرص – لن يرى التغييرات غير المحفوظة."
+
+#: src/agentui.rs:314
+#, rust-format
+msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
+msgstr "تم نسخ الأمر لـ {} – الصقه في طرفية. في Flatpak لا يستطيع Kladde++ تشغيل برامج خارج البيئة المعزولة؛ حزمة RPM (COPR) وحزمة Arch وAppImage تشغّل الوكيل مباشرة."
+
+#: src/agentui.rs:343
+#, rust-format
+msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
+msgstr "يبدأ {} في طرفية – الرسالة الأولى في الحافظة"
+
+#: src/agentui.rs:345
+#, rust-format
+msgid "{} startet im Terminal"
+msgstr "يبدأ {} في طرفية"
+
+#: src/agentui.rs:383
+#, rust-format
+msgid "Gefunden: {}"
+msgstr "تم العثور على: {}"
+
 #: src/autocomplete.rs:64
 msgid "Keine Autovervollständigungs-Liste von Notepad++ (es fehlt <AutoComplete>)."
 msgstr "ليست قائمة إكمال تلقائي لـ Notepad++ (<AutoComplete> مفقود)."
@@ -720,7 +849,7 @@ msgid "Aufruf: kladde [OPTIONEN] [DATEIEN …]\n\n  datei:zeile[:spalte]  Datei 
 msgstr "الاستخدام: kladde [OPTIONS] [FILES …]\n\n  file:line[:column]    افتح الملف وانتقل إلى السطر (والعمود)\n  -n<line>              انتقل إلى السطر (مثلًا -n120)\n  -c<column>            انتقل إلى العمود (مثلًا -c5)\n  -l<language>          لغة تلوين الصياغة (مثلًا -lpython)\n  -p<position>          انتقل إلى موضع البايت (مثلًا -p1500)\n  -ro                   افتح الملفات للقراءة فقط\n  -fullReadOnly         كل ملف في هذا التشغيل للقراءة فقط (والملفات المفتوحة لاحقًا أيضًا)\n  -fullReadOnlySavingForbidden\n                        مثل -fullReadOnly، والحفظ مقفل تمامًا\n  -udl=NAME             لغة مستوردة (معرّفة من المستخدم) باسمها\n  -titleAdd=TEXT        أضف نصًا إلى عنوان النافذة\n  -settingsDir=FOLDER   كل الإعدادات في FOLDER (محمول؛ نافذة\n                        خاصة، وجلسة النافذة الرئيسية تبقى كما هي)\n  -r                    ابحث عن أنماط أسماء الملفات في المجلدات الفرعية أيضًا\n                        (مثلًا -r \"src/*.rs\"؛ يسأل ابتداءً من 50 ملفًا؛ على الأكثر\n                        1000 ملف و20 000 مجلد و5 ث؛ دون المجلدات المرتبطة)\n  -monitor              راقب الملفات (مثل “tail -f”)\n  -quickPrint           اطبع – دون الحوار إن اختيرت طابعة من قبل\n  -notabbar             دون شريط الألسنة\n  -loadingTime          اعرض المدة التي استغرقها الفتح\n  --new                 افتح لسانًا فارغًا جديدًا\n  -nosession            لا تحمّل الجلسة الأخيرة ولا تكتب فوقها\n  -multiInst            نافذة Kladde++ خاصة بدل النافذة العاملة\n  -openSession FILE     حمّل جلسة مسماة (جلسة Kladde++ أو session.xml من Notepad++)؛\n                        الجلسة التلقائية تبقى كما هي\n  --                    كل ما بعده اسم ملف\n  --mcp                 خادم MCP عبر stdin/stdout (يتصل بالمحرر العامل)\n  --screenshot FILE     ارسم النافذة واحفظها بصيغة PNG ثم اخرج\n  --help                هذه المساعدة\n  --version             اعرض الإصدار\n\nإن كان Kladde++ يعمل بالفعل، يفتح الملفات هناك. هذه الخيارات تبدأ\nنافذة خاصة بدلًا من ذلك وتترك النافذة العاملة دون تغيير: -nosession و-multiInst\nو-openSession و-settingsDir و-fullReadOnly و-fullReadOnlySavingForbidden\nو-notabbar و-titleAdd. باستثناء -settingsDir (مجلد خاص بها)، هذه النوافذ\nلا تقرأ ولا تكتب الجلسة ولا النسخ الطارئة ولا قائمة الملفات الأخيرة ولا\nإعدادات النافذة الرئيسية.\nإن كان Kladde++ آخر يستخدم مجلد الإعدادات نفسه (ولو عبر رابط أو\nدون ناقل جلسة)، فهذه النافذة إضافية أيضًا: لا تكتب شيئًا هناك."
 
 #: src/compare.rs:364
-#: src/editor.rs:433
+#: src/editor.rs:435
 msgid "Kein Ordner"
 msgstr "لا يوجد مجلد"
 
@@ -1299,8 +1428,8 @@ msgid "Randlinie bei Spalte"
 msgstr "الهامش الأيمن عند العمود"
 
 #: src/dialogs.rs:126
-#: src/editor.rs:558
-#: src/editor.rs:571
+#: src/editor.rs:560
+#: src/editor.rs:573
 msgid "Einrückung"
 msgstr "المسافة البادئة"
 
@@ -1336,7 +1465,7 @@ msgid "Allgemein"
 msgstr "عام"
 
 #: src/dialogs.rs:150
-#: src/fileio.rs:1747
+#: src/fileio.rs:1766
 msgid "Sitzung"
 msgstr "الجلسة"
 
@@ -1733,11 +1862,11 @@ msgstr "لا يمكن البحث عن المحرف الفارغ (\\0) أو إد�
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "لا يمكن إدراج المحرف الفارغ (\\0)."
 
-#: src/docreplace.rs:735
+#: src/docreplace.rs:740
 msgid "Abgebrochen – nichts wurde geändert."
 msgstr "أُلغي – لم يتغير شيء."
 
-#: src/docreplace.rs:878
+#: src/docreplace.rs:887
 msgid "Interner Fehler beim Ersetzen"
 msgstr "خطأ داخلي أثناء الاستبدال"
 
@@ -1898,181 +2027,181 @@ msgstr "حفظ (Ctrl+S)"
 msgid "Suchen und Ersetzen (Strg+F)"
 msgstr "بحث واستبدال (Ctrl+F)"
 
-#: src/editor.rs:324
+#: src/editor.rs:326
 msgid "Alle Tabs anzeigen"
 msgstr "عرض كل الألسنة"
 
-#: src/editor.rs:330
+#: src/editor.rs:332
 #: src/findui.rs:969
 #: src/menus.rs:411
 #: src/shortcuts.rs:15
 msgid "Suchen"
 msgstr "بحث"
 
-#: src/editor.rs:335
+#: src/editor.rs:337
 msgid "Vorheriger Treffer (Umschalt+F3)"
 msgstr "التطابق السابق (Shift+F3)"
 
-#: src/editor.rs:340
+#: src/editor.rs:342
 msgid "Nächster Treffer (F3)"
 msgstr "التطابق التالي (F3)"
 
-#: src/editor.rs:348
+#: src/editor.rs:350
 msgid "Ersetzen anzeigen (Strg+H)"
 msgstr "إظهار الاستبدال (Ctrl+H)"
 
-#: src/editor.rs:353
+#: src/editor.rs:355
 msgid "Suchoptionen"
 msgstr "خيارات البحث"
 
-#: src/editor.rs:358
+#: src/editor.rs:360
 msgid "Suche schließen (Esc)"
 msgstr "إغلاق البحث (Esc)"
 
-#: src/editor.rs:369
+#: src/editor.rs:371
 msgid "Ersetzen durch"
 msgstr "استبدل بـ"
 
-#: src/editor.rs:370
+#: src/editor.rs:372
 #: src/replaceui.rs:138
 #: src/replaceui.rs:426
 msgid "Ersetzen"
 msgstr "استبدال"
 
-#: src/editor.rs:371
+#: src/editor.rs:373
 msgid "Alle ersetzen"
 msgstr "استبدال الكل"
 
-#: src/editor.rs:392
-#: src/editor.rs:460
+#: src/editor.rs:394
+#: src/editor.rs:462
 #: src/findui.rs:931
 #: src/prefs24.rs:228
 msgid "Ordner"
 msgstr "المجلد"
 
-#: src/editor.rs:413
+#: src/editor.rs:415
 msgid "Versteckte Dateien zeigen"
 msgstr "إظهار الملفات المخفية"
 
-#: src/editor.rs:417
+#: src/editor.rs:419
 msgid "Ordner zum Arbeitsbereich hinzufügen"
 msgstr "إضافة مجلد إلى مساحة العمل"
 
-#: src/editor.rs:420
+#: src/editor.rs:422
 msgid "Dateien filtern (z. B. *.rs)"
 msgstr "تصفية الملفات (مثلًا *.rs)"
 
-#: src/editor.rs:434
+#: src/editor.rs:436
 msgid "Öffnen Sie einen Ordner, um seine Dateien hier zu sehen."
 msgstr "افتح مجلدًا لترى ملفاته هنا."
 
-#: src/editor.rs:439
+#: src/editor.rs:441
 #: src/menus.rs:250
 #: src/menus.rs:259
 #: src/panels.rs:823
 msgid "Ordner öffnen …"
 msgstr "فتح مجلد…"
 
-#: src/editor.rs:461
+#: src/editor.rs:463
 msgid "Funktionen"
 msgstr "الدوال"
 
-#: src/editor.rs:519
+#: src/editor.rs:521
 msgid "● Aufnahme"
 msgstr "● تسجيل"
 
-#: src/editor.rs:522
+#: src/editor.rs:524
 msgid "Umwandeln"
 msgstr "تحويل"
 
-#: src/editor.rs:522
+#: src/editor.rs:524
 msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schritt)"
 msgstr "كل نهايات الأسطر كما يطلب .editorconfig (خطوة تراجع واحدة)"
 
-#: src/editor.rs:528
+#: src/editor.rs:530
 #: src/panels.rs:227
 msgid "EINF"
 msgstr "إدراج"
 
-#: src/editor.rs:530
+#: src/editor.rs:532
 msgid "Einfügen/Überschreiben (Einfg)"
 msgstr "إدراج/كتابة فوق (Ins)"
 
-#: src/editor.rs:535
+#: src/editor.rs:537
 msgid "Zoom (Strg+Mausrad)"
 msgstr "التكبير (Ctrl+عجلة الفأرة)"
 
-#: src/editor.rs:552
+#: src/editor.rs:554
 msgid "Sprache für die Syntaxhervorhebung"
 msgstr "لغة تلوين الصياغة"
 
-#: src/editor.rs:554
+#: src/editor.rs:556
 #: src/panels.rs:217
 msgid "Zeichenkodierung"
 msgstr "ترميز المحارف"
 
-#: src/editor.rs:556
-#: src/editor.rs:570
+#: src/editor.rs:558
+#: src/editor.rs:572
 #: src/menus.rs:761
 #: src/prefs24.rs:211
 msgid "Zeilenende"
 msgstr "نهاية السطر"
 
-#: src/editor.rs:558
+#: src/editor.rs:560
 msgid "Leerzeichen: 4"
 msgstr "مسافات: 4"
 
-#: src/editor.rs:565
+#: src/editor.rs:567
 msgid "Sprache …"
 msgstr "اللغة…"
 
-#: src/editor.rs:566
+#: src/editor.rs:568
 #: src/menus.rs:520
 #: src/menus.rs:630
 msgid "Benutzerdefinierte Sprachen …"
 msgstr "اللغات المعرّفة من المستخدم…"
 
-#: src/editor.rs:569
+#: src/editor.rs:571
 #: src/menus.rs:623
 #: src/menus.rs:749
 #: src/prefs24.rs:215
 msgid "Kodierung"
 msgstr "الترميز"
 
-#: src/editor.rs:577
+#: src/editor.rs:579
 msgid "Sprache, Kodierung, Zeilenende, Einrückung"
 msgstr "اللغة، الترميز، نهاية السطر، المسافة البادئة"
 
-#: src/editor.rs:607
+#: src/editor.rs:609
 msgid "Menüleiste"
 msgstr "شريط القوائم"
 
-#: src/editor.rs:611
+#: src/editor.rs:613
 msgid "KI-Assistent verbunden"
 msgstr "مساعد ذكاء اصطناعي متصل"
 
-#: src/editor.rs:612
+#: src/editor.rs:614
 msgid "Trennen"
 msgstr "قطع الاتصال"
 
-#: src/editor.rs:643
+#: src/editor.rs:645
 msgid "Alle"
 msgstr "الكل"
 
-#: src/editor.rs:772
+#: src/editor.rs:774
 msgid "Zwischenablage"
 msgstr "الحافظة"
 
-#: src/editor.rs:1002
-#: src/fileio.rs:1702
+#: src/editor.rs:1004
+#: src/fileio.rs:1721
 msgid "Sitzung konnte nicht gesichert werden"
 msgstr "تعذر حفظ الجلسة"
 
-#: src/editor.rs:1006
+#: src/editor.rs:1008
 msgid "Dokumente _speichern …"
 msgstr "حفظ المستندات(_S)…"
 
-#: src/editor.rs:1003
+#: src/editor.rs:1005
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs würden beim Beenden verloren gehen. Speichern Sie die Dokumente jetzt einzeln oder brechen Sie ab."
 msgstr "{e}\n\nستضيع الألسنة غير المحفوظة عند الخروج. احفظ المستندات الآن واحدًا تلو الآخر أو ألغِ."
@@ -2203,7 +2332,7 @@ msgid "Der Speicherort hat nicht innerhalb von 5 Sekunden geantwortet; es wurde 
 msgstr "لم يستجب الموقع خلال 5 ثوانٍ؛ لم يُكتب شيء."
 
 #: src/fileio.rs:159
-#: src/hexview.rs:1533
+#: src/hexview.rs:1536
 msgid "Zeitüberschreitung beim Schreiben – der Speicherort antwortet nicht"
 msgstr "انتهت المهلة أثناء الكتابة – الموقع لا يستجيب"
 
@@ -2250,7 +2379,7 @@ msgid "Keine Textdatei?"
 msgstr "ليس ملفًا نصيًا؟"
 
 #: src/fileio.rs:663
-#: src/fileio.rs:839
+#: src/fileio.rs:846
 msgid "Als _Hex öffnen"
 msgstr "فتح كست عشري(_H)"
 
@@ -2269,215 +2398,215 @@ msgstr "تعذر فتح الملف"
 msgid "Das Dokument wird gerade geladen; bitte einen Moment warten."
 msgstr "يجري تحميل المستند؛ يُرجى الانتظار لحظة."
 
-#: src/fileio.rs:803
+#: src/fileio.rs:810
 msgid "Die Datei existiert nicht (mehr)."
 msgstr "الملف غير موجود (بعد الآن)."
 
-#: src/fileio.rs:830
+#: src/fileio.rs:837
 #: src/mcp_tools.rs:628
 msgid "Sehr lange Zeile"
 msgstr "سطر طويل جدًا"
 
-#: src/fileio.rs:840
+#: src/fileio.rs:847
 msgid "_Trotzdem normal öffnen"
 msgstr "الفتح بشكل عادي على أي حال(_N)"
 
-#: src/fileio.rs:841
+#: src/fileio.rs:848
 msgid "_Eingeschränkt öffnen"
 msgstr "الفتح المقيّد(_R)"
 
-#: src/fileio.rs:884
+#: src/fileio.rs:891
 msgid "Eingeschränkt geöffnet: schreibgeschützt, ohne Zeilenumbruch"
 msgstr "فُتح مقيّدًا: للقراءة فقط، دون التفاف الأسطر"
 
-#: src/fileio.rs:915
+#: src/fileio.rs:922
 msgid "Dieses Dokument wurde noch nie gespeichert."
 msgstr "لم يُحفظ هذا المستند قط."
 
-#: src/fileio.rs:1339
-#: src/fileio.rs:934
+#: src/fileio.rs:1358
+#: src/fileio.rs:946
 msgid "Neu laden fehlgeschlagen"
 msgstr "فشلت إعادة التحميل"
 
-#: src/fileio.rs:941
+#: src/fileio.rs:953
 #: src/mcp_tools.rs:864
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "تجاهل التغييرات غير المحفوظة؟"
 
-#: src/fileio.rs:1329
-#: src/fileio.rs:946
+#: src/fileio.rs:1348
+#: src/fileio.rs:958
 msgid "_Neu laden"
 msgstr "إعادة التحميل(_R)"
 
-#: src/fileio.rs:989
+#: src/fileio.rs:1001
 msgid "gelöscht oder verschoben"
 msgstr "حُذف أو نُقل"
 
-#: src/fileio.rs:989
+#: src/fileio.rs:1001
 msgid "geändert"
 msgstr "تغيّر"
 
-#: src/fileio.rs:1050
+#: src/fileio.rs:1062
 msgid "Speichern nicht möglich"
 msgstr "الحفظ غير ممكن"
 
-#: src/fileio.rs:1050
+#: src/fileio.rs:1062
 msgid "Diese Datei war nicht erreichbar; ihr Inhalt wurde nie geladen."
 msgstr "تعذر الوصول إلى هذا الملف؛ لم يُحمَّل محتواه قط."
 
-#: src/fileio.rs:1055
+#: src/fileio.rs:1067
 msgid "Speichern unter"
 msgstr "حفظ باسم"
 
-#: src/fileio.rs:1115
+#: src/fileio.rs:1127
 msgid "Datei ist in einem anderen Tab geöffnet"
 msgstr "الملف مفتوح في لسان آخر"
 
-#: src/fileio.rs:1119
+#: src/fileio.rs:1131
 msgid " – mit ungespeicherten Änderungen"
 msgstr " – مع تغييرات غير محفوظة"
 
-#: src/fileio.rs:1121
-#: src/fileio.rs:1193
-#: src/fileio.rs:1330
-#: src/hexview.rs:1418
+#: src/fileio.rs:1133
+#: src/fileio.rs:1205
+#: src/fileio.rs:1349
+#: src/hexview.rs:1421
 msgid "_Überschreiben"
 msgstr "الكتابة فوقه(_O)"
 
-#: src/fileio.rs:1167
-#: src/fileio.rs:1174
-#: src/fileio.rs:1365
+#: src/fileio.rs:1179
+#: src/fileio.rs:1186
+#: src/fileio.rs:1384
 #: src/tabs.rs:740
 msgid "Nicht gespeichert"
 msgstr "لم يُحفظ"
 
-#: src/fileio.rs:1188
+#: src/fileio.rs:1200
 msgid "Ursprünglichen Inhalt überschreiben?"
 msgstr "الكتابة فوق المحتوى الأصلي؟"
 
-#: src/fileio.rs:1218
+#: src/fileio.rs:1234
 msgid "Zeichen passen nicht in die Kodierung"
 msgstr "المحارف لا تناسب الترميز"
 
-#: src/fileio.rs:1231
-#: src/fileio.rs:1238
+#: src/fileio.rs:1247
+#: src/fileio.rs:1254
 #: src/tools_ui.rs:186
 msgid "_Zur Stelle springen"
 msgstr "الانتقال إلى الموضع(_J)"
 
-#: src/fileio.rs:1232
-#: src/fileio.rs:1239
+#: src/fileio.rs:1248
+#: src/fileio.rs:1255
 msgid "Als _UTF-8 speichern"
 msgstr "حفظ بترميز UTF-8(_U)"
 
-#: src/fileio.rs:1233
+#: src/fileio.rs:1249
 msgid "Mit anderer _Kodierung neu laden"
 msgstr "إعادة التحميل بترميز آخر(_E)"
 
-#: src/fileio.rs:1250
+#: src/fileio.rs:1266
 #: src/tabs.rs:303
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "شريط الحالة ← الترميز ← المجموعة ← “إعادة التحميل بترميز”"
 
-#: src/fileio.rs:1285
+#: src/fileio.rs:1304
 msgid "Datei wurde nicht verlustfrei gelesen"
 msgstr "لم يُقرأ الملف دون فقد"
 
-#: src/fileio.rs:1287
+#: src/fileio.rs:1306
 msgid "_Trotzdem speichern"
 msgstr "الحفظ على أي حال(_S)"
 
-#: src/fileio.rs:1307
+#: src/fileio.rs:1326
 msgid "Speicherort nicht erreichbar"
 msgstr "تعذر الوصول إلى الموقع"
 
-#: src/fileio.rs:1322
-#: src/hexview.rs:1414
-#: src/hexview.rs:1427
+#: src/fileio.rs:1341
+#: src/hexview.rs:1417
+#: src/hexview.rs:1430
 msgid "Datei wurde außerhalb geändert"
 msgstr "تغيّر الملف من الخارج"
 
-#: src/fileio.rs:1383
-#: src/fileio.rs:1467
+#: src/fileio.rs:1402
+#: src/fileio.rs:1486
 msgid "Speichern fehlgeschlagen"
 msgstr "فشل الحفظ"
 
-#: src/fileio.rs:1400
-#: src/hexview.rs:1547
+#: src/fileio.rs:1419
+#: src/hexview.rs:1550
 msgid "Zeitüberschreitung beim Sichern"
 msgstr "انتهت المهلة أثناء إنشاء النسخة الاحتياطية"
 
-#: src/fileio.rs:1405
-#: src/hexview.rs:1435
+#: src/fileio.rs:1424
+#: src/hexview.rs:1438
 msgid "Sicherung nicht möglich"
 msgstr "النسخة الاحتياطية غير ممكنة"
 
-#: src/fileio.rs:1407
-#: src/hexview.rs:1436
+#: src/fileio.rs:1426
+#: src/hexview.rs:1439
 msgid "_Ohne Sicherung speichern"
 msgstr "الحفظ دون نسخة احتياطية(_S)"
 
-#: src/fileio.rs:1469
+#: src/fileio.rs:1488
 #: src/projects.rs:544
 msgid "_OK"
 msgstr "موافق(_O)"
 
-#: src/fileio.rs:1469
+#: src/fileio.rs:1488
 msgid "Speichern _unter …"
 msgstr "حفظ باسم(_A)…"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1504
 msgid "Änderungen speichern?"
 msgstr "حفظ التغييرات؟"
 
-#: src/fileio.rs:1485
+#: src/fileio.rs:1504
 msgid "Alle Änderungen speichern?"
 msgstr "حفظ كل التغييرات؟"
 
-#: src/fileio.rs:1494
+#: src/fileio.rs:1513
 #: src/hexview.rs:1054
-#: src/hexview.rs:1643
+#: src/hexview.rs:1646
 #: src/mcp_tools.rs:869
 msgid "_Verwerfen"
 msgstr "تجاهل(_D)"
 
-#: src/fileio.rs:1495
-#: src/hexview.rs:1644
+#: src/fileio.rs:1514
+#: src/hexview.rs:1647
 #: src/macros.rs:400
 #: src/mcp_tools.rs:839
 msgid "_Speichern"
 msgstr "حفظ(_S)"
 
-#: src/fileio.rs:1645
+#: src/fileio.rs:1664
 #: src/updates.rs:311
 msgid "Die Tab-Liste wird gerade verändert"
 msgstr "تتغير قائمة الألسنة الآن"
 
-#: src/fileio.rs:1660
+#: src/fileio.rs:1679
 msgid "Die Tab-Liste war gerade gesperrt"
 msgstr "قائمة الألسنة كانت مقفلة"
 
-#: src/fileio.rs:1691
+#: src/fileio.rs:1710
 msgid "Zeitüberschreitung beim Sichern der Sitzung (20 s)"
 msgstr "انتهت المهلة أثناء حفظ الجلسة (20 ث)"
 
-#: src/fileio.rs:1789
+#: src/fileio.rs:1808
 msgid "Ungespeicherte Tabs gerettet"
 msgstr "أُنقذت الألسنة غير المحفوظة"
 
-#: src/fileio.rs:1790
+#: src/fileio.rs:1809
 msgid "Kladde++ wurde zuletzt ohne Rückfrage beendet. Die ungespeicherten Tabs wurden wiederhergestellt."
 msgstr "أُغلق Kladde++ آخر مرة دون سؤال. استُعيدت الألسنة غير المحفوظة."
 
-#: src/fileio.rs:1843
+#: src/fileio.rs:1862
 msgid "Die Datei wurde seit der letzten Sitzung außerhalb von Kladde++ geändert. Ihr ungespeicherter Text ist erhalten; vor dem Speichern fragt Kladde++ nach."
 msgstr "تغيّر الملف خارج Kladde++ منذ الجلسة الأخيرة. نصك غير المحفوظ باقٍ؛ يسأل Kladde++ قبل الحفظ."
 
-#: src/fileio.rs:1851
+#: src/fileio.rs:1870
 msgid "Diese Datei wurde nicht verlustfrei gelesen; Speichern erst nach Rückfrage."
 msgstr "لم يُقرأ هذا الملف دون فقد؛ الحفظ فقط بعد السؤال."
 
-#: src/fileio.rs:1995
+#: src/fileio.rs:2014
 msgid "Kein geschlossener Tab zum Wiederherstellen"
 msgstr "لا يوجد لسان مغلق لاستعادته"
 
@@ -2512,7 +2641,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "حُمّل “{}” في {ms} مللي ثانية"
 
 #: src/fileio.rs:509
-#: src/main.rs:519
+#: src/main.rs:524
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "فتح {n} ملفات؟"
@@ -2547,107 +2676,107 @@ msgstr "“{}” مفتوح بالفعل (الملف نفسه)"
 msgid "{}\n\n{e}\n\n„Als Hex öffnen“ zeigt und bearbeitet die Bytes selbst – Speichern schreibt genau sie zurück. „Als Text öffnen“ zeigt sie als Text (Nullbytes als �), schreibgeschützt – Bearbeiten erst nach „Bearbeiten → Schreibschutz“ aus."
 msgstr "{}\n\n{e}\n\n“فتح كست عشري” يعرض البايتات نفسها ويحررها – الحفظ يكتبها كما هي تمامًا. “فتح كنص” يعرضها كنص (بايتات NUL كـ �)، للقراءة فقط – التحرير فقط بعد تعطيل “تحرير ← للقراءة فقط”."
 
-#: src/fileio.rs:807
+#: src/fileio.rs:814
 #, rust-format
 msgid "Der Speicherort ist nicht erreichbar: {e}"
 msgstr "تعذر الوصول إلى الموقع: {e}"
 
-#: src/fileio.rs:831
+#: src/fileio.rs:838
 #, rust-format
 msgid "„{}“ hat eine Zeile mit {} KB (Grenze: {} KB, einstellbar unter Einstellungen → Dateien). Sehr lange Zeilen brauchen im Editor viel Speicher und machen ihn langsam.\n\n„Eingeschränkt“ öffnet sie schreibgeschützt und ohne Zeilenumbruch, „Als Hex“ zeigt nur die Bytes."
 msgstr "“{}” فيه سطر بحجم {} KB (الحد: {} KB، يُضبط في التفضيلات ← الملفات). الأسطر الطويلة جدًا تحتاج ذاكرة كبيرة في المحرر وتبطئه.\n\n“مقيّد” يفتحه للقراءة فقط ودون التفاف الأسطر، و“كست عشري” يعرض البايتات فقط."
 
-#: src/fileio.rs:896
+#: src/fileio.rs:903
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) und wurde schreibgeschützt geöffnet. Bearbeiten ist möglich; gespeichert werden kann dann mit „Speichern unter …“."
 msgstr "“{}” للقراءة فقط (لا يوجد إذن كتابة) وفُتح للقراءة فقط. يمكنك تحريره على أي حال؛ وعندها يمكن حفظه بـ “حفظ باسم…”."
 
-#: src/fileio.rs:942
+#: src/fileio.rs:954
 #, rust-format
 msgid "„{}“ wird von der Festplatte neu geladen. Ihre Änderungen können Sie danach mit Strg+Z zurückholen."
 msgstr "يُعاد تحميل “{}” من القرص. يمكنك استعادة تغييراتك بعدها بـ Ctrl+Z."
 
-#: src/fileio.rs:972
+#: src/fileio.rs:984
 #, rust-format
 msgid "„{}“ wurde außerhalb von Kladde++ gelöscht oder verschoben. Der Text ist nur noch im Editor; Speichern legt die Datei neu an."
 msgstr "حُذف “{}” أو نُقل خارج Kladde++. النص الآن في المحرر فقط؛ الحفظ يُنشئ الملف من جديد."
 
-#: src/fileio.rs:990
+#: src/fileio.rs:1002
 #, rust-format
 msgid "Die Datei wurde außerhalb von Kladde++ {what}."
 msgstr "الملف {what} خارج Kladde++."
 
-#: src/fileio.rs:1116
+#: src/fileio.rs:1128
 #, rust-format
 msgid "„{}“ ist bereits in einem anderen Tab geöffnet{}. Wenn Sie hier speichern, wird diese Datei überschrieben, und der andere Tab zeigt danach einen veralteten Stand."
 msgstr "“{}” مفتوح بالفعل في لسان آخر{}. إن حفظت هنا فسيُكتب فوق هذا الملف، ويعرض اللسان الآخر حالة قديمة."
 
-#: src/fileio.rs:1168
+#: src/fileio.rs:1180
 #, rust-format
 msgid "„{}“ war nicht erreichbar; ihr Inhalt wurde nie geladen und wird deshalb nicht überschrieben."
 msgstr "تعذر الوصول إلى “{}”؛ لم يُحمَّل محتواه قط لذا لن يُكتب فوقه."
 
-#: src/fileio.rs:1189
+#: src/fileio.rs:1201
 #, rust-format
 msgid "„{}“ wurde mit „Trotzdem öffnen“ als Text gezeigt, obwohl sie keine Textdatei ist. Speichern schreibt den angezeigten Text als UTF-8 (mit � statt der nicht lesbaren Bytes) über die Datei – ihr ursprünglicher Inhalt geht dabei verloren und lässt sich nicht wiederherstellen."
 msgstr "عُرض “{}” كنص بـ “فتح على أي حال” رغم أنه ليس ملفًا نصيًا. الحفظ يكتب النص المعروض بترميز UTF-8 (مع � بدل البايتات غير المقروءة) فوق الملف – يضيع محتواه الأصلي ولا يمكن استعادته."
 
-#: src/fileio.rs:1221
+#: src/fileio.rs:1237
 #, rust-format
 msgid "{e}\n\nKodierung wurde nur geschätzt – bitte prüfen. Ist {} falsch, laden Sie die Datei mit der richtigen Kodierung neu. Gespeichert wurde nichts."
 msgstr "{e}\n\nالترميز مُخمَّن فقط – يُرجى التحقق. إن كان {} خاطئًا، فأعد تحميل الملف بالترميز الصحيح. لم يُحفظ شيء."
 
-#: src/fileio.rs:1226
+#: src/fileio.rs:1242
 #, rust-format
 msgid "{e}\n\nGespeichert wurde nichts. Als UTF-8 bleiben alle Zeichen erhalten."
 msgstr "{e}\n\nلم يُحفظ شيء. مع UTF-8 تبقى كل المحارف."
 
-#: src/fileio.rs:1280
+#: src/fileio.rs:1299
 #, rust-format
 msgid "Beim Öffnen von „{}“ ließen sich Zeichen nicht umwandeln (sie erscheinen als �). Speichern ersetzt die ursprünglichen Bytes dieser Stellen endgültig – sie gehen verloren.\n\nTipp: „Mit Kodierung neu laden“ in der Statusleiste versucht eine andere Kodierung."
 msgstr "عند فتح “{}” تعذر تحويل بعض المحارف (تظهر كـ �). الحفظ يستبدل البايتات الأصلية لهذه المواضع نهائيًا – فتضيع.\n\nتلميح: “إعادة التحميل بترميز” في شريط الحالة يجرب ترميزًا آخر."
 
-#: src/fileio.rs:1308
+#: src/fileio.rs:1327
 #, rust-format
 msgid "{}\n\n{e}\n\nGespeichert wurde nichts; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nلم يُحفظ شيء؛ نصك ما زال في المحرر."
 
-#: src/fileio.rs:1323
+#: src/fileio.rs:1342
 #, rust-format
 msgid "„{}“ wurde verändert, seit Kladde++ sie geöffnet oder gespeichert hat – vielleicht von einem anderen Programm.\n\nÜberschreiben ersetzt diese fremden Änderungen. Neu laden holt sie in den Editor (Ihre Fassung bleibt mit Strg+Z erreichbar)."
 msgstr "تغيّر “{}” منذ أن فتحه Kladde++ أو حفظه – ربما بواسطة برنامج آخر.\n\nالكتابة فوقه تستبدل هذه التغييرات الأخرى. إعادة التحميل تجلبها إلى المحرر (تبقى نسختك متاحة بـ Ctrl+Z)."
 
-#: src/fileio.rs:1384
+#: src/fileio.rs:1403
 #, rust-format
 msgid "{}\n\n{e}\n\nDie Datei auf der Festplatte ist unverändert; Ihr Text ist weiterhin im Editor."
 msgstr "{}\n\n{e}\n\nالملف على القرص دون تغيير؛ نصك ما زال في المحرر."
 
-#: src/fileio.rs:1406
+#: src/fileio.rs:1425
 #, rust-format
 msgid "Vor dem Speichern sollte „{}“ gesichert werden, das ging nicht:\n\n{e}\n\nOhne Sicherung speichern?"
 msgstr "قبل الحفظ كان يجب نسخ “{}” احتياطيًا، وقد فشل ذلك:\n\n{e}\n\nالحفظ دون نسخة احتياطية؟"
 
-#: src/fileio.rs:1483
+#: src/fileio.rs:1502
 #, rust-format
 msgid "• {} (Datei gelöscht oder verschoben)"
 msgstr "• {} (حُذف الملف أو نُقل)"
 
-#: src/fileio.rs:1486
+#: src/fileio.rs:1505
 #, rust-format
 msgid "Ungespeicherte Änderungen gehen sonst verloren.\n\n{}"
 msgstr "وإلا ستضيع التغييرات غير المحفوظة.\n\n{}"
 
-#: src/fileio.rs:1703
+#: src/fileio.rs:1722
 #, rust-format
 msgid "{e}\n\nUngespeicherte Tabs sind im Moment nur im Editor vorhanden. Bitte speichern Sie wichtige Dokumente."
 msgstr "{e}\n\nالألسنة غير المحفوظة موجودة الآن في المحرر فقط. يُرجى حفظ المستندات المهمة."
 
-#: src/fileio.rs:1829
+#: src/fileio.rs:1848
 #, rust-format
 msgid "„{}“ gibt es zurzeit nicht. Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt; Speichern legt die Datei dort neu an."
 msgstr "“{}” غير موجود حاليًا. استُعيد النص غير المحفوظ من الجلسة؛ الحفظ يُنشئ الملف هناك من جديد."
 
-#: src/fileio.rs:1836
+#: src/fileio.rs:1855
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({e}). Der ungespeicherte Text wurde aus der Sitzung wiederhergestellt."
 msgstr "تعذر الوصول إلى “{}” حاليًا ({e}). استُعيد النص غير المحفوظ من الجلسة."
@@ -3238,7 +3367,7 @@ msgid " · geändert"
 msgstr " · مُغيّر"
 
 #: src/hexview.rs:1104
-#: src/hexview.rs:1394
+#: src/hexview.rs:1397
 #: src/hexview.rs:699
 #: src/hexview.rs:718
 msgid "Hex-Ansicht"
@@ -3260,10 +3389,10 @@ msgstr "تغيّر المستند في الأثناء – هذه البايتا�
 msgid "Die Datei wurde inzwischen geändert – diese Bytes sind veraltet."
 msgstr "تغيّر الملف في الأثناء – هذه البايتات قديمة."
 
-#: src/hexview.rs:1409
-#: src/hexview.rs:1417
-#: src/hexview.rs:1430
-#: src/hexview.rs:1438
+#: src/hexview.rs:1412
+#: src/hexview.rs:1420
+#: src/hexview.rs:1433
+#: src/hexview.rs:1441
 msgid "_Neu einlesen"
 msgstr "إعادة القراءة(_R)"
 
@@ -3333,7 +3462,7 @@ msgid "Die geänderten Bytes wurden noch nicht übernommen oder gespeichert."
 msgstr "لم تُطبَّق البايتات المُغيّرة ولم تُحفظ بعد."
 
 #: src/hexview.rs:1251
-#: src/hexview.rs:1681
+#: src/hexview.rs:1684
 msgid "Das Dokument ist nicht mehr offen"
 msgstr "المستند لم يعد مفتوحًا"
 
@@ -3345,45 +3474,45 @@ msgstr "جارٍ التحضير للتطبيق …"
 msgid "Das Dokument oder die Bytes wurden währenddessen geändert – nicht übernommen. Bitte noch einmal."
 msgstr "تغيّر المستند أو البايتات في الأثناء – لم يُطبَّق. يُرجى المحاولة مجددًا."
 
-#: src/hexview.rs:1330
-#: src/hexview.rs:1714
+#: src/hexview.rs:1333
+#: src/hexview.rs:1717
 msgid "Bytes übernommen"
 msgstr "طُبّقت البايتات"
 
-#: src/hexview.rs:1406
+#: src/hexview.rs:1409
 msgid "Dokument inzwischen geändert"
 msgstr "تغيّر المستند في الأثناء"
 
-#: src/hexview.rs:1410
+#: src/hexview.rs:1413
 msgid "_Trotzdem übernehmen"
 msgstr "التطبيق على أي حال(_A)"
 
-#: src/hexview.rs:1422
+#: src/hexview.rs:1425
 msgid "Datei gibt es nicht mehr"
 msgstr "الملف لم يعد موجودًا"
 
-#: src/hexview.rs:1423
+#: src/hexview.rs:1426
 msgid "Neu _anlegen"
 msgstr "إنشاؤه من جديد(_C)"
 
-#: src/hexview.rs:1438
+#: src/hexview.rs:1441
 msgid "Datei wurde ersetzt"
 msgstr "استُبدل الملف"
 
-#: src/hexview.rs:1441
+#: src/hexview.rs:1444
 msgid "Das Dokument wurde geändert, seit die Hex-Ansicht seine Bytes gelesen hat. „Neu einlesen“ holt den neuen Stand (die Änderungen hier gehen verloren); „Trotzdem übernehmen“ ersetzt den ganzen Text durch diese Bytes (die Änderungen im Dokument gehen verloren – Strg+Z im Dokument holt sie zurück)."
 msgstr "تغيّر المستند منذ أن قرأ العرض الست عشري بايتاته. “إعادة القراءة” تجلب الحالة الجديدة (تضيع التغييرات هنا)؛ و“التطبيق على أي حال” يستبدل النص كله بهذه البايتات (تضيع التغييرات في المستند – Ctrl+Z في المستند يعيدها)."
 
-#: src/hexview.rs:1483
-#: src/hexview.rs:1694
+#: src/hexview.rs:1486
+#: src/hexview.rs:1697
 msgid "Keine Änderungen"
 msgstr "لا توجد تغييرات"
 
-#: src/hexview.rs:1639
+#: src/hexview.rs:1642
 msgid "Änderungen der Hex-Ansicht speichern?"
 msgstr "حفظ تغييرات العرض الست عشري؟"
 
-#: src/hexview.rs:1736
+#: src/hexview.rs:1739
 msgid "Die Bytes enthalten Nullbytes – als Text nicht übernommen."
 msgstr "البايتات تحتوي على بايتات فارغة – لم تُطبَّق كنص."
 
@@ -3413,28 +3542,28 @@ msgstr "لا يمكن كتابة النص كبايتات بترميز {}: {e:?}"
 msgid "Hex – {title}"
 msgstr "ست عشري – {title}"
 
-#: src/hexview.rs:1515
+#: src/hexview.rs:1518
 #, rust-format
 msgid "Gespeichert: {}"
 msgstr "حُفظ: {}"
 
-#: src/hexview.rs:1520
+#: src/hexview.rs:1523
 #, rust-format
 msgid "Gespeichert: {} – Änderungen während des Speicherns sind noch nicht gespeichert"
 msgstr "حُفظ: {} – التغييرات التي جرت أثناء الحفظ لم تُحفظ بعد"
 
-#: src/hexview.rs:1571
+#: src/hexview.rs:1574
 #, rust-format
 msgid "„{}“ ist schreibgeschützt (keine Schreibrechte) – nicht gespeichert."
 msgstr "“{}” محمي من الكتابة (لا يوجد إذن كتابة) – لم يُحفظ."
 
-#: src/hexview.rs:1636
+#: src/hexview.rs:1639
 #, rust-format
 msgid "Geänderte Bytes gehen sonst verloren.\n\n{}"
 msgstr "وإلا ستضيع البايتات المُغيّرة.\n\n{}"
 
-#: src/hexview.rs:1734
-#: src/hexview.rs:1759
+#: src/hexview.rs:1737
+#: src/hexview.rs:1762
 #, rust-format
 msgid "Die Bytes ergeben in {} keinen gültigen Text – nicht übernommen."
 msgstr "البايتات ليست نصًا صالحًا بترميز {} – لم تُطبَّق."
@@ -4273,69 +4402,69 @@ msgstr[3] "استُوردت {n} ماكرو – لم يؤخذ كل شيء"
 msgstr[4] "استُورد {n} ماكرو – لم يؤخذ كل شيء"
 msgstr[5] "استُورد {n} ماكرو – لم يؤخذ كل شيء"
 
-#: src/main.rs:238
+#: src/main.rs:243
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               عرض أماكن الإعدادات والجلسة والبيانات والترجمات"
 
-#: src/main.rs:521
+#: src/main.rs:526
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "فتح(_O)"
 
-#: src/main.rs:658
+#: src/main.rs:663
 msgid "Einstellungen teilweise ungültig"
 msgstr "التفضيلات غير صالحة جزئيًا"
 
-#: src/main.rs:661
+#: src/main.rs:666
 msgid "Einstellungen beschädigt"
 msgstr "التفضيلات تالفة"
 
-#: src/main.rs:662
+#: src/main.rs:667
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“عدم الكتابة فوقها”: تذهب تغييرات هذه الجلسة إلى ملف خاص (settings.json.ungespeichert) ولا تضيع."
 
-#: src/main.rs:663
+#: src/main.rs:668
 msgid "_Nicht überschreiben"
 msgstr "عدم الكتابة فوقها(_D)"
 
-#: src/main.rs:663
+#: src/main.rs:668
 msgid "Einstellungen neu _speichern"
 msgstr "حفظ التفضيلات مجددًا(_A)"
 
-#: src/main.rs:1382
+#: src/main.rs:1387
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1778
+#: src/main.rs:1801
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "يعمل Kladde++ بالفعل بمجلد الإعدادات هذا: هذه نافذة إضافية – الجلسة وقائمة الملفات الأخيرة والإعدادات تبقى دون تغيير"
 
-#: src/main.rs:1780
+#: src/main.rs:1803
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "نافذة Kladde++ إضافية: جلسة النافذة الرئيسية وقائمتها الأخيرة وإعداداتها تبقى دون تغيير"
 
-#: src/main.rs:448
+#: src/main.rs:453
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "اللغة المعرّفة من المستخدم “{n}” غير مستوردة"
 
-#: src/main.rs:520
+#: src/main.rs:525
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "وجد “-r” عدد {n} ملفات مطابقة{note}."
 
-#: src/main.rs:530
+#: src/main.rs:535
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: البحث مقتطع{note}"
 
-#: src/main.rs:534
+#: src/main.rs:539
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: لا توجد ملفات مطابقة{note}"
 
-#: src/main.rs:676
+#: src/main.rs:681
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "تغييرات هذه الجلسة محفوظة في “{}” – ملف settings.json لم يُمس."
@@ -5755,24 +5884,24 @@ msgstr "انتهت المراقبة"
 msgid "Überwachen geht nur mit einer gespeicherten lokalen Datei"
 msgstr "المراقبة تعمل فقط مع ملف محلي محفوظ"
 
-#: src/monitor.rs:78
+#: src/monitor.rs:84
 msgid "Erst speichern"
 msgstr "احفظ أولًا"
 
-#: src/monitor.rs:78
+#: src/monitor.rs:84
 msgid "Das Dokument hat ungespeicherte Änderungen. Beim Überwachen wird die Datei neu geladen – bitte erst speichern oder die Änderungen verwerfen."
 msgstr "في المستند تغييرات غير محفوظة. أثناء المراقبة يُعاد تحميل الملف – يُرجى الحفظ أولًا أو تجاهل التغييرات."
 
-#: src/monitor.rs:103
+#: src/monitor.rs:109
 msgid "Überwachen: der Tab ist schreibgeschützt und folgt der Datei"
 msgstr "المراقبة: اللسان للقراءة فقط ويتبع الملف"
 
-#: src/monitor.rs:304
-#: src/monitor.rs:376
+#: src/monitor.rs:310
+#: src/monitor.rs:383
 msgid "Überwachen beendet"
 msgstr "انتهت المراقبة"
 
-#: src/monitor.rs:345
+#: src/monitor.rs:351
 msgid "Die überwachte Datei enthält Nullbytes oder nicht lesbare Zeichen (angezeigt als �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "الملف المراقَب يحتوي على بايتات فارغة أو محارف غير مقروءة (تظهر كـ �). الحفظ سيغيّر الملف – فقط بعد السؤال."
 
@@ -5781,12 +5910,12 @@ msgstr "الملف المراقَب يحتوي على بايتات فارغة أ
 msgid "Die Datei ist größer als {} MB geworden ({} MB) – Überwachen beendet."
 msgstr "كبر الملف إلى أكثر من {} MB ({} MB) – انتهت المراقبة."
 
-#: src/monitor.rs:167
+#: src/monitor.rs:173
 #, rust-format
 msgid "{e} – Überwachen beendet."
 msgstr "{e} – انتهت المراقبة."
 
-#: src/monitor.rs:308
+#: src/monitor.rs:314
 #, rust-format
 msgid "Überwachen: Datei nicht lesbar ({e})"
 msgstr "المراقبة: الملف غير قابل للقراءة ({e})"
@@ -6043,11 +6172,11 @@ msgstr "لا توجد ملفات مفتوحة مؤخرًا"
 msgid "Liste leeren"
 msgstr "إفراغ القائمة"
 
-#: src/panels.rs:924
+#: src/panels.rs:941
 msgid "Umwandeln fehlgeschlagen"
 msgstr "فشل التحويل"
 
-#: src/panels.rs:977
+#: src/panels.rs:994
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "لـ “في التحديد” حدّد بعض النص أولًا"
 
@@ -6126,7 +6255,7 @@ msgstr "أكثر من {} تطابق"
 msgid "{pos} von {count}"
 msgstr "{pos} من {count}"
 
-#: src/panels.rs:898
+#: src/panels.rs:914
 #, rust-format
 msgid "Zeilenenden in „{}“ werden umgewandelt …"
 msgstr "جارٍ تحويل نهايات الأسطر في «{}» …"
@@ -6945,11 +7074,11 @@ msgstr[3] "استُعيدت {} ملفات"
 msgstr[4] "استُعيد {} ملفًا"
 msgstr[5] "استُعيد {} ملف"
 
-#: src/runner.rs:255
+#: src/runner.rs:261
 msgid "Aus Sicherheitsgründen – Kladde++ ist über MCP auch für KI-Assistenten erreichbar – darf Kladde++ ab Werk keine Programme außerhalb der Sandbox starten. Wer „Ausführen“ nutzen will, gibt das Recht einmal selbst frei, auf eigenes Risiko:"
 msgstr "لأسباب أمنية – إذ يمكن لمساعدي الذكاء الاصطناعي الوصول إلى Kladde++ عبر MCP – لا يُسمح لـ Kladde++ افتراضيًا بتشغيل برامج خارج العزل. إن أردت استخدام “تشغيل”، فامنح الإذن مرة واحدة بنفسك، على مسؤوليتك:"
 
-#: src/runner.rs:258
+#: src/runner.rs:264
 msgid "Nach dem Freigeben oder Zurücknehmen muss Kladde++ neu gestartet werden."
 msgstr "بعد منح الإذن أو سحبه يجب إعادة تشغيل Kladde++."
 
@@ -7107,10 +7236,6 @@ msgid "Terminal nicht möglich"
 msgstr "الطرفية غير ممكنة"
 
 #: src/runui.rs:889
-msgid "Kein Terminal gefunden"
-msgstr "لم يُعثر على طرفية"
-
-#: src/runui.rs:889
 msgid "Weder xdg-terminal-exec noch Konsole (kgx), Ptyxis oder GNOME Terminal sind installiert."
 msgstr "لا xdg-terminal-exec ولا Console (kgx) ولا Ptyxis ولا GNOME Terminal مثبّت."
 
@@ -7150,39 +7275,39 @@ msgstr "قائمة التشغيل، F5، الأوامر المحفوظة، فت�
 msgid "Erst das Recht unten freigeben und Kladde++ neu starten"
 msgstr "امنح الإذن أدناه أولًا وأعد تشغيل Kladde++"
 
-#: src/runui.rs:985
+#: src/runui.rs:986
 msgid "Recht für Programme außerhalb der Sandbox"
 msgstr "إذن البرامج خارج العزل"
 
-#: src/runui.rs:987
+#: src/runui.rs:988
 msgid "Das Recht ist freigegeben"
 msgstr "الإذن ممنوح"
 
-#: src/runui.rs:987
+#: src/runui.rs:988
 msgid "Das Recht ist nicht freigegeben"
 msgstr "الإذن غير ممنوح"
 
-#: src/runui.rs:992
+#: src/runui.rs:993
 msgid "Freigeben (im Terminal ausführen)"
 msgstr "منح (تشغيل في طرفية)"
 
-#: src/runui.rs:993
+#: src/runui.rs:994
 msgid "Zurücknehmen"
 msgstr "سحب"
 
-#: src/runui.rs:1009
+#: src/runui.rs:1010
 msgid "Ein Befehl läuft noch"
 msgstr "ما زال أمر يعمل"
 
-#: src/runui.rs:1010
+#: src/runui.rs:1011
 msgid "Beim Beenden wird er gestoppt (mit allen Programmen, die er gestartet hat)."
 msgstr "عند الخروج يُوقف (مع كل البرامج التي بدأها)."
 
-#: src/runui.rs:1011
+#: src/runui.rs:1012
 msgid "_Stoppen und beenden"
 msgstr "إيقاف وخروج(_S)"
 
-#: src/runui.rs:1048
+#: src/runui.rs:1049
 msgid "wird gestoppt …"
 msgstr "جارٍ الإيقاف…"
 
@@ -7351,65 +7476,65 @@ msgstr "استبدال غير صالح: {}"
 msgid "{msg} (ab Zeile {line})"
 msgstr "{msg} (من السطر {line})"
 
-#: src/settings.rs:312
+#: src/settings.rs:321
 msgid "Seite $(CURRENT_PRINTING_PAGE) von $(TOTAL_PAGES)"
 msgstr "الصفحة $(CURRENT_PRINTING_PAGE) من $(TOTAL_PAGES)"
 
-#: src/settings.rs:759
+#: src/settings.rs:768
 msgid "Einstellungen nicht gespeichert"
 msgstr "لم تُحفظ الإعدادات"
 
-#: src/settings.rs:546
+#: src/settings.rs:555
 #, rust-format
 msgid "Werte außerhalb des erlaubten Bereichs wurden angepasst: {}."
 msgstr "عُدّلت القيم الخارجة عن النطاق المسموح: {}."
 
-#: src/settings.rs:637
+#: src/settings.rs:646
 #, rust-format
 msgid " Die ursprüngliche Datei liegt in „{}“."
 msgstr " الملف الأصلي في “{}”."
 
-#: src/settings.rs:640
+#: src/settings.rs:649
 #, rust-format
 msgid "Ungültige Werte in den Einstellungen ({}) wurden auf den Standard gesetzt; alle anderen Einstellungen bleiben.{kept} ({e})"
 msgstr "القيم غير الصالحة في التفضيلات ({}) أُعيدت إلى الافتراضي؛ وتبقى كل التفضيلات الأخرى.{kept} ({e})"
 
-#: src/settings.rs:650
+#: src/settings.rs:659
 #, rust-format
 msgid " Eine Kopie liegt in „{}“."
 msgstr " توجد نسخة في “{}”."
 
-#: src/settings.rs:654
+#: src/settings.rs:663
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Die Sicherung „{g}“ wird verwendet. Die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "التفضيلات (settings.json) تالفة ({e}).{kept} تُستخدم النسخة الاحتياطية “{g}”. لا يُكتب فوق الملف التالف إلا بموافقتك."
 
-#: src/settings.rs:658
+#: src/settings.rs:667
 #, rust-format
 msgid "Die Einstellungen (settings.json) sind beschädigt ({e}).{kept} Es gelten vorerst die Standardwerte; die beschädigte Datei wird erst überschrieben, wenn Sie zustimmen."
 msgstr "التفضيلات (settings.json) تالفة ({e}).{kept} تسري الآن القيم الافتراضية؛ لا يُكتب فوق الملف التالف إلا بموافقتك."
 
-#: src/settings.rs:842
+#: src/settings.rs:851
 #, rust-format
 msgid "Die Sitzungsdatei fehlte; die Sicherung „{g}“ wurde wiederhergestellt."
 msgstr "كان ملف الجلسة مفقودًا؛ استُعيدت النسخة الاحتياطية “{g}”."
 
-#: src/settings.rs:848
+#: src/settings.rs:857
 #, rust-format
 msgid " Sie wurde als „{}“ aufgehoben."
 msgstr " احتُفظ به باسم “{}”."
 
-#: src/settings.rs:853
+#: src/settings.rs:862
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept} Die Sicherung „{g}“ wurde geladen."
 msgstr "كان ملف الجلسة تالفًا ({e}).{kept} حُمّلت النسخة الاحتياطية “{g}”."
 
-#: src/settings.rs:857
+#: src/settings.rs:866
 #, rust-format
 msgid "Die Sitzungsdatei war beschädigt ({e}).{kept}"
 msgstr "كان ملف الجلسة تالفًا ({e}).{kept}"
 
-#: src/settings.rs:601
+#: src/settings.rs:610
 #, rust-format
 msgid "{k} ({dropped} Eintrag)"
 msgid_plural "{k} ({dropped} Einträge)"
@@ -7944,7 +8069,7 @@ msgstr "القاموس الشخصي “{}” رابط هدفه غير آمن: {e
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "المستند ونسخته المستنسخة دائمًا في عرضين مختلفين"
 
-#: src/splitview.rs:385
+#: src/splitview.rs:393
 msgid "Die andere Ansicht ist leer"
 msgstr "العرض الآخر فارغ"
 
@@ -9465,7 +9590,7 @@ msgstr "جارٍ تحديث Kladde++ … {} %"
 msgid "Aktualisierung fehlgeschlagen: {}"
 msgstr "فشل التحديث: {}"
 
-#: src/views.rs:231
+#: src/views.rs:252
 #, rust-format
 msgid "Zweite Ansicht – {}"
 msgstr "العرض الثاني – {}"

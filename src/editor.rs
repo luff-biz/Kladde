@@ -310,6 +310,8 @@ impl Editor {
             .tooltip_text(crate::i18n::t("Suchen und Ersetzen (Strg+F)"))
             .build();
         header.pack_end(&search_btn);
+        // issue #71: "An Agent übergeben" next to the search (only when there is an agent)
+        header.pack_end(&crate::agentui::header_slot());
 
         // ---- tabs: two views (main and other), like Notepad++ --------------
         let tab_view = adw::TabView::new();

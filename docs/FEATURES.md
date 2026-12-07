@@ -1009,6 +1009,48 @@ Switched on in Preferences → Ausführen (see **Security** below). Then:
   http(s) address at the cursor in the browser, otherwise the file with its default
   program (an HTML file: the browser), through the desktop portal.
 
+### An Agent übergeben (issue #71) – a local coding agent for the current file
+A button next to the search (only when there is an entry): every agent found plus the own
+command (Preferences → Ausführen → „An Agent übergeben“: name and command line with the
+placeholders of Ausführen and `$(PROJECT_DIRECTORY)`; „Vor der Übergabe immer speichern“).
+One entry: the button hands over at once; several: a menu, made again each time it opens.
+Works without „Ausführen“ being switched on; the action `run-agent` is never recorded in a
+macro, never played and never reachable through MCP.
+- **Finding** (`src/agents.rs`): the session's `PATH`, the login shell's `PATH` (`$SHELL
+  -lic`, once per run, 3 s limit, its own process group; fish too), then `~/.local/bin`,
+  `~/bin`, `~/.npm-global/bin`, `~/.opencode/bin`, `~/.bun/bin`, `~/.cargo/bin`,
+  `~/.deno/bin`, `~/.claude/local`, `~/.volta/bin`, `~/.local/share/pnpm`, `~/.yarn/bin`,
+  `/usr/local/bin`, `/usr/bin`. An executable regular file counts.
+- **Calls** (from each agent's own `--help`: claude 2.1, codex-cli 0.166, opencode 1.19,
+  qwen 0.18, codewhale 0.10): `claude <msg> [--mcp-config <json>]`, `codex <msg>`,
+  `opencode <project> --prompt <msg>`, `qwen -i <msg> [--mcp-config <json>]`,
+  `codewhale <msg>`; Gemini CLI, Aider, Goose, Crush without arguments (their help was not
+  read: no guessed options), the message into the clipboard. The message is one line and
+  starts with „Kladde++:“ (never read as an option or a subcommand); it names the file
+  relative to the project folder (Git root – `.git` folder or file – else the file's folder).
+  A unit test checks that no call contains an option that skips confirmations.
+- **MCP:** when the server is on, `--mcp-config {"mcpServers":{"kladde":{"command":…,"args":
+  ["--mcp"]}}}` for Claude Code and Qwen Code (this session only); the others get the
+  command in the message. The connection is confirmed as always; read-only mode says
+  „lesen“ in the message.
+- **Terminal:** `sh -c` of a fixed script that takes the first of `xdg-terminal-exec`,
+  `ptyxis --new-window --`, `kgx --`, `gnome-terminal --`, `konsole -e`, `xterm -e` (only
+  Ptyxis' syntax was checked against its `--help` on the development machine); inside, a
+  fixed script changes into the project folder and runs the agent – every value an argument
+  (`"$@"`). Its own process group; on a failure the window stays until Enter; no terminal:
+  a message. The own command: `sh -c` with the placeholders as variables set from the
+  arguments (`runner::expand_vars`).
+- **Saving first:** a new document → „Speichern unter“; changes → „Änderungen vor der
+  Übergabe speichern?“ („Speichern und übergeben“ default, „Abbrechen“, „Nicht mehr fragen,
+  immer speichern“). Greyed while a job holds the document.
+- **Flatpak:** every known agent in the menu (the host can't be looked at); the button
+  copies `cd <project> && <call>` (POSIX single quotes) into the clipboard and says why.
+- Checks: unit tests in `agents.rs` (finding with fake agents in a temp HOME and folders,
+  login shell with a fake shell and its time limit, project folder, calls, quoting, own
+  command, terminal order); ROUND47 `menu71`, `start71`, `unsaved71`, `flatpak71` with fake
+  agents and a fake terminal only (an isolated check run never starts a terminal without
+  its own fake folder).
+
 ## Security
 
 - **„Ausführen“ is OFF by default** – and inside Flatpak it can't even be switched on

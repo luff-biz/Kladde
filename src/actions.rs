@@ -737,6 +737,7 @@ pub fn install(ed: &Rc<Editor>) {
     crate::actions29::install(ed);
     // "Ausführen" (never macro steps, never MCP)
     crate::runui::install(ed);
+    crate::agentui::install(ed);
     // "Vergleichen"
     crate::compareui::install(ed);
 
