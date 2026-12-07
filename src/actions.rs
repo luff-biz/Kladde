@@ -484,6 +484,13 @@ pub fn install(ed: &Rc<Editor>) {
             return;
         }
         if let (Some(d), Some(e)) = (ed.current(), Enc::from_id(&s)) {
+            // issue #64: a greyed radio item still reaches this handler through
+            // change_action_state – the document keeps its encoding
+            if let Some(b) = d.edit_block() {
+                ed.toast(b.de());
+                ed.sync_doc_action_states();
+                return;
+            }
             // the chosen encoding is used when saving; UTF-16 gets a BOM
             let (enc, utf8_bom) = e.split();
             let bom = utf8_bom || matches!(enc, Enc::Utf16Le | Enc::Utf16Be);

@@ -64,6 +64,11 @@ impl Editor {
         set_enabled(self, "reload", has_file && !loading);
         set_enabled(self, "tab-reload", !loading);
         set_enabled(self, "print", has_doc && !placeholder);
+        // issue #64: no new view while a job or a big undo holds the document (a
+        // view made then is drawn on every turn of the undo)
+        let held = d.as_ref().is_some_and(|d| d.replacing.get());
+        set_enabled(self, "clone-view", !held);
+        set_enabled(self, "tab-clone-view", !held);
         set_enabled(self, "reopen-closed", !self.closed_tabs.borrow().is_empty());
         // read-only documents: every command that changes the text is dimmed
         for a in MUTATING {
@@ -168,6 +173,11 @@ impl Editor {
     /// once in both), with its own cursor, line numbers and fold margin. Called
     /// again (or closing that tab), the clone goes; the document stays.
     pub fn toggle_clone_view(self: &Rc<Self>, doc: &Rc<Document>) {
+        // issue #64 (also from the tab menu of another tab)
+        if doc.replacing.get() {
+            self.toast(crate::document::EditBlock::Replacing.de());
+            return;
+        }
         // The second view is created once and then only detached and attached
         // again (it keeps Kladde++'s gutter renderers).
         if doc.clone_attached() {

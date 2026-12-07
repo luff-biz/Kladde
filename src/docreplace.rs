@@ -605,6 +605,11 @@ impl Busy {
         JOBS.with(|j| j.borrow_mut().push((d.id, Rc::new(Cell::new(false)))));
         d.replacing.set(true);
         d.sync_editable();
+        // issue #64: undo, save, reload, line commands … greyed while it runs, as
+        // during "Alle ersetzen" (Drop enables them again)
+        if let Some(ed) = crate::fileio::the_editor() {
+            ed.update_action_states();
+        }
         let shown: Vec<gtk::Widget> = std::iter::once(d.root.clone().upcast::<gtk::Widget>()).chain(d.clone_root()).filter(|w| w.is_visible()).collect();
         for w in &shown {
             w.set_visible(false);

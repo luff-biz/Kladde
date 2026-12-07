@@ -55,6 +55,7 @@ pub fn round45_checks(ed: &Rc<Editor>) {
     let s: VecDeque<S> = match part.as_str() {
         "reload62" => reload62(),
         "savepoint63" => savepoint63(),
+        "busy64" => busy64(),
         _ => VecDeque::new(),
     };
     go(
@@ -518,6 +519,112 @@ fn savepoint63() -> VecDeque<S> {
         let st = sp(&d);
         let (asks, open) = close_asks(ed, &d);
         check("sp63-big-encoding-survives-undo", d.buffer.is_modified() && asks && open && take_log().contains("unsaved true"), format!("after 2 s [{st}]; closing asks {asks}, tab open {open}"));
+        W::Ms(200)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #64
+
+/// The actions greyed while "Alle ersetzen" or the undo of a big conversion runs.
+const HELD: &[&str] = &[
+    "undo", "redo", "save", "save-as", "reload", "tab-reload", "eol", "encoding", "replace-all", "duplicate-line", "sort-lines", "macro-play", "clone-view",
+];
+
+thread_local! {
+    static STATES: RefCell<Vec<(String, Vec<String>)>> = const { RefCell::new(Vec::new()) };
+}
+
+fn not_greyed(ed: &Editor) -> Vec<String> {
+    HELD.iter().filter(|a| enabled(ed, a) != Some(false)).map(|a| a.to_string()).collect()
+}
+
+/// Issue #64: while the undo of a big conversion runs, the same actions are
+/// greyed as during "Alle ersetzen" and enabled again afterwards; what is
+/// tried anyway is refused at once (no pause over 100 ms) and changes nothing
+/// – no line ending or encoding set without a conversion, no question.
+fn busy64() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| {
+        watch_pauses();
+        W::Ms(100)
+    }));
+    // during "Alle ersetzen": what is greyed there
+    open_fresh(&mut s, "r45-busy-replace.txt".into());
+    s.push_back(Box::new(|ed| {
+        ed.show_search(true);
+        ed.actions.change_action_state("search-in-selection", &false.to_variant());
+        bar(ed, "Zeile", false);
+        ed.replace_entry.set_text("Z");
+        ed.replace_all(false);
+        let ed2 = ed.clone();
+        later(150, move || {
+            let n = not_greyed(&ed2);
+            log(format!("replace all at 150 ms: running {}, not greyed {n:?}", busy()));
+        });
+        W::Until(Box::new(|| !busy()), 600_000)
+    }));
+    s.push_back(Box::new(|_ed| W::Ms(500)));
+    // the undo of a conversion
+    open_fresh(&mut s, "r45-busy.txt".into());
+    s.push_back(Box::new(|ed| {
+        ed.set_eol(&get("big"), Eol::CrLf);
+        W::Until(Box::new(|| !busy()), 600_000)
+    }));
+    s.push_back(Box::new(|ed| save_wait(ed, &get("big"))));
+    s.push_back(Box::new(|ed| {
+        let d = get("big");
+        if !CONV.with(|c| is(&d, c)) || d.buffer.is_modified() {
+            log(format!("PRECONDITION: before the undo {}", what(&d)));
+        }
+        let (ed2, d2) = (ed.clone(), d.clone());
+        later(40, move || {
+            let n = not_greyed(&ed2);
+            log(format!("undo at 40 ms: running {}, not greyed {n:?}", busy()));
+            let mut slow = vec![];
+            let t0 = Instant::now();
+            let mut tryit = |what: &str, f: &dyn Fn()| {
+                let t = Instant::now();
+                f();
+                let ms = t.elapsed().as_millis();
+                if ms > 100 {
+                    slow.push(format!("{what} {ms} ms"));
+                }
+            };
+            for a in ["duplicate-line", "insert-date", "delete-line", "uppercase", "sort-lines", "trim-trailing", "clone-view", "save", "replace-all", "reload", "undo", "redo", "macro-play"] {
+                tryit(a, &|| run(&ed2, a));
+            }
+            tryit("set_eol(CR)", &|| ed2.set_eol(&d2, Eol::Cr));
+            tryit("encoding UTF-16 LE", &|| set_encoding(&ed2, "utf16le"));
+            log(format!(
+                "refused attempts {} ms in all, slow {slow:?}; eol {:?} encoding {:?} clone {} question {:?}",
+                t0.elapsed().as_millis(),
+                d2.eol.get(),
+                d2.encoding.get(),
+                d2.clone_view_widget().is_some(),
+                dialog_heading(&ed2)
+            ));
+            close_dialogs(&ed2);
+        });
+        reset();
+        let t = Instant::now();
+        run(ed, "undo");
+        log(format!("undo returned after {} ms, longest pause {} ms", t.elapsed().as_millis(), gap_ms()));
+        W::Ms(1000)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let d = get("big");
+        let lg = take_log();
+        let replace_list = lg.split("replace all at 150 ms: running true, not greyed ").nth(1).and_then(|r| r.split(" | ").next()).unwrap_or("?").to_string();
+        let undo_list = lg.split("undo at 40 ms: running true, not greyed ").nth(1).and_then(|r| r.split(" | ").next()).unwrap_or("?").to_string();
+        check("busy64-greyed-during-replace-all", replace_list == "[]", format!("not greyed while replacing: {replace_list}"));
+        check("busy64-greyed-during-big-undo", undo_list == "[]" && !lg.contains("PRECONDITION"), format!("not greyed during the undo: {undo_list}; log: {lg}"));
+        let refused = lg.contains("slow []") && lg.contains("eol CrLf encoding Utf8 clone false question None");
+        check("busy64-refused-at-once-changing-nothing", refused, format!("{}", lg.split(" | ").find(|l| l.starts_with("refused")).unwrap_or("?")));
+        let back: Vec<String> = HELD.iter().filter(|a| !matches!(**a, "undo")).filter(|a| enabled(ed, a) != Some(true)).map(|a| a.to_string()).collect();
+        let whole = ORIG.with(|o| is(&d, o)) && d.eol.get() == Eol::Lf && d.buffer.is_modified();
+        check("busy64-enabled-again-after", back.is_empty() && whole, format!("still greyed {back:?}; now {}", what(&d)));
         W::Ms(200)
     }));
     s

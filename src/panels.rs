@@ -872,6 +872,14 @@ impl Editor {
 
     /// The EOL command: ALL line endings become `eol` (also mixed ones).
     pub fn set_eol(&self, doc: &Document, eol: Eol) {
+        // issue #64: a document that may not be changed (a job or a big undo runs,
+        // read only …) keeps its line ending – before, only the setting changed
+        // and the document counted as changed without a conversion
+        if let Some(b) = doc.edit_block() {
+            self.toast(b.de());
+            self.sync_doc_action_states();
+            return;
+        }
         // issue #61: a big document in the background (a message with "Abbrechen")
         if doc.buffer.char_count() >= crate::docreplace::BIG_TEXT && doc.can_edit() && !self.recorder.try_borrow().is_ok_and(|r| r.is_playing()) && !crate::textops::sync_only() {
             if let Some(d) = self.docs.borrow().iter().find(|d| d.id == doc.id).cloned() {
