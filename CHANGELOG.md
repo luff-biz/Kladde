@@ -4,7 +4,13 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
-## Unreleased
+## 0.4.0 – 2026-12-07
+
+Release 0.4.0 – a new function: „An Agent übergeben“ hands the current file to a local
+coding agent (every agent found plus a command of your own) in a terminal, with Kladde++'s
+MCP server for the session; in the Flatpak the command line is copied. Then the audit of it
+(#72–#82): the tests can never reach a real terminal, safe quoting for bash, zsh and fish,
+the login shell's PATH, host paths in the Flatpak. The rounds that led to it follow.
 
 Korrekturrunde AF – the audit of the hand-over to an agent (#71/#72), the GitHub issues #73–#82,
 one commit per issue (#79 first); each has a test that fails on origin/main of 7 December 2026
