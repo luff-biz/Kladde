@@ -4,6 +4,27 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
+## Unreleased
+
+Korrekturrunde AC – the findings of the third audit (low), the GitHub issues #65 and #66, one
+commit per issue; each has a test that fails on origin/main of 7 December 2026 (8583667):
+ROUND46 (`tools/run-r46.sh`, parts held65, multi65, sp66).
+
+- #65 While „Alle ersetzen“, „Zeilenende umwandeln“ or the undo of a big conversion holds
+  the document, also „Mit Kodierung neu laden“, „Kopie speichern unter“, trim and save,
+  replace in all documents, indent and unindent, „Alle Vorkommen auswählen“, spaces to tabs
+  (all), undo the last cursor, the hex view and „In die andere Ansicht“ are greyed (the tab
+  menu too, for its own tab); tried anyway they do nothing. „Alle Vorkommen auswählen“ in
+  big documents uses the search of „Alle ersetzen“: debug build, 4 MB, 62 699 places
+  266–281 ms instead of 695 ms.
+- #66 An encoding, a BOM or the line ending of a text without line breaks changed and
+  changed back is unchanged again (before only after typing and Ctrl+Z); „Überschreiben“
+  and „Als UTF-8 speichern“ note the save point too, so a failed write followed by Ctrl+Z
+  keeps the document changed.
+- Limits: „Alle Vorkommen auswählen“ with 313 491 places (20 MB, release build) still
+  holds the window 0.86 s – GTK's marks of that many cursors; not limited or spread over
+  time. Not tried in a real Wayland session.
+
 ## 0.3.1 – 2026-12-07
 
 Release 0.3.1 – everything since 0.3.0 (the GitHub issues #47–#49 and #51–#64, found in two
