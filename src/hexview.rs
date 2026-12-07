@@ -1316,6 +1316,8 @@ fn commit_doc_in_background(ed: &Rc<Editor>, h: &Rc<Hex>, made_in: Enc, done: Bo
             }
         });
         if r.is_ok() && !keep_format && new_bom != d.bom.get() {
+            // issue #63: the BOM is part of the save point
+            crate::savepoint::before_property_change(&d);
             d.bom.set(new_bom);
             d.buffer.set_modified(true);
         }
@@ -1826,6 +1828,8 @@ fn commit_part(d: &Rc<crate::document::Document>, h: &Rc<Hex>) -> Result<Option<
         Problem::Fail(b.de().to_string())
     })?;
     if new_bom != d.bom.get() {
+        // issue #63: the BOM is part of the save point
+        crate::savepoint::before_property_change(&d);
         d.bom.set(new_bom);
         d.buffer.set_modified(true);
     }
@@ -1860,6 +1864,8 @@ fn commit_whole(d: &Rc<crate::document::Document>, h: &Rc<Hex>, made_in: Option<
         Problem::Fail(b.de().to_string())
     })?;
     if made_in.is_none() && new_bom != d.bom.get() {
+        // issue #63: the BOM is part of the save point
+        crate::savepoint::before_property_change(&d);
         d.bom.set(new_bom);
         d.buffer.set_modified(true);
     }

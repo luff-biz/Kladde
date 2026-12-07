@@ -11,6 +11,13 @@
 //! Ctrl+Z / Ctrl+Y, compares: changed exactly when the text is not the saved one.
 //! A big document is read once per Ctrl+Z, its checksum made in a worker thread;
 //! a question before closing decides at once (`settle_now`).
+//!
+//! Issue #63: what is saved is more than the text – the encoding, the BOM and,
+//! for a text without a line break, the line ending setting. Those are not in
+//! GTK's history; the first time one of them is changed by the person after a
+//! save point (`before_property_change`) their values at the save point are
+//! noted, and an undo that brings back the text keeps the document changed
+//! while they differ.
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -21,6 +28,23 @@ use gtk::prelude::*;
 
 use crate::document::Document;
 
+/// What else decides the bytes written (issue #63).
+#[derive(Clone, Copy, PartialEq)]
+struct Props {
+    enc: crate::textio::Enc,
+    bom: bool,
+    eol: crate::textio::Eol,
+}
+
+impl Props {
+    fn of(d: &Document) -> Props {
+        Props { enc: d.encoding.get(), bom: d.bom.get(), eol: d.eol.get() }
+    }
+}
+
+/// The checksum of a text and whether it has a line break at all.
+type Look = ((usize, String), bool);
+
 #[derive(Default)]
 struct St {
     /// the checksum of the saved text (None: not known – never saved, or still
@@ -30,7 +54,10 @@ struct St {
     /// a comparison after an undo/redo waits for its answer (its token)
     pending: Option<u64>,
     /// the answer: (edit count it is for, checksum of the text then)
-    current: Option<(u64, (usize, String))>,
+    current: Option<(u64, Look)>,
+    /// the encoding, BOM and line ending at the save point – noted when the
+    /// person first changes one of them after it (None: unchanged since)
+    props: Option<Props>,
 }
 
 thread_local! {
@@ -51,6 +78,10 @@ fn next_token() -> u64 {
 /// hasher in the debug build)
 fn checksum(text: &str) -> (usize, String) {
     (text.len(), glib::compute_checksum_for_data(glib::ChecksumType::Md5, text.as_bytes()).map(|g| g.to_string()).unwrap_or_default())
+}
+
+fn look(text: &str) -> Look {
+    (checksum(text), text.as_bytes().iter().any(|b| matches!(b, b'\n' | b'\r')))
 }
 
 fn big(d: &Document) -> bool {
@@ -96,6 +127,7 @@ fn note_saved(d: &Rc<Document>) {
             let st = s.entry(d.id).or_default();
             st.saved = Some(sum);
             st.saved_token = token;
+            st.props = None;
         });
         return;
     }
@@ -104,6 +136,7 @@ fn note_saved(d: &Rc<Document>) {
         let st = s.entry(d.id).or_default();
         st.saved = None;
         st.saved_token = token;
+        st.props = None;
     });
     let text = d.text();
     let w = Rc::downgrade(d);
@@ -130,7 +163,7 @@ fn note_saved(d: &Rc<Document>) {
 /// changed exactly when the text is not the saved one.
 pub fn after_undo(d: &Rc<Document>, snap: Option<std::sync::Arc<String>>) {
     if !big(d) {
-        let sum = checksum(&d.text());
+        let sum = look(&d.text());
         STATE.with(|s| {
             let mut s = s.borrow_mut();
             let st = s.entry(d.id).or_default();
@@ -151,7 +184,7 @@ pub fn after_undo(d: &Rc<Document>, snap: Option<std::sync::Arc<String>>) {
     let text = snap.unwrap_or_else(|| std::sync::Arc::new(d.text()));
     let w = Rc::downgrade(d);
     glib::spawn_future_local(async move {
-        let Ok(sum) = gtk::gio::spawn_blocking(move || checksum(&text)).await else { return };
+        let Ok(sum) = gtk::gio::spawn_blocking(move || look(&text)).await else { return };
         let Some(d) = w.upgrade() else { return };
         let ours = STATE.with(|s| {
             let mut s = s.borrow_mut();
@@ -182,14 +215,31 @@ pub fn mark_pending(d: &Document) {
     });
 }
 
+/// Issue #63: the person is about to change the encoding, the BOM or the line
+/// ending without changing the text – their values at the save point are noted
+/// (once: a later change compares with the same save point).
+pub fn before_property_change(d: &Document) {
+    STATE.with(|s| {
+        let mut s = s.borrow_mut();
+        let st = s.entry(d.id).or_default();
+        if st.props.is_none() {
+            st.props = Some(Props::of(d));
+        }
+    });
+}
+
 /// Compares when both checksums are there and the text did not change since.
 fn apply(d: &Document) {
+    let now = Props::of(d);
     let decided = STATE.with(|s| {
         let s = s.borrow();
         let st = s.get(&d.id)?;
-        let (gen, cur) = st.current.as_ref()?;
+        let (gen, (cur, breaks)) = st.current.as_ref()?;
         let saved = st.saved.as_ref()?;
-        (*gen == d.edits.get()).then_some(cur != saved)
+        // (the line ending setting matters for the file only without line breaks:
+        // with them the text itself holds them)
+        let props_differ = st.props.is_some_and(|p| p.enc != now.enc || p.bom != now.bom || (!*breaks && p.eol != now.eol));
+        (*gen == d.edits.get()).then_some(cur != saved || props_differ)
     });
     if let Some(modified) = decided {
         STATE.with(|s| {
@@ -222,7 +272,7 @@ pub fn settle_now(d: &Document) {
     if !waiting {
         return;
     }
-    let sum = checksum(&d.text());
+    let sum = look(&d.text());
     STATE.with(|s| {
         if let Some(st) = s.borrow_mut().get_mut(&d.id) {
             st.pending = None;

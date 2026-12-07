@@ -881,6 +881,11 @@ impl Editor {
         }
         let changed = doc.can_edit() && doc.convert_line_endings(eol);
         if doc.eol.get() != eol || changed {
+            if !changed {
+                // issue #63: only the setting (a text without line breaks) – an
+                // undo back to the saved text keeps it
+                crate::savepoint::before_property_change(doc);
+            }
             doc.eol.set(eol);
             doc.buffer.set_modified(true);
             if doc.notice.get() == crate::document::Notice::MixedEol {
@@ -914,6 +919,7 @@ impl Editor {
             let (Some(ed), Some(d)) = (me.upgrade(), dw.upgrade()) else { return };
             match r {
                 Ok(_) => {
+                    crate::savepoint::before_property_change(&d);
                     d.eol.set(eol);
                     d.buffer.set_modified(true);
                     if d.notice.get() == crate::document::Notice::MixedEol {

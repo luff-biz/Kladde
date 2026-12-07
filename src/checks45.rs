@@ -54,6 +54,7 @@ pub fn round45_checks(ed: &Rc<Editor>) {
     eprintln!("kladde-r45: part {part}");
     let s: VecDeque<S> = match part.as_str() {
         "reload62" => reload62(),
+        "savepoint63" => savepoint63(),
         _ => VecDeque::new(),
     };
     go(
@@ -347,5 +348,177 @@ fn reload62() -> VecDeque<S> {
             W::Ms(200)
         }));
     }
+    s
+}
+
+// ------------------------------------------------------------------ #63
+
+fn user_type(d: &Document, text: &str) {
+    let b = &d.buffer;
+    b.place_cursor(&b.end_iter());
+    b.begin_user_action();
+    b.insert_interactive_at_cursor(text, true);
+    b.end_user_action();
+}
+
+fn small(name: &str, text: &str) -> std::path::PathBuf {
+    let p = crate::checks18::dir().join(name);
+    std::fs::write(&p, text).unwrap();
+    p
+}
+
+fn open_key(s: &mut VecDeque<S>, key: &'static str, p: std::path::PathBuf) {
+    s.push_back(Box::new(move |ed| {
+        close_dialogs(ed);
+        ed.open_file(gio::File::for_path(&p), move |r| match r {
+            Ok(d) => put(key, &d),
+            Err(e) => eprintln!("kladde-r45: open {key} ERR {e}"),
+        });
+        W::Until(Box::new(move || try_get(key).is_some_and(|d| !d.loading.get())), 180_000)
+    }));
+    s.push_back(Box::new(move |ed| {
+        close_dialogs(ed);
+        ed.select_doc(&get(key));
+        W::Ms(200)
+    }));
+}
+
+fn sp(d: &Document) -> String {
+    format!(
+        "modified {}, unsaved {}, encoding {:?}, BOM {}, eol {:?}, text==disk {}",
+        d.buffer.is_modified(),
+        d.unsaved(),
+        d.encoding.get(),
+        d.bom.get(),
+        d.eol.get(),
+        text_is_disk(d)
+    )
+}
+
+fn set_encoding(ed: &Editor, id: &str) {
+    ed.actions.change_action_state("encoding", &id.to_variant());
+}
+
+/// Typed and taken back: the text is the saved one again.
+fn type_undo(ed: &Editor, d: &Document) {
+    user_type(d, "F");
+    run(ed, "undo");
+}
+
+/// Closing asks (and the tab stays) exactly when `asks`.
+fn close_asks(ed: &Rc<Editor>, d: &Rc<Document>) -> (bool, bool) {
+    ed.select_doc(d);
+    ed.close_current_page();
+    let dlg = ed.window.visible_dialog().is_some();
+    close_dialogs(ed);
+    (dlg, ed.doc_by_id(d.id).is_some())
+}
+
+/// Issue #63: the save point covers the encoding, the BOM and – for a text
+/// without line breaks – the line ending setting: typing and Ctrl+Z after such
+/// a change leave the document changed (and closing asks); changed back, or
+/// saved, it is unchanged again.
+fn savepoint63() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    // A: the encoding (the issue's case A)
+    open_key(&mut s, "a", small("r45-sp-a.txt", "eins\nzwei\n"));
+    s.push_back(Box::new(|ed| {
+        let d = get("a");
+        set_encoding(ed, "utf16le");
+        let a0 = sp(&d);
+        type_undo(ed, &d);
+        let a1 = sp(&d);
+        let kept = d.buffer.is_modified() && d.unsaved();
+        set_encoding(ed, "utf8");
+        type_undo(ed, &d);
+        let a2 = sp(&d);
+        let back = !d.buffer.is_modified() && text_is_disk(&d);
+        set_encoding(ed, "utf16le");
+        type_undo(ed, &d);
+        let (asks, open) = close_asks(ed, &d);
+        check(
+            "sp63-encoding-survives-undo",
+            kept && back && asks && open,
+            format!("UTF-16 LE chosen [{a0}]; F + Ctrl+Z [{a1}]; UTF-8 again, F + Ctrl+Z [{a2}]; UTF-16 LE again, F + Ctrl+Z, closing asks {asks}, tab open {open}"),
+        );
+        W::Ms(200)
+    }));
+    // B: the BOM
+    open_key(&mut s, "b", small("r45-sp-b.txt", "eins\nzwei\n"));
+    s.push_back(Box::new(|ed| {
+        let d = get("b");
+        set_encoding(ed, "utf8bom");
+        let b0 = sp(&d);
+        type_undo(ed, &d);
+        check("sp63-bom-survives-undo", d.buffer.is_modified() && d.unsaved() && d.bom.get(), format!("UTF-8 with BOM chosen [{b0}]; F + Ctrl+Z [{}]", sp(&d)));
+        W::Ms(200)
+    }));
+    // C: the line ending of a text without line breaks (the issue's case B)
+    open_key(&mut s, "c", small("r45-sp-c.txt", "abc"));
+    s.push_back(Box::new(|ed| {
+        let d = get("c");
+        ed.set_eol(&d, Eol::Cr);
+        let c0 = sp(&d);
+        type_undo(ed, &d);
+        let c1 = sp(&d);
+        let kept = d.buffer.is_modified() && d.unsaved() && d.eol.get() == Eol::Cr;
+        ed.set_eol(&d, Eol::Lf);
+        type_undo(ed, &d);
+        let back = !d.buffer.is_modified() && d.eol.get() == Eol::Lf;
+        check("sp63-eol-without-breaks-survives-undo", kept && back, format!("CR chosen [{c0}]; F + Ctrl+Z [{c1}]; LF again, F + Ctrl+Z [{}]", sp(&d)));
+        W::Ms(200)
+    }));
+    // D: saved in the new encoding – then that is the save point
+    open_key(&mut s, "d", small("r45-sp-d.txt", "eins\nzwei\n"));
+    s.push_back(Box::new(|ed| {
+        let d = get("d");
+        set_encoding(ed, "utf16le");
+        save_wait(ed, &d)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("d");
+        type_undo(ed, &d);
+        let utf16 = disk(&d).is_some_and(|b| b.starts_with(&[0xFF, 0xFE]));
+        check("sp63-saved-encoding-is-the-save-point", !d.buffer.is_modified() && !d.unsaved() && utf16, format!("saved as UTF-16 LE {utf16}; F + Ctrl+Z [{}]", sp(&d)));
+        W::Ms(200)
+    }));
+    // E: a conversion of a text with line breaks, undone – unchanged (#55/#60 stay)
+    open_key(&mut s, "e", small("r45-sp-e.txt", "eins\nzwei\n"));
+    s.push_back(Box::new(|ed| {
+        let d = get("e");
+        ed.set_eol(&d, Eol::CrLf);
+        let e0 = sp(&d);
+        run(ed, "undo");
+        check("sp63-converted-and-undone-unchanged", !d.buffer.is_modified() && d.eol.get() == Eol::Lf && text_is_disk(&d), format!("CRLF [{e0}]; Ctrl+Z [{}]", sp(&d)));
+        W::Ms(200)
+    }));
+    // F: a big document (the comparison in a worker thread)
+    s.push_back(Box::new(|ed| {
+        texts();
+        let p = crate::checks18::dir().join("r45-sp-big.txt");
+        ORIG.with(|o| std::fs::write(&p, o.borrow().as_bytes()).unwrap());
+        ed.open_file(gio::File::for_path(&p), |r| {
+            if let Ok(d) = r {
+                put("big", &d)
+            }
+        });
+        W::Until(Box::new(|| try_get("big").is_some_and(|d| !d.loading.get() && d.buffer.char_count() > 100)), 180_000)
+    }));
+    s.push_back(Box::new(|ed| {
+        close_dialogs(ed);
+        let d = get("big");
+        ed.select_doc(&d);
+        set_encoding(ed, "utf16le");
+        type_undo(ed, &d);
+        log(format!("big: F + Ctrl+Z, at once unsaved {}", d.unsaved()));
+        W::Ms(2000)
+    }));
+    s.push_back(Box::new(|ed| {
+        let d = get("big");
+        let st = sp(&d);
+        let (asks, open) = close_asks(ed, &d);
+        check("sp63-big-encoding-survives-undo", d.buffer.is_modified() && asks && open && take_log().contains("unsaved true"), format!("after 2 s [{st}]; closing asks {asks}, tab open {open}"));
+        W::Ms(200)
+    }));
     s
 }

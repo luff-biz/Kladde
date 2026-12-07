@@ -488,6 +488,8 @@ pub fn install(ed: &Rc<Editor>) {
             let (enc, utf8_bom) = e.split();
             let bom = utf8_bom || matches!(enc, Enc::Utf16Le | Enc::Utf16Be);
             if d.encoding.get() != enc || d.bom.get() != bom {
+                // issue #63: an undo back to the saved text keeps this change
+                crate::savepoint::before_property_change(&d);
                 d.encoding.set(enc);
                 d.enc_guessed.set(false);
                 if matches!(d.notice.get(), crate::document::Notice::Guessed | crate::document::Notice::GuessedUtf16) {
