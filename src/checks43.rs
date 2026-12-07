@@ -546,8 +546,13 @@ fn eol_part() -> VecDeque<S> {
         let d = get("big");
         ed.select_doc(&d);
         ed.set_eol(&d, Eol::CrLf);
+        // (issue #61: a big document is converted in the background)
+        W::Until(Box::new(|| !crate::docreplace::running(&get("big"))), 600_000)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let d = get("big");
         note(format!("converted: eol {:?}, CRLF {}", d.eol.get(), d.text().matches("\r\n").count()));
-        W::Ms(500)
+        W::Ms(300)
     }));
     s.push_back(Box::new(|ed| {
         let t = undo(ed);
@@ -558,7 +563,7 @@ fn eol_part() -> VecDeque<S> {
         let d = get("big");
         check("eol-follows-undo-after-a-pause", d.eol.get() == Eol::Lf, format!("eol {:?}, CRLF {}", d.eol.get(), d.text().matches("\r\n").count()));
         ed.set_eol(&d, Eol::CrLf);
-        W::Ms(500)
+        W::Until(Box::new(|| !crate::docreplace::running(&get("big"))), 600_000)
     }));
     s.push_back(Box::new(|ed| {
         let d = get("big");

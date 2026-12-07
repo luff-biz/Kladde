@@ -521,47 +521,116 @@ pub fn attach_undo(d: &Rc<Document>) {
             }
             let undo = sig == "undo";
             let buf = &d.buffer;
-            if undo && m2.end.get() && !m2.start.get() {
-                // issue #53: a replacement in several steps of GTK's history (so
-                // that a cancel can take them back one by one) is ONE step for
-                // the person: from its end mark back to its start mark
+            if (undo && m2.end.get() && !m2.start.get()) || (!undo && m2.start.get() && !m2.end.get()) {
+                // issues #53, #61: a replacement (or a conversion of the line
+                // endings) in several steps of GTK's history (so that a cancel can
+                // take them back one by one) is ONE step for the person: from its
+                // end mark back to its start mark, or forward to its end mark
+                let busy = Busy::begin(&d);
                 quiet_begin(&d);
                 m2.chaining.set(true);
-                while buf.can_undo() {
-                    m2.start.set(false);
-                    buf.undo();
-                    if m2.start.get() {
+                loop {
+                    if !(if undo { buf.can_undo() } else { buf.can_redo() }) {
                         break;
+                    }
+                    let mark = if undo { &m2.start } else { &m2.end };
+                    mark.set(false);
+                    if undo {
+                        buf.undo();
+                    } else {
+                        buf.redo();
+                    }
+                    if mark.get() {
+                        break;
+                    }
+                    if let Some(b) = busy.as_ref() {
+                        b.let_window_draw();
                     }
                 }
                 m2.chaining.set(false);
                 quiet_end(&d);
-            } else if !undo && m2.start.get() && !m2.end.get() {
-                quiet_begin(&d);
-                m2.chaining.set(true);
-                while buf.can_redo() {
-                    m2.end.set(false);
-                    buf.redo();
-                    if m2.end.get() {
-                        break;
-                    }
-                }
-                m2.chaining.set(false);
-                quiet_end(&d);
+                drop(busy);
             }
             m2.after_redo.set(!undo);
             // issue #55: the line ending follows the text – once per Ctrl+Z /
             // Ctrl+Y (not for the steps a cancel takes back: the text goes back
             // to where it was)
             if !d.replacing.get() {
-                // (a big document is copied once for both, for worker threads)
-                let snap = (d.buffer.char_count() >= BIG_TEXT).then(|| std::sync::Arc::new(d.text()));
-                crate::editorconfig_ui::after_undo(&d, snap.clone());
-                // issue #60: changed exactly when the text is not the saved one
-                crate::savepoint::after_undo(&d, snap);
+                if d.buffer.char_count() < BIG_TEXT {
+                    crate::editorconfig_ui::after_undo(&d, None);
+                    // issue #60: changed exactly when the text is not the saved one
+                    crate::savepoint::after_undo(&d, None);
+                } else {
+                    // a big document is copied once for both, for worker threads –
+                    // in the next turn of the main loop (issue #61: together with
+                    // the end of a long undo it held the window 111 ms at 50 MB);
+                    // meanwhile both count as open: a line break typed or a
+                    // question before closing decides at once
+                    crate::editorconfig_ui::mark_pending(&d);
+                    crate::savepoint::mark_pending(&d);
+                    // (normal priority: GtkTextView lays out the shown 50 MB in
+                    // the background above idle priority – an idle waited seconds)
+                    let w = Rc::downgrade(&d);
+                    glib::timeout_add_local_once(Duration::ZERO, move || {
+                        if let Some(d) = w.upgrade() {
+                            let snap = Some(std::sync::Arc::new(d.text()));
+                            crate::editorconfig_ui::after_undo(&d, snap.clone());
+                            crate::savepoint::after_undo(&d, snap);
+                        }
+                    });
+                }
             }
             None
         });
+    }
+}
+
+/// Issue #61: while the undo (redo) of a big bulk step goes through its steps
+/// the window draws between them – the steps of 50 MB took a second in a row
+/// (a line-ending conversion of 3 MB, one step per line break, 64 s). The
+/// document is held meanwhile (it counts as a running job: closing waits) and
+/// its views rest. Not while a macro plays or MCP waits for the answer (they
+/// need the result at once, and nothing else may run in between).
+struct Busy {
+    d: Rc<Document>,
+    shown: Vec<gtk::Widget>,
+}
+
+impl Busy {
+    fn begin(d: &Rc<Document>) -> Option<Busy> {
+        let playing = crate::fileio::the_editor().is_some_and(|ed| ed.recorder.try_borrow().is_ok_and(|r| r.is_playing()));
+        if d.buffer.char_count() < BIG_TEXT || playing || crate::textops::sync_only() || d.replacing.get() {
+            return None;
+        }
+        JOBS.with(|j| j.borrow_mut().push((d.id, Rc::new(Cell::new(false)))));
+        d.replacing.set(true);
+        d.sync_editable();
+        let shown: Vec<gtk::Widget> = std::iter::once(d.root.clone().upcast::<gtk::Widget>()).chain(d.clone_root()).filter(|w| w.is_visible()).collect();
+        for w in &shown {
+            w.set_visible(false);
+        }
+        Some(Busy { d: d.clone(), shown })
+    }
+
+    /// One turn of the main loop – at most 30 ms of its work.
+    fn let_window_draw(&self) {
+        let ctx = glib::MainContext::default();
+        let t = Instant::now();
+        while t.elapsed() < Duration::from_millis(30) && ctx.iteration(false) {}
+    }
+}
+
+impl Drop for Busy {
+    fn drop(&mut self) {
+        for w in &self.shown {
+            w.set_visible(true);
+        }
+        JOBS.with(|j| j.borrow_mut().retain(|(id, _)| *id != self.d.id));
+        self.d.replacing.set(false);
+        self.d.sync_editable();
+        if let Some(ed) = crate::fileio::the_editor() {
+            ed.update_action_states();
+        }
     }
 }
 
@@ -687,6 +756,97 @@ pub fn replace_all_bg(
     if wait || d.buffer.char_count() < BIG_TEXT {
         return done(replace_all(d, &q, &replacement, range, Origin::Command));
     }
+    let text = d.text();
+    let eol = d.eol.get();
+    let (marks, prot) = barriers(d);
+    run_job(
+        d,
+        move || {
+            plan(&text, &q, &replacement, eol, range).map(|c| {
+                let n = c.len();
+                let blocks = if n >= COALESCE_MIN { coalesce(&text, &c, &marks, &prot) } else { c.clone() };
+                (c, blocks, n)
+            })
+        },
+        progress,
+        done,
+    );
+}
+
+/// Issue #61: the changes of "Zeilenende umwandeln" to `eol` – the smallest one
+/// per line break (LF→CRLF: only a "\r" in front; CRLF→LF: only the "\r" out;
+/// round 23: a delete and insert of the whole break confused GTK's undo for
+/// "\r\n"), as character offsets, ascending. U+2029 (a line break for GTK) too.
+pub fn eol_changes(text: &str, eol: Eol) -> Vec<(i32, i32, String)> {
+    let nl = eol.as_str();
+    let mut out = Vec::new();
+    let mut it = text.chars().peekable();
+    let mut at = 0i32;
+    while let Some(c) = it.next() {
+        let (len, kind) = match c {
+            '\r' if it.peek() == Some(&'\n') => {
+                it.next();
+                (2, Some(Eol::CrLf))
+            }
+            '\r' => (1, Some(Eol::Cr)),
+            '\n' => (1, Some(Eol::Lf)),
+            '\u{2029}' => (1, None),
+            _ => {
+                at += 1;
+                continue;
+            }
+        };
+        if kind != Some(eol) {
+            out.push(match (kind, eol) {
+                (Some(Eol::Lf), Eol::CrLf) => (at, at, "\r".to_string()),
+                (Some(Eol::Cr), Eol::CrLf) => (at + 1, at + 1, "\n".to_string()),
+                (Some(Eol::CrLf), Eol::Lf) => (at, at + 1, String::new()),
+                (Some(Eol::CrLf), Eol::Cr) => (at + 1, at + 2, String::new()),
+                _ => (at, at + len, nl.to_string()),
+            });
+        }
+        at += len;
+    }
+    out
+}
+
+/// Issue #61: "Zeilenende umwandeln" of a big document in the background, as
+/// "Alle ersetzen" (#34, #53): planned in a worker thread, the line breaks
+/// joined into blocks, put in piece by piece in small steps of GTK's history
+/// with start and end marks – one Ctrl+Z / Ctrl+Y for the person, and their
+/// undo and redo let the window draw between the steps (attach_undo). Before,
+/// every line break was a change of its own: undoing the conversion of 3 MB
+/// (47 024 changes) held the window 64 s. `done(Ok(n))`: n line breaks changed.
+pub fn convert_eol_bg(d: &Rc<Document>, eol: Eol, progress: impl Fn(usize, usize) + 'static, done: impl FnOnce(Result<usize, String>) + 'static) {
+    if let Some(b) = d.edit_block() {
+        return done(Err(b.de().to_string()));
+    }
+    let text = d.text();
+    let (marks, prot) = barriers(d);
+    run_job(
+        d,
+        move || {
+            let c = eol_changes(&text, eol);
+            let n = c.len();
+            let blocks = if n >= COALESCE_MIN { coalesce(&text, &c, &marks, &prot) } else { c.clone() };
+            Ok((c, blocks, n))
+        },
+        progress,
+        done,
+    );
+}
+
+/// Issues #34, #53, #61: a change of a big document in the background – `plan`
+/// in a worker thread gives the single changes (for hidden lines), the blocks
+/// to put in and their number; the blocks go in piece by piece on the main loop
+/// (the document held meanwhile, `progress(done, total)` after each piece); a
+/// cancel takes the pieces done back.
+fn run_job(
+    d: &Rc<Document>,
+    plan: impl FnOnce() -> Result<(Vec<(i32, i32, String)>, Vec<(i32, i32, String)>, usize), String> + Send + 'static,
+    progress: impl Fn(usize, usize) + 'static,
+    done: impl FnOnce(Result<usize, String>) + 'static,
+) {
     let stop = Rc::new(Cell::new(false));
     JOBS.with(|j| j.borrow_mut().push((d.id, stop.clone())));
     d.replacing.set(true);
@@ -703,20 +863,10 @@ pub fn replace_all_bg(
             }
         }
     };
-    let text = d.text();
-    let eol = d.eol.get();
-    let (marks, prot) = barriers(d);
     let d = d.clone();
     glib::spawn_future_local(async move {
         // (the changes for hidden lines, the blocks to apply, the number of changes)
-        let planned = gio::spawn_blocking(move || {
-            plan(&text, &q, &replacement, eol, range).map(|c| {
-                let n = c.len();
-                let blocks = if n >= COALESCE_MIN { coalesce(&text, &c, &marks, &prot) } else { c.clone() };
-                (c, blocks, n)
-            })
-        })
-        .await;
+        let planned = gio::spawn_blocking(plan).await;
         let (single, changes, total) = match planned {
             Ok(Ok(c)) => c,
             Ok(Err(e)) => {
@@ -862,6 +1012,36 @@ mod tests {
             t.replace_range(bs..be, new);
         }
         t
+    }
+
+    // issue #61: the changes of "Zeilenende umwandeln" – applied one by one
+    // and joined into blocks they give the same text
+    #[test]
+    fn eol_changes_convert_every_kind() {
+        fn apply(text: &str, changes: &[(i32, i32, String)]) -> String {
+            let mut t: Vec<char> = text.chars().collect();
+            for (s, e, new) in changes.iter().rev() {
+                t.splice(*s as usize..*e as usize, new.chars());
+            }
+            t.into_iter().collect()
+        }
+        let text = "a\nb\r\nc\rd\u{2029}ä\n\r\n\r\re";
+        for (eol, want) in [
+            (Eol::CrLf, "a\r\nb\r\nc\r\nd\r\nä\r\n\r\n\r\n\r\ne"),
+            (Eol::Lf, "a\nb\nc\nd\nä\n\n\n\ne"),
+            (Eol::Cr, "a\rb\rc\rd\rä\r\r\r\re"),
+        ] {
+            let c = eol_changes(text, eol);
+            assert_eq!(apply(text, &c), want, "{eol:?}");
+            assert_eq!(apply(text, &coalesce(text, &c, &[], &[])), want, "{eol:?} in blocks");
+        }
+        // many lines: blocks, the same result
+        let big: String = (0..5000).map(|i| format!("Zeile {i} äöü\n")).collect();
+        let c = eol_changes(&big, Eol::CrLf);
+        let blocks = coalesce(&big, &c, &[], &[]);
+        assert!(blocks.len() < c.len() / 10);
+        assert_eq!(apply(&big, &blocks), big.replace('\n', "\r\n"));
+        assert!(eol_changes(&big.replace('\n', "\r\n"), Eol::CrLf).is_empty());
     }
 
     // issue #48: next_match looks only from `from` on – the same matches as

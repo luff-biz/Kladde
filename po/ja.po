@@ -69,9 +69,9 @@ msgid "Kein weiteres Vorkommen"
 msgstr "これ以上見つかりません"
 
 #: src/actions.rs:753
-#: src/document.rs:532
+#: src/document.rs:534
 #: src/editor.rs:552
-#: src/panels.rs:221
+#: src/panels.rs:244
 msgid "Normaler Text"
 msgstr "プレーンテキスト"
 
@@ -304,126 +304,126 @@ msgstr "カーソル位置に単語がありません"
 msgid "Die Auswahl geht über mehrere Zeilen"
 msgstr "選択範囲が複数行にまたがっています"
 
-#: src/actions_extra.rs:115
+#: src/actions_extra.rs:120
 msgid "Nicht gefunden"
 msgstr "見つかりません"
 
-#: src/actions_extra.rs:126
+#: src/actions_extra.rs:133
 msgid "Ungültiges Datumsformat (Einstellungen → Allgemein)"
 msgstr "日付の書式が不正です (設定 → 全般)"
 
-#: src/actions_extra.rs:146
+#: src/actions_extra.rs:153
 msgid "– (nicht gespeichert)"
 msgstr "– (未保存)"
 
-#: src/actions_extra.rs:147
+#: src/actions_extra.rs:154
 #: src/keymapui.rs:77
 #: src/runui.rs:560
 msgid "–"
 msgstr "–"
 
-#: src/actions_extra.rs:149
+#: src/actions_extra.rs:156
 #: src/docpanel.rs:136
 msgid "Pfad"
 msgstr "パス"
 
-#: src/actions_extra.rs:149
+#: src/actions_extra.rs:156
 msgid "– (noch nicht gespeichert)"
 msgstr "– (まだ保存されていません)"
 
-#: src/actions_extra.rs:150
+#: src/actions_extra.rs:157
 msgid "Größe beim Speichern"
 msgstr "保存時のサイズ"
 
-#: src/actions_extra.rs:151
+#: src/actions_extra.rs:158
 msgid "Größe auf dem Datenträger"
 msgstr "ディスク上のサイズ"
 
-#: src/actions_extra.rs:152
+#: src/actions_extra.rs:159
 msgid "Zeichen"
 msgstr "文字数"
 
-#: src/actions_extra.rs:153
+#: src/actions_extra.rs:160
 msgid "Wörter"
 msgstr "単語数"
 
-#: src/actions_extra.rs:154
+#: src/actions_extra.rs:161
 #: src/menus.rs:368
 #: src/shortcuts.rs:15
 msgid "Zeilen"
 msgstr "行数"
 
-#: src/actions_extra.rs:155
+#: src/actions_extra.rs:162
 msgid "Geändert"
 msgstr "変更日時"
 
-#: src/actions_extra.rs:199
+#: src/actions_extra.rs:206
 msgid "Gehe zu"
 msgstr "移動"
 
-#: src/actions_extra.rs:201
+#: src/actions_extra.rs:208
 msgid "Zeile"
 msgstr "行"
 
-#: src/actions_extra.rs:201
+#: src/actions_extra.rs:208
 msgid "Zeichen-Position"
 msgstr "文字位置"
 
-#: src/actions_extra.rs:201
+#: src/actions_extra.rs:208
 msgid "Byte-Position"
 msgstr "バイト位置"
 
-#: src/actions_extra.rs:235
+#: src/actions_extra.rs:242
 #: src/dialogs.rs:322
 #: src/editor.rs:1005
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "キャンセル(_C)"
 
-#: src/actions_extra.rs:235
+#: src/actions_extra.rs:242
 msgid "_Springen"
 msgstr "移動(_G)"
 
-#: src/actions_extra.rs:262
 #: src/actions_extra.rs:269
+#: src/actions_extra.rs:276
 msgid "Keine Markierung"
 msgstr "マークはありません"
 
-#: src/actions_extra.rs:354
+#: src/actions_extra.rs:361
 msgid "Keine Klammer um den Cursor"
 msgstr "カーソルの周りに括弧がありません"
 
-#: src/actions_extra.rs:137
+#: src/actions_extra.rs:144
 #, rust-format
 msgid "– ({e})"
 msgstr "– ({e})"
 
-#: src/actions_extra.rs:152
+#: src/actions_extra.rs:159
 #, rust-format
 msgid "{chars} (ohne Leerraum: {no_blank})"
 msgstr "{chars} (空白を除く: {no_blank})"
 
-#: src/actions_extra.rs:172
+#: src/actions_extra.rs:179
 #, rust-format
 msgid "Zusammenfassung – {}"
 msgstr "概要 – {}"
 
-#: src/actions_extra.rs:216
+#: src/actions_extra.rs:223
 #, rust-format
 msgid "Zeichen 0 bis {} (wie Notepad++: ab 0 gezählt)"
 msgstr "文字 0〜{} (Notepad++ と同じく 0 から数えます)"
 
-#: src/actions_extra.rs:217
+#: src/actions_extra.rs:224
 #, rust-format
 msgid "Byte 0 bis {bytes_total} – in der Datei ({}, Zeilenende {})"
 msgstr "バイト 0〜{bytes_total} – ファイル内 ({}、改行コード {})"
 
-#: src/actions_extra.rs:218
+#: src/actions_extra.rs:225
 #, rust-format
 msgid "Zeile 1 bis {total} (optional „Zeile:Spalte“)"
 msgstr "行 1〜{total} (「行:列」も可)"
 
-#: src/actions_extra.rs:276
+#: src/actions_extra.rs:283
 #: src/markui.rs:170
 #, rust-format
 msgid "{n} markierte Stelle kopiert"
@@ -509,7 +509,7 @@ msgid "Vorschläge"
 msgstr "候補"
 
 #: src/acui.rs:597
-#: src/tabs.rs:623
+#: src/tabs.rs:628
 msgid "Wörter im Dokument"
 msgstr "ドキュメント内の単語"
 
@@ -745,133 +745,133 @@ msgstr "最新のコミットの版は比較するには大きすぎます ({} M
 msgid "Ein Dokument kann nicht mit sich selbst verglichen werden"
 msgstr "ドキュメントをそれ自身と比較することはできません"
 
-#: src/compareui.rs:389
-#: src/compareui.rs:445
+#: src/compareui.rs:393
+#: src/compareui.rs:449
 msgid "Vergleiche …"
 msgstr "比較中…"
 
-#: src/compareui.rs:394
+#: src/compareui.rs:398
 #: src/menus.rs:603
 #: src/shortcuts.rs:15
 msgid "Erste Abweichung"
 msgstr "最初の相違"
 
-#: src/compareui.rs:395
+#: src/compareui.rs:399
 #: src/menus.rs:602
 #: src/shortcuts.rs:15
 msgid "Vorherige Abweichung"
 msgstr "前の相違"
 
-#: src/compareui.rs:396
+#: src/compareui.rs:400
 #: src/menus.rs:601
 #: src/shortcuts.rs:15
 msgid "Nächste Abweichung"
 msgstr "次の相違"
 
-#: src/compareui.rs:397
+#: src/compareui.rs:401
 #: src/menus.rs:604
 #: src/shortcuts.rs:15
 msgid "Letzte Abweichung"
 msgstr "最後の相違"
 
-#: src/compareui.rs:398
+#: src/compareui.rs:402
 #: src/menus.rs:607
 #: src/shortcuts.rs:15
 msgid "Abweichung nach links übernehmen"
 msgstr "相違を左へ反映"
 
-#: src/compareui.rs:399
+#: src/compareui.rs:403
 #: src/menus.rs:608
 #: src/shortcuts.rs:15
 msgid "Abweichung nach rechts übernehmen"
 msgstr "相違を右へ反映"
 
-#: src/compareui.rs:400
+#: src/compareui.rs:404
 #: src/menus.rs:609
 #: src/shortcuts.rs:15
 msgid "Vergleich aktualisieren"
 msgstr "比較を更新"
 
-#: src/compareui.rs:406
+#: src/compareui.rs:410
 msgid "Vergleich _beenden"
 msgstr "比較を終了(_E)"
 
-#: src/compareui.rs:472
-#: src/compareui.rs:743
-#: src/compareui.rs:752
+#: src/compareui.rs:476
+#: src/compareui.rs:772
+#: src/compareui.rs:781
 msgid "Vergleichen nicht möglich"
 msgstr "比較できません"
 
-#: src/compareui.rs:487
+#: src/compareui.rs:491
 msgid "Keine Unterschiede"
 msgstr "違いはありません"
 
-#: src/compareui.rs:492
+#: src/compareui.rs:496
 msgid " – zu unterschiedlich für einen genauen Vergleich in 4 s: vereinfachtes Ergebnis"
 msgstr " – 4 秒で正確に比較するには差が大きすぎます: 簡略化した結果"
 
-#: src/compareui.rs:515
+#: src/compareui.rs:519
 msgid "Der Vergleich wird gerade aktualisiert – bitte gleich noch einmal"
 msgstr "比較を更新中です – 少ししてからもう一度お試しください"
 
-#: src/compareui.rs:585
+#: src/compareui.rs:614
 msgid "Keine Abweichungen"
 msgstr "相違はありません"
 
-#: src/compareui.rs:596
+#: src/compareui.rs:625
 msgid "Keine weitere Abweichung"
 msgstr "これ以上相違はありません"
 
-#: src/compareui.rs:596
+#: src/compareui.rs:625
 msgid "Keine vorherige Abweichung"
 msgstr "前の相違はありません"
 
-#: src/compareui.rs:676
+#: src/compareui.rs:705
 msgid "Kein weiterer Tab zum Vergleichen"
 msgstr "比較できる他のタブがありません"
 
-#: src/compareui.rs:683
+#: src/compareui.rs:712
 #: src/docpanel.rs:33
 #: src/shortcuts.rs:784
 msgid "nicht gespeichert"
 msgstr "未保存"
 
-#: src/compareui.rs:699
+#: src/compareui.rs:728
 msgid "Vergleichen mit"
 msgstr "比較対象"
 
-#: src/compareui.rs:731
+#: src/compareui.rs:760
 msgid "Das Dokument wurde noch nie gespeichert"
 msgstr "このドキュメントは一度も保存されていません"
 
-#: src/compareui.rs:749
+#: src/compareui.rs:778
 msgid "gespeichert"
 msgstr "保存済み"
 
-#: src/compareui.rs:761
+#: src/compareui.rs:790
 msgid "Das Dokument ist keine lokale Datei"
 msgstr "このドキュメントはローカルファイルではありません"
 
-#: src/compareui.rs:776
+#: src/compareui.rs:805
 msgid "Vergleichen mit git nicht möglich"
 msgstr "git と比較できません"
 
-#: src/compareui.rs:489
+#: src/compareui.rs:493
 #, rust-format
 msgid "{add} hinzugefügt · {del} entfernt · {chg} geändert ({} Abweichungen)"
 msgstr "追加 {add} · 削除 {del} · 変更 {chg} (相違 {} 件)"
 
-#: src/compareui.rs:496
+#: src/compareui.rs:500
 #, rust-format
 msgid "„{}“ ↔ „{}“: {text}"
 msgstr "「{}」↔「{}」: {text}"
 
-#: src/compareui.rs:694
+#: src/compareui.rs:723
 #, rust-format
 msgid "„{}“ vergleichen mit:"
 msgstr "「{}」と比較:"
 
-#: src/compareui.rs:743
+#: src/compareui.rs:772
 #, rust-format
 msgid "Die gespeicherte Datei ließ sich nicht lesen.\n\n{e}"
 msgstr "保存されたファイルを読み込めませんでした。\n\n{e}"
@@ -1674,6 +1674,7 @@ msgstr "ウィンドウ"
 msgid "Dokumente"
 msgstr "ドキュメント"
 
+#: src/docreplace.rs:119
 #: src/docreplace.rs:40
 #: src/docreplace.rs:57
 #: src/docreplace.rs:93
@@ -1682,16 +1683,16 @@ msgstr "ヌル文字 (\\0) は検索も挿入もできません。"
 
 #: src/docreplace.rs:45
 #: src/docreplace.rs:62
-#: src/panels.rs:404
+#: src/panels.rs:427
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "ヌル文字 (\\0) は挿入できません。"
 
-#: src/docreplace.rs:515
+#: src/docreplace.rs:735
 msgid "Abgebrochen – nichts wurde geändert."
 msgstr "キャンセルしました – 何も変更していません。"
 
-#: src/docreplace.rs:577
+#: src/docreplace.rs:878
 msgid "Interner Fehler beim Ersetzen"
 msgstr "置換中の内部エラー"
 
@@ -1730,85 +1731,85 @@ msgid "Texteditor"
 msgstr "テキストエディター"
 
 #: src/document.rs:362
-#: src/document.rs:936
+#: src/document.rs:938
 msgid "Ausblenden"
 msgstr "隠す"
 
-#: src/document.rs:839
+#: src/document.rs:841
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "内容をすべて受け取れませんでした – 何も失われないよう、ドキュメントは読み取り専用です。"
 
-#: src/document.rs:841
+#: src/document.rs:843
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "ファイルの内容をエディターにすべて取り込めませんでした。"
 
-#: src/document.rs:930
+#: src/document.rs:932
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "再読み込み"
 
-#: src/document.rs:931
+#: src/document.rs:933
 msgid "Erneut versuchen"
 msgstr "再試行"
 
-#: src/document.rs:932
+#: src/document.rs:934
 msgid "Trotzdem bearbeiten"
 msgstr "それでも編集"
 
-#: src/document.rs:933
+#: src/document.rs:935
 msgid "Neu laden als …"
 msgstr "別のエンコーディングで再読み込み…"
 
-#: src/document.rs:934
+#: src/document.rs:936
 msgid "Als UTF-8 neu laden (kaputte Bytes behalten)"
 msgstr "UTF-8 として再読み込み（壊れたバイトを保持）"
 
-#: src/document.rs:575
+#: src/document.rs:577
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "100,000 文字を超える行があります: このドキュメントには言語「{}」を適用しません (ウィンドウが応答しなくなるため)"
 
-#: src/document.rs:862
+#: src/document.rs:864
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "このファイルの一部のバイト列は、保存すると {} で異なる形で書き込まれます (あいまいな文字)。保存するとファイルが変わるため、確認後のみ保存します。"
 
-#: src/document.rs:870
+#: src/document.rs:872
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "{} として読み込んだ際に一部の文字を変換できませんでした (� に置換)。保存するとファイルが変わるため、確認後のみ保存します。"
 
-#: src/document.rs:878
+#: src/document.rs:880
 #, rust-format
 msgid "Die Kodierung {} wurde erraten – die Datei hat keine BOM und ist kein gültiges UTF-8. Sieht der Text falsch aus, laden Sie sie mit der richtigen Kodierung neu."
 msgstr "エンコーディング {} は推測です – ファイルに BOM がなく、有効な UTF-8 でもありません。テキストがおかしく見える場合は、正しいエンコーディングで再読み込みしてください。"
 
-#: src/document.rs:885
-#: src/document.rs:895
+#: src/document.rs:887
+#: src/document.rs:897
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "改行コードが混在しています ({})。保存時はそのまま保持され、新しい行には {} が使われます。統一するには: ステータスバー → 改行コード。"
 
-#: src/document.rs:912
+#: src/document.rs:914
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "注意: このファイルには文字の方向を変える不可視文字が {n} 個含まれています (最初は {line} 行目)。テキストやコードが実際とは違って見える可能性があります (「Trojan Source」)。表示するには: 表示 → 記号を表示 → 印刷されない文字。"
 
-#: src/document.rs:1021
+#: src/document.rs:1007
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "「{}」には現在アクセスできません ({why})。タブはそのまま残り、何も上書きしません。"
 
-#: src/document.rs:852
+#: src/document.rs:854
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgstr[0] "{} バイトが不正な UTF-8 ですが、UTF-8 として開きました（EFxx の四角で表示）。保存時もそのまま残ります。別のエンコーディングのファイルなら、そのエンコーディングで再読み込みしてください。"
 
 #: src/editor.rs:254
-#: src/tabs.rs:742
+#: src/tabs.rs:747
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1822,7 +1823,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "ファイルを開く (Ctrl+O)"
 
 #: src/editor.rs:280
-#: src/panels.rs:688
+#: src/panels.rs:821
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "最近開いたファイル"
@@ -1918,7 +1919,7 @@ msgstr "フォルダーを開くと、ここにファイルが表示されます
 #: src/editor.rs:439
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:690
+#: src/panels.rs:823
 msgid "Ordner öffnen …"
 msgstr "フォルダーを開く…"
 
@@ -1939,7 +1940,7 @@ msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schr
 msgstr "すべての改行を .editorconfig の指定どおりに (元に戻す操作 1 回分)"
 
 #: src/editor.rs:528
-#: src/panels.rs:204
+#: src/panels.rs:227
 msgid "EINF"
 msgstr "挿入"
 
@@ -1956,7 +1957,7 @@ msgid "Sprache für die Syntaxhervorhebung"
 msgstr "構文ハイライトの言語"
 
 #: src/editor.rs:554
-#: src/panels.rs:194
+#: src/panels.rs:217
 msgid "Zeichenkodierung"
 msgstr "文字エンコーディング"
 
@@ -2056,7 +2057,7 @@ msgstr ".editorconfig の検索を「{}」で停止しました (ファイルが
 msgid "„{}“: {w}"
 msgstr "「{}」: {w}"
 
-#: src/editorconfig_ui.rs:267
+#: src/editorconfig_ui.rs:328
 #, rust-format
 msgid "Regeln aus .editorconfig:\n{}\n\nDateien:\n{}"
 msgstr ".editorconfig のルール:\n{}\n\nファイル:\n{}"
@@ -2296,7 +2297,7 @@ msgstr "上書き(_O)"
 #: src/fileio.rs:1167
 #: src/fileio.rs:1174
 #: src/fileio.rs:1365
-#: src/tabs.rs:735
+#: src/tabs.rs:740
 msgid "Nicht gespeichert"
 msgstr "未保存"
 
@@ -2324,7 +2325,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "別のエンコーディングで再読み込み(_E)"
 
 #: src/fileio.rs:1250
-#: src/tabs.rs:298
+#: src/tabs.rs:303
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "ステータスバー → エンコーディング → グループ →「エンコーディングを指定して再読み込み」"
 
@@ -2461,7 +2462,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "「{}」を {ms} ミリ秒で読み込みました"
 
 #: src/fileio.rs:509
-#: src/main.rs:515
+#: src/main.rs:519
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} 個のファイルを開きますか?"
@@ -2786,7 +2787,7 @@ msgstr "複数指定は「;」または空白で区切り、「!」で除外 –
 
 #: src/findui.rs:971
 #: src/menus.rs:416
-#: src/panels.rs:58
+#: src/panels.rs:81
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "置換…"
@@ -2872,7 +2873,7 @@ msgstr " · {} 個でエラー: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:583
+#: src/panels.rs:716
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4172,69 +4173,69 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} 個のマクロをインポートしました – 一部は取り込まれていません"
 
-#: src/main.rs:234
+#: src/main.rs:238
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               設定、セッション、データ、翻訳の場所を表示"
 
-#: src/main.rs:517
+#: src/main.rs:521
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "開く(_O)"
 
-#: src/main.rs:652
+#: src/main.rs:658
 msgid "Einstellungen teilweise ungültig"
 msgstr "設定の一部が無効です"
 
-#: src/main.rs:655
+#: src/main.rs:661
 msgid "Einstellungen beschädigt"
 msgstr "設定が壊れています"
 
-#: src/main.rs:656
+#: src/main.rs:662
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "「上書きしない」: このセッションの変更は別のファイル (settings.json.ungespeichert) に保存され、失われません。"
 
-#: src/main.rs:657
+#: src/main.rs:663
 msgid "_Nicht überschreiben"
 msgstr "上書きしない(_D)"
 
-#: src/main.rs:657
+#: src/main.rs:663
 msgid "Einstellungen neu _speichern"
 msgstr "設定を再保存(_A)"
 
-#: src/main.rs:1376
+#: src/main.rs:1382
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1754
+#: src/main.rs:1778
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ はこの設定フォルダーですでに実行中です: これは追加のウィンドウです – セッション、最近使ったファイル、設定は変更されません"
 
-#: src/main.rs:1756
+#: src/main.rs:1780
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "追加の Kladde++ ウィンドウ: メインウィンドウのセッション、最近使ったファイル、設定は変更されません"
 
-#: src/main.rs:444
+#: src/main.rs:448
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "ユーザー定義言語「{n}」はインポートされません"
 
-#: src/main.rs:516
+#: src/main.rs:520
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "「-r」で一致するファイルが {n} 個見つかりました{note}。"
 
-#: src/main.rs:526
+#: src/main.rs:530
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "「-r」: 検索を打ち切りました{note}"
 
-#: src/main.rs:530
+#: src/main.rs:534
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "「-r」: 一致するファイルはありません{note}"
 
-#: src/main.rs:670
+#: src/main.rs:676
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "このセッションの変更は「{}」に保存されます – settings.json は変更されません。"
@@ -5863,165 +5864,175 @@ msgstr "サーバーがステータス {status} を返しました"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:101
-#: src/panels.rs:617
+#: src/panels.rs:124
+#: src/panels.rs:750
 msgid "Ersetzen fehlgeschlagen"
 msgstr "置換に失敗しました"
 
-#: src/panels.rs:204
+#: src/panels.rs:227
 msgid "ÜB"
 msgstr "上書き"
 
-#: src/panels.rs:369
+#: src/panels.rs:392
 msgid "\\0 (Nullzeichen) kann nicht gesucht werden"
 msgstr "\\0 (ヌル文字) は検索できません"
 
-#: src/panels.rs:370
+#: src/panels.rs:393
 msgid "\\0 nicht möglich"
 msgstr "\\0 は使えません"
 
-#: src/panels.rs:492
-msgid "Interner Fehler beim Zählen"
-msgstr "カウント中の内部エラー"
-
-#: src/panels.rs:538
-msgid "Keine Treffer in der Auswahl"
-msgstr "選択範囲内に一致はありません"
-
-#: src/panels.rs:565
+#: src/panels.rs:488
+#: src/panels.rs:697
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:570
+#: src/panels.rs:587
+msgid "Interner Fehler beim Zählen"
+msgstr "カウント中の内部エラー"
+
+#: src/panels.rs:670
+msgid "Keine Treffer in der Auswahl"
+msgstr "選択範囲内に一致はありません"
+
+#: src/panels.rs:702
 msgid "Keine Treffer"
 msgstr "一致はありません"
 
-#: src/panels.rs:595
-#: src/panels.rs:629
+#: src/panels.rs:728
+#: src/panels.rs:762
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "置換できません"
 
-#: src/panels.rs:686
+#: src/panels.rs:819
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "最近開いたファイルはありません"
 
-#: src/panels.rs:691
+#: src/panels.rs:824
 msgid "Liste leeren"
 msgstr "一覧を消去"
 
-#: src/panels.rs:800
+#: src/panels.rs:924
+msgid "Umwandeln fehlgeschlagen"
+msgstr "変換に失敗しました"
+
+#: src/panels.rs:977
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "「選択範囲内」を使うには、先にテキストを選択してください"
 
-#: src/panels.rs:31
+#: src/panels.rs:54
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "選択範囲内で {n} 件置換しました"
 
-#: src/panels.rs:46
+#: src/panels.rs:69
 #, rust-format
 msgid "Ersetzen in „{}“ …"
 msgstr "「{}」で置換中 …"
 
-#: src/panels.rs:84
+#: src/panels.rs:107
 #, rust-format
 msgid "Ersetzen … {} %"
 msgstr "置換中 … {} %"
 
-#: src/panels.rs:138
+#: src/panels.rs:161
 #, rust-format
 msgid "Die Datei hat {}-Zeilenenden, .editorconfig verlangt {}. Kladde++ ändert vorhandene Dateien nicht von sich aus; „Umwandeln“ stellt alle Zeilenenden um (ein Rückgängig-Schritt)."
 msgstr "このファイルの改行コードは {} ですが、.editorconfig は {} を指定しています。Kladde++ は既存のファイルを勝手には変更しません。「変換」ですべての改行コードを変更できます (元に戻す操作 1 回分)。"
 
-#: src/panels.rs:152
+#: src/panels.rs:175
 #, rust-format
 msgid "Zeile {}, Spalte {}"
 msgstr "{} 行、{} 列"
 
-#: src/panels.rs:156
+#: src/panels.rs:179
 #, rust-format
 msgid "  ·  Auswahl: {chars} {in_lines}"
 msgstr "  ·  選択: {chars} ({in_lines})"
 
-#: src/panels.rs:181
+#: src/panels.rs:204
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
 
-#: src/panels.rs:190
+#: src/panels.rs:213
 #, rust-format
 msgid "{enc} (erkannt)"
 msgstr "{enc} (検出)"
 
-#: src/panels.rs:191
+#: src/panels.rs:214
 #, rust-format
 msgid "Zeichenkodierung – {enc} wurde automatisch erkannt (keine BOM, kein UTF-8)"
 msgstr "文字エンコーディング – {enc} を自動検出しました (BOM なし、UTF-8 以外)"
 
-#: src/panels.rs:199
+#: src/panels.rs:222
 #, rust-format
 msgid "Leerzeichen: {}{}"
 msgstr "空白: {}{}"
 
-#: src/panels.rs:201
+#: src/panels.rs:224
 #, rust-format
 msgid "Tabbreite: {}{}"
 msgstr "タブ幅: {}{}"
 
-#: src/panels.rs:524
+#: src/panels.rs:656
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "無効な式: {m}"
 
-#: src/panels.rs:544
+#: src/panels.rs:676
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "選択範囲内 {} / {n}"
 
-#: src/panels.rs:555
+#: src/panels.rs:687
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "{} 件を超える一致"
 
-#: src/panels.rs:581
+#: src/panels.rs:714
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} / {count}"
 
-#: src/panels.rs:35
+#: src/panels.rs:898
+#, rust-format
+msgid "Zeilenenden in „{}“ werden umgewandelt …"
+msgstr "「{}」の改行コードを変換しています…"
+
+#: src/panels.rs:58
 #, rust-format
 msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
 msgstr[0] "{total} 件置換しました"
 
-#: src/panels.rs:158
-#: src/panels.rs:184
+#: src/panels.rs:181
+#: src/panels.rs:207
 #, rust-format
 msgid "{} Zeichen"
 msgid_plural "{} Zeichen"
 msgstr[0] "{} 文字"
 
-#: src/panels.rs:159
+#: src/panels.rs:182
 #, rust-format
 msgid "in {} Zeile"
 msgid_plural "in {} Zeilen"
 msgstr[0] "{} 行内"
 
-#: src/panels.rs:180
+#: src/panels.rs:203
 #, rust-format
 msgid "  ·  {n} Wort"
 msgid_plural "  ·  {n} Wörter"
 msgstr[0] "  ·  {n} 語"
 
-#: src/panels.rs:183
+#: src/panels.rs:206
 #, rust-format
 msgid "{} Zeile"
 msgid_plural "{} Zeilen"
 msgstr[0] "{} 行"
 
-#: src/panels.rs:545
+#: src/panels.rs:677
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -7718,7 +7729,7 @@ msgstr "個人辞書「{}」は安全でない対象を指すリンクです: {e
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "ドキュメントとその複製は常に別のビューにあります"
 
-#: src/splitview.rs:382
+#: src/splitview.rs:385
 msgid "Die andere Ansicht ist leer"
 msgstr "もう一方のビューは空です"
 
@@ -8157,51 +8168,51 @@ msgstr "オレンジ"
 msgid "Rosa"
 msgstr "ピンク"
 
-#: src/tabs.rs:677
+#: src/tabs.rs:682
 msgid "Datei nicht erreichbar"
 msgstr "ファイルにアクセスできません"
 
-#: src/tabs.rs:679
+#: src/tabs.rs:684
 msgid "Ungespeicherte Änderungen"
 msgstr "未保存の変更"
 
-#: src/tabs.rs:682
+#: src/tabs.rs:687
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "ファイルが削除または移動されました – テキストはエディターにしかありません"
 
-#: src/tabs.rs:695
+#: src/tabs.rs:700
 msgid "Wird überwacht (tail -f)"
 msgstr "監視中 (tail -f)"
 
-#: src/tabs.rs:697
+#: src/tabs.rs:702
 msgid "Schreibgeschützt"
 msgstr "読み取り専用"
 
-#: src/tabs.rs:721
+#: src/tabs.rs:726
 msgid "Noch nicht gespeichert"
 msgstr "未保存"
 
-#: src/tabs.rs:710
+#: src/tabs.rs:715
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}、{l}"
 
-#: src/tabs.rs:711
+#: src/tabs.rs:716
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:717
+#: src/tabs.rs:722
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "テキストエディター – {label}"
 
-#: src/tabs.rs:738
+#: src/tabs.rs:743
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:774
+#: src/tabs.rs:779
 #, rust-format
 msgid "Neu {n}"
 msgstr "新規 {n}"
@@ -8347,28 +8358,28 @@ msgstr "「{}」はリンクです – 書き込まず、そのままにしま�
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "「{}」はリンクまたはフォルダーではありません – たどりません"
 
-#: src/textops.rs:192
+#: src/textops.rs:197
 msgid "Sortieren abgebrochen – das Dokument wurde inzwischen geändert"
 msgstr "並べ替えをキャンセルしました – その間にドキュメントが変更されました"
 
-#: src/textops.rs:197
-#: src/textops.rs:208
+#: src/textops.rs:202
+#: src/textops.rs:213
 #, rust-format
 msgid "Sortieren verworfen – {}"
 msgstr "並べ替えを破棄しました – {}"
 
-#: src/textops.rs:606
+#: src/textops.rs:611
 #, rust-format
 msgid "Das Ergebnis enthält ein Nullzeichen (NUL, an Stelle {}). Es kann nicht in den Text eingefügt werden – der Text bleibt unverändert."
 msgstr "結果にヌル文字 (NUL、位置 {}) が含まれています。テキストに挿入できないため、テキストは変更していません。"
 
-#: src/textops.rs:151
+#: src/textops.rs:156
 #, rust-format
 msgid "Sortieren … {count} Zeile"
 msgid_plural "Sortieren … {count} Zeilen"
 msgstr[0] "並べ替え中 … {count} 行"
 
-#: src/textops.rs:160
+#: src/textops.rs:165
 #, rust-format
 msgid "Sortieren … {count} Zeile ({s} s)"
 msgid_plural "Sortieren … {count} Zeilen ({s} s)"
@@ -9224,7 +9235,7 @@ msgstr "Kladde++ を更新しています … {} %"
 msgid "Aktualisierung fehlgeschlagen: {}"
 msgstr "更新に失敗しました: {}"
 
-#: src/views.rs:230
+#: src/views.rs:231
 #, rust-format
 msgid "Zweite Ansicht – {}"
 msgstr "2 番目のビュー – {}"

@@ -872,6 +872,13 @@ impl Editor {
 
     /// The EOL command: ALL line endings become `eol` (also mixed ones).
     pub fn set_eol(&self, doc: &Document, eol: Eol) {
+        // issue #61: a big document in the background (a message with "Abbrechen")
+        if doc.buffer.char_count() >= crate::docreplace::BIG_TEXT && doc.can_edit() && !self.recorder.try_borrow().is_ok_and(|r| r.is_playing()) && !crate::textops::sync_only() {
+            if let Some(d) = self.docs.borrow().iter().find(|d| d.id == doc.id).cloned() {
+                self.set_eol_bg(&d, eol);
+                return;
+            }
+        }
         let changed = doc.can_edit() && doc.convert_line_endings(eol);
         if doc.eol.get() != eol || changed {
             doc.eol.set(eol);
@@ -881,6 +888,43 @@ impl Editor {
             }
         }
         self.update_status();
+    }
+}
+
+impl Editor {
+    /// Issue #61: "Zeilenende umwandeln" of a big document in the background.
+    fn set_eol_bg(&self, d: &Rc<Document>, eol: Eol) {
+        let t = adw::Toast::builder()
+            .title(glib::markup_escape_text(&crate::tr!("Zeilenenden in „{}“ werden umgewandelt …", d.title())))
+            .button_label(crate::i18n::t("_Abbrechen"))
+            .timeout(0)
+            .priority(adw::ToastPriority::High)
+            .build();
+        let dw = Rc::downgrade(d);
+        t.connect_button_clicked(move |_| {
+            if let Some(d) = dw.upgrade() {
+                crate::docreplace::cancel(&d);
+            }
+        });
+        self.toasts.add_toast(t.clone());
+        let me = self.me.borrow().clone();
+        let dw = Rc::downgrade(d);
+        crate::docreplace::convert_eol_bg(d, eol, |_, _| {}, move |r| {
+            t.dismiss();
+            let (Some(ed), Some(d)) = (me.upgrade(), dw.upgrade()) else { return };
+            match r {
+                Ok(_) => {
+                    d.eol.set(eol);
+                    d.buffer.set_modified(true);
+                    if d.notice.get() == crate::document::Notice::MixedEol {
+                        d.show_notice(crate::document::Notice::None, "");
+                    }
+                }
+                Err(e) if e == crate::docreplace::cancelled_text() => ed.toast(&e),
+                Err(e) => ed.show_error(crate::i18n::t("Umwandeln fehlgeschlagen"), &e),
+            }
+            ed.update_status();
+        });
     }
 }
 

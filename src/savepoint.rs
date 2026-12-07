@@ -170,6 +170,18 @@ pub fn after_undo(d: &Rc<Document>, snap: Option<std::sync::Arc<String>>) {
     });
 }
 
+/// Issue #61: the comparison after an undo starts a moment later – until then
+/// a question before closing decides at once (`settle_now`).
+pub fn mark_pending(d: &Document) {
+    let token = next_token();
+    STATE.with(|s| {
+        let mut s = s.borrow_mut();
+        let st = s.entry(d.id).or_default();
+        st.pending = Some(token);
+        st.current = None;
+    });
+}
+
 /// Compares when both checksums are there and the text did not change since.
 fn apply(d: &Document) {
     let decided = STATE.with(|s| {

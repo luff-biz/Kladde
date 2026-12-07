@@ -69,9 +69,9 @@ msgid "Kein weiteres Vorkommen"
 msgstr "Nenhuma outra ocorrência"
 
 #: src/actions.rs:753
-#: src/document.rs:532
+#: src/document.rs:534
 #: src/editor.rs:552
-#: src/panels.rs:221
+#: src/panels.rs:244
 msgid "Normaler Text"
 msgstr "Texto simples"
 
@@ -308,126 +308,126 @@ msgstr "Nenhuma palavra no cursor"
 msgid "Die Auswahl geht über mehrere Zeilen"
 msgstr "A seleção abrange várias linhas"
 
-#: src/actions_extra.rs:115
+#: src/actions_extra.rs:120
 msgid "Nicht gefunden"
 msgstr "Não encontrado"
 
-#: src/actions_extra.rs:126
+#: src/actions_extra.rs:133
 msgid "Ungültiges Datumsformat (Einstellungen → Allgemein)"
 msgstr "Formato de data inválido (Preferências → Geral)"
 
-#: src/actions_extra.rs:146
+#: src/actions_extra.rs:153
 msgid "– (nicht gespeichert)"
 msgstr "– (não guardado)"
 
-#: src/actions_extra.rs:147
+#: src/actions_extra.rs:154
 #: src/keymapui.rs:77
 #: src/runui.rs:560
 msgid "–"
 msgstr "–"
 
-#: src/actions_extra.rs:149
+#: src/actions_extra.rs:156
 #: src/docpanel.rs:136
 msgid "Pfad"
 msgstr "Caminho"
 
-#: src/actions_extra.rs:149
+#: src/actions_extra.rs:156
 msgid "– (noch nicht gespeichert)"
 msgstr "– (ainda não guardado)"
 
-#: src/actions_extra.rs:150
+#: src/actions_extra.rs:157
 msgid "Größe beim Speichern"
 msgstr "Tamanho ao guardar"
 
-#: src/actions_extra.rs:151
+#: src/actions_extra.rs:158
 msgid "Größe auf dem Datenträger"
 msgstr "Tamanho no disco"
 
-#: src/actions_extra.rs:152
+#: src/actions_extra.rs:159
 msgid "Zeichen"
 msgstr "Caracteres"
 
-#: src/actions_extra.rs:153
+#: src/actions_extra.rs:160
 msgid "Wörter"
 msgstr "Palavras"
 
-#: src/actions_extra.rs:154
+#: src/actions_extra.rs:161
 #: src/menus.rs:368
 #: src/shortcuts.rs:15
 msgid "Zeilen"
 msgstr "Linhas"
 
-#: src/actions_extra.rs:155
+#: src/actions_extra.rs:162
 msgid "Geändert"
 msgstr "Modificado"
 
-#: src/actions_extra.rs:199
+#: src/actions_extra.rs:206
 msgid "Gehe zu"
 msgstr "Ir para"
 
-#: src/actions_extra.rs:201
+#: src/actions_extra.rs:208
 msgid "Zeile"
 msgstr "Linha"
 
-#: src/actions_extra.rs:201
+#: src/actions_extra.rs:208
 msgid "Zeichen-Position"
 msgstr "Posição do caráter"
 
-#: src/actions_extra.rs:201
+#: src/actions_extra.rs:208
 msgid "Byte-Position"
 msgstr "Posição do byte"
 
-#: src/actions_extra.rs:235
+#: src/actions_extra.rs:242
 #: src/dialogs.rs:322
 #: src/editor.rs:1005
 #: src/export.rs:523
 msgid "_Abbrechen"
 msgstr "_Cancelar"
 
-#: src/actions_extra.rs:235
+#: src/actions_extra.rs:242
 msgid "_Springen"
 msgstr "_Ir"
 
-#: src/actions_extra.rs:262
 #: src/actions_extra.rs:269
+#: src/actions_extra.rs:276
 msgid "Keine Markierung"
 msgstr "Nenhuma marca"
 
-#: src/actions_extra.rs:354
+#: src/actions_extra.rs:361
 msgid "Keine Klammer um den Cursor"
 msgstr "Nenhum parêntese à volta do cursor"
 
-#: src/actions_extra.rs:137
+#: src/actions_extra.rs:144
 #, rust-format
 msgid "– ({e})"
 msgstr "– ({e})"
 
-#: src/actions_extra.rs:152
+#: src/actions_extra.rs:159
 #, rust-format
 msgid "{chars} (ohne Leerraum: {no_blank})"
 msgstr "{chars} (sem espaços: {no_blank})"
 
-#: src/actions_extra.rs:172
+#: src/actions_extra.rs:179
 #, rust-format
 msgid "Zusammenfassung – {}"
 msgstr "Resumo – {}"
 
-#: src/actions_extra.rs:216
+#: src/actions_extra.rs:223
 #, rust-format
 msgid "Zeichen 0 bis {} (wie Notepad++: ab 0 gezählt)"
 msgstr "Caráter 0 a {} (como no Notepad++: contado a partir de 0)"
 
-#: src/actions_extra.rs:217
+#: src/actions_extra.rs:224
 #, rust-format
 msgid "Byte 0 bis {bytes_total} – in der Datei ({}, Zeilenende {})"
 msgstr "Byte 0 a {bytes_total} – no ficheiro ({}, fim de linha {})"
 
-#: src/actions_extra.rs:218
+#: src/actions_extra.rs:225
 #, rust-format
 msgid "Zeile 1 bis {total} (optional „Zeile:Spalte“)"
 msgstr "Linha 1 a {total} (opcionalmente «linha:coluna»)"
 
-#: src/actions_extra.rs:276
+#: src/actions_extra.rs:283
 #: src/markui.rs:170
 #, rust-format
 msgid "{n} markierte Stelle kopiert"
@@ -514,7 +514,7 @@ msgid "Vorschläge"
 msgstr "Sugestões"
 
 #: src/acui.rs:597
-#: src/tabs.rs:623
+#: src/tabs.rs:628
 msgid "Wörter im Dokument"
 msgstr "Palavras do documento"
 
@@ -752,133 +752,133 @@ msgstr "A versão do último commit é demasiado grande para comparar ({} MB, no
 msgid "Ein Dokument kann nicht mit sich selbst verglichen werden"
 msgstr "Um documento não pode ser comparado consigo próprio"
 
-#: src/compareui.rs:389
-#: src/compareui.rs:445
+#: src/compareui.rs:393
+#: src/compareui.rs:449
 msgid "Vergleiche …"
 msgstr "A comparar…"
 
-#: src/compareui.rs:394
+#: src/compareui.rs:398
 #: src/menus.rs:603
 #: src/shortcuts.rs:15
 msgid "Erste Abweichung"
 msgstr "Primeira diferença"
 
-#: src/compareui.rs:395
+#: src/compareui.rs:399
 #: src/menus.rs:602
 #: src/shortcuts.rs:15
 msgid "Vorherige Abweichung"
 msgstr "Diferença anterior"
 
-#: src/compareui.rs:396
+#: src/compareui.rs:400
 #: src/menus.rs:601
 #: src/shortcuts.rs:15
 msgid "Nächste Abweichung"
 msgstr "Diferença seguinte"
 
-#: src/compareui.rs:397
+#: src/compareui.rs:401
 #: src/menus.rs:604
 #: src/shortcuts.rs:15
 msgid "Letzte Abweichung"
 msgstr "Última diferença"
 
-#: src/compareui.rs:398
+#: src/compareui.rs:402
 #: src/menus.rs:607
 #: src/shortcuts.rs:15
 msgid "Abweichung nach links übernehmen"
 msgstr "Passar a diferença para a esquerda"
 
-#: src/compareui.rs:399
+#: src/compareui.rs:403
 #: src/menus.rs:608
 #: src/shortcuts.rs:15
 msgid "Abweichung nach rechts übernehmen"
 msgstr "Passar a diferença para a direita"
 
-#: src/compareui.rs:400
+#: src/compareui.rs:404
 #: src/menus.rs:609
 #: src/shortcuts.rs:15
 msgid "Vergleich aktualisieren"
 msgstr "Atualizar comparação"
 
-#: src/compareui.rs:406
+#: src/compareui.rs:410
 msgid "Vergleich _beenden"
 msgstr "_Terminar comparação"
 
-#: src/compareui.rs:472
-#: src/compareui.rs:743
-#: src/compareui.rs:752
+#: src/compareui.rs:476
+#: src/compareui.rs:772
+#: src/compareui.rs:781
 msgid "Vergleichen nicht möglich"
 msgstr "Não é possível comparar"
 
-#: src/compareui.rs:487
+#: src/compareui.rs:491
 msgid "Keine Unterschiede"
 msgstr "Sem diferenças"
 
-#: src/compareui.rs:492
+#: src/compareui.rs:496
 msgid " – zu unterschiedlich für einen genauen Vergleich in 4 s: vereinfachtes Ergebnis"
 msgstr " – demasiado diferentes para uma comparação exata em 4 s: resultado simplificado"
 
-#: src/compareui.rs:515
+#: src/compareui.rs:519
 msgid "Der Vergleich wird gerade aktualisiert – bitte gleich noch einmal"
 msgstr "A comparação está a ser atualizada – tente novamente dentro de momentos"
 
-#: src/compareui.rs:585
+#: src/compareui.rs:614
 msgid "Keine Abweichungen"
 msgstr "Nenhuma diferença"
 
-#: src/compareui.rs:596
+#: src/compareui.rs:625
 msgid "Keine weitere Abweichung"
 msgstr "Nenhuma outra diferença"
 
-#: src/compareui.rs:596
+#: src/compareui.rs:625
 msgid "Keine vorherige Abweichung"
 msgstr "Nenhuma diferença anterior"
 
-#: src/compareui.rs:676
+#: src/compareui.rs:705
 msgid "Kein weiterer Tab zum Vergleichen"
 msgstr "Nenhum outro separador para comparar"
 
-#: src/compareui.rs:683
+#: src/compareui.rs:712
 #: src/docpanel.rs:33
 #: src/shortcuts.rs:784
 msgid "nicht gespeichert"
 msgstr "não guardado"
 
-#: src/compareui.rs:699
+#: src/compareui.rs:728
 msgid "Vergleichen mit"
 msgstr "Comparar com"
 
-#: src/compareui.rs:731
+#: src/compareui.rs:760
 msgid "Das Dokument wurde noch nie gespeichert"
 msgstr "O documento nunca foi guardado"
 
-#: src/compareui.rs:749
+#: src/compareui.rs:778
 msgid "gespeichert"
 msgstr "guardado"
 
-#: src/compareui.rs:761
+#: src/compareui.rs:790
 msgid "Das Dokument ist keine lokale Datei"
 msgstr "O documento não é um ficheiro local"
 
-#: src/compareui.rs:776
+#: src/compareui.rs:805
 msgid "Vergleichen mit git nicht möglich"
 msgstr "Não é possível comparar com o git"
 
-#: src/compareui.rs:489
+#: src/compareui.rs:493
 #, rust-format
 msgid "{add} hinzugefügt · {del} entfernt · {chg} geändert ({} Abweichungen)"
 msgstr "{add} adicionadas · {del} removidas · {chg} alteradas ({} diferenças)"
 
-#: src/compareui.rs:496
+#: src/compareui.rs:500
 #, rust-format
 msgid "„{}“ ↔ „{}“: {text}"
 msgstr "«{}» ↔ «{}»: {text}"
 
-#: src/compareui.rs:694
+#: src/compareui.rs:723
 #, rust-format
 msgid "„{}“ vergleichen mit:"
 msgstr "Comparar «{}» com:"
 
-#: src/compareui.rs:743
+#: src/compareui.rs:772
 #, rust-format
 msgid "Die gespeicherte Datei ließ sich nicht lesen.\n\n{e}"
 msgstr "Não foi possível ler o ficheiro guardado.\n\n{e}"
@@ -1683,6 +1683,7 @@ msgstr "Janelas"
 msgid "Dokumente"
 msgstr "Documentos"
 
+#: src/docreplace.rs:119
 #: src/docreplace.rs:40
 #: src/docreplace.rs:57
 #: src/docreplace.rs:93
@@ -1691,16 +1692,16 @@ msgstr "O caráter nulo (\\0) não pode ser procurado nem inserido."
 
 #: src/docreplace.rs:45
 #: src/docreplace.rs:62
-#: src/panels.rs:404
+#: src/panels.rs:427
 #: src/replaceui.rs:97
 msgid "Das Nullzeichen (\\0) kann nicht eingefügt werden."
 msgstr "O caráter nulo (\\0) não pode ser inserido."
 
-#: src/docreplace.rs:515
+#: src/docreplace.rs:735
 msgid "Abgebrochen – nichts wurde geändert."
 msgstr "Cancelado – nada foi alterado."
 
-#: src/docreplace.rs:577
+#: src/docreplace.rs:878
 msgid "Interner Fehler beim Ersetzen"
 msgstr "Erro interno ao substituir"
 
@@ -1739,78 +1740,78 @@ msgid "Texteditor"
 msgstr "Editor de texto"
 
 #: src/document.rs:362
-#: src/document.rs:936
+#: src/document.rs:938
 msgid "Ausblenden"
 msgstr "Ocultar"
 
-#: src/document.rs:839
+#: src/document.rs:841
 msgid "Der Inhalt konnte nicht vollständig übernommen werden – das Dokument ist schreibgeschützt, damit nichts verloren geht."
 msgstr "Não foi possível aceitar todo o conteúdo – o documento é só de leitura para que nada se perca."
 
-#: src/document.rs:841
+#: src/document.rs:843
 msgid "Der Inhalt der Datei konnte nicht vollständig in den Editor übernommen werden."
 msgstr "Não foi possível passar todo o conteúdo do ficheiro para o editor."
 
-#: src/document.rs:930
+#: src/document.rs:932
 #: src/menus.rs:271
 #: src/shortcuts.rs:15
 #: src/tabmenu.rs:187
 msgid "Neu laden"
 msgstr "Recarregar"
 
-#: src/document.rs:931
+#: src/document.rs:933
 msgid "Erneut versuchen"
 msgstr "Tentar novamente"
 
-#: src/document.rs:932
+#: src/document.rs:934
 msgid "Trotzdem bearbeiten"
 msgstr "Editar mesmo assim"
 
-#: src/document.rs:933
+#: src/document.rs:935
 msgid "Neu laden als …"
 msgstr "Recarregar como…"
 
-#: src/document.rs:934
+#: src/document.rs:936
 msgid "Als UTF-8 neu laden (kaputte Bytes behalten)"
 msgstr "Recarregar como UTF-8 (manter bytes inválidos)"
 
-#: src/document.rs:575
+#: src/document.rs:577
 #, rust-format
 msgid "Eine Zeile hat über 100 000 Zeichen: die Sprache „{}“ wird für dieses Dokument nicht angewendet (sonst stockt das Fenster)"
 msgstr "Uma linha tem mais de 100 000 caracteres: a linguagem «{}» não é aplicada a este documento (caso contrário a janela bloquearia)"
 
-#: src/document.rs:862
+#: src/document.rs:864
 #, rust-format
 msgid "Einige Bytefolgen dieser Datei würden in {} beim Speichern anders geschrieben (mehrdeutige Zeichen). Speichern verändert die Datei – erst nach Rückfrage."
 msgstr "Algumas sequências de bytes deste ficheiro seriam escritas de outra forma em {} ao guardar (caracteres ambíguos). Guardar altera o ficheiro – só depois de perguntar."
 
-#: src/document.rs:870
+#: src/document.rs:872
 #, rust-format
 msgid "Beim Lesen als {} ließen sich Zeichen nicht umwandeln (ersetzt durch �). Speichern würde die Datei verändern – erst nach Rückfrage."
 msgstr "Ao ler como {} alguns caracteres não puderam ser convertidos (substituídos por �). Guardar alteraria o ficheiro – só depois de perguntar."
 
-#: src/document.rs:878
+#: src/document.rs:880
 #, rust-format
 msgid "Die Kodierung {} wurde erraten – die Datei hat keine BOM und ist kein gültiges UTF-8. Sieht der Text falsch aus, laden Sie sie mit der richtigen Kodierung neu."
 msgstr "A codificação {} foi adivinhada – o ficheiro não tem BOM e não é UTF-8 válido. Se o texto parecer errado, recarregue-o com a codificação certa."
 
-#: src/document.rs:885
-#: src/document.rs:895
+#: src/document.rs:887
+#: src/document.rs:897
 #, rust-format
 msgid "Gemischte Zeilenenden ({}). Sie bleiben beim Speichern erhalten; neue Zeilen bekommen {}. Vereinheitlichen: Statusleiste → Zeilenende."
 msgstr "Fins de linha mistos ({}). São mantidos ao guardar; as novas linhas recebem {}. Para os uniformizar: barra de estado → fim de linha."
 
-#: src/document.rs:912
+#: src/document.rs:914
 #, rust-format
 msgid "Achtung: Die Datei enthält {n} unsichtbare Steuerzeichen für die Schreibrichtung (das erste in Zeile {line}). Sie können Text und Code anders aussehen lassen, als er ist („Trojan Source“). Sichtbar machen: Ansicht → Symbol anzeigen → Nicht druckbare Zeichen."
 msgstr "Atenção: o ficheiro contém {n} caracteres invisíveis que mudam a direção da escrita (o primeiro na linha {line}). Podem fazer o texto e o código parecer diferentes do que são («Trojan Source»). Para os ver: Ver → Mostrar símbolos → Caracteres não imprimíveis."
 
-#: src/document.rs:1021
+#: src/document.rs:1007
 #, rust-format
 msgid "„{}“ ist zurzeit nicht erreichbar ({why}). Der Tab bleibt erhalten; nichts wird überschrieben."
 msgstr "«{}» não está acessível de momento ({why}). O separador mantém-se; nada é substituído."
 
-#: src/document.rs:852
+#: src/document.rs:854
 #, rust-format
 msgid "Als UTF-8 geöffnet, obwohl {} Byte kein gültiges UTF-8 ist (angezeigt als Kästchen mit EFxx). Es bleibt beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
 msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (angezeigt als Kästchen mit EFxx). Sie bleiben beim Speichern unverändert. Ist die Datei in einer anderen Kodierung, laden Sie sie damit neu."
@@ -1818,7 +1819,7 @@ msgstr[0] "Aberto como UTF-8 embora {} byte não seja UTF-8 válido (mostrado co
 msgstr[1] "Aberto como UTF-8 embora {} bytes não sejam UTF-8 válido (mostrados como caixas com EFxx). Mantêm-se inalterados ao guardar. Se o ficheiro usar outra codificação, recarregue-o com ela."
 
 #: src/editor.rs:254
-#: src/tabs.rs:742
+#: src/tabs.rs:747
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -1832,7 +1833,7 @@ msgid "Datei öffnen (Strg+O)"
 msgstr "Abrir um ficheiro (Ctrl+O)"
 
 #: src/editor.rs:280
-#: src/panels.rs:688
+#: src/panels.rs:821
 #: src/prefs24.rs:254
 msgid "Zuletzt geöffnet"
 msgstr "Abertos recentemente"
@@ -1928,7 +1929,7 @@ msgstr "Abra uma pasta para ver aqui os seus ficheiros."
 #: src/editor.rs:439
 #: src/menus.rs:250
 #: src/menus.rs:259
-#: src/panels.rs:690
+#: src/panels.rs:823
 msgid "Ordner öffnen …"
 msgstr "Abrir pasta…"
 
@@ -1949,7 +1950,7 @@ msgid "Alle Zeilenenden so, wie .editorconfig es verlangt (ein Rückgängig-Schr
 msgstr "Todos os fins de linha como o .editorconfig pede (um só passo de anulação)"
 
 #: src/editor.rs:528
-#: src/panels.rs:204
+#: src/panels.rs:227
 msgid "EINF"
 msgstr "INS"
 
@@ -1966,7 +1967,7 @@ msgid "Sprache für die Syntaxhervorhebung"
 msgstr "Linguagem do realce de sintaxe"
 
 #: src/editor.rs:554
-#: src/panels.rs:194
+#: src/panels.rs:217
 msgid "Zeichenkodierung"
 msgstr "Codificação de caracteres"
 
@@ -2066,7 +2067,7 @@ msgstr "Pesquisa de .editorconfig parada em «{}» (ficheiros demasiados ou dema
 msgid "„{}“: {w}"
 msgstr "«{}»: {w}"
 
-#: src/editorconfig_ui.rs:267
+#: src/editorconfig_ui.rs:328
 #, rust-format
 msgid "Regeln aus .editorconfig:\n{}\n\nDateien:\n{}"
 msgstr "Regras do .editorconfig:\n{}\n\nFicheiros:\n{}"
@@ -2306,7 +2307,7 @@ msgstr "_Substituir"
 #: src/fileio.rs:1167
 #: src/fileio.rs:1174
 #: src/fileio.rs:1365
-#: src/tabs.rs:735
+#: src/tabs.rs:740
 msgid "Nicht gespeichert"
 msgstr "Não guardado"
 
@@ -2334,7 +2335,7 @@ msgid "Mit anderer _Kodierung neu laden"
 msgstr "Recarregar com outra _codificação"
 
 #: src/fileio.rs:1250
-#: src/tabs.rs:298
+#: src/tabs.rs:303
 msgid "Statusleiste → Kodierung → Gruppe → „Mit Kodierung neu laden“"
 msgstr "Barra de estado → Codificação → grupo → «Recarregar com codificação»"
 
@@ -2471,7 +2472,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "«{}» carregado em {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:515
+#: src/main.rs:519
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Abrir {n} ficheiros?"
@@ -2796,7 +2797,7 @@ msgstr "Separe vários com «;» ou espaços, «!» exclui – p. ex. *.txt;*.md
 
 #: src/findui.rs:971
 #: src/menus.rs:416
-#: src/panels.rs:58
+#: src/panels.rs:81
 #: src/shortcuts.rs:15
 msgid "Ersetzen …"
 msgstr "Substituir…"
@@ -2882,7 +2883,7 @@ msgstr " · {} com um erro: {}"
 #: src/findui.rs:1137
 #: src/findui.rs:1144
 #: src/findui.rs:871
-#: src/panels.rs:583
+#: src/panels.rs:716
 #, rust-format
 msgid "{} Treffer"
 msgid_plural "{} Treffer"
@@ -4192,69 +4193,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro importada – nem tudo foi adotado"
 msgstr[1] "{n} macros importadas – nem tudo foi adotado"
 
-#: src/main.rs:234
+#: src/main.rs:238
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               mostrar onde estão as definições, a sessão, os dados e as traduções"
 
-#: src/main.rs:517
+#: src/main.rs:521
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Abrir"
 
-#: src/main.rs:652
+#: src/main.rs:658
 msgid "Einstellungen teilweise ungültig"
 msgstr "Preferências parcialmente inválidas"
 
-#: src/main.rs:655
+#: src/main.rs:661
 msgid "Einstellungen beschädigt"
 msgstr "Preferências danificadas"
 
-#: src/main.rs:656
+#: src/main.rs:662
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "«Não substituir»: as alterações desta sessão vão para um ficheiro próprio (settings.json.ungespeichert) e não se perdem."
 
-#: src/main.rs:657
+#: src/main.rs:663
 msgid "_Nicht überschreiben"
 msgstr "_Não substituir"
 
-#: src/main.rs:657
+#: src/main.rs:663
 msgid "Einstellungen neu _speichern"
 msgstr "_Guardar as preferências novamente"
 
-#: src/main.rs:1376
+#: src/main.rs:1382
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1754
+#: src/main.rs:1778
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "O Kladde++ já está em execução com esta pasta de definições: esta é uma janela adicional – sessão, lista de recentes e definições ficam inalteradas"
 
-#: src/main.rs:1756
+#: src/main.rs:1780
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Janela adicional do Kladde++: a sessão, a lista de recentes e as definições da janela principal ficam inalteradas"
 
-#: src/main.rs:444
+#: src/main.rs:448
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "A linguagem definida pelo utilizador «{n}» não é importada"
 
-#: src/main.rs:516
+#: src/main.rs:520
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "«-r» encontrou {n} ficheiros correspondentes{note}."
 
-#: src/main.rs:526
+#: src/main.rs:530
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "«-r»: pesquisa encurtada{note}"
 
-#: src/main.rs:530
+#: src/main.rs:534
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "«-r»: nenhum ficheiro correspondente{note}"
 
-#: src/main.rs:670
+#: src/main.rs:676
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "As alterações desta sessão ficam em «{}» – o settings.json não é tocado."
@@ -5889,170 +5890,180 @@ msgstr "O servidor responde com o estado {status}"
 msgid "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++-Theme</description>\n"
 msgstr "<style-scheme id=\"{}\" name=\"{}\" version=\"1.0\">\n  <author>{}</author>\n  <description>{} – Notepad++ theme</description>\n"
 
-#: src/panels.rs:101
-#: src/panels.rs:617
+#: src/panels.rs:124
+#: src/panels.rs:750
 msgid "Ersetzen fehlgeschlagen"
 msgstr "A substituição falhou"
 
-#: src/panels.rs:204
+#: src/panels.rs:227
 msgid "ÜB"
 msgstr "SOB"
 
-#: src/panels.rs:369
+#: src/panels.rs:392
 msgid "\\0 (Nullzeichen) kann nicht gesucht werden"
 msgstr "\\0 (caráter nulo) não pode ser procurado"
 
-#: src/panels.rs:370
+#: src/panels.rs:393
 msgid "\\0 nicht möglich"
 msgstr "\\0 não é possível"
 
-#: src/panels.rs:492
-msgid "Interner Fehler beim Zählen"
-msgstr "Erro interno ao contar"
-
-#: src/panels.rs:538
-msgid "Keine Treffer in der Auswahl"
-msgstr "Sem correspondências na seleção"
-
-#: src/panels.rs:565
+#: src/panels.rs:488
+#: src/panels.rs:697
 msgid "…"
 msgstr "…"
 
-#: src/panels.rs:570
+#: src/panels.rs:587
+msgid "Interner Fehler beim Zählen"
+msgstr "Erro interno ao contar"
+
+#: src/panels.rs:670
+msgid "Keine Treffer in der Auswahl"
+msgstr "Sem correspondências na seleção"
+
+#: src/panels.rs:702
 msgid "Keine Treffer"
 msgstr "Sem correspondências"
 
-#: src/panels.rs:595
-#: src/panels.rs:629
+#: src/panels.rs:728
+#: src/panels.rs:762
 #: src/replaceui.rs:199
 #: src/replaceui.rs:92
 msgid "Ersetzen nicht möglich"
 msgstr "Não é possível substituir"
 
-#: src/panels.rs:686
+#: src/panels.rs:819
 msgid "Keine zuletzt geöffneten Dateien"
 msgstr "Nenhum ficheiro aberto recentemente"
 
-#: src/panels.rs:691
+#: src/panels.rs:824
 msgid "Liste leeren"
 msgstr "Limpar a lista"
 
-#: src/panels.rs:800
+#: src/panels.rs:924
+msgid "Umwandeln fehlgeschlagen"
+msgstr "A conversão falhou"
+
+#: src/panels.rs:977
 msgid "Für „In Auswahl“ zuerst Text markieren"
 msgstr "Para «Na seleção» selecione primeiro algum texto"
 
-#: src/panels.rs:31
+#: src/panels.rs:54
 #, rust-format
 msgid "{n} Treffer in der Auswahl ersetzt"
 msgstr "{n} correspondências substituídas na seleção"
 
-#: src/panels.rs:46
+#: src/panels.rs:69
 #, rust-format
 msgid "Ersetzen in „{}“ …"
 msgstr "A substituir em «{}» …"
 
-#: src/panels.rs:84
+#: src/panels.rs:107
 #, rust-format
 msgid "Ersetzen … {} %"
 msgstr "A substituir … {} %"
 
-#: src/panels.rs:138
+#: src/panels.rs:161
 #, rust-format
 msgid "Die Datei hat {}-Zeilenenden, .editorconfig verlangt {}. Kladde++ ändert vorhandene Dateien nicht von sich aus; „Umwandeln“ stellt alle Zeilenenden um (ein Rückgängig-Schritt)."
 msgstr "O ficheiro tem fins de linha {}, o .editorconfig pede {}. O Kladde++ não altera sozinho ficheiros existentes; «Converter» altera todos os fins de linha (um só passo de anulação)."
 
-#: src/panels.rs:152
+#: src/panels.rs:175
 #, rust-format
 msgid "Zeile {}, Spalte {}"
 msgstr "Linha {}, coluna {}"
 
-#: src/panels.rs:156
+#: src/panels.rs:179
 #, rust-format
 msgid "  ·  Auswahl: {chars} {in_lines}"
 msgstr "  ·  Seleção: {chars} {in_lines}"
 
-#: src/panels.rs:181
+#: src/panels.rs:204
 #, rust-format
 msgid "{lines}  ·  {chars}{words}"
 msgstr "{lines}  ·  {chars}{words}"
 
-#: src/panels.rs:190
+#: src/panels.rs:213
 #, rust-format
 msgid "{enc} (erkannt)"
 msgstr "{enc} (detetado)"
 
-#: src/panels.rs:191
+#: src/panels.rs:214
 #, rust-format
 msgid "Zeichenkodierung – {enc} wurde automatisch erkannt (keine BOM, kein UTF-8)"
 msgstr "Codificação de caracteres – {enc} foi detetada automaticamente (sem BOM, não é UTF-8)"
 
-#: src/panels.rs:199
+#: src/panels.rs:222
 #, rust-format
 msgid "Leerzeichen: {}{}"
 msgstr "Espaços: {}{}"
 
-#: src/panels.rs:201
+#: src/panels.rs:224
 #, rust-format
 msgid "Tabbreite: {}{}"
 msgstr "Largura da tabulação: {}{}"
 
-#: src/panels.rs:524
+#: src/panels.rs:656
 #, rust-format
 msgid "Ungültiger Ausdruck: {m}"
 msgstr "Expressão inválida: {m}"
 
-#: src/panels.rs:544
+#: src/panels.rs:676
 #, rust-format
 msgid "{} von {n} in der Auswahl"
 msgstr "{} de {n} na seleção"
 
-#: src/panels.rs:555
+#: src/panels.rs:687
 #, rust-format
 msgid "Mehr als {} Treffer"
 msgstr "Mais de {} ocorrências"
 
-#: src/panels.rs:581
+#: src/panels.rs:714
 #, rust-format
 msgid "{pos} von {count}"
 msgstr "{pos} de {count}"
 
-#: src/panels.rs:35
+#: src/panels.rs:898
+#, rust-format
+msgid "Zeilenenden in „{}“ werden umgewandelt …"
+msgstr "A converter os fins de linha de «{}» …"
+
+#: src/panels.rs:58
 #, rust-format
 msgid "{total} Treffer ersetzt"
 msgid_plural "{total} Treffer ersetzt"
 msgstr[0] "{total} correspondência substituída"
 msgstr[1] "{total} correspondências substituídas"
 
-#: src/panels.rs:158
-#: src/panels.rs:184
+#: src/panels.rs:181
+#: src/panels.rs:207
 #, rust-format
 msgid "{} Zeichen"
 msgid_plural "{} Zeichen"
 msgstr[0] "{} carácter"
 msgstr[1] "{} caracteres"
 
-#: src/panels.rs:159
+#: src/panels.rs:182
 #, rust-format
 msgid "in {} Zeile"
 msgid_plural "in {} Zeilen"
 msgstr[0] "em {} linha"
 msgstr[1] "em {} linhas"
 
-#: src/panels.rs:180
+#: src/panels.rs:203
 #, rust-format
 msgid "  ·  {n} Wort"
 msgid_plural "  ·  {n} Wörter"
 msgstr[0] "  ·  {n} palavra"
 msgstr[1] "  ·  {n} palavras"
 
-#: src/panels.rs:183
+#: src/panels.rs:206
 #, rust-format
 msgid "{} Zeile"
 msgid_plural "{} Zeilen"
 msgstr[0] "{} linha"
 msgstr[1] "{} linhas"
 
-#: src/panels.rs:545
+#: src/panels.rs:677
 #, rust-format
 msgid "{n} Treffer in der Auswahl"
 msgid_plural "{n} Treffer in der Auswahl"
@@ -7761,7 +7772,7 @@ msgstr "O dicionário pessoal «{}» é uma ligação cujo destino não é segur
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "Um documento e o seu clone estão sempre em vistas diferentes"
 
-#: src/splitview.rs:382
+#: src/splitview.rs:385
 msgid "Die andere Ansicht ist leer"
 msgstr "A outra vista está vazia"
 
@@ -8200,51 +8211,51 @@ msgstr "Laranja"
 msgid "Rosa"
 msgstr "Rosa"
 
-#: src/tabs.rs:677
+#: src/tabs.rs:682
 msgid "Datei nicht erreichbar"
 msgstr "Ficheiro inacessível"
 
-#: src/tabs.rs:679
+#: src/tabs.rs:684
 msgid "Ungespeicherte Änderungen"
 msgstr "Alterações não guardadas"
 
-#: src/tabs.rs:682
+#: src/tabs.rs:687
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Ficheiro eliminado ou movido – o texto está agora apenas no editor"
 
-#: src/tabs.rs:695
+#: src/tabs.rs:700
 msgid "Wird überwacht (tail -f)"
 msgstr "Monitorizado (tail -f)"
 
-#: src/tabs.rs:697
+#: src/tabs.rs:702
 msgid "Schreibgeschützt"
 msgstr "Só de leitura"
 
-#: src/tabs.rs:721
+#: src/tabs.rs:726
 msgid "Noch nicht gespeichert"
 msgstr "Ainda não guardado"
 
-#: src/tabs.rs:710
+#: src/tabs.rs:715
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:711
+#: src/tabs.rs:716
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:717
+#: src/tabs.rs:722
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Editor de texto – {label}"
 
-#: src/tabs.rs:738
+#: src/tabs.rs:743
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:774
+#: src/tabs.rs:779
 #, rust-format
 msgid "Neu {n}"
 msgstr "Novo {n}"
@@ -8391,29 +8402,29 @@ msgstr "«{}» é uma ligação – não escrito, fica como está: {e}"
 msgid "„{}“ ist eine Verknüpfung oder kein Ordner – nicht gefolgt"
 msgstr "«{}» é uma ligação ou não é uma pasta – não seguido"
 
-#: src/textops.rs:192
+#: src/textops.rs:197
 msgid "Sortieren abgebrochen – das Dokument wurde inzwischen geändert"
 msgstr "Ordenação cancelada – o documento foi alterado entretanto"
 
-#: src/textops.rs:197
-#: src/textops.rs:208
+#: src/textops.rs:202
+#: src/textops.rs:213
 #, rust-format
 msgid "Sortieren verworfen – {}"
 msgstr "Ordenação descartada – {}"
 
-#: src/textops.rs:606
+#: src/textops.rs:611
 #, rust-format
 msgid "Das Ergebnis enthält ein Nullzeichen (NUL, an Stelle {}). Es kann nicht in den Text eingefügt werden – der Text bleibt unverändert."
 msgstr "O resultado contém um caráter nulo (NUL, na posição {}). Não pode ser inserido no texto – o texto fica inalterado."
 
-#: src/textops.rs:151
+#: src/textops.rs:156
 #, rust-format
 msgid "Sortieren … {count} Zeile"
 msgid_plural "Sortieren … {count} Zeilen"
 msgstr[0] "A ordenar … {count} linha"
 msgstr[1] "A ordenar … {count} linhas"
 
-#: src/textops.rs:160
+#: src/textops.rs:165
 #, rust-format
 msgid "Sortieren … {count} Zeile ({s} s)"
 msgid_plural "Sortieren … {count} Zeilen ({s} s)"
@@ -9270,7 +9281,7 @@ msgstr "A atualizar o Kladde++ … {} %"
 msgid "Aktualisierung fehlgeschlagen: {}"
 msgstr "A atualização falhou: {}"
 
-#: src/views.rs:230
+#: src/views.rs:231
 #, rust-format
 msgid "Zweite Ansicht – {}"
 msgstr "Segunda vista – {}"

@@ -120,6 +120,11 @@ thread_local! {
     static SYNC_ONLY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
+/// Issue #61: whether an answer must come at once (MCP's run_command).
+pub fn sync_only() -> bool {
+    SYNC_ONLY.with(|s| s.get())
+}
+
 /// Runs `f` with every line command finishing before it returns (MCP's
 /// run_command: its answer reports the document after the command).
 pub fn synchronously<R>(f: impl FnOnce() -> R) -> R {

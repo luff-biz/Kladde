@@ -48,3 +48,13 @@ lto = "thin"
 [profile.checkopt]
 inherits = "release"
 debug-assertions = true
+
+# Issue #61: time limits measured in a real release build – the release profile
+# (no debug assertions) with the developer checks switched on by the feature
+# "release-checks" (normal builds and the packages never have it):
+#   sh tools/cargo.sh build --profile releasechk --features release-checks
+[profile.releasechk]
+inherits = "release"
+
+[features]
+release-checks = []

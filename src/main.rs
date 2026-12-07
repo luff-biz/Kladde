@@ -105,6 +105,7 @@ mod checks40;
 mod checks41;
 mod checks42;
 mod checks43;
+mod checks44;
 mod primary;
 mod updates;
 mod rawbytes;
@@ -598,7 +599,9 @@ fn main() -> glib::ExitCode {
 
 /// Test switches are read only in debug builds; release builds ignore them.
 fn dev_env(name: &str) -> Result<String, std::env::VarError> {
-    if cfg!(debug_assertions) {
+    // (issue #61: also in the release build of the profile "releasechk" with the
+    // feature "release-checks" – never in a normal release build)
+    if cfg!(debug_assertions) || cfg!(feature = "release-checks") {
         std::env::var(name)
     } else {
         Err(std::env::VarError::NotPresent)
@@ -1558,6 +1561,12 @@ fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>
                             e3.apply_settings_to_all();
                         }
                     });
+                });
+            }
+            if dev_env("KLADDE_SCREENSHOT_ROUND44").is_ok() {
+                let ed2 = ed.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+                    checks44::round44_checks(&ed2);
                 });
             }
             if dev_env("KLADDE_SCREENSHOT_ROUND43").is_ok() {

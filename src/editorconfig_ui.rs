@@ -152,6 +152,16 @@ pub fn after_undo(d: &Rc<Document>, snap: Option<std::sync::Arc<String>>) {
     });
 }
 
+/// Issue #61: the look after an undo starts a moment later – until then a line
+/// break decides at once (`settle_eol_now`).
+pub fn mark_pending(d: &Document) {
+    let token = EOL_TOKEN.with(|t| {
+        t.set(t.get() + 1);
+        t.get()
+    });
+    EOL_PENDING.with(|p| p.borrow_mut().insert(d.id, token));
+}
+
 /// Issue #55: a new line break goes into `d` – the line ending after an undo
 /// that is still being looked for is decided now (once, from the whole text).
 pub fn settle_eol_now(d: &Document) {

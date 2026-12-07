@@ -949,50 +949,34 @@ impl Document {
     /// one undo step; bookmarks and marks stay (only the breaks are replaced).
     pub fn convert_line_endings(&self, eol: Eol) -> bool {
         let text = self.text();
-        // (char offset, length) of every line break that is not `eol` yet
-        let mut breaks: Vec<(i32, i32)> = Vec::new();
-        let chars: Vec<char> = text.chars().collect();
-        let mut i = 0usize;
-        while i < chars.len() {
-            let (len, kind) = match chars[i] {
-                '\r' if chars.get(i + 1) == Some(&'\n') => (2, Some(Eol::CrLf)),
-                '\r' => (1, Some(Eol::Cr)),
-                '\n' => (1, Some(Eol::Lf)),
-                // U+2029 (paragraph separator) is a line break for GTK: converted too (round 18)
-                '\u{2029}' => (1, None),
-                _ => {
-                    i += 1;
-                    continue;
-                }
-            };
-            if kind != Some(eol) {
-                breaks.push((i as i32, len));
-            }
-            i += len as usize;
-        }
-        if breaks.is_empty() {
+        // (char offset, length, new text) of every line break that is not `eol`
+        // yet – the smallest change each (crate::docreplace::eol_changes)
+        let changes = crate::docreplace::eol_changes(&text, eol);
+        if changes.is_empty() {
             return false;
         }
-        let nl = eol.as_str();
-        // round 23: the smallest change per line break (LF→CRLF: only "\r" in
-        // front; CRLF→LF: only the "\r" out) – a delete and insert of the whole
-        // break confused GTK's undo for "\r\n" (one undo gave garbled text)
-        self.edit_unchecked(crate::macro_rec::Origin::Command, |buf| {
-            for (at, len) in breaks.iter().rev() {
-                let old: String = chars[*at as usize..(*at + *len) as usize].iter().collect();
-                match (old.as_str(), nl) {
-                    ("\n", "\r\n") => buf.insert(&mut buf.iter_at_offset(*at), "\r"),
-                    ("\r", "\r\n") => buf.insert(&mut buf.iter_at_offset(at + 1), "\n"),
-                    ("\r\n", "\n") => buf.delete(&mut buf.iter_at_offset(*at), &mut buf.iter_at_offset(at + 1)),
-                    ("\r\n", "\r") => buf.delete(&mut buf.iter_at_offset(at + 1), &mut buf.iter_at_offset(at + 2)),
-                    _ => {
-                        let mut s = buf.iter_at_offset(*at);
-                        let mut e = buf.iter_at_offset(at + len);
-                        buf.delete(&mut s, &mut e);
-                        buf.insert(&mut s, nl);
+        // issue #61: many line breaks go in as blocks (their undo and redo are
+        // a few changes, not one per line), quietly
+        let changes = if changes.len() >= crate::docreplace::COALESCE_MIN {
+            let (marks, prot) = crate::docreplace::barriers(self);
+            crate::docreplace::coalesce(&text, &changes, &marks, &prot)
+        } else {
+            changes
+        };
+        drop(text);
+        crate::docreplace::quiet(self, || {
+            self.edit_unchecked(crate::macro_rec::Origin::Command, |buf| {
+                for (s, e, new) in changes.iter().rev() {
+                    let mut a = buf.iter_at_offset(*s);
+                    if s != e {
+                        let mut b = buf.iter_at_offset(*e);
+                        buf.delete(&mut a, &mut b);
+                    }
+                    if !new.is_empty() {
+                        buf.insert(&mut a, new);
                     }
                 }
-            }
+            })
         });
         true
     }
