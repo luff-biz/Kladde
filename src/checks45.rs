@@ -24,16 +24,16 @@ pub fn check(name: &str, ok: bool, detail: impl AsRef<str>) {
     eprintln!("kladde-r45: {name} {} {}", if ok { "PASS" } else { "FAIL" }, detail.as_ref());
 }
 
-fn note(s: impl AsRef<str>) {
+pub(crate) fn note(s: impl AsRef<str>) {
     eprintln!("kladde-r45: ({})", s.as_ref());
 }
 
 thread_local! {
     static DONE: Cell<bool> = const { Cell::new(false) };
-    static ORIG: RefCell<String> = const { RefCell::new(String::new()) };
-    static CONV: RefCell<String> = const { RefCell::new(String::new()) };
-    static REPL: RefCell<String> = const { RefCell::new(String::new()) };
-    static LOG: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    pub(crate) static ORIG: RefCell<String> = const { RefCell::new(String::new()) };
+    pub(crate) static CONV: RefCell<String> = const { RefCell::new(String::new()) };
+    pub(crate) static REPL: RefCell<String> = const { RefCell::new(String::new()) };
+    pub(crate) static LOG: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static FLAG: Cell<i32> = const { Cell::new(-1) };
     /// what the reload attempt answered: -1 nothing yet, 0 refused, 1 done
     static RELOADED: Cell<i32> = const { Cell::new(-1) };
@@ -72,32 +72,32 @@ pub fn round45_checks(ed: &Rc<Editor>) {
 
 // ------------------------------------------------------------------ helpers
 
-fn mb() -> usize {
+pub(crate) fn mb() -> usize {
     std::env::var("KLADDE_R45_MB").ok().and_then(|v| v.parse().ok()).unwrap_or(4)
 }
 
-fn log(s: impl AsRef<str>) {
+pub(crate) fn log(s: impl AsRef<str>) {
     LOG.with(|l| l.borrow_mut().push(s.as_ref().to_string()));
 }
 
-fn take_log() -> String {
+pub(crate) fn take_log() -> String {
     LOG.with(|l| std::mem::take(&mut *l.borrow_mut()).join(" | "))
 }
 
-fn busy() -> bool {
+pub(crate) fn busy() -> bool {
     try_get("big").is_some_and(|d| crate::docreplace::running(&d))
 }
 
-fn disk(d: &Document) -> Option<Vec<u8>> {
+pub(crate) fn disk(d: &Document) -> Option<Vec<u8>> {
     d.file.borrow().as_ref().and_then(|f| f.path()).and_then(|p| std::fs::read(p).ok())
 }
 
-fn text_is_disk(d: &Document) -> bool {
+pub(crate) fn text_is_disk(d: &Document) -> bool {
     disk(d).is_some_and(|b| b == d.text().as_bytes())
 }
 
 /// The texts: the original (LF), converted to CRLF, "Zeile" replaced by "Z".
-fn texts() {
+pub(crate) fn texts() {
     if !ORIG.with(|o| o.borrow().is_empty()) {
         return;
     }
@@ -112,7 +112,7 @@ fn texts() {
     ORIG.with(|o| *o.borrow_mut() = v);
 }
 
-fn what(d: &Document) -> String {
+pub(crate) fn what(d: &Document) -> String {
     let t = d.text();
     let w = if ORIG.with(|o| t == *o.borrow()) {
         "ORIG".to_string()
@@ -128,30 +128,30 @@ fn what(d: &Document) -> String {
     format!("{w}; eol {:?}; modified {}; text==disk {}", d.eol.get(), d.buffer.is_modified(), text_is_disk(d))
 }
 
-fn is(d: &Document, which: &RefCell<String>) -> bool {
+pub(crate) fn is(d: &Document, which: &RefCell<String>) -> bool {
     d.text() == *which.borrow()
 }
 
-fn enabled(ed: &Editor, name: &str) -> Option<bool> {
+pub(crate) fn enabled(ed: &Editor, name: &str) -> Option<bool> {
     ed.actions.lookup_action(name).map(|a| a.is_enabled())
 }
 
-fn later(ms: u64, f: impl FnOnce() + 'static) {
+pub(crate) fn later(ms: u64, f: impl FnOnce() + 'static) {
     glib::timeout_add_local_once(Duration::from_millis(ms), f);
 }
 
-fn save_wait(ed: &Rc<Editor>, d: &Rc<Document>) -> W {
+pub(crate) fn save_wait(ed: &Rc<Editor>, d: &Rc<Document>) -> W {
     FLAG.with(|f| f.set(-1));
     ed.save_doc(d, |ok| FLAG.with(|f| f.set(ok as i32)));
     W::Until(Box::new(|| FLAG.with(|f| f.get()) >= 0), 120_000)
 }
 
-fn dialog_heading(ed: &Editor) -> Option<String> {
+pub(crate) fn dialog_heading(ed: &Editor) -> Option<String> {
     ed.window.visible_dialog().map(|x| x.downcast_ref::<adw::AlertDialog>().and_then(|a| a.heading()).map(|h| h.to_string()).unwrap_or_else(|| x.title().to_string()))
 }
 
 /// As the person would: answers an open question with `id`.
-fn answer(ed: &Editor, id: &str) -> String {
+pub(crate) fn answer(ed: &Editor, id: &str) -> String {
     match ed.window.visible_dialog() {
         Some(dl) => {
             let h = dialog_heading(ed);
@@ -166,7 +166,7 @@ fn answer(ed: &Editor, id: &str) -> String {
 }
 
 /// A fresh "big": the original text in a file of its own, opened.
-fn open_fresh(s: &mut VecDeque<S>, file: String) {
+pub(crate) fn open_fresh(s: &mut VecDeque<S>, file: String) {
     s.push_back(Box::new(move |ed| {
         close_dialogs(ed);
         if let Some(d) = try_get("big") {
@@ -354,7 +354,7 @@ fn reload62() -> VecDeque<S> {
 
 // ------------------------------------------------------------------ #63
 
-fn user_type(d: &Document, text: &str) {
+pub(crate) fn user_type(d: &Document, text: &str) {
     let b = &d.buffer;
     b.place_cursor(&b.end_iter());
     b.begin_user_action();
@@ -362,13 +362,13 @@ fn user_type(d: &Document, text: &str) {
     b.end_user_action();
 }
 
-fn small(name: &str, text: &str) -> std::path::PathBuf {
+pub(crate) fn small(name: &str, text: &str) -> std::path::PathBuf {
     let p = crate::checks18::dir().join(name);
     std::fs::write(&p, text).unwrap();
     p
 }
 
-fn open_key(s: &mut VecDeque<S>, key: &'static str, p: std::path::PathBuf) {
+pub(crate) fn open_key(s: &mut VecDeque<S>, key: &'static str, p: std::path::PathBuf) {
     s.push_back(Box::new(move |ed| {
         close_dialogs(ed);
         ed.open_file(gio::File::for_path(&p), move |r| match r {
@@ -384,7 +384,7 @@ fn open_key(s: &mut VecDeque<S>, key: &'static str, p: std::path::PathBuf) {
     }));
 }
 
-fn sp(d: &Document) -> String {
+pub(crate) fn sp(d: &Document) -> String {
     format!(
         "modified {}, unsaved {}, encoding {:?}, BOM {}, eol {:?}, text==disk {}",
         d.buffer.is_modified(),
@@ -396,18 +396,18 @@ fn sp(d: &Document) -> String {
     )
 }
 
-fn set_encoding(ed: &Editor, id: &str) {
+pub(crate) fn set_encoding(ed: &Editor, id: &str) {
     ed.actions.change_action_state("encoding", &id.to_variant());
 }
 
 /// Typed and taken back: the text is the saved one again.
-fn type_undo(ed: &Editor, d: &Document) {
+pub(crate) fn type_undo(ed: &Editor, d: &Document) {
     user_type(d, "F");
     run(ed, "undo");
 }
 
 /// Closing asks (and the tab stays) exactly when `asks`.
-fn close_asks(ed: &Rc<Editor>, d: &Rc<Document>) -> (bool, bool) {
+pub(crate) fn close_asks(ed: &Rc<Editor>, d: &Rc<Document>) -> (bool, bool) {
     ed.select_doc(d);
     ed.close_current_page();
     let dlg = ed.window.visible_dialog().is_some();

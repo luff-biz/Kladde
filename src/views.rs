@@ -32,6 +32,15 @@ pub const MUTATING: &[&str] = &[
     "insert-date-long", "insert-date-custom", "bookmark-cut", "bookmark-delete", "bookmark-paste",
     "bookmark-delete-unmarked", "json-format", "json-minify", "xml-format", "xml-minify", "base64-encode",
     "base64-decode", "base64url-encode", "base64url-decode", "url-encode", "url-decode", "hex-encode", "hex-decode",
+    // issue #65: they change the text too
+    "indent", "unindent", "spaces-to-tabs-all", "macro-trim-save",
+];
+
+/// Issue #65: greyed while a job or a big undo holds the current document (they
+/// read it as it is then, save it, or change its views) – not for read-only ones.
+pub const HELD: &[&str] = &[
+    "clone-view", "reopen-encoding", "save-copy-as", "replace-all-docs", "hex-view", "move-to-other-view",
+    "undo-last-multi", "multi-all",
 ];
 
 impl Editor {
@@ -67,8 +76,9 @@ impl Editor {
         // issue #64: no new view while a job or a big undo holds the document (a
         // view made then is drawn on every turn of the undo)
         let held = d.as_ref().is_some_and(|d| d.replacing.get());
-        set_enabled(self, "clone-view", !held);
-        set_enabled(self, "tab-clone-view", !held);
+        for a in HELD {
+            set_enabled(self, a, !held);
+        }
         set_enabled(self, "reopen-closed", !self.closed_tabs.borrow().is_empty());
         // read-only documents: every command that changes the text is dimmed
         for a in MUTATING {

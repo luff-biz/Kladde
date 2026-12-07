@@ -250,6 +250,13 @@ impl Editor {
             if let Some(a) = ed.actions.lookup_action("tab-reload").and_downcast::<gtk::gio::SimpleAction>() {
                 a.set_enabled(!loading);
             }
+            // issue #65: that tab's views stay as they are while a job holds it
+            let held = page.and_then(|p| ed.doc_for_page(p)).is_some_and(|d| d.replacing.get());
+            for name in ["tab-clone-view", "tab-move-to-other-view"] {
+                if let Some(a) = ed.actions.lookup_action(name).and_downcast::<gtk::gio::SimpleAction>() {
+                    a.set_enabled(!held);
+                }
+            }
         });
     }
 

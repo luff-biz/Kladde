@@ -627,6 +627,12 @@ impl Document {
         self.fold.hidden.borrow_mut().take();
     }
 
+    /// True when some line is folded or hidden (issue #65: a long list of
+    /// places need not be looked at one by one otherwise).
+    pub fn has_hidden_lines(&self) -> bool {
+        !self.hidden().intervals.is_empty()
+    }
+
     /// True when `line` is inside a folded (hidden) range.
     pub fn is_line_hidden(&self, line: i32) -> bool {
         let h = self.hidden();
