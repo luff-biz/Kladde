@@ -6,6 +6,31 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde Y – the findings of the audit before 0.3.1, the GitHub issues #55–#60, one
+commit per issue; each has a test that fails on origin/main of 7 December 2026 (efbd527):
+the audit's module, adapted, as ROUND43 (`tools/run-r43.sh`, parts eol, redoempty, modsmall,
+modflag, modflag2, undo, find, gutter, persist).
+
+- #55 The line ending follows an undo or redo in big documents also when typing at once: it
+  is looked for right away in a worker thread, and a line break typed before the answer
+  decides it at once (since #53 it was looked for 300 ms later and dropped after typing).
+- #60 „Geändert“ follows the save point in both directions: GTK forgets it at the first
+  change after saving, so an undo past it showed the document unchanged (also in 0.3.0;
+  closing asked nothing). Kladde++ now compares the text with a checksum of the saved one
+  after every undo and redo.
+- #56 A cancelled „Alle ersetzen“ leaves no step behind: no redo step that changes nothing,
+  no Ctrl+Z without effect at the bottom of the history, the right „geändert“ state.
+- #57 A bookmark on the line of another symbol of the shared column (hidden block,
+  comparison) shows as a small badge on it – the column stays 16 px wide.
+- #58 The search bar of a big document sees the whole text again: `\A` and look-behinds
+  work from any cursor position.
+- #59 … and searches in a worker thread in every direction: longest pause 13–15 ms at 50 MB
+  backward, at the wrap and when nothing is found (optimised build; before up to 270 ms);
+  58 ms the first time (the copy of the text).
+- Limits: undoing „Zeilenende umwandeln“ in a big file is very slow (3 MB: 64 s in the
+  optimised build, the same on origin/main and in 0.3.0 by the audit) – not changed in
+  this round; the badge was checked by its logic and in the picture, not pixel by pixel.
+
 Korrekturrunde X – the GitHub issues #52 and #53, one commit per issue; the bug #53 has tests
 that fail on origin/main of 6 December 2026 (7adc663): ROUND42 parts cancel53 and redo53.
 
