@@ -1027,7 +1027,8 @@ macro, never played and never reachable through MCP.
   `codewhale <msg>`; Gemini CLI, Aider, Goose, Crush without arguments (their help was not
   read: no guessed options), the message into the clipboard. The message is one line and
   starts with „Kladde++:“ (never read as an option or a subcommand); it names the file
-  relative to the project folder (Git root – `.git` folder or file – else the file's folder).
+  relative to the project folder (Git root – `.git` folder or file – else the file's folder;
+  issue #80: never $HOME itself, a dotfiles repository there gives the file's folder).
   A unit test checks that no call contains an option that skips confirmations.
 - **MCP:** when the server is on, `--mcp-config {"mcpServers":{"kladde":{"command":…,"args":
   ["--mcp"]}}}` for Claude Code and Qwen Code (this session only); the others get the

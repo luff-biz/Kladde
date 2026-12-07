@@ -314,7 +314,8 @@ Mit einem Eintrag übergibt er sofort, mit mehreren zeigt er ein Menü.
   Rückfragen des Agenten überspringt.
 - **Wo:** im Standard-Terminal (`xdg-terminal-exec`, Ptyxis, GNOME Console, GNOME Terminal,
   Konsole, xterm – das erste vorhandene), im Projektordner der Datei (ihre Git-Wurzel, sonst
-  ihr Ordner). Die erste Nachricht nennt die Datei relativ zu diesem Ordner. Das Terminal
+  ihr Ordner – nie der Persönliche Ordner selbst, auch nicht mit einem Dotfiles-Repository
+  darin). Die erste Nachricht nennt die Datei relativ zu diesem Ordner. Das Terminal
   bleibt sichtbar; scheitert der Agent, bleibt es bis zur Eingabetaste offen. Ein Terminal,
   das nicht startet (z. B. `xdg-terminal-exec` ohne eingestelltes Terminal), wird durch das
   nächste ersetzt; scheitern alle, nennt eine Meldung sie.

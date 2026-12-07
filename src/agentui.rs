@@ -306,10 +306,11 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
         // only the sandbox knows (/run/user/UID/doc/<id>/…) – the agent on the
         // host needs where it really is
         let flatpak = crate::runner::in_flatpak();
+        let home = glib::home_dir();
         let f2 = file.clone();
         let found = crate::fileio::blocking(Duration::from_secs(5), move || {
             let host = if flatpak { crate::path_policy::portal_host_file(&f2).unwrap_or(f2) } else { f2 };
-            let dir = agents::project_dir(&host);
+            let dir = agents::project_dir(&host, &home);
             (host, dir)
         })
         .await;

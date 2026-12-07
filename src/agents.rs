@@ -213,13 +213,18 @@ pub fn login_shell_path(shell: &Path, limit: Duration) -> Option<String> {
 // ---------------------------------------------------------------- the call
 
 /// The project folder of a file: the nearest folder above it with `.git`, else
-/// the file's own folder.
-pub fn project_dir(file: &Path) -> PathBuf {
+/// the file's own folder. Issue #80: never the home folder itself – with a
+/// dotfiles repository in $HOME every file outside another repository would get
+/// the whole home as its project (the agent would start in it and may scan it);
+/// the file's own folder then.
+pub fn project_dir(file: &Path, home: &Path) -> PathBuf {
     let start = file.parent().unwrap_or(Path::new("/"));
+    let home_real = std::fs::canonicalize(home).ok();
     let mut d = Some(start);
     while let Some(x) = d {
         if x.join(".git").exists() {
-            return x.to_path_buf();
+            let is_home = x == home || home_real.as_deref().is_some_and(|h| std::fs::canonicalize(x).ok().as_deref() == Some(h));
+            return if is_home { start.to_path_buf() } else { x.to_path_buf() };
         }
         d = x.parent();
     }
@@ -548,12 +553,21 @@ mod tests {
         std::fs::create_dir_all(d.join("repo/.git")).unwrap();
         std::fs::create_dir_all(d.join("repo/src/deep")).unwrap();
         std::fs::create_dir_all(d.join("plain")).unwrap();
-        assert_eq!(project_dir(&d.join("repo/src/deep/a.rs")), d.join("repo"));
+        assert_eq!(project_dir(&d.join("repo/src/deep/a.rs"), Path::new("/nonexistent-home")), d.join("repo"));
         assert_eq!(relative(&d.join("repo/src/deep/a.rs"), &d.join("repo")), "src/deep/a.rs");
         // a worktree or submodule: .git is a file
         std::fs::create_dir_all(d.join("wt/x")).unwrap();
         std::fs::write(d.join("wt/.git"), "gitdir: ../repo/.git").unwrap();
-        assert_eq!(project_dir(&d.join("wt/x/b.txt")), d.join("wt"));
+        assert_eq!(project_dir(&d.join("wt/x/b.txt"), Path::new("/nonexistent-home")), d.join("wt"));
+        // issue #80: a repository in the home folder itself is no project
+        let home = d.join("home");
+        std::fs::create_dir_all(home.join(".git")).unwrap();
+        std::fs::create_dir_all(home.join("Dokumente/notizen")).unwrap();
+        std::fs::create_dir_all(home.join("code/app/.git")).unwrap();
+        std::fs::create_dir_all(home.join("code/app/src")).unwrap();
+        assert_eq!(project_dir(&home.join("Dokumente/notizen/a.txt"), &home), home.join("Dokumente/notizen"));
+        assert_eq!(project_dir(&home.join("x.txt"), &home), home.clone());
+        assert_eq!(project_dir(&home.join("code/app/src/main.rs"), &home), home.join("code/app"));
         let _ = std::fs::remove_dir_all(&d);
     }
 

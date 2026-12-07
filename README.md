@@ -272,7 +272,8 @@ one entry it hands over at once, with several it shows a menu.
   is then in the clipboard. Never an option that skips the agent's own confirmations.
 - **Where:** in the default terminal (`xdg-terminal-exec`, Ptyxis, GNOME Console, GNOME
   Terminal, Konsole, xterm – the first one found), in the project folder of the file (its Git
-  root, otherwise its folder). The first message names the file relative to that folder.
+  root, otherwise its folder – never the home folder itself, also with a dotfiles repository
+  there). The first message names the file relative to that folder.
   The terminal stays visible; when the agent fails, it stays open until Enter. A terminal
   that can't start (e.g. `xdg-terminal-exec` without a configured terminal) is followed by
   the next one; when all fail, a message names them.

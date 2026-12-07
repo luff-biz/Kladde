@@ -39,6 +39,7 @@ pub fn round49_checks(ed: &Rc<Editor>) {
         "flatpak75" => flatpak75(),
         "flatpak76" => flatpak76(),
         "terminal78" => terminal78(),
+        "home80" => home80(),
         _ => VecDeque::new(),
     };
     go(
@@ -364,6 +365,38 @@ fn terminal78() -> VecDeque<S> {
             heading == "Terminal konnte nicht starten" && body.contains("xdg-terminal-exec (1)") && body.contains("ptyxis (4)"),
             format!("dialog {heading:?} / {body:?}; {}", state()),
         );
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #80
+
+/// Issue #80: with a repository in the home folder itself (dotfiles), a file in
+/// ~/Dokumente/notizen gets its own folder as project, not the whole home. (The
+/// home folder is the isolated run's own.)
+fn home80() -> VecDeque<S> {
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| {
+        let home = glib::home_dir();
+        std::fs::create_dir_all(home.join(".git")).unwrap();
+        fake_agent(&sub("agents80"), "claude");
+        fake_terminal(&sub("fakes80"), "ptyxis", 2);
+        std::env::set_var("KLADDE_TEST_AGENT_DIRS", sub("agents80"));
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("fakes80"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("fakes80"), tools(), sub("agents80")]));
+        W::Ms(100)
+    }));
+    open_doc(&mut s, "h", glib::home_dir().join("Dokumente").join("notizen").join("a.txt"));
+    s.push_back(Box::new(|ed| {
+        clean();
+        hand(ed, "claude");
+        W::Until(Box::new(|| log_text().contains("\nend")), 5_000)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let want = glib::home_dir().join("Dokumente").join("notizen");
+        let l = log_text();
+        check("home80-home-repository-is-no-project", l.contains(&format!("pwd {}\n", want.display())) && l.contains("„a.txt“"), format!("want pwd {}; {}", want.display(), state()));
         W::Ms(100)
     }));
     s
