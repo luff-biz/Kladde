@@ -267,6 +267,13 @@ echo "ROUND43 done"
 # KLADDE_R44_MB=50 KLADDE_R44_MAXPAUSE=100 with the profile releasechk, CONTRIBUTING.md)
 RUN_R44_TIMEOUT=900 timeout --foreground -k5 1000 sh tools/run-r44.sh eol61 > /dev/null 2>&1
 echo "ROUND44 done"
+# round 45 (Korrekturrunde AA, GitHub issues #62–#64, the second audit before 0.3.1): no
+# reload while a job or a big undo runs, the save point with encoding/BOM/line ending, the
+# actions greyed during a big undo (4 MB; the issues' 20 MB: KLADDE_R45_MB=20 with releasechk)
+for part in reload62 savepoint63 busy64; do
+    RUN_R45_TIMEOUT=1500 timeout --foreground -k5 1600 sh tools/run-r45.sh $part > /dev/null 2>&1
+done
+echo "ROUND45 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
