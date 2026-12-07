@@ -286,6 +286,10 @@ for part in menu71 start71 unsaved71 flatpak71; do
     RUN_R47_TIMEOUT=600 timeout --foreground -k5 700 sh tools/run-r47.sh $part > /dev/null 2>&1
 done
 echo "ROUND47 done"
+# round 48 (Korrekturrunde AE, GitHub issue #72): tests never reach a real terminal – a
+# sentinel terminal outside the folder of fakes is never started
+RUN_R48_TIMEOUT=300 timeout --foreground -k5 400 sh tools/run-r48.sh guard72 > /dev/null 2>&1
+echo "ROUND48 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
