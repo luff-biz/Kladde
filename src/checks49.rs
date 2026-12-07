@@ -40,6 +40,7 @@ pub fn round49_checks(ed: &Rc<Editor>) {
         "flatpak76" => flatpak76(),
         "terminal78" => terminal78(),
         "home80" => home80(),
+        "bytes81" => bytes81(),
         _ => VecDeque::new(),
     };
     go(
@@ -397,6 +398,53 @@ fn home80() -> VecDeque<S> {
         let want = glib::home_dir().join("Dokumente").join("notizen");
         let l = log_text();
         check("home80-home-repository-is-no-project", l.contains(&format!("pwd {}\n", want.display())) && l.contains("„a.txt“"), format!("want pwd {}; {}", want.display(), state()));
+        W::Ms(100)
+    }));
+    s
+}
+
+// ------------------------------------------------------------------ #81
+
+/// Issue #81: a folder whose name is no UTF-8 is passed exactly (the agent runs in
+/// it); a file whose name is no UTF-8 can't be named in the first message – the
+/// hand-over refuses it and says why, nothing starts.
+fn bytes81() -> VecDeque<S> {
+    use std::os::unix::ffi::OsStrExt;
+    let mut s: VecDeque<S> = VecDeque::new();
+    s.push_back(Box::new(|_ed| {
+        fake_agent(&sub("agents81"), "claude");
+        fake_terminal(&sub("fakes81"), "ptyxis", 2);
+        std::env::set_var("KLADDE_TEST_AGENT_DIRS", sub("agents81"));
+        std::env::set_var("KLADDE_TEST_TERMINAL_DIR", sub("fakes81"));
+        std::env::set_var("KLADDE_TEST_AGENT_PATH", path_of(&[sub("fakes81"), tools(), sub("agents81")]));
+        W::Ms(100)
+    }));
+    let odd_dir = sub(std::str::from_utf8(b"x").unwrap()).join(std::ffi::OsStr::from_bytes(b"proj-\xff-dir"));
+    let odd_dir2 = odd_dir.clone();
+    open_doc(&mut s, "u", odd_dir.join("a.txt"));
+    s.push_back(Box::new(|ed| {
+        clean();
+        hand(ed, "claude");
+        W::Until(Box::new(|| log_text().contains("\nend") || std::fs::read(log()).is_ok_and(|b| b.windows(4).any(|w| w == b"\nend"))), 5_000)
+    }));
+    s.push_back(Box::new(move |_ed| {
+        let bytes = std::fs::read(log()).unwrap_or_default();
+        let mut want = b"pwd ".to_vec();
+        want.extend_from_slice(odd_dir2.as_os_str().as_bytes());
+        want.push(b'\n');
+        let ok = bytes.windows(want.len()).any(|w| w == want.as_slice()) && bytes.windows(13).any(|w| w == b"agent claude\n");
+        check("bytes81-folder-not-utf8-passed-exactly", ok, format!("log {:?}", String::from_utf8_lossy(&bytes)));
+        W::Ms(100)
+    }));
+    open_doc(&mut s, "v", sub("plain81").join(std::ffi::OsStr::from_bytes(b"b\xfe.txt")));
+    s.push_back(Box::new(|ed| {
+        clean();
+        hand(ed, "claude");
+        W::Ms(2500)
+    }));
+    s.push_back(Box::new(|_ed| {
+        let bytes = std::fs::read(log()).unwrap_or_default();
+        check("bytes81-file-name-not-utf8-refused", bytes.is_empty(), format!("log {:?}", String::from_utf8_lossy(&bytes)));
         W::Ms(100)
     }));
     s

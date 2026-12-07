@@ -579,26 +579,26 @@ msgstr[3] "استُوردت {n} إدخالات لـ “{lang}”"
 msgstr[4] "استُورد {n} إدخالًا لـ “{lang}”"
 msgstr[5] "استُورد {n} إدخال لـ “{lang}”"
 
-#: src/agents.rs:266
+#: src/agents.rs:273
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "إنه مفتوح في Kladde++: عبر خادم MCP «kladde» يمكنك تحرير المستند المفتوح مباشرة – كل تغيير يظهر هناك ويمكن التراجع عنه خطوة بخطوة."
 
-#: src/agents.rs:268
+#: src/agents.rs:275
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "إنه مفتوح في Kladde++: عبر خادم MCP «kladde» يمكنك قراءة المستند المفتوح."
 
-#: src/agents.rs:261
+#: src/agents.rs:268
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "اقرأ الملف «{}» ثم انتظر تعليماتي."
 
-#: src/agents.rs:271
+#: src/agents.rs:278
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "إنه مفتوح في Kladde++؛ يوفر Kladde++ لذلك خادم MCP (أمر stdio: {}). لم يُعدّ في هذه الجلسة – لا تُعدّه بشكل دائم دون موافقتي."
 
 #: src/agentui.rs:157
-#: src/agentui.rs:484
+#: src/agentui.rs:501
 msgid "Eigener Agent-Befehl"
 msgstr "أمر وكيل خاص"
 
@@ -607,7 +607,7 @@ msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Progra
 msgstr "نسخ الأمر لوكيل (في Flatpak لا يستطيع Kladde++ تشغيل برامج خارج البيئة المعزولة)"
 
 #: src/agentui.rs:214
-#: src/agentui.rs:482
+#: src/agentui.rs:499
 msgid "An Agent übergeben"
 msgstr "تسليم إلى وكيل"
 
@@ -632,69 +632,69 @@ msgstr "لا تسأل مجددًا، احفظ دائمًا"
 msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
 msgstr "لا يمكن تسليم سوى الملفات التي لها مسار على هذا الحاسوب (بما فيها محركات الشبكة المركّبة)"
 
-#: src/agentui.rs:369
+#: src/agentui.rs:386
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "انتهى الوكيل – مفتاح الإدخال يغلق النافذة."
 
-#: src/agentui.rs:415
+#: src/agentui.rs:432
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "لم يُعثر على طرفية"
 
-#: src/agentui.rs:416
+#: src/agentui.rs:433
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "تم البحث عن: xdg-terminal-exec وPtyxis وGNOME Console (kgx) وGNOME Terminal وKonsole وxterm."
 
-#: src/agentui.rs:421
+#: src/agentui.rs:438
 #: src/runui.rs:893
 msgid "Terminal konnte nicht starten"
 msgstr "تعذر بدء الطرفية"
 
-#: src/agentui.rs:428
+#: src/agentui.rs:445
 msgid "Agent nicht gestartet"
 msgstr "لم يبدأ الوكيل"
 
-#: src/agentui.rs:438
-#: src/agentui.rs:451
+#: src/agentui.rs:455
+#: src/agentui.rs:468
 #: src/runui.rs:944
 msgid "Befehl kopiert"
 msgstr "نُسخ الأمر"
 
-#: src/agentui.rs:446
+#: src/agentui.rs:463
 #: src/runui.rs:854
 #: src/tools_ui.rs:186
 msgid "_Schließen"
 msgstr "إغلاق(_C)"
 
-#: src/agentui.rs:447
+#: src/agentui.rs:464
 msgid "_Nachricht kopieren"
 msgstr "نسخ الرسالة(_M)"
 
-#: src/agentui.rs:456
+#: src/agentui.rs:473
 msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "تم نسخ الرسالة الأولى – الصقها في الوكيل"
 
-#: src/agentui.rs:471
+#: src/agentui.rs:488
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "الزر المجاور للبحث يسلّم الملف الحالي إلى وكيل برمجة على هذا الحاسوب: في طرفية، في مجلد مشروع الملف (جذر Git، وإلا مجلده)، مع رسالة أولى قصيرة. إذا كان خادم MCP الخاص بـ Kladde++ مفعّلًا، يستطيع الوكيل تحرير المستند المفتوح مباشرة – يحصل عليه Claude Code وQwen Code لهذه الجلسة، وللبقية تذكر الرسالة الأولى الأمر."
 
-#: src/agentui.rs:474
+#: src/agentui.rs:491
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "في Flatpak لا يستطيع Kladde++ رؤية البرامج خارج البيئة المعزولة ولا تشغيلها: عندها ينسخ الزر سطر الأوامر الجاهز إلى الحافظة. حزمة RPM (COPR) وحزمة Arch وAppImage تشغّل الوكيل مباشرة."
 
-#: src/agentui.rs:477
+#: src/agentui.rs:494
 msgid "Gefunden: keiner."
 msgstr "تم العثور على: لا شيء."
 
-#: src/agentui.rs:483
+#: src/agentui.rs:500
 msgid "Name des eigenen Agenten"
 msgstr "اسم وكيلك الخاص"
 
-#: src/agentui.rs:486
+#: src/agentui.rs:503
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "عناصر نائبة كما في «تشغيل»: $(FULL_CURRENT_PATH) و$(CURRENT_DIRECTORY) و$(PROJECT_DIRECTORY) و$(FILE_NAME) و$(NAME_PART) و$(CURRENT_LINE) … – كل منها يصبح وسيطًا واحدًا، ولا يصبح أبدًا شيفرة صدفة."
 
-#: src/agentui.rs:488
+#: src/agentui.rs:505
 msgid "Vor der Übergabe immer speichern"
 msgstr "احفظ دائمًا قبل التسليم"
 
@@ -713,32 +713,37 @@ msgstr "تسليم إلى وكيل: {}"
 msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
 msgstr "يقرأ الوكيل «{}» من القرص – لن يرى التغييرات غير المحفوظة."
 
-#: src/agentui.rs:348
+#: src/agentui.rs:329
+#, rust-format
+msgid "„{}“ lässt sich nicht als Text an den Agenten übergeben: der Name ist kein gültiges UTF-8."
+msgstr "لا يمكن تسليم «{}» إلى الوكيل كنص: الاسم ليس UTF-8 صالحًا."
+
+#: src/agentui.rs:365
 #, rust-format
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "تم نسخ الأمر لـ {} – الصقه في طرفية. في Flatpak لا يستطيع Kladde++ تشغيل برامج خارج البيئة المعزولة؛ حزمة RPM (COPR) وحزمة Arch وAppImage تشغّل الوكيل مباشرة."
 
-#: src/agentui.rs:395
+#: src/agentui.rs:412
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "يبدأ {} في طرفية – الرسالة الأولى في الحافظة"
 
-#: src/agentui.rs:397
+#: src/agentui.rs:414
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "يبدأ {} في طرفية"
 
-#: src/agentui.rs:421
+#: src/agentui.rs:438
 #, rust-format
 msgid "Jedes gefundene Terminal ist gescheitert (Status): {}"
 msgstr "فشلت كل طرفية تم العثور عليها (الحالة): {}"
 
-#: src/agentui.rs:439
+#: src/agentui.rs:456
 #, rust-format
 msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
 msgstr "الصق أمر {} في طرفية وشغّله، ثم انسخ هنا الرسالة الأولى والصقها في الوكيل. (في Flatpak لا يستطيع Kladde++ تشغيل برامج خارج البيئة المعزولة؛ حزمة RPM (COPR) وحزمة Arch وAppImage تشغّل الوكيل مباشرة.)\n\n{}"
 
-#: src/agentui.rs:480
+#: src/agentui.rs:497
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "تم العثور على: {}"

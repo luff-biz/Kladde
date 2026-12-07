@@ -549,26 +549,26 @@ msgid "{n} Eintrag für „{lang}“ importiert"
 msgid_plural "{n} Einträge für „{lang}“ importiert"
 msgstr[0] "「{lang}」用に {n} 件をインポートしました"
 
-#: src/agents.rs:266
+#: src/agents.rs:273
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument direkt bearbeiten – jede Änderung ist dort sichtbar und Schritt für Schritt rückgängig zu machen."
 msgstr "Kladde++ で開いています。MCP サーバー「kladde」を通じて、開いている文書を直接編集できます。変更はすべてそこに表示され、1 ステップずつ元に戻せます。"
 
-#: src/agents.rs:268
+#: src/agents.rs:275
 msgid "Sie ist in Kladde++ geöffnet: Über den MCP-Server „kladde“ kannst du das offene Dokument lesen."
 msgstr "Kladde++ で開いています。MCP サーバー「kladde」を通じて、開いている文書を読めます。"
 
-#: src/agents.rs:261
+#: src/agents.rs:268
 #, rust-format
 msgid "Lies die Datei „{}“ und warte dann auf meine Anweisungen."
 msgstr "ファイル「{}」を読み、その後は私の指示を待ってください。"
 
-#: src/agents.rs:271
+#: src/agents.rs:278
 #, rust-format
 msgid "Sie ist in Kladde++ geöffnet; Kladde++ bietet dafür einen MCP-Server an (stdio-Befehl: {}). Er ist in dieser Sitzung nicht eingerichtet – richte ihn nicht ohne meine Zustimmung dauerhaft ein."
 msgstr "Kladde++ で開いています。Kladde++ はそのための MCP サーバーを提供しています（stdio コマンド: {}）。このセッションでは設定されていません。私の同意なしに恒久的に設定しないでください。"
 
 #: src/agentui.rs:157
-#: src/agentui.rs:484
+#: src/agentui.rs:501
 msgid "Eigener Agent-Befehl"
 msgstr "独自のエージェントコマンド"
 
@@ -577,7 +577,7 @@ msgid "Befehl für einen Agenten kopieren (im Flatpak kann Kladde++ keine Progra
 msgstr "エージェント用のコマンドをコピー（Flatpak では Kladde++ はサンドボックス外のプログラムを起動できません）"
 
 #: src/agentui.rs:214
-#: src/agentui.rs:482
+#: src/agentui.rs:499
 msgid "An Agent übergeben"
 msgstr "エージェントに渡す"
 
@@ -602,69 +602,69 @@ msgstr "今後は確認せず常に保存"
 msgid "Nur Dateien mit einem Pfad auf diesem Rechner (auch eingehängte Netzlaufwerke) lassen sich übergeben"
 msgstr "このコンピューター上のパスを持つファイル（マウントしたネットワークドライブも）だけを渡せます"
 
-#: src/agentui.rs:369
+#: src/agentui.rs:386
 msgid "Der Agent wurde beendet – Eingabetaste schließt das Fenster."
 msgstr "エージェントが終了しました – Enter でウィンドウを閉じます。"
 
-#: src/agentui.rs:415
+#: src/agentui.rs:432
 #: src/runui.rs:889
 msgid "Kein Terminal gefunden"
 msgstr "端末が見つかりません"
 
-#: src/agentui.rs:416
+#: src/agentui.rs:433
 msgid "Gesucht: xdg-terminal-exec, Ptyxis, GNOME Console (kgx), GNOME Terminal, Konsole, xterm."
 msgstr "検索したもの: xdg-terminal-exec、Ptyxis、GNOME Console (kgx)、GNOME Terminal、Konsole、xterm。"
 
-#: src/agentui.rs:421
+#: src/agentui.rs:438
 #: src/runui.rs:893
 msgid "Terminal konnte nicht starten"
 msgstr "端末を起動できませんでした"
 
-#: src/agentui.rs:428
+#: src/agentui.rs:445
 msgid "Agent nicht gestartet"
 msgstr "エージェントは起動されませんでした"
 
-#: src/agentui.rs:438
-#: src/agentui.rs:451
+#: src/agentui.rs:455
+#: src/agentui.rs:468
 #: src/runui.rs:944
 msgid "Befehl kopiert"
 msgstr "コマンドをコピーしました"
 
-#: src/agentui.rs:446
+#: src/agentui.rs:463
 #: src/runui.rs:854
 #: src/tools_ui.rs:186
 msgid "_Schließen"
 msgstr "閉じる(_C)"
 
-#: src/agentui.rs:447
+#: src/agentui.rs:464
 msgid "_Nachricht kopieren"
 msgstr "メッセージをコピー(_M)"
 
-#: src/agentui.rs:456
+#: src/agentui.rs:473
 msgid "Erste Nachricht kopiert – im Agenten einfügen"
 msgstr "最初のメッセージをコピーしました – エージェントに貼り付けてください"
 
-#: src/agentui.rs:471
+#: src/agentui.rs:488
 msgid "Der Knopf neben der Suche übergibt die aktuelle Datei an einen Coding-Agenten auf diesem Rechner: im Terminal, im Projektordner der Datei (Git-Wurzel, sonst ihr Ordner), mit einer kurzen ersten Nachricht. Ist der MCP-Server von Kladde++ eingeschaltet, kann der Agent das offene Dokument direkt bearbeiten – Claude Code und Qwen Code bekommen ihn für diese Sitzung, den anderen nennt die erste Nachricht den Befehl."
 msgstr "検索の横のボタンで、現在のファイルをこのコンピューター上のコーディングエージェントに渡します。ターミナルで、ファイルのプロジェクトフォルダー（Git のルート、なければそのフォルダー）で、短い最初のメッセージとともに起動します。Kladde++ の MCP サーバーがオンなら、エージェントは開いている文書を直接編集できます。Claude Code と Qwen Code にはこのセッション用に渡され、その他には最初のメッセージでコマンドを伝えます。"
 
-#: src/agentui.rs:474
+#: src/agentui.rs:491
 msgid "Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox sehen oder starten: Der Knopf kopiert dann die fertige Befehlszeile in die Zwischenablage. Das RPM (COPR), das Arch-Paket und das AppImage starten den Agenten direkt."
 msgstr "Flatpak では Kladde++ はサンドボックス外のプログラムを見ることも起動することもできません。その場合、ボタンは完成したコマンドラインをクリップボードにコピーします。RPM (COPR)、Arch パッケージ、AppImage はエージェントを直接起動します。"
 
-#: src/agentui.rs:477
+#: src/agentui.rs:494
 msgid "Gefunden: keiner."
 msgstr "見つかったもの: なし。"
 
-#: src/agentui.rs:483
+#: src/agentui.rs:500
 msgid "Name des eigenen Agenten"
 msgstr "独自エージェントの名前"
 
-#: src/agentui.rs:486
+#: src/agentui.rs:503
 msgid "Platzhalter wie bei „Ausführen“: $(FULL_CURRENT_PATH), $(CURRENT_DIRECTORY), $(PROJECT_DIRECTORY), $(FILE_NAME), $(NAME_PART), $(CURRENT_LINE) … – jeder wird ein Argument, nie Shell-Code."
 msgstr "「実行」と同じプレースホルダー: $(FULL_CURRENT_PATH)、$(CURRENT_DIRECTORY)、$(PROJECT_DIRECTORY)、$(FILE_NAME)、$(NAME_PART)、$(CURRENT_LINE) … – それぞれ 1 つの引数になり、シェルコードにはなりません。"
 
-#: src/agentui.rs:488
+#: src/agentui.rs:505
 msgid "Vor der Übergabe immer speichern"
 msgstr "渡す前に常に保存"
 
@@ -683,32 +683,37 @@ msgstr "エージェントに渡す: {}"
 msgid "Der Agent liest „{}“ von der Festplatte – ungespeicherte Änderungen sähe er nicht."
 msgstr "エージェントは「{}」をディスクから読みます。保存していない変更は見えません。"
 
-#: src/agentui.rs:348
+#: src/agentui.rs:329
+#, rust-format
+msgid "„{}“ lässt sich nicht als Text an den Agenten übergeben: der Name ist kein gültiges UTF-8."
+msgstr "「{}」はテキストとしてエージェントに渡せません。名前が有効な UTF-8 ではありません。"
+
+#: src/agentui.rs:365
 #, rust-format
 msgid "Befehl für {} kopiert – im Terminal einfügen. Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt."
 msgstr "{} 用のコマンドをコピーしました。ターミナルに貼り付けてください。Flatpak では Kladde++ はサンドボックス外のプログラムを起動できません。RPM (COPR)、Arch パッケージ、AppImage はエージェントを直接起動します。"
 
-#: src/agentui.rs:395
+#: src/agentui.rs:412
 #, rust-format
 msgid "{} startet im Terminal – die erste Nachricht ist in der Zwischenablage"
 msgstr "{} をターミナルで起動します – 最初のメッセージはクリップボードにあります"
 
-#: src/agentui.rs:397
+#: src/agentui.rs:414
 #, rust-format
 msgid "{} startet im Terminal"
 msgstr "{} をターミナルで起動します"
 
-#: src/agentui.rs:421
+#: src/agentui.rs:438
 #, rust-format
 msgid "Jedes gefundene Terminal ist gescheitert (Status): {}"
 msgstr "見つかったターミナルはすべて失敗しました（状態）: {}"
 
-#: src/agentui.rs:439
+#: src/agentui.rs:456
 #, rust-format
 msgid "Den Befehl für {} im Terminal einfügen und ausführen, dann hier die erste Nachricht kopieren und im Agenten einfügen. (Im Flatpak kann Kladde++ keine Programme außerhalb der Sandbox starten; RPM (COPR), Arch-Paket und AppImage starten den Agenten direkt.)\n\n{}"
 msgstr "{} 用のコマンドをターミナルに貼り付けて実行し、その後ここで最初のメッセージをコピーしてエージェントに貼り付けてください。（Flatpak では Kladde++ はサンドボックス外のプログラムを起動できません。RPM (COPR)、Arch パッケージ、AppImage はエージェントを直接起動します。）\n\n{}"
 
-#: src/agentui.rs:480
+#: src/agentui.rs:497
 #, rust-format
 msgid "Gefunden: {}"
 msgstr "見つかったもの: {}"

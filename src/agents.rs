@@ -15,6 +15,7 @@
 //!   file. Every path and argument is one argv entry – never part of shell code.
 
 use std::io::Read;
+use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
@@ -232,8 +233,9 @@ pub fn project_dir(file: &Path, home: &Path) -> PathBuf {
 }
 
 /// `file` relative to `dir` (itself when it is not inside).
-pub fn relative(file: &Path, dir: &Path) -> String {
-    file.strip_prefix(dir).map(|p| p.display().to_string()).unwrap_or_else(|_| file.display().to_string())
+/// (issue #81: a path – the caller checks whether it can be named as text)
+pub fn relative(file: &Path, dir: &Path) -> PathBuf {
+    file.strip_prefix(dir).map(Path::to_path_buf).unwrap_or_else(|_| file.to_path_buf())
 }
 
 /// What the agent learns about Kladde++'s MCP server.
@@ -283,24 +285,25 @@ pub fn prompt(rel: &str, style: Style, mcp: Option<&Mcp>) -> String {
 }
 
 /// The agent's argv (program first) for `file` in project folder `dir`.
-pub fn argv(style: Style, program: &str, dir: &Path, prompt: &str, mcp: Option<&Mcp>) -> Vec<String> {
-    let p = prompt.to_string();
-    let mut v = vec![program.to_string()];
+/// (issue #81: program and folder as bytes – a name that is no UTF-8 stays as it is)
+pub fn argv(style: Style, program: &OsStr, dir: &Path, prompt: &str, mcp: Option<&Mcp>) -> Vec<OsString> {
+    let p = OsString::from(prompt);
+    let mut v = vec![program.to_os_string()];
     match style {
         // the prompt first: --mcp-config takes several values
         Style::Claude => {
             v.push(p);
             if let Some(m) = mcp {
-                v.extend(["--mcp-config".to_string(), m.config_json.clone()]);
+                v.extend(["--mcp-config".into(), m.config_json.clone().into()]);
             }
         }
         Style::Codex | Style::Codewhale => v.push(p),
         // the folder is absolute: never read as an option
-        Style::OpenCode => v.extend([dir.display().to_string(), "--prompt".to_string(), p]),
+        Style::OpenCode => v.extend([dir.as_os_str().to_os_string(), "--prompt".into(), p]),
         Style::Qwen => {
-            v.extend(["-i".to_string(), p]);
+            v.extend(["-i".into(), p]);
             if let Some(m) = mcp {
-                v.extend(["--mcp-config".to_string(), m.config_json.clone()]);
+                v.extend(["--mcp-config".into(), m.config_json.clone().into()]);
             }
         }
         Style::Plain => {}
@@ -316,14 +319,14 @@ pub const CUSTOM_VARS: [&str; 9] =
 /// The own agent command as argv: `sh -c <script> kladde-agent <values…>` – the
 /// placeholders become shell variables set from the arguments (never shell code
 /// made of a file name).
-pub fn custom_argv(command: &str, value: impl Fn(&str) -> String) -> Vec<String> {
+pub fn custom_argv(command: &str, value: impl Fn(&str) -> String) -> Vec<OsString> {
     let (script, env) = crate::runner::expand_vars(command, &CUSTOM_VARS, value);
     let mut head = String::new();
     for (i, (k, _)) in env.iter().enumerate() {
         head.push_str(&format!("{k}=${}\n", i + 1));
     }
-    let mut v = vec!["sh".to_string(), "-c".to_string(), format!("{head}{script}"), "kladde-agent".to_string()];
-    v.extend(env.into_iter().map(|(_, val)| val));
+    let mut v: Vec<OsString> = vec!["sh".into(), "-c".into(), format!("{head}{script}").into(), "kladde-agent".into()];
+    v.extend(env.into_iter().map(|(_, val)| OsString::from(val)));
     v
 }
 
@@ -374,9 +377,13 @@ pub fn quote(s: &str) -> String {
 }
 
 /// The command line to paste into a terminal (Flatpak): `cd <dir> && <argv>`.
-pub fn command_line(dir: &Path, argv: &[String]) -> String {
-    let cmd = argv.iter().map(|a| quote(a)).collect::<Vec<_>>().join(" ");
-    format!("cd {} && {cmd}", quote(&dir.display().to_string()))
+/// None (issue #81): a value is no UTF-8 – it can't be put into a line of text.
+pub fn command_line(dir: &Path, argv: &[OsString]) -> Option<String> {
+    let mut cmd = Vec::new();
+    for a in argv {
+        cmd.push(quote(a.to_str()?));
+    }
+    Some(format!("cd {} && {}", quote(dir.to_str()?), cmd.join(" ")))
 }
 
 // ---------------------------------------------------------------- the terminal
@@ -428,8 +435,9 @@ if [ "$s" -ne 0 ]; then printf '\n%s (%s)\n' "$msg" "$s"; read -r _; fi
 exit 0"#;
 
 /// argv of the process Kladde++ starts (`sh -c TERMINAL_SCRIPT …`).
-pub fn terminal_argv(dir: &Path, agent: &[String], message: &str) -> Vec<String> {
-    let mut v = vec!["sh".into(), "-c".into(), TERMINAL_SCRIPT.into(), "kladde-terminal".into(), INNER_SCRIPT.into(), message.into(), dir.display().to_string()];
+/// (issue #81: the folder as bytes – `cd -- "$2"` gets it exactly)
+pub fn terminal_argv(dir: &Path, agent: &[OsString], message: &str) -> Vec<OsString> {
+    let mut v: Vec<OsString> = vec!["sh".into(), "-c".into(), TERMINAL_SCRIPT.into(), "kladde-terminal".into(), INNER_SCRIPT.into(), message.into(), dir.as_os_str().to_os_string()];
     v.extend(agent.iter().cloned());
     v
 }
@@ -554,7 +562,7 @@ mod tests {
         std::fs::create_dir_all(d.join("repo/src/deep")).unwrap();
         std::fs::create_dir_all(d.join("plain")).unwrap();
         assert_eq!(project_dir(&d.join("repo/src/deep/a.rs"), Path::new("/nonexistent-home")), d.join("repo"));
-        assert_eq!(relative(&d.join("repo/src/deep/a.rs"), &d.join("repo")), "src/deep/a.rs");
+        assert_eq!(relative(&d.join("repo/src/deep/a.rs"), &d.join("repo")), Path::new("src/deep/a.rs"));
         // a worktree or submodule: .git is a file
         std::fs::create_dir_all(d.join("wt/x")).unwrap();
         std::fs::write(d.join("wt/.git"), "gitdir: ../repo/.git").unwrap();
@@ -576,19 +584,19 @@ mod tests {
         let dir = Path::new("/home/u/My Project");
         let m = Mcp::new("/usr/bin/kladde", &["--mcp".to_string()], true);
         let p = "Kladde++: x";
-        assert_eq!(argv(Style::Claude, "/bin/claude", dir, p, None), ["/bin/claude", p]);
-        assert_eq!(argv(Style::Claude, "/bin/claude", dir, p, Some(&m)), ["/bin/claude", p, "--mcp-config", m.config_json.as_str()]);
-        assert_eq!(argv(Style::Codex, "codex", dir, p, Some(&m)), ["codex", p]);
-        assert_eq!(argv(Style::OpenCode, "opencode", dir, p, None), ["opencode", "/home/u/My Project", "--prompt", p]);
-        assert_eq!(argv(Style::Qwen, "qwen", dir, p, Some(&m)), ["qwen", "-i", p, "--mcp-config", m.config_json.as_str()]);
-        assert_eq!(argv(Style::Codewhale, "codewhale", dir, p, None), ["codewhale", p]);
-        assert_eq!(argv(Style::Plain, "aider", dir, p, Some(&m)), ["aider"]);
+        assert_eq!(argv(Style::Claude, OsStr::new("/bin/claude"), dir, p, None), ["/bin/claude", p]);
+        assert_eq!(argv(Style::Claude, OsStr::new("/bin/claude"), dir, p, Some(&m)), ["/bin/claude", p, "--mcp-config", m.config_json.as_str()]);
+        assert_eq!(argv(Style::Codex, OsStr::new("codex"), dir, p, Some(&m)), ["codex", p]);
+        assert_eq!(argv(Style::OpenCode, OsStr::new("opencode"), dir, p, None), ["opencode", "/home/u/My Project", "--prompt", p]);
+        assert_eq!(argv(Style::Qwen, OsStr::new("qwen"), dir, p, Some(&m)), ["qwen", "-i", p, "--mcp-config", m.config_json.as_str()]);
+        assert_eq!(argv(Style::Codewhale, OsStr::new("codewhale"), dir, p, None), ["codewhale", p]);
+        assert_eq!(argv(Style::Plain, OsStr::new("aider"), dir, p, Some(&m)), ["aider"]);
         assert_eq!(m.config_json, r#"{"mcpServers":{"kladde":{"args":["--mcp"],"command":"/usr/bin/kladde"}}}"#);
         // never an option that skips the agent's confirmations
         for a in AGENTS {
             for mcp in [None, Some(&m)] {
-                let v = argv(a.style, a.programs[0], dir, &prompt("a.txt", a.style, mcp), mcp);
-                assert!(!v.iter().any(|x| NEVER.contains(&x.as_str())), "{} {v:?}", a.id);
+                let v = argv(a.style, OsStr::new(a.programs[0]), dir, &prompt("a.txt", a.style, mcp), mcp);
+                assert!(!v.iter().any(|x| NEVER.contains(&x.to_str().unwrap())), "{} {v:?}", a.id);
             }
         }
     }
@@ -617,7 +625,7 @@ mod tests {
         }
         assert_eq!(quote("/usr/bin/claude"), "/usr/bin/claude");
         assert_eq!(quote("--mcp"), "--mcp");
-        assert_eq!(command_line(Path::new("/a b/c'd"), &["claude".into(), "Kladde++: x".into()]), r#"cd '/a b/c'"'"'d' && claude 'Kladde++: x'"#);
+        assert_eq!(command_line(Path::new("/a b/c'd"), &["claude".into(), "Kladde++: x".into()]).as_deref(), Some(r#"cd '/a b/c'"'"'d' && claude 'Kladde++: x'"#));
     }
 
     #[test]
@@ -628,7 +636,7 @@ mod tests {
             _ => String::new(),
         });
         assert_eq!(&v[..2], ["sh", "-c"]);
-        assert!(!v[2].contains("touch"), "{}", v[2]);
+        assert!(!v[2].to_str().unwrap().contains("touch"), "{:?}", v[2]);
         assert_eq!(&v[4..], ["/p/a b;$(touch x).txt", "/p"]);
         // run with a fake tool: the values arrive as they are
         let d = tmp("custom");
@@ -665,7 +673,7 @@ mod tests {
         let tl = tools(&d);
         let run = |path: &[&Path]| {
             let _ = std::fs::remove_file(&log);
-            let v = terminal_argv(&work, &[agent.display().to_string(), "a 'b' $c".into(), "-x".into()], "Fehler");
+            let v = terminal_argv(&work, &[agent.clone().into_os_string(), "a 'b' $c".into(), "-x".into()], "Fehler");
             assert_eq!(v[0], "sh");
             let st = sealed(Command::new("/bin/sh").args(&v[1..]), path, Some(&d), &d).stdin(Stdio::null()).status().unwrap();
             (st.code(), std::fs::read_to_string(&log).unwrap_or_default())
@@ -707,7 +715,7 @@ mod tests {
         let tl = tools(&d);
         let agent = fakes.join("agent");
         script(agent.clone(), format!("echo agent >> '{}'\n", log.display()));
-        let v = terminal_argv(&d, &[agent.display().to_string()], "Fehler");
+        let v = terminal_argv(&d, &[agent.clone().into_os_string()], "Fehler");
         for fk in [Some(fakes.as_path()), None] {
             let out = sealed(Command::new("/bin/sh").args(&v[1..]), &[&fakes, &outside, &tl], fk, &d).stdin(Stdio::null()).output().unwrap();
             assert_eq!(out.status.code(), Some(126), "{fk:?} {}", String::from_utf8_lossy(&out.stderr));
@@ -832,7 +840,7 @@ mod tests {
             script.push_str(&format!("printf '[%s]\\n' {}\n", quote(s)));
             want.push_str(&format!("[{s}]\n"));
         }
-        script.push_str(&format!("{}\n", command_line(Path::new("/tmp/a b'c\\d"), &["printf".into(), "[%s]\\n".into(), "Kladde++: x".into()]).replace("cd ", "printf '%s\\n' ")));
+        script.push_str(&format!("{}\n", command_line(Path::new("/tmp/a b'c\\d"), &["printf".into(), "[%s]\\n".into(), "Kladde++: x".into()]).unwrap().replace("cd ", "printf '%s\\n' ")));
         std::fs::write(dir.join("cases.sh"), script).unwrap();
         std::fs::write(dir.join("want.txt"), want).unwrap();
     }
@@ -861,7 +869,7 @@ mod tests {
         let agent = fakes.join("agent");
         script(agent.clone(), format!("echo agent >> '{}'\nexit 3\n", log.display()));
         let tl = tools(&d);
-        let v = terminal_argv(&d, &[agent.display().to_string()], "Fehler");
+        let v = terminal_argv(&d, &[agent.clone().into_os_string()], "Fehler");
         let out = sealed(Command::new("/bin/sh").args(&v[1..]), &[&fakes, &tl], Some(&fakes), &d).stdin(Stdio::null()).output().unwrap();
         // the agent's own failure (3) is no failed terminal
         assert_eq!(out.status.code(), Some(0), "{}", String::from_utf8_lossy(&out.stderr));
@@ -892,7 +900,7 @@ mod tests {
         let tl = tools(&d);
         let agent = fakes.join("agent");
         script(agent.clone(), "exit 0\n".into());
-        let v = terminal_argv(&d, &[agent.display().to_string()], "Fehler");
+        let v = terminal_argv(&d, &[agent.clone().into_os_string()], "Fehler");
         let run = |path: &[&Path], fk: &Path| {
             let _ = std::fs::remove_file(&marker);
             let mut c = Command::new("/bin/sh");

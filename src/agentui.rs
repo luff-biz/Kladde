@@ -323,10 +323,23 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
                 agents::Mcp::new(&cmd, &args, crate::mcp::Access::from_mode(s.mcp_mode) != crate::mcp::Access::Read)
             })
         };
-        let rel = agents::relative(&file, &dir);
+        // issue #81: folder and program go as bytes; a name the first message (or a
+        // placeholder) would have to show as text must be UTF-8 – else no hand-over
+        let not_text = |p: &std::path::Path| {
+            ed.toast(&crate::tr!("„{}“ lässt sich nicht als Text an den Agenten übergeben: der Name ist kein gültiges UTF-8.", p.display()));
+        };
+        let rel_path = agents::relative(&file, &dir);
+        let Some(rel) = rel_path.to_str().map(str::to_string) else {
+            not_text(&rel_path);
+            return;
+        };
+        if entry.agent.is_none() && (file.to_str().is_none() || dir.to_str().is_none()) {
+            not_text(if file.to_str().is_none() { &file } else { &dir });
+            return;
+        }
         let (argv, prompt_for_clipboard) = match entry.agent {
             Some(a) => {
-                let program = entry.program.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| a.programs[0].to_string());
+                let program = entry.program.as_ref().map(|p| p.as_os_str().to_os_string()).unwrap_or_else(|| a.programs[0].into());
                 let prompt = agents::prompt(&rel, a.style, mcp.as_ref());
                 let session = mcp.as_ref().filter(|_| agents::session_mcp(a.style));
                 let v = agents::argv(a.style, &program, &dir, &prompt, session);
@@ -338,7 +351,10 @@ fn start(ed: &Rc<Editor>, d: &Rc<Document>, entry: Entry) {
             }
         };
         if crate::runner::in_flatpak() {
-            let line = agents::command_line(&dir, &argv);
+            let Some(line) = agents::command_line(&dir, &argv) else {
+                not_text(&dir);
+                return;
+            };
             copy(&ed, &line);
             if let Some(message) = prompt_for_clipboard {
                 // issue #76: an agent without a prompt argument – the command is in
