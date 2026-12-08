@@ -219,7 +219,7 @@ loses unsaved text.
 
 #### Kladde++, Notepadqq and NotepadNext compared
 
-As of 4 December 2026, against **Notepadqq 2.1.1** (3 July 2026) and **NotepadNext 0.15**
+As of 4 December 2026 (MCP and agents: 8 December 2026), against **Notepadqq 2.1.1** (3 July 2026) and **NotepadNext 0.15**
 (22 September 2026). Every cell of the other two editors is backed by an issue, a release
 note or a commit of the project (linked); the Kladde++ column follows [docs/FEATURES.md](docs/FEATURES.md).
 ✔ yes · ◐ partly · ✘ no
@@ -236,11 +236,13 @@ note or a commit of the project (linked); the Kladde++ column follows [docs/FEAT
 | Unsaved tabs survive a crash | ✔ (release notes [2.1.0](https://github.com/notepadqq/notepadqq/releases/tag/v2.1.0), [#1183](https://github.com/notepadqq/notepadqq/issues/1183)) | ◐ ([#302](https://github.com/dail8859/NotepadNext/issues/302)) | ✔ |
 | Dark style of the whole window | ◐ editor themes only ([#1061](https://github.com/notepadqq/notepadqq/issues/1061)) | ✘ ([#407](https://github.com/dail8859/NotepadNext/issues/407)) | ✔ |
 | Plugins | ◐ extensions, experimental ([#686](https://github.com/notepadqq/notepadqq/issues/686)) | ✘ ([#736](https://github.com/dail8859/NotepadNext/issues/736), [#422](https://github.com/dail8859/NotepadNext/issues/422)) | ✘ on purpose (built-in tools instead) |
+| AI interface (MCP) for assistants | ✘ (nothing about it, [search](https://github.com/notepadqq/notepadqq/issues?q=MCP)) | ✘ (nothing about it, [search](https://github.com/dail8859/NotepadNext/issues?q=MCP)) | ✔ [controlled, off by default](#security-and-mcp) |
+| Hand the file over to a coding agent (Claude Code, Codex …) | ✘ (nothing about it, [search](https://github.com/notepadqq/notepadqq/issues?q=agent)) | ✘ (nothing about it, [search](https://github.com/dail8859/NotepadNext/issues?q=agent)) | ✔ [every agent found plus your own command](#hand-over-to-a-coding-agent) |
 
 Not in the table, because the other projects' issues and release notes don't settle it for
 both of them: hex view (NotepadNext removed its hex viewer in March 2026,
 [25783a27](https://github.com/dail8859/NotepadNext/commit/25783a27)), function list, document map, change history, spell
-checking, clipboard history, the AI interface (MCP) and the number of interface languages.
+checking, clipboard history and the number of interface languages.
 Kladde++ has all of them (Kladde++: 26 languages). Corrections are welcome – the state of the
 other projects changes.
 

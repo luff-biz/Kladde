@@ -239,7 +239,7 @@ Unter Linux gab es über Jahre keine stetig weiterentwickelte, native Alternativ
 Notepad++. Notepadqq brachte zwischen der Beta von 2.0 (Oktober 2019) und Version 2.1.0
 (Juli 2026) keine neue Version heraus; NotepadNext (Qt, plattformübergreifend) wird aktiv
 weiterentwickelt – Version 0.15 erschien im September 2026 – und ist noch vor Version 1.0.
-Beide haben viel gute Arbeit geleistet. (Stand: 4. Dezember 2026, nach den Release-Seiten
+Beide haben viel gute Arbeit geleistet. (Stand: 4. Dezember 2026 (MCP und Agenten: 8. Dezember 2026), nach den Release-Seiten
 der Projekte auf GitHub.) Kladde++ ist ein moderner, nativer GNOME-Nachbau
 auf aktueller Grundlage – Rust, GTK 4, libadwaita, GtkSourceView 5, Flatpak –, der die
 Arbeitsweise von Notepad++ beibehält und Eigenes ergänzt, etwa die MCP-Schnittstelle für
@@ -264,11 +264,13 @@ folgt [docs/FEATURES.md](docs/FEATURES.md). ✔ ja · ◐ teilweise · ✘ nein
 | Ungespeicherte Tabs überstehen einen Absturz | ✔ (Release-Hinweise [2.1.0](https://github.com/notepadqq/notepadqq/releases/tag/v2.1.0), [#1183](https://github.com/notepadqq/notepadqq/issues/1183)) | ◐ ([#302](https://github.com/dail8859/NotepadNext/issues/302)) | ✔ |
 | Dunkler Stil für das ganze Fenster | ◐ nur Editor-Themes ([#1061](https://github.com/notepadqq/notepadqq/issues/1061)) | ✘ ([#407](https://github.com/dail8859/NotepadNext/issues/407)) | ✔ |
 | Plugins | ◐ Erweiterungen, experimentell ([#686](https://github.com/notepadqq/notepadqq/issues/686)) | ✘ ([#736](https://github.com/dail8859/NotepadNext/issues/736), [#422](https://github.com/dail8859/NotepadNext/issues/422)) | ✘ bewusst (eingebaute Werkzeuge stattdessen) |
+| KI-Schnittstelle (MCP) für Assistenten | ✘ (nichts dazu, [Suche](https://github.com/notepadqq/notepadqq/issues?q=MCP)) | ✘ (nichts dazu, [Suche](https://github.com/dail8859/NotepadNext/issues?q=MCP)) | ✔ [kontrolliert, standardmäßig aus](#sicherheit-und-mcp) |
+| Datei an einen Coding-Agenten übergeben (Claude Code, Codex …) | ✘ (nichts dazu, [Suche](https://github.com/notepadqq/notepadqq/issues?q=agent)) | ✘ (nichts dazu, [Suche](https://github.com/dail8859/NotepadNext/issues?q=agent)) | ✔ [alle gefundenen Agenten plus eigener Befehl](#an-einen-coding-agenten-übergeben) |
 
 Nicht in der Tabelle, weil Issues und Release-Hinweise der anderen Projekte es nicht für
 beide belegen: Hex-Ansicht (NotepadNext hat seinen Hex-Viewer im März 2026 entfernt,
 [25783a27](https://github.com/dail8859/NotepadNext/commit/25783a27)), Funktionsliste, Dokumentübersicht, Änderungsverlauf,
-Rechtschreibprüfung, Zwischenablage-Verlauf, die KI-Schnittstelle (MCP) und die Zahl der
+Rechtschreibprüfung, Zwischenablage-Verlauf und die Zahl der
 Oberflächensprachen. Kladde++ hat sie alle (Kladde++: 26 Sprachen). Korrekturen sind
 willkommen – der Stand der anderen Projekte ändert sich.
 
