@@ -4,6 +4,19 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
+## Unreleased
+
+Runde AG – the GitHub issue #85 (one commit): `tools/check-shot85.sh` (in the regression).
+
+- #85 A third screenshot shows the hand-over to an agent: dark style, the classic menu bar,
+  the agent menu open (Claude Code, Codex, OpenCode, Qwen Code, Codewhale, the own command),
+  a small Rust project in the editor – made by `tools/make-screenshots.sh agents` in the new
+  picture mode `KLADDE_SCREENSHOT_AGENTS` inside `tools/isolated.sh` (the agents are scripts
+  that do nothing; nothing is started), shown in both READMEs and in the metainfo with a
+  caption in all 26 languages. The two existing screenshots are unchanged.
+- Not checked: appstreamcli's check that the image is online (it is not pushed yet); the
+  picture is not optimised (no oxipng/optipng on the machine).
+
 ## 0.4.0 – 2026-12-07
 
 Release 0.4.0 – a new function: „An Agent übergeben“ hands the current file to a local
