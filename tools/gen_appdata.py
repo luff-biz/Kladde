@@ -566,8 +566,37 @@ NOTES = {"0.4.0": NOTES_0_4_0}
 OLDER = [("0.3.2", "2026-12-07", NOTES_0_3_2), ("0.3.1", "2026-12-07", NOTES_0_3_1), ("0.3.0", "2026-12-05", NOTES_0_3_0), ("0.2.0", "2026-12-04", NOTES_0_2_0), ("0.1.0", "2026-12-04", "rel")]
 
 
+# issue #85: the caption of the third screenshot (the hand-over to an agent)
+CAP3 = {'en': 'Hand the open file to a coding agent – dark style with the classic menu bar',
+ 'de': 'Die offene Datei an einen Coding-Agenten übergeben – dunkler Stil mit klassischer Menüleiste',
+ 'fr': 'Confier le fichier ouvert à un agent de programmation – style sombre avec la barre de menus classique',
+ 'es': 'Pasar el archivo abierto a un agente de programación: estilo oscuro con la barra de menús clásica',
+ 'it': 'Passare il file aperto a un agente di programmazione – stile scuro con la barra dei menu classica',
+ 'nl': 'Het geopende bestand aan een coding-agent overdragen – donkere stijl met de klassieke menubalk',
+ 'pl': 'Przekazanie otwartego pliku agentowi programistycznemu – ciemny styl z klasycznym paskiem menu',
+ 'pt': 'Passar o ficheiro aberto a um agente de programação – estilo escuro com a barra de menus clássica',
+ 'pt_BR': 'Passar o arquivo aberto para um agente de programação – estilo escuro com a barra de menus clássica',
+ 'cs': 'Předání otevřeného souboru programovacímu agentovi – tmavý styl s klasickou nabídkovou lištou',
+ 'hu': 'A megnyitott fájl átadása egy programozó ügynöknek – sötét stílus klasszikus menüsorral',
+ 'sv': 'Lämna över den öppna filen till en kodagent – mörk stil med den klassiska menyraden',
+ 'da': 'Overdrag den åbne fil til en kodeagent – mørk stil med den klassiske menulinje',
+ 'nb': 'Overlever den åpne filen til en kodeagent – mørk stil med den klassiske menylinjen',
+ 'fi': 'Avoimen tiedoston luovutus koodausagentille – tumma tyyli ja perinteinen valikkopalkki',
+ 'tr': 'Açık dosyayı bir kodlama ajanına devretme – klasik menü çubuğuyla koyu stil',
+ 'el': 'Παράδοση του ανοιχτού αρχείου σε πράκτορα προγραμματισμού – σκούρο στιλ με την κλασική γραμμή μενού',
+ 'ru': 'Передача открытого файла агенту для программирования – тёмный стиль с классической строкой меню',
+ 'uk': 'Передавання відкритого файлу агентові для програмування – темний стиль із класичним рядком меню',
+ 'ja': '開いているファイルをコーディングエージェントに渡す – クラシックなメニューバー付きのダークスタイル',
+ 'zh_CN': '将打开的文件交给编程代理——带经典菜单栏的深色样式',
+ 'zh_TW': '將開啟的檔案交給程式設計代理——附經典選單列的深色樣式',
+ 'ko': '열린 파일을 코딩 에이전트에게 넘기기 – 클래식 메뉴 막대가 있는 어두운 스타일',
+ 'hi': 'खुली फ़ाइल को कोडिंग एजेंट को सौंपना – क्लासिक मेनू बार के साथ गहरी शैली',
+ 'ar': 'تسليم الملف المفتوح إلى وكيل برمجة – النمط الداكن مع شريط القوائم الكلاسيكي',
+ 'tlh': "QIn poSmoHlu'pu'bogh ngaj ra'wI'vaD nob – Hurgh mIw, HoS De'wI' ghItlh tlhegh je"}
+
 LANGS = [l.strip() for l in open("po/LINGUAS", encoding="utf-8") if l.strip() and not l.startswith("#")]
 assert set(LANGS) == set(T), set(LANGS) ^ set(T)
+assert set(LANGS) == set(CAP3), set(LANGS) ^ set(CAP3)
 ORDER = ["en"] + [l for l in LANGS if l != "en"]
 
 
@@ -618,10 +647,12 @@ def metainfo():
             o.append(f"    <keyword{attr(l)}>{x(k)}</keyword>")
     o.append("  </keywords>")
     o.append("  <screenshots>")
-    for n, (img, default) in enumerate([("kladde-light.png", True), ("kladde-dark.png", False)]):
+    # issue #85: the third picture – the hand-over to an agent (tools/make-screenshots.sh agents)
+    for n, (img, default) in enumerate([("kladde-light.png", True), ("kladde-dark.png", False), ("kladde-agents-dark.png", False)]):
         o.append('    <screenshot type="default">' if default else "    <screenshot>")
         for l in ORDER:
-            o.append(f"      <caption{attr(l)}>{x(T[l]['cap'][n])}</caption>")
+            cap = T[l]["cap"][n] if n < 2 else CAP3[l]
+            o.append(f"      <caption{attr(l)}>{x(cap)}</caption>")
         o.append(f'      <image type="source" width="1100" height="720">{RAW}/data/screenshots/{img}</image>')
         o.append("    </screenshot>")
     o.append("  </screenshots>")

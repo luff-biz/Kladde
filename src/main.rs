@@ -744,6 +744,12 @@ fn get_or_create(app: &adw::Application, state: &Rc<RefCell<Option<Rc<Editor>>>>
                 schedule_screenshot(&ed, path);
                 return ed;
             }
+            // issue #85 (debug builds): the picture of the hand-over to an agent
+            if dev_env("KLADDE_SCREENSHOT_AGENTS").is_ok() {
+                crate::agentui::screenshot_scene(&ed);
+                schedule_screenshot(&ed, path);
+                return ed;
+            }
             let code = ed.new_document();
             code.set_initial_text(SAMPLE_CODE);
             ed.set_language(Some(&code), "rust");
@@ -2112,9 +2118,38 @@ fn render_window(win: &adw::ApplicationWindow) -> Option<gdk::Texture> {
     let bg = if dark { gdk::RGBA::new(0.14, 0.14, 0.14, 1.0) } else { gdk::RGBA::new(0.98, 0.98, 0.98, 1.0) };
     snapshot.append_color(&bg, &gtk::graphene::Rect::new(0.0, 0.0, w as f32, h as f32));
     gtk::WidgetPaintable::new(Some(&target)).snapshot(&snapshot, w as f64, h as f64);
+    // issue #85: the open agent menu (its own surface) at its place in the window
+    if dev_env("KLADDE_SCREENSHOT_AGENTS").is_ok() {
+        if let Some(pop) = crate::agentui::screenshot_popover() {
+            match popover_offset(win, &target, &pop) {
+                Some((x, y)) => {
+                    snapshot.save();
+                    snapshot.translate(&gtk::graphene::Point::new(x as f32, y as f32));
+                    gtk::WidgetPaintable::new(Some(&pop)).snapshot(&snapshot, pop.width() as f64, pop.height() as f64);
+                    snapshot.restore();
+                    eprintln!("kladde: agent menu drawn at {x:.0},{y:.0} ({}x{})", pop.width(), pop.height());
+                }
+                None => eprintln!("kladde: agent menu position unknown"),
+            }
+        } else {
+            eprintln!("kladde: agent menu not open");
+        }
+    }
     let node = snapshot.to_node()?;
     let renderer = win.renderer()?;
     Some(renderer.render_texture(&node, Some(&gtk::graphene::Rect::new(0.0, 0.0, w as f32 * sf, h as f32 * sf))))
+}
+
+/// Where a popover's widget is inside `target` (window coordinates): its popup
+/// surface's place in the window surface, plus where the widget sits in its
+/// surface, minus where the window's content sits in the window surface.
+fn popover_offset(win: &adw::ApplicationWindow, target: &gtk::Widget, pop: &gtk::Popover) -> Option<(f64, f64)> {
+    let popup = pop.surface()?.downcast::<gdk::Popup>().ok()?;
+    let (sx, sy) = (popup.position_x() as f64, popup.position_y() as f64);
+    let (px, py) = pop.surface_transform();
+    let (wx, wy) = win.surface_transform();
+    let t = target.compute_point(win, &gtk::graphene::Point::new(0.0, 0.0))?;
+    Some((sx + px - wx - t.x() as f64, sy + py - wy - t.y() as f64))
 }
 
 /// True when (almost) every pixel has the same colour.

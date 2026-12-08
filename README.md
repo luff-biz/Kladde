@@ -262,6 +262,8 @@ The button with the arrow next to the search icon appears when Kladde++ finds a 
 or when you set a command of your own (Preferences → Ausführen → „An Agent übergeben“). With
 one entry it hands over at once, with several it shows a menu.
 
+![The agent menu next to the search: Claude Code, Codex, OpenCode, Qwen Code, Codewhale and an own command – dark style with the classic menu bar](data/screenshots/kladde-agents-dark.png)
+
 - **Where Kladde++ looks:** the `PATH` of the session, the `PATH` of your login shell (asked
   once, with a time limit – programs started from the GNOME menu don't see entries made in
   `~/.bashrc`) and the usual install folders (`~/.local/bin`, `~/.npm-global/bin`,

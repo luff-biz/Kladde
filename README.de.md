@@ -303,6 +303,8 @@ Der Knopf mit dem Pfeil neben der Lupe erscheint, wenn Kladde++ einen Coding-Age
 oder ein eigener Befehl eingestellt ist (Einstellungen → Ausführen → „An Agent übergeben“).
 Mit einem Eintrag übergibt er sofort, mit mehreren zeigt er ein Menü.
 
+![Das Agenten-Menü neben der Suche: Claude Code, Codex, OpenCode, Qwen Code, Codewhale und ein eigener Befehl – dunkler Stil mit klassischer Menüleiste](data/screenshots/kladde-agents-dark.png)
+
 - **Wo Kladde++ sucht:** im `PATH` der Sitzung, im `PATH` der Login-Shell (einmal gefragt,
   mit Zeitgrenze – aus dem GNOME-Menü gestartete Programme sehen Einträge aus `~/.bashrc`
   nicht) und in den üblichen Installationsordnern (`~/.local/bin`, `~/.npm-global/bin`,
