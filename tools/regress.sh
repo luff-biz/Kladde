@@ -297,6 +297,9 @@ for part in guard79 flatpak75 flatpak76 terminal78 home80 bytes81 codex82; do
 done
 KLADDE_TEST_AGENT_SHELL="$PWD/tools/testdata/agent-login-shell" RUN_R49_TIMEOUT=300 timeout --foreground -k5 400 sh tools/run-r49.sh login74 > /dev/null 2>&1
 echo "ROUND49 done"
+# issue #85: the picture of the hand-over to an agent (into .tmp; data/screenshots stays)
+sh tools/check-shot85.sh > .tmp/r_SHOT85.log 2>&1 || echo "check-shot85: FAIL" >> .tmp/r_SHOT85.log
+echo "SHOT85 done"
 # round 31: the visible name (static), checks never write outside, settings of before load unchanged
 python3 tools/check-name31.py > .tmp/r_NAME31.log 2>&1
 # Korrekturrunde M (N5): the name check finds the name after an escaped line break, in every language
