@@ -536,102 +536,12 @@ pub fn preferences_group(ed: &Rc<Editor>) -> adw::PreferencesGroup {
 
 // ---------------------------------------------------------------- the picture
 
-/// The project file of the picture (issue #85): a small command line tool.
-const DEMO_MAIN: &str = r#"//! weather-cli – today's forecast for a city, from a local cache or the network.
-
-use std::collections::HashMap;
-use std::time::Duration;
-
-mod cache;
-mod forecast;
-
-use forecast::{Forecast, Units};
-
-/// How long a cached forecast stays valid.
-const MAX_AGE: Duration = Duration::from_secs(30 * 60);
-
-fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    let city = args.first().map(String::as_str).unwrap_or("Berlin");
-    let units = if args.iter().any(|a| a == "--imperial") { Units::Imperial } else { Units::Metric };
-
-    let mut cache = cache::open().unwrap_or_default();
-    let forecast = match cache.get(city, MAX_AGE) {
-        Some(f) => f,
-        None => {
-            let f = forecast::fetch(city, units).expect("no forecast");
-            cache.put(city, &f);
-            f
+/// (the picture, issue #85) opens the agent menu.
+pub fn popup_menu_for_picture() {
+    UI.with(|u| {
+        if let Some(ui) = u.borrow().as_ref() {
+            ui.menu.popup();
         }
-    };
-    print_table(city, &forecast);
-}
-
-fn print_table(city: &str, f: &Forecast) {
-    let mut by_hour: HashMap<u8, f32> = HashMap::new();
-    for (hour, temp) in &f.hours {
-        by_hour.insert(*hour, *temp);
-    }
-    println!("{city}: {} – {:.0}°", f.summary, f.now);
-    for hour in (6..=22).step_by(4) {
-        if let Some(t) = by_hour.get(&hour) {
-            println!("  {hour:>2}:00  {t:>5.1}°");
-        }
-    }
-}
-"#;
-
-/// Issue #85 (debug builds, `KLADDE_SCREENSHOT_AGENTS`, only inside
-/// tools/isolated.sh): the scene of the picture – the classic menu bar (this run
-/// only: settings are never saved in the picture mode), a project with a Git
-/// folder in the run's own home (the title shows "~/Projects/…"), agents as small
-/// scripts in the run's folder that do nothing (they are never started), the own
-/// command, and the agent menu opened once the file is shown.
-pub fn screenshot_scene(ed: &Rc<Editor>) {
-    let Some(base) = std::env::var_os("KLADDE_ISOLATED").map(PathBuf::from) else {
-        eprintln!("kladde: the agent picture is made only inside tools/isolated.sh");
-        return;
-    };
-    let agents = base.join("agents");
-    let _ = std::fs::create_dir_all(&agents);
-    for name in ["claude", "codex", "opencode", "qwen", "codewhale"] {
-        let p = agents.join(name);
-        let _ = std::fs::write(&p, "#!/bin/sh\nexit 0\n");
-        use std::os::unix::fs::PermissionsExt;
-        let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755));
-    }
-    std::env::set_var("KLADDE_TEST_AGENT_DIRS", &agents);
-    let project = glib::home_dir().join("Projects").join("weather-cli");
-    let _ = std::fs::create_dir_all(project.join(".git"));
-    let _ = std::fs::create_dir_all(project.join("src"));
-    let _ = std::fs::write(project.join("Cargo.toml"), "[package]\nname = \"weather-cli\"\nversion = \"0.2.0\"\nedition = \"2021\"\n");
-    let main_rs = project.join("src").join("main.rs");
-    let _ = std::fs::write(&main_rs, DEMO_MAIN);
-    {
-        let mut s = ed.settings.borrow_mut();
-        s.classic_menubar = true;
-        s.agent_command = "aider --file $(FULL_CURRENT_PATH)".into();
-        s.agent_command_name = String::new();
-    }
-    crate::menubar::refresh(ed);
-    crate::hold_screenshot(true);
-    let w = Rc::downgrade(ed);
-    ed.open_file(gio::File::for_path(&main_rs), move |r| {
-        let (Some(ed), Ok(d)) = (w.upgrade(), r) else { return };
-        ed.select_doc(&d);
-        let it = d.iter_at(21, 9);
-        d.buffer.place_cursor(&it);
-        refresh(&ed);
-        let w2 = Rc::downgrade(&ed);
-        glib::timeout_add_local_once(Duration::from_millis(600), move || {
-            let Some(_ed) = w2.upgrade() else { return };
-            UI.with(|u| {
-                if let Some(ui) = u.borrow().as_ref() {
-                    ui.menu.popup();
-                }
-            });
-            glib::timeout_add_local_once(Duration::from_millis(800), || crate::hold_screenshot(false));
-        });
     });
 }
 
