@@ -1988,7 +1988,7 @@ msgstr[0] "Öppnad som UTF-8 fast {} byte inte är giltig UTF-8 (visas som en ru
 msgstr[1] "Öppnad som UTF-8 fast {} byte inte är giltig UTF-8 (visas som rutor med EFxx). De lämnas oförändrade när du sparar. Om filen har en annan kodning, läs in den igen med den."
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2476,7 +2476,7 @@ msgstr "Skriv _över"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "Inte sparad"
 
@@ -2641,7 +2641,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "”{}” inläst på {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Öppna {n} filer?"
@@ -4362,69 +4362,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} makro importerat – inte allt övertogs"
 msgstr[1] "{n} makron importerade – inte allt togs över"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               visa var inställningar, session, data och översättningar finns"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Öppna"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "Inställningarna delvis ogiltiga"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "Inställningarna är skadade"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "”Skriv inte över”: ändringarna från den här sessionen hamnar i en egen fil (settings.json.ungespeichert) och går inte förlorade."
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "Skriv _inte över"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "_Spara inställningarna igen"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ körs redan med den här inställningsmappen: detta är ett extra fönster – session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Extra Kladde++-fönster: huvudfönstrets session, senastlista och inställningar förblir oförändrade"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Det användardefinierade språket ”{n}” importeras inte"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "”-r” hittade {n} matchande filer{note}."
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "”-r”: sökningen avkortades{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "”-r”: inga matchande filer{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Ändringarna från den här sessionen sparas i ”{}” – settings.json lämnas orörd."
@@ -7920,11 +7920,11 @@ msgstr "Inga ordlistor hittades (hunspell/enchant) – installera ett ordlistepa
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "Den personliga ordlistan ”{}” är en länk vars mål inte är säkert: {e}. Inget skrevs i den."
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "Ett dokument och dess klon är alltid i olika vyer"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "Den andra vyn är tom"
 
@@ -8375,39 +8375,44 @@ msgstr "Osparade ändringar"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Filen togs bort eller flyttades – texten finns nu bara i redigeraren"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "Bevakas (tail -f)"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "Skrivskyddad"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "Inte sparad än"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{} (klicka för att spara)"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Textredigerare – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "Ny {n}"

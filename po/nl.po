@@ -1988,7 +1988,7 @@ msgstr[0] "Geopend als UTF-8, hoewel {} byte geen geldige UTF-8 is (getoond als 
 msgstr[1] "Geopend als UTF-8, hoewel {} bytes geen geldige UTF-8 zijn (getoond als vakjes met EFxx). Ze blijven bij opslaan ongewijzigd. Gebruikt het bestand een andere codering, herlaad het dan daarmee."
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2476,7 +2476,7 @@ msgstr "_Overschrijven"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "Niet opgeslagen"
 
@@ -2641,7 +2641,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "„{}” geladen in {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} bestanden openen?"
@@ -4362,69 +4362,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro geïmporteerd – niet alles overgenomen"
 msgstr[1] "{n} macro's geïmporteerd – niet alles overgenomen"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               tonen waar instellingen, sessie, gegevens en vertalingen staan"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Openen"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "Voorkeuren deels ongeldig"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "Voorkeuren beschadigd"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "‘Niet overschrijven’: de wijzigingen van deze sessie gaan naar een eigen bestand (settings.json.ungespeichert) en gaan niet verloren."
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "_Niet overschrijven"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "Voorkeuren _opnieuw opslaan"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ draait al met deze instellingenmap: dit is een extra venster – sessie, recente lijst en instellingen blijven ongewijzigd"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Extra Kladde++-venster: de sessie, de recente lijst en de instellingen van het hoofdvenster blijven ongewijzigd"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Gebruikergedefinieerde taal ‘{n}’ wordt niet geïmporteerd"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "‘-r’ vond {n} passende bestanden{note}."
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "‘-r’: zoeken ingekort{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "‘-r’: geen passende bestanden{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Wijzigingen van deze sessie worden bewaard in ‘{}’ – settings.json blijft onaangeroerd."
@@ -7920,11 +7920,11 @@ msgstr "Geen woordenboeken gevonden (hunspell/enchant) – installeer een woorde
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "Het persoonlijke woordenboek ‘{}’ is een koppeling waarvan het doel niet veilig is: {e}. Er is niets in geschreven."
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "Een document en zijn kloon staan altijd in verschillende weergaven"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "De andere weergave is leeg"
 
@@ -8375,39 +8375,44 @@ msgstr "Niet-opgeslagen wijzigingen"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Bestand verwijderd of verplaatst – de tekst staat alleen nog in de editor"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "Wordt gevolgd (tail -f)"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "Alleen-lezen"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "Nog niet opgeslagen"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{} (klik om op te slaan)"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Teksteditor – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "Nieuw {n}"

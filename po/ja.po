@@ -1978,7 +1978,7 @@ msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (an
 msgstr[0] "{} バイトが不正な UTF-8 ですが、UTF-8 として開きました（EFxx の四角で表示）。保存時もそのまま残ります。別のエンコーディングのファイルなら、そのエンコーディングで再読み込みしてください。"
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2466,7 +2466,7 @@ msgstr "上書き(_O)"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "未保存"
 
@@ -2631,7 +2631,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "「{}」を {ms} ミリ秒で読み込みました"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} 個のファイルを開きますか?"
@@ -4342,69 +4342,69 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} 個のマクロをインポートしました – 一部は取り込まれていません"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               設定、セッション、データ、翻訳の場所を表示"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "開く(_O)"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "設定の一部が無効です"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "設定が壊れています"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "「上書きしない」: このセッションの変更は別のファイル (settings.json.ungespeichert) に保存され、失われません。"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "上書きしない(_D)"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "設定を再保存(_A)"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ はこの設定フォルダーですでに実行中です: これは追加のウィンドウです – セッション、最近使ったファイル、設定は変更されません"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "追加の Kladde++ ウィンドウ: メインウィンドウのセッション、最近使ったファイル、設定は変更されません"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "ユーザー定義言語「{n}」はインポートされません"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "「-r」で一致するファイルが {n} 個見つかりました{note}。"
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "「-r」: 検索を打ち切りました{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "「-r」: 一致するファイルはありません{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "このセッションの変更は「{}」に保存されます – settings.json は変更されません。"
@@ -7877,11 +7877,11 @@ msgstr "辞書が見つかりません (hunspell/enchant) – 辞書パッケー
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "個人辞書「{}」は安全でない対象を指すリンクです: {e}。何も書き込んでいません。"
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "ドキュメントとその複製は常に別のビューにあります"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "もう一方のビューは空です"
 
@@ -8332,39 +8332,44 @@ msgstr "未保存の変更"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "ファイルが削除または移動されました – テキストはエディターにしかありません"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "監視中 (tail -f)"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "読み取り専用"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "未保存"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{}（クリックで保存）"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}、{l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "テキストエディター – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "新規 {n}"

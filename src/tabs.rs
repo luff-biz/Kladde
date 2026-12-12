@@ -691,9 +691,20 @@ impl Editor {
             match state {
                 Some((icon, tip)) => {
                     page.set_indicator_icon(Some(&gtk::gio::ThemedIcon::new(icon)));
-                    page.set_indicator_tooltip(tip);
+                    // issue #86: a click on the indicator saves (AdwTabView::indicator-activated,
+                    // connect_tab_view) – not for a file that could not be read
+                    let clickable = !doc.placeholder.get();
+                    page.set_indicator_activatable(clickable);
+                    if clickable {
+                        page.set_indicator_tooltip(&crate::tr!("{} (Klicken speichert)", tip));
+                    } else {
+                        page.set_indicator_tooltip(tip);
+                    }
                 }
-                None => page.set_indicator_icon(None::<&gtk::gio::Icon>),
+                None => {
+                    page.set_indicator_icon(None::<&gtk::gio::Icon>);
+                    page.set_indicator_activatable(false);
+                }
             }
             // monitored / read-only: an icon in front of the name
             let lock = if doc.monitoring.get() {

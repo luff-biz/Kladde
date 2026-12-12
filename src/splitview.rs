@@ -204,6 +204,23 @@ impl Editor {
             }
             ed.on_tab_switched();
         });
+        // issue #86: a click on the unsaved indicator of a tab saves that document –
+        // the way of the action "save" (save_doc: Save as for a new or a moved
+        // file, the conflict check, errors), also for a tab that is not selected
+        let ed = Rc::downgrade(self);
+        tv.connect_indicator_activated(move |_, page| {
+            let Some(ed) = ed.upgrade() else { return };
+            let Some(d) = ed.doc_for_page(page) else { return };
+            if d.placeholder.get() {
+                return;
+            }
+            // (the action "save" is greyed then: read only, a job runs …)
+            if let Some(b) = d.edit_block() {
+                ed.toast(b.de());
+                return;
+            }
+            ed.save_doc(&d, |_| {});
+        });
         let ed = Rc::downgrade(self);
         tv.connect_close_page(move |tv, page| {
             let Some(ed) = ed.upgrade() else { return glib::Propagation::Stop };

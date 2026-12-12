@@ -1978,7 +1978,7 @@ msgid_plural "Als UTF-8 geöffnet, obwohl {} Bytes kein gültiges UTF-8 sind (an
 msgstr[0] "雖然有 {} 個位元組不是有效的 UTF-8（顯示為含 EFxx 的方框），仍以 UTF-8 開啟。儲存時保持不變。若檔案使用其他編碼，請以該編碼重新載入。"
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2466,7 +2466,7 @@ msgstr "覆寫(_O)"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "未儲存"
 
@@ -2631,7 +2631,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "已在 {ms} 毫秒內載入「{}」"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "要開啟 {n} 個檔案嗎？"
@@ -4342,69 +4342,69 @@ msgid "{n} Makro importiert – nicht alles übernommen"
 msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "已匯入 {n} 個巨集 – 並非全部採用"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               顯示設定、工作階段、資料和翻譯所在的位置"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "開啟(_O)"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "偏好設定部分無效"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "偏好設定已損壞"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "「不要覆寫」：本次工作階段的變更會存入獨立的檔案（settings.json.ungespeichert），不會遺失。"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "不要覆寫(_D)"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "再次儲存偏好設定(_A)"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ 已在使用此設定資料夾執行：這是額外視窗 – 工作階段、最近清單與設定保持不變"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "額外的 Kladde++ 視窗：主視窗的工作階段、最近清單與設定保持不變"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "使用者自訂語言「{n}」未匯入"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "「-r」找到 {n} 個符合的檔案{note}。"
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "「-r」：搜尋已截斷{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "「-r」：沒有符合的檔案{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "本次工作階段的變更保存在「{}」中 – settings.json 保持不變。"
@@ -7877,11 +7877,11 @@ msgstr "找不到字典（hunspell/enchant）– 請安裝字典套件"
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "個人字典「{}」是一個目標不安全的連結：{e}。未寫入任何內容。"
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "文件與其複製品永遠位於不同的檢視中"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "另一個檢視是空的"
 
@@ -8332,39 +8332,44 @@ msgstr "未儲存的變更"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "檔案已刪除或移動 – 文字現在只在編輯器中"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "監視中（tail -f）"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "唯讀"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "尚未儲存"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{}（按一下即儲存）"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}，{l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "文字編輯器 – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "新文件 {n}"

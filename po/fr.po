@@ -1988,7 +1988,7 @@ msgstr[0] "Ouvert en UTF-8 bien que {} octet ne soit pas de l’UTF-8 valide (af
 msgstr[1] "Ouvert en UTF-8 bien que {} octets ne soient pas de l’UTF-8 valide (affichés comme des cases EFxx). Ils restent inchangés à l’enregistrement. Si le fichier utilise un autre codage, rechargez-le avec celui-ci."
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2476,7 +2476,7 @@ msgstr "É_craser"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "Non enregistré"
 
@@ -2641,7 +2641,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "« {} » chargé en {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Ouvrir {n} fichiers ?"
@@ -4362,69 +4362,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} macro importée – tout n'a pas été repris"
 msgstr[1] "{n} macros importées – tout n'a pas été repris"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               afficher où se trouvent les réglages, la session, les données et les traductions"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "_Ouvrir"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "Préférences en partie invalides"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "Préférences endommagées"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "« Ne pas écraser » : les modifications de cette session vont dans un fichier à part (settings.json.ungespeichert) et ne sont pas perdues."
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "_Ne pas écraser"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "_Enregistrer à nouveau les préférences"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ fonctionne déjà avec ce dossier de réglages : ceci est une fenêtre supplémentaire – session, liste récente et réglages restent inchangés"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Fenêtre Kladde++ supplémentaire : la session, la liste récente et les réglages de la fenêtre principale restent inchangés"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Le langage défini par l'utilisateur « {n} » n'est pas importé"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "« -r » a trouvé {n} fichiers correspondants{note}."
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "« -r » : recherche écourtée{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "« -r » : aucun fichier correspondant{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Les modifications de cette session sont conservées dans « {} » – settings.json reste intact."
@@ -7920,11 +7920,11 @@ msgstr "Aucun dictionnaire trouvé (hunspell/enchant) – veuillez installer un 
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "Le dictionnaire personnel « {} » est un lien dont la cible n'est pas sûre : {e}. Rien n'y a été écrit."
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "Un document et son clone sont toujours dans des vues différentes"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "L'autre vue est vide"
 
@@ -8375,39 +8375,44 @@ msgstr "Modifications non enregistrées"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Fichier supprimé ou déplacé – le texte n’est plus que dans l’éditeur"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "Sous surveillance (tail -f)"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "Lecture seule"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "Pas encore enregistré"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{} (cliquer pour enregistrer)"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Éditeur de texte – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "Nouveau {n}"

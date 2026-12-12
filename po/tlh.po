@@ -1988,7 +1988,7 @@ msgstr[0] "UTF-8 mIw lo'lu'pu', 'ach UTF-8 lugh ghaj {} 'ay' neH (EFxx ngaSwI' '
 msgstr[1] "UTF-8 mIw lo'lu'pu', 'ach UTF-8 lugh ghajbe' {} 'ay'mey (EFxx ngaSwI' 'ay'mey cha'lu'). polDI' choHbe'. latlh mIw lo'chugh De'wI' QIn, ghu' lI'qa'."
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2476,7 +2476,7 @@ msgstr "yI_ghIQ"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "pollu'be'"
 
@@ -2641,7 +2641,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\" {ms} ms lI'lu'"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} De'wI' teywI'mey yIpoSmoH'a'?"
@@ -4362,69 +4362,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} ra'wI' tlheghmey 'ellu' – Hoch Hevbe'lu'"
 msgstr[1] "{n} ra'wI' tlheghmey 'ellu' – Hoch Hevbe'lu'"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               DuHmey, ghom, De' mughmeymo' Daq 'ang"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "yI_poSmoH"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "DuHmey 'op muj"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "DuHmey QIHlu'"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"yIghIQQo'\": poHvam choHmey latlh De'wI' teywI' (settings.json.ungespeichert) Daq ghoS 'ej lujbe'."
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "yIghIQ_Qo'"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "DuHmey _yIpolqa'"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "DuH ngaSwI'vam lo'taHvIS Qap Kladde++: Qorwagh chel ghaH – poH, ret tetlh, DuHmey je choHbe'"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Kladde++ Qorwagh chel: Qorwagh wa'DIch poH, ret tetlh, DuHmey je choHbe'"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "lo'wI' Hol \"{n}\" 'ellu'be'"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" {n} De'wI' teywI'mey rap tu'{note}."
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": nej ngajmoHlu'{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": De'wI' teywI'mey rap tu'lu'be'{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "\"{}\" Daq poHvam choHmey pollu' – settings.json Hotlu'be'."
@@ -7920,11 +7920,11 @@ msgstr "mu'ghommey tu'lu'be' (hunspell/enchant) – mu'ghom yIjom"
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "mu'ghom nIH \"{}\" rarwI' Hungbe' ghaH: {e}. pagh ghItlhlu'."
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "reH legh pIm Daq ghItlh, lI'Daj je"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "latlh legh chIm"
 
@@ -8375,39 +8375,44 @@ msgstr "choHmey pollu'be'bogh"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "De'wI' QIn Qaw'lu' pagh vIHmoHlu' – ra'wI'Daq neH ghItlh ratlh"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "bejlu'taH (tail -f)"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "laD neH"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "pollu'be'pu'"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{} (yIpol: yI'uy)"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "ghItlh choHwI' – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "chu' {n}"

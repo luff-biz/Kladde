@@ -979,6 +979,9 @@ invalid input leaves the text unchanged and shows why.
   without a file, reload, print, reopen closed tab …).
 - Accessibility: a tab shows changes with an indicator icon (with tooltip) instead of a
   "•" in its name; each tab page and text view has an accessible label with the file name.
+  A click on that indicator saves the tab's document like „Speichern“ (also a tab that is
+  not selected, and the clone's tab; a new document: „Speichern unter“) – issue #86; the
+  indicator of a file that could not be read is not clickable.
 
 ### Ausführen (Notepad++ „Ausführen“ plus the essentials of NppExec) – off by default
 Switched on in Preferences → Ausführen (see **Security** below). Then:

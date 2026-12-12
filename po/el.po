@@ -1988,7 +1988,7 @@ msgstr[0] "Άνοιξε ως UTF-8 αν και {} byte δεν είναι έγκ�
 msgstr[1] "Άνοιξε ως UTF-8 αν και {} byte δεν είναι έγκυρο UTF-8 (εμφανίζονται ως κουτιά με EFxx). Μένουν αμετάβλητα κατά την αποθήκευση. Αν το αρχείο χρησιμοποιεί άλλη κωδικοποίηση, επαναφορτώστε το με αυτή."
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2476,7 +2476,7 @@ msgstr "Αντικατάσταση(_O)"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "Δεν αποθηκεύτηκε"
 
@@ -2641,7 +2641,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "Το “{}” φορτώθηκε σε {ms} ms"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "Άνοιγμα {n} αρχείων;"
@@ -4362,69 +4362,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} μακροεντολή εισήχθη – δεν μεταφέρθηκαν όλα"
 msgstr[1] "{n} μακροεντολές εισήχθησαν – δεν μεταφέρθηκαν όλα"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               εμφάνιση του πού βρίσκονται ρυθμίσεις, συνεδρία, δεδομένα και μεταφράσεις"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "Άνοιγμα(_O)"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "Οι προτιμήσεις είναι εν μέρει άκυρες"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "Οι προτιμήσεις είναι κατεστραμμένες"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“Χωρίς αντικατάσταση”: οι αλλαγές αυτής της συνεδρίας πηγαίνουν σε δικό τους αρχείο (settings.json.ungespeichert) και δεν χάνονται."
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "Χωρίς αντικατάσταση(_D)"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "Αποθήκευση των προτιμήσεων ξανά(_A)"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Το Kladde++ εκτελείται ήδη με αυτόν τον φάκελο ρυθμίσεων: αυτό είναι πρόσθετο παράθυρο – συνεδρία, λίστα πρόσφατων και ρυθμίσεις μένουν αμετάβλητα"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "Πρόσθετο παράθυρο Kladde++: η συνεδρία, η λίστα πρόσφατων και οι ρυθμίσεις του κύριου παραθύρου μένουν αμετάβλητες"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "Η γλώσσα χρήστη “{n}” δεν έχει εισαχθεί"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "Το “-r” βρήκε {n} αντίστοιχα αρχεία{note}."
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: η αναζήτηση περικόπηκε{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: κανένα αντίστοιχο αρχείο{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "Οι αλλαγές αυτής της συνεδρίας κρατιούνται στο “{}” – το settings.json μένει ανέγγιχτο."
@@ -7920,11 +7920,11 @@ msgstr "Δεν βρέθηκαν λεξικά (hunspell/enchant) – εγκατα
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "Το προσωπικό λεξικό “{}” είναι σύνδεσμος με μη ασφαλή στόχο: {e}. Τίποτα δεν γράφτηκε σε αυτό."
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "Ένα έγγραφο και ο κλώνος του βρίσκονται πάντα σε διαφορετικές προβολές"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "Η άλλη προβολή είναι κενή"
 
@@ -8375,39 +8375,44 @@ msgstr "Μη αποθηκευμένες αλλαγές"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "Το αρχείο διαγράφηκε ή μετακινήθηκε – το κείμενο είναι πλέον μόνο στον επεξεργαστή"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "Υπό παρακολούθηση (tail -f)"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "Μόνο ανάγνωση"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "Δεν αποθηκεύτηκε ακόμη"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{} (κλικ για αποθήκευση)"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "Επεξεργαστής κειμένου – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "Νέο {n}"

@@ -2028,7 +2028,7 @@ msgstr[4] "فُتح بترميز UTF-8 رغم أن {} بايتًا ليست UTF-
 msgstr[5] "فُتح بترميز UTF-8 رغم أن {} بايت ليست UTF-8 صالحًا (تظهر كمربعات فيها EFxx). تبقى دون تغيير عند الحفظ. إن كان الملف بترميز آخر، فأعد تحميله به."
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2516,7 +2516,7 @@ msgstr "الكتابة فوقه(_O)"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "لم يُحفظ"
 
@@ -2681,7 +2681,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "حُمّل “{}” في {ms} مللي ثانية"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "فتح {n} ملفات؟"
@@ -4442,69 +4442,69 @@ msgstr[3] "استُوردت {n} ماكرو – لم يؤخذ كل شيء"
 msgstr[4] "استُورد {n} ماكرو – لم يؤخذ كل شيء"
 msgstr[5] "استُورد {n} ماكرو – لم يؤخذ كل شيء"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               عرض أماكن الإعدادات والجلسة والبيانات والترجمات"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "فتح(_O)"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "التفضيلات غير صالحة جزئيًا"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "التفضيلات تالفة"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "“عدم الكتابة فوقها”: تذهب تغييرات هذه الجلسة إلى ملف خاص (settings.json.ungespeichert) ولا تضيع."
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "عدم الكتابة فوقها(_D)"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "حفظ التفضيلات مجددًا(_A)"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "يعمل Kladde++ بالفعل بمجلد الإعدادات هذا: هذه نافذة إضافية – الجلسة وقائمة الملفات الأخيرة والإعدادات تبقى دون تغيير"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "نافذة Kladde++ إضافية: جلسة النافذة الرئيسية وقائمتها الأخيرة وإعداداتها تبقى دون تغيير"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "اللغة المعرّفة من المستخدم “{n}” غير مستوردة"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "وجد “-r” عدد {n} ملفات مطابقة{note}."
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "“-r”: البحث مقتطع{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "“-r”: لا توجد ملفات مطابقة{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "تغييرات هذه الجلسة محفوظة في “{}” – ملف settings.json لم يُمس."
@@ -8092,11 +8092,11 @@ msgstr "لم يُعثر على قواميس (hunspell/enchant) – يُرجى ت
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "القاموس الشخصي “{}” رابط هدفه غير آمن: {e}. لم يُكتب فيه شيء."
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "المستند ونسخته المستنسخة دائمًا في عرضين مختلفين"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "العرض الآخر فارغ"
 
@@ -8547,39 +8547,44 @@ msgstr "تغييرات غير محفوظة"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "حُذف الملف أو نُقل – النص الآن في المحرر فقط"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "قيد المراقبة (tail -f)"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "للقراءة فقط"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "لم يُحفظ بعد"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{} (انقر للحفظ)"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}، {l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "محرر النصوص – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "جديد {n}"

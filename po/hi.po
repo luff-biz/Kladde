@@ -1988,7 +1988,7 @@ msgstr[0] "UTF-8 के रूप में खोला गया, हाला
 msgstr[1] "UTF-8 के रूप में खोला गया, हालाँकि {} बाइट मान्य UTF-8 नहीं हैं (EFxx वाले बॉक्स के रूप में दिखाए गए)। सहेजते समय ये नहीं बदलते। यदि फ़ाइल किसी दूसरे एन्कोडिंग में है, तो उसी से फिर से लोड करें।"
 
 #: src/editor.rs:254
-#: src/tabs.rs:747
+#: src/tabs.rs:758
 msgid "Kladde++"
 msgstr "Kladde++"
 
@@ -2476,7 +2476,7 @@ msgstr "अधिलेखित करें(_O)"
 #: src/fileio.rs:1179
 #: src/fileio.rs:1186
 #: src/fileio.rs:1384
-#: src/tabs.rs:740
+#: src/tabs.rs:751
 msgid "Nicht gespeichert"
 msgstr "सहेजा नहीं गया"
 
@@ -2641,7 +2641,7 @@ msgid "„{}“ geladen in {ms} ms"
 msgstr "\"{}\" {ms} मि.से. में लोड हुई"
 
 #: src/fileio.rs:509
-#: src/main.rs:526
+#: src/main.rs:527
 #, rust-format
 msgid "{n} Dateien öffnen?"
 msgstr "{n} फ़ाइलें खोलें?"
@@ -4362,69 +4362,69 @@ msgid_plural "{n} Makros importiert – nicht alles übernommen"
 msgstr[0] "{n} मैक्रो आयात हुआ – सब कुछ नहीं लिया गया"
 msgstr[1] "{n} मैक्रो आयात किए गए – सब कुछ नहीं लिया गया"
 
-#: src/main.rs:245
+#: src/main.rs:246
 msgid "  --paths               zeigen, wo Einstellungen, Sitzung, Daten und Übersetzungen liegen"
 msgstr "  --paths               दिखाएँ कि सेटिंग्स, सत्र, डेटा और अनुवाद कहाँ हैं"
 
-#: src/main.rs:528
+#: src/main.rs:529
 #: src/mcp_tools.rs:735
 #: src/safeopen.rs:176
 msgid "_Öffnen"
 msgstr "खोलें(_O)"
 
-#: src/main.rs:665
+#: src/main.rs:666
 msgid "Einstellungen teilweise ungültig"
 msgstr "प्राथमिकताएँ आंशिक रूप से अमान्य"
 
-#: src/main.rs:668
+#: src/main.rs:669
 msgid "Einstellungen beschädigt"
 msgstr "प्राथमिकताएँ क्षतिग्रस्त"
 
-#: src/main.rs:669
+#: src/main.rs:670
 msgid "„Nicht überschreiben“: die Änderungen dieser Sitzung kommen in eine eigene Datei (settings.json.ungespeichert) und gehen nicht verloren."
 msgstr "\"अधिलेखित न करें\": इस सत्र के बदलाव एक अलग फ़ाइल (settings.json.ungespeichert) में जाते हैं और खोते नहीं।"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "_Nicht überschreiben"
 msgstr "अधिलेखित न करें(_D)"
 
-#: src/main.rs:670
+#: src/main.rs:671
 msgid "Einstellungen neu _speichern"
 msgstr "प्राथमिकताएँ फिर से सहेजें(_A)"
 
-#: src/main.rs:1389
+#: src/main.rs:1396
 msgid "0-im-context-found"
 msgstr "0-im-context-found"
 
-#: src/main.rs:1815
+#: src/main.rs:1828
 msgid "Kladde++ läuft schon mit diesem Einstellungsordner: dies ist ein weiteres Fenster – Sitzung, Zuletzt-Liste und Einstellungen bleiben unverändert"
 msgstr "Kladde++ इस सेटिंग फ़ोल्डर के साथ पहले से चल रहा है: यह एक अतिरिक्त विंडो है – सत्र, हाल की सूची और सेटिंग नहीं बदलतीं"
 
-#: src/main.rs:1817
+#: src/main.rs:1830
 msgid "Weiteres Kladde++-Fenster: Sitzung, Zuletzt-Liste und Einstellungen des Hauptfensters bleiben unverändert"
 msgstr "अतिरिक्त Kladde++ विंडो: मुख्य विंडो का सत्र, हाल की सूची और सेटिंग नहीं बदलतीं"
 
-#: src/main.rs:455
+#: src/main.rs:456
 #, rust-format
 msgid "Benutzerdefinierte Sprache „{n}“ ist nicht importiert"
 msgstr "उपयोगकर्ता परिभाषित भाषा \"{n}\" आयात नहीं की जाती"
 
-#: src/main.rs:527
+#: src/main.rs:528
 #, rust-format
 msgid "„-r“ hat {n} passende Dateien gefunden{note}."
 msgstr "\"-r\" को {n} मेल खाती फ़ाइलें मिलीं{note}।"
 
-#: src/main.rs:537
+#: src/main.rs:538
 #, rust-format
 msgid "„-r“: Suche gekürzt{note}"
 msgstr "\"-r\": खोज छोटी की गई{note}"
 
-#: src/main.rs:541
+#: src/main.rs:542
 #, rust-format
 msgid "„-r“: keine passenden Dateien{note}"
 msgstr "\"-r\": कोई मेल खाती फ़ाइल नहीं{note}"
 
-#: src/main.rs:683
+#: src/main.rs:684
 #, rust-format
 msgid "Änderungen dieser Sitzung werden in „{}“ gesichert – settings.json bleibt unberührt."
 msgstr "इस सत्र के बदलाव \"{}\" में रखे जाते हैं – settings.json अछूता रहता है।"
@@ -7920,11 +7920,11 @@ msgstr "कोई शब्दकोश नहीं मिला (hunspell/ench
 msgid "Das persönliche Wörterbuch „{}“ ist eine Verknüpfung, deren Ziel nicht sicher ist: {e}. Es wurde nichts hineingeschrieben."
 msgstr "व्यक्तिगत शब्दकोश \"{}\" एक लिंक है जिसका लक्ष्य सुरक्षित नहीं है: {e}। उसमें कुछ नहीं लिखा गया।"
 
-#: src/splitview.rs:236
+#: src/splitview.rs:253
 msgid "Ein Dokument und sein Klon stehen immer in verschiedenen Ansichten"
 msgstr "दस्तावेज़ और उसकी प्रति हमेशा अलग-अलग दृश्यों में होते हैं"
 
-#: src/splitview.rs:393
+#: src/splitview.rs:410
 msgid "Die andere Ansicht ist leer"
 msgstr "दूसरा दृश्य खाली है"
 
@@ -8375,39 +8375,44 @@ msgstr "बिना सहेजे बदलाव"
 msgid "Datei gelöscht oder verschoben – der Text ist nur noch im Editor"
 msgstr "फ़ाइल हटाई या खिसकाई गई – पाठ अब केवल संपादक में है"
 
-#: src/tabs.rs:700
+#: src/tabs.rs:711
 msgid "Wird überwacht (tail -f)"
 msgstr "निगरानी में (tail -f)"
 
-#: src/tabs.rs:702
+#: src/tabs.rs:713
 msgid "Schreibgeschützt"
 msgstr "केवल पढ़ने योग्य"
 
-#: src/tabs.rs:726
+#: src/tabs.rs:737
 msgid "Noch nicht gespeichert"
 msgstr "अभी सहेजा नहीं गया"
 
-#: src/tabs.rs:715
+#: src/tabs.rs:699
+#, rust-format
+msgid "{} (Klicken speichert)"
+msgstr "{} (सहेजने के लिए क्लिक करें)"
+
+#: src/tabs.rs:726
 #, rust-format
 msgid "{t} – {tip}, {l}"
 msgstr "{t} – {tip}, {l}"
 
-#: src/tabs.rs:716
+#: src/tabs.rs:727
 #, rust-format
 msgid "{t} – {tip}"
 msgstr "{t} – {tip}"
 
-#: src/tabs.rs:722
+#: src/tabs.rs:733
 #, rust-format
 msgid "Texteditor – {label}"
 msgstr "टेक्स्ट एडिटर – {label}"
 
-#: src/tabs.rs:743
+#: src/tabs.rs:754
 #, rust-format
 msgid "{t} – Kladde++"
 msgstr "{t} – Kladde++"
 
-#: src/tabs.rs:779
+#: src/tabs.rs:790
 #, rust-format
 msgid "Neu {n}"
 msgstr "नया {n}"
