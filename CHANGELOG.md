@@ -6,6 +6,17 @@ newest round comes first.
 
 ## Unreleased
 
+Korrekturrunde AH – the GitHub issue #86 (one commit); its test fails on origin/main of
+13 December 2026 (d11a2cc): ROUND50 part indicator86 (`tools/run-r50.sh`).
+
+- #86 A click on the round unsaved indicator of a tab saves that document, the way of
+  „Speichern“ (also a tab that is not selected, and the clone's tab; a new document opens
+  „Speichern unter“); its tooltip says so (all 26 languages). The indicator of a file that
+  could not be read stays not clickable. The tab looks as before (libadwaita's own
+  `indicator-activatable` / `indicator-activated`).
+- Not tried with a real mouse click in a desktop session – the check sends libadwaita's
+  signal in the isolated session.
+
 Runde AG – the GitHub issue #85 (one commit): `tools/check-shot85.sh` (in the regression).
 
 - #85 A third screenshot shows the hand-over to an agent: dark style, the classic menu bar,
