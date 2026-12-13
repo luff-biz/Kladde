@@ -4,7 +4,12 @@ Kladde++ was built in numbered work packages ("Paket A–I") and correction roun
 round below lists what it added and – honestly – what it did not do or did not check. The
 newest round comes first.
 
-## Unreleased
+## 0.4.1 – 2026-12-13
+
+Release 0.4.1 – a small release after 0.4.0 (the GitHub issues #84–#86): a click on the
+round unsaved indicator of a tab saves that document; a third screenshot shows the hand-over
+to an agent; the README's comparison table names MCP and the hand-over to an agent. The
+rounds that led to it follow.
 
 Korrekturrunde AH – the GitHub issue #86 (one commit); its test fails on origin/main of
 13 December 2026 (d11a2cc): ROUND50 part indicator86 (`tools/run-r50.sh`).

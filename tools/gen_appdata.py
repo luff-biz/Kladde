@@ -560,10 +560,38 @@ NOTES_0_4_0 = {
 "ar": "جديد: يسلّم الزر المجاور للبحث الملف الحالي إلى وكيل برمجة محلي – Claude Code وCodex وOpenCode وQwen Code وCodewhale وغيرها مما يوجد على النظام، أو أمر خاص بك. يُفتح في طرفية داخل مجلد مشروع الملف ويمكنه العمل مع Kladde++ عبر MCP. أما في Flatpak فيُنسخ سطر الأوامر بدلًا من ذلك.",
 "tlh": "chu': nejmeH leQ retlh leQ lo'DI' De'wI' QIn Qu'vatlh naQ ngoDHom ghunwI' SuvwI'Daq nobta' – Claude Code, Codex, OpenCode, Qwen Code, Codewhale latlh je pat Daq tu'lu'bogh, pagh ra'meH mu'tlhegh DIlo'. QIn ngoqDe' qachDaq tlhegh ra'wI'Daq poSlu' 'ej MCP lo'taHvIS Kladde++ Damuv. Flatpak Daq ra'meH mu'tlhegh lI'lu'.",
 }
-NOTES = {"0.4.0": NOTES_0_4_0}
+NOTES_0_4_1 = {
+"en": "A click on the round unsaved indicator of a tab saves that document; a new screenshot shows the hand-over of the open file to a coding agent; the README compares the AI interface and the hand-over with other editors.",
+"de": "Ein Klick auf den runden Ungespeichert-Indikator eines Tabs speichert dieses Dokument; ein neuer Screenshot zeigt die Übergabe der offenen Datei an einen Coding-Agenten; die README vergleicht die KI-Schnittstelle und die Übergabe mit anderen Editoren.",
+"fr": "Un clic sur l’indicateur rond de modifications non enregistrées d’un onglet enregistre ce document ; une nouvelle capture d’écran montre la transmission du fichier ouvert à un agent de programmation ; le README compare l’interface IA et la transmission avec d’autres éditeurs.",
+"es": "Un clic en el indicador redondo de cambios sin guardar de una pestaña guarda ese documento; una nueva captura muestra cómo se pasa el archivo abierto a un agente de programación; el README compara la interfaz de IA y esa función con otros editores.",
+"it": "Un clic sull’indicatore rotondo delle modifiche non salvate di una scheda salva quel documento; una nuova schermata mostra il passaggio del file aperto a un agente di programmazione; il README confronta l’interfaccia IA e il passaggio con altri editor.",
+"nl": "Een klik op de ronde indicator voor niet-opgeslagen wijzigingen van een tabblad slaat dat document op; een nieuwe schermafbeelding toont het overdragen van het geopende bestand aan een coding-agent; de README vergelijkt de AI-interface en het overdragen met andere editors.",
+"pl": "Kliknięcie okrągłego wskaźnika niezapisanych zmian na karcie zapisuje ten dokument; nowy zrzut ekranu pokazuje przekazanie otwartego pliku agentowi programistycznemu; README porównuje interfejs AI i przekazywanie z innymi edytorami.",
+"pt": "Um clique no indicador redondo de alterações não guardadas de um separador guarda esse documento; uma nova captura mostra a passagem do ficheiro aberto a um agente de programação; o README compara a interface de IA e a passagem com outros editores.",
+"pt_BR": "Um clique no indicador redondo de alterações não salvas de uma aba salva esse documento; uma nova captura de tela mostra a passagem do arquivo aberto para um agente de programação; o README compara a interface de IA e a passagem com outros editores.",
+"cs": "Kliknutí na kulatý ukazatel neuložených změn na kartě uloží tento dokument; nový snímek obrazovky ukazuje předání otevřeného souboru programovacímu agentovi; README porovnává rozhraní AI a předání s jinými editory.",
+"hu": "A lap kerek, nem mentett változásokat jelző ikonjára kattintva menti a dokumentumot; egy új képernyőkép mutatja a megnyitott fájl átadását egy programozó ügynöknek; a README összeveti az MI-felületet és az átadást más szerkesztőkkel.",
+"sv": "Ett klick på den runda indikatorn för osparade ändringar på en flik sparar dokumentet; en ny skärmbild visar hur den öppna filen lämnas över till en kodagent; README jämför AI-gränssnittet och överlämningen med andra redigerare.",
+"da": "Et klik på den runde indikator for ugemte ændringer på en fane gemmer dokumentet; et nyt skærmbillede viser overdragelsen af den åbne fil til en kodeagent; README sammenligner AI-grænsefladen og overdragelsen med andre editorer.",
+"nb": "Et klikk på den runde indikatoren for ulagrede endringer på en fane lagrer dokumentet; et nytt skjermbilde viser overleveringen av den åpne filen til en kodeagent; README sammenligner KI-grensesnittet og overleveringen med andre redigeringsprogrammer.",
+"fi": "Välilehden pyöreän tallentamattomien muutosten ilmaisimen napsautus tallentaa asiakirjan; uusi kuvakaappaus näyttää avoimen tiedoston luovutuksen koodausagentille; README vertaa tekoälyrajapintaa ja luovutusta muihin editoreihin.",
+"tr": "Bir sekmedeki yuvarlak kaydedilmemiş değişiklik göstergesine tıklamak o belgeyi kaydeder; yeni bir ekran görüntüsü açık dosyanın bir kodlama ajanına devredilmesini gösterir; README yapay zekâ arayüzünü ve devretmeyi diğer düzenleyicilerle karşılaştırır.",
+"el": "Ένα κλικ στη στρογγυλή ένδειξη μη αποθηκευμένων αλλαγών μιας καρτέλας αποθηκεύει το έγγραφο· ένα νέο στιγμιότυπο δείχνει την παράδοση του ανοιχτού αρχείου σε πράκτορα προγραμματισμού· το README συγκρίνει τη διεπαφή ΤΝ και την παράδοση με άλλους επεξεργαστές.",
+"ru": "Щелчок по круглому индикатору несохранённых изменений на вкладке сохраняет этот документ; новый снимок экрана показывает передачу открытого файла агенту для программирования; README сравнивает интерфейс ИИ и передачу с другими редакторами.",
+"uk": "Клацання по круглому індикатору незбережених змін на вкладці зберігає цей документ; новий знімок екрана показує передавання відкритого файлу агентові для програмування; README порівнює інтерфейс ШІ та передавання з іншими редакторами.",
+"ja": "タブの丸い未保存インジケーターをクリックするとその文書を保存します。新しいスクリーンショットでは、開いているファイルをコーディングエージェントに渡す様子を示します。README では AI インターフェースと受け渡しを他のエディターと比較しています。",
+"zh_CN": "单击标签页上表示未保存更改的圆形指示器即可保存该文档；新的截图展示了把打开的文件交给编程代理；README 将 AI 接口和交接功能与其他编辑器进行了比较。",
+"zh_TW": "按一下分頁上表示未儲存變更的圓形指示器即可儲存該文件；新的截圖展示把開啟的檔案交給程式設計代理；README 將 AI 介面與交接功能和其他編輯器做比較。",
+"ko": "탭의 둥근 저장 안 됨 표시를 클릭하면 그 문서를 저장합니다. 새 스크린샷은 열린 파일을 코딩 에이전트에게 넘기는 모습을 보여 줍니다. README는 AI 인터페이스와 넘기기 기능을 다른 편집기와 비교합니다.",
+"hi": "टैब के गोल बिना-सहेजे संकेतक पर क्लिक करने से वह दस्तावेज़ सहेजा जाता है; नया स्क्रीनशॉट खुली फ़ाइल को कोडिंग एजेंट को सौंपना दिखाता है; README AI इंटरफ़ेस और सौंपने की सुविधा की तुलना दूसरे संपादकों से करता है।",
+"ar": "النقر على المؤشر الدائري للتغييرات غير المحفوظة في لسان يحفظ ذلك المستند؛ ولقطة شاشة جديدة تُظهر تسليم الملف المفتوح إلى وكيل برمجة؛ ويقارن ملف README واجهة الذكاء الاصطناعي والتسليم بمحررات أخرى.",
+"tlh": "ngaj Qagh pollu'be'bogh Hergh 'ay' 'uyDI' ghItlhvam pollu'; QIn chu' Daq ra'wI'vaD QIn poSmoHlu'pu'bogh nob ngaSlu'; README Daq latlh ghItlh ghunmey rurlu' AI De'wI' nob je.",
+}
+NOTES = {"0.4.1": NOTES_0_4_1}
 # older releases: (version, date, notes – a dict by language, or the key of the note in T)
 # – fixed, never regenerated
-OLDER = [("0.3.2", "2026-12-07", NOTES_0_3_2), ("0.3.1", "2026-12-07", NOTES_0_3_1), ("0.3.0", "2026-12-05", NOTES_0_3_0), ("0.2.0", "2026-12-04", NOTES_0_2_0), ("0.1.0", "2026-12-04", "rel")]
+OLDER = [("0.4.0", "2026-12-07", NOTES_0_4_0), ("0.3.2", "2026-12-07", NOTES_0_3_2), ("0.3.1", "2026-12-07", NOTES_0_3_1), ("0.3.0", "2026-12-05", NOTES_0_3_0), ("0.2.0", "2026-12-04", NOTES_0_2_0), ("0.1.0", "2026-12-04", "rel")]
 
 
 # issue #85: the caption of the third screenshot (the hand-over to an agent)
